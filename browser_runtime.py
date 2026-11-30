@@ -310,7 +310,7 @@ def import_report(serialized,progress=lambda message:None,published=None):
 def report_page(definition=None):
     from audit_page import page
     prefix='<p><b>'+('Published audit loaded.' if _restored=='published' else 'Saved audit restored.')+'</b> Database contents and checker/verifier versions match the saved run.</p>' if _restored else ''
-    return prefix+page(_report,_db.path.name,definition,private_url='#database')
+    return prefix+page(_report,_db.path.name,definition,private_url='#database',symbols=_db.symbols)
 
 
 def dispatch(request,progress=lambda message:None):

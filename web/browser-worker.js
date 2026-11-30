@@ -49,7 +49,7 @@ async function initialize() {
   // Avoid exhausting a small local HTTP server's connection backlog.
   for (const name of modules) {
     progress('Loading browser runtime | Checker module '+(modules.indexOf(name)+1)+'/'+modules.length+': '+name,true);
-    let response=await nativeFetch('./python/'+name);
+    let response=await nativeFetch('./python/'+name,{cache:'no-store'});
     if(!response.ok&&name==='audit_compatibility.py'){
       response=await nativeFetch('./vendor/audit_compatibility.py');compatibilityFallback=true;
     }

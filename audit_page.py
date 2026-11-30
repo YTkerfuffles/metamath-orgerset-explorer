@@ -3,7 +3,27 @@ from html import escape
 from urllib.parse import quote
 
 
-def page(report,name,definition_label=None,private_url='/private/'):
+def page(report,name,definition_label=None,private_url='/private/',symbols=None):
+    from browser import SafeMath
+    symbols=symbols or {}
+    typography={}
+    for token,html in symbols.items():
+        safe=SafeMath();safe.feed(html);typography[token]=''.join(safe.parts)
+    def math(expression,types=None,dummy=None):
+        tokens=expression.split() if isinstance(expression,str) else expression
+        rendered=[]
+        for token in tokens:
+            display=typography.get(token,escape(token))
+            if dummy and token not in typography and token.startswith('audit_'):
+                base,separator,number=token.rpartition('_')
+                if separator and number.isdigit():
+                    typ=(types or {}).get(token)
+                    original=dummy if typ==(types or {}).get(dummy) else next((v for v,t in (types or {}).items() if t==typ and not v.startswith('audit_')),dummy)
+                    display='<span title="'+escape(token,quote=True)+'">'+typography.get(original,escape(original))+'<sub>'+number+'</sub></span>'
+            typ=(types or {}).get(token)
+            if typ in ('wff','class','setvar'):display='<span class="'+typ+'">'+display+'</span>'
+            rendered.append(display)
+        return '<span class="math">'+' '.join(rendered)+'</span>'
     def link(label):return '<a data-statement="'+escape(label,quote=True)+'" href="'+quote(label,safe='._-')+'.html">'+escape(label)+'</a>'
     def links(labels):return ', '.join(link(x) for x in labels) or 'None'
     def text(value):return escape(str(value))
@@ -22,7 +42,7 @@ def page(report,name,definition_label=None,private_url='/private/'):
         relation='biconditional' if rest=='wff' else 'class equality'
         basic={'refl':'Reflexivity of '+relation,'sym':'Symmetry of '+relation,
                'trans':'Transitivity of '+relation,'conditional-trans':'Transitivity under a common premise',
-               'lift':'Put a proved formula under an implication','identity':'Identity implication P -> P'}
+               'lift':'Put a proved formula under an implication','identity':'Identity implication P → P'}
         if kind in basic:return basic[kind]
         return {'congruence':'Congruence for','guarded congruence':'Congruence under a common premise for',
                 'bound renaming':'Bound-variable renaming for','variable congruence':'Variable replacement for',
@@ -33,60 +53,62 @@ def page(report,name,definition_label=None,private_url='/private/'):
     def theorem_details(label):
         info=report.get('support_theorems',{}).get(label,{})
         if not info:return ''
-        return '<details><summary>Statement, hypotheses and DV pairs</summary><code>'+text(info['statement'])+'</code><p>Essential hypotheses: '+text('; '.join(info['essential_hypotheses']) or 'None')+'<br>DV pairs: '+text(', '.join('('+', '.join(p)+')' for p in info['dv']) or 'None')+'</p></details>'
-    def backwards(r):
-        out='<h3>Every dummy occurrence</h3><p>RHS token positions count from 1, including punctuation. Each printed occurrence has its own row. Follow its closing step, then the premise links backwards. Each step is a checked application of the linked old theorem.</p>'
+        return '<details><summary>Statement, hypotheses and DV pairs</summary>'+math(info['statement'])+'<p>Essential hypotheses: '+('; '.join(math(h) for h in info['essential_hypotheses']) or 'None')+'<br>DV pairs: '+text(', '.join('('+', '.join(p)+')' for p in info['dv']) or 'None')+'</p></details>'
+    def forward_proofs(r):
+        out='<h3>Every dummy occurrence</h3><p>RHS token positions count from 1, including punctuation. Each printed occurrence has its own row. The proof below builds from earlier premises to the final result. Each step is a checked application of the linked old theorem.</p>'
         for proof in r.get('backwards_proofs',[]):
             prefix='trace-'+r['label']+'-'+proof['dummy']+'-'
             anchor=lambda n:'<a href="#'+text(prefix+str(n))+'">Step '+str(n)+'</a>'
-            out+='<h4>Dummy '+text(proof['dummy'])+' → '+text(proof['fresh'])+'</h4><p><b>Required result:</b> '+anchor(proof['root'])+'</p>'
+            types=proof.get('variable_types',{})
+            formula=lambda tokens:math(tokens,types,proof['dummy'])
+            out+='<h4>Dummy '+formula([proof['dummy']])+' → '+formula([proof['fresh']])+'</h4><p><b>Required result:</b> '+anchor(proof['root'])+'</p>'
             steps={s['id']:s for s in proof['steps']}
-            out+='<p><code>'+text(' '.join(steps[proof['root']]['conclusion']))+'</code></p><table><tr><th>Occurrence</th><th>Exact enclosing constructor and argument</th><th>Closing step</th></tr>'
+            out+='<p>'+formula(steps[proof['root']]['conclusion'])+'</p><table><tr><th>Occurrence</th><th>Exact enclosing constructor and argument</th><th>Closing step</th></tr>'
             for occurrence in proof['occurrences']:
                 contexts=occurrence['context']
                 context=contexts[-1] if contexts else {}
                 closure=occurrence['closure'];step=steps[occurrence['closed_by']]
                 role='binder argument' if context.get('argument') in closure.get('slots',[]) and context.get('constructor')==(step.get('context') or {}).get('constructor') else 'body occurrence'
-                out+='<tr><td>'+text(proof['dummy'])+' #'+str(occurrence['number'])+'; RHS token '+str(occurrence['token_position'])+'<br>'+role+'</td><td>'+link(context['constructor'])+'; argument <code>'+text(context.get('argument',''))+'</code><br><code>'+text(context.get('expression',''))+'</code></td><td>'+anchor(occurrence['closed_by'])+('<br>Derived through '+link(closure['expansion']) if closure.get('expansion') else '')+'</td></tr>'
-            out+='</table><details><summary>Backwards proof: '+str(len(steps))+' checked theorem applications</summary><p>Start at '+anchor(proof['root'])+'. Premise links lead to the steps that discharge every essential hypothesis. A step with no premises is an unconditional theorem instance.</p>'
-            for step in reversed(proof['steps']):
+                out+='<tr><td>'+text(proof['dummy'])+' #'+str(occurrence['number'])+'; RHS token '+str(occurrence['token_position'])+'<br>'+role+'</td><td>'+link(context['constructor'])+'; argument '+formula(context.get('argument',''))+'<br>'+formula(context.get('expression',''))+'</td><td>'+anchor(occurrence['closed_by'])+('<br>Derived through '+link(closure['expansion']) if closure.get('expansion') else '')+'</td></tr>'
+            out+='</table><p>Read the proof from top to bottom. Hyp links cite earlier steps supplying the theorem’s essential hypotheses. A blank Hyp cell means an unconditional theorem instance.</p><div class="certificate-proof-scroll"><table class="certificate-proof"><caption>Proof of dummy independence</caption><thead><tr><th scope="col">Step</th><th scope="col">Hyp</th><th scope="col">Ref</th><th scope="col">Expression</th></tr></thead><tbody>'
+            for step in proof['steps']:
                 contract=step.get('contract') or {}
                 if isinstance(contract,str):contract=report['explanation_contracts'][contract]
                 context=step.get('context') or {}
                 label=describe_rule(contract['rule']) if step['kind']=='shared' and contract else step['kind'].capitalize()+': '+step['theorem']
-                out+='<details id="'+text(prefix+str(step['id']))+'"><summary>Step '+str(step['id'])+' — '+text(label)+'</summary><p><b>Proves:</b><br><code>'+text(' '.join(step['conclusion']))+'</code></p>'
+                out+='<tr id="'+text(prefix+str(step['id']))+'"><td class="proof-step">'+str(step['id'])+'</td><td class="proof-hyp">'+', '.join('<a href="#'+text(prefix+str(n))+'">'+str(n)+'</a>' for n in step['premises'])+'</td><td class="proof-ref">'+link(step['theorem'])+'</td><td class="proof-expression">'+formula(step['conclusion'])+'<details><summary>Step details: '+text(label)+'</summary>'
                 if context.get('constructor'):out+='<p><b>Actual constructor:</b> '+link(context['constructor'])+('<br>Expanded using '+link(context['definition']) if context.get('definition') else '')+'</p>'
                 out+='<p><b>Premises:</b> '+(', '.join(anchor(n) for n in step['premises']) or 'None')+'</p>'
-                for n,premise in zip(step['premises'],step['instantiated_premises']):out+='<p>'+anchor(n)+' supplies <code>'+text(' '.join(premise))+'</code></p>'
-                out+='<details><summary>Exact theorem instance, substitution and DV checks</summary><p>Theorem: '+link(step['theorem'])+'</p>'+theorem_details(step['theorem'])+'<table><tr><th>Theorem variable</th><th>Substitution value</th></tr>'+''.join('<tr><td><code>'+text(v)+'</code></td><td><code>'+text(' '.join(value))+'</code></td></tr>' for v,value in step['substitution'].items())+'</table>'
+                for n,premise in zip(step['premises'],step['instantiated_premises']):out+='<p>'+anchor(n)+' supplies '+formula(premise)+'</p>'
+                out+='<details><summary>Exact theorem instance, substitution and DV checks</summary><p>Theorem: '+link(step['theorem'])+'</p>'+theorem_details(step['theorem'])+'<table><tr><th>Theorem variable</th><th>Substitution value</th></tr>'+''.join('<tr><td>'+formula([v])+'</td><td>'+formula(value)+'</td></tr>' for v,value in step['substitution'].items())+'</table>'
                 out+='<p><b>Instantiated DV pairs:</b> '+('None' if not step['dv'] else '')+'</p><ul>'+''.join('<li><code>'+text(', '.join(d['pair']))+'</code>: '+text(d['source'])+'</li>' for d in step['dv'])+'</ul>'
                 if contract:
                     schema=contract['checked_schema']
                     render=lambda tokens:' '.join(t.get('variable',t.get('constant','')) for t in tokens)
-                    types={t['variable']:t['type'] for tokens in [schema['conclusion']]+schema['hypotheses'] for t in tokens if 'variable' in t}
-                    out+='<p><b>Matched standard form:</b> '+text(contract['rule'])+'<br><code>'+text(render(schema['conclusion']))+'</code><br>Form premises: '+text('; '.join(render(h) for h in schema['hypotheses']) or 'None')+'<br>Allowed DV pairs: '+text(schema['allowed_dv'])+'</p><p>Formal variable types: '+text(types)+'<br>Match to theorem variables: '+text(schema['matching_variables'])+'<br>Actual premise indices: '+text(schema['used_premise_indices'])+'</p>'
-                out+='</details></details>'
-            out+='</details>'
+                    schema_types={t['variable']:t['type'] for tokens in [schema['conclusion']]+schema['hypotheses'] for t in tokens if 'variable' in t}
+                    out+='<p><b>Matched standard form:</b> '+text(contract['rule'])+'<br>'+math(render(schema['conclusion']))+'<br>Form premises: '+('; '.join(math(render(h)) for h in schema['hypotheses']) or 'None')+'<br>Allowed DV pairs: '+text(schema['allowed_dv'])+'</p><p>Formal variable types: '+text(schema_types)+'<br>Match to theorem variables: '+text(schema['matching_variables'])+'<br>Actual premise indices: '+text(schema['used_premise_indices'])+'</p>'
+                out+='</details></details></td></tr>'
+            out+='</tbody></table></div>'
         return out
     def definition_details(r):
         status=r['status'];good=status=='certified' and report.get('certificate_verified',False)
         result=result_label(r,good)
-        content='<code>'+text(r.get('expression',''))+'</code>'
+        content=math(r.get('expression',''))
         if not used(r):content+='<p><b>Unused in proofs:</b> No stored proof applies this defining axiom.</p>'
         if r.get('parameters') is not None:
             names=lambda items:', '.join(x['name']+' ('+x['type']+')' for x in items) or 'None'
             content+='<p><b>Parameters:</b> '+text(names(r['parameters']))+'<br><b>RHS-only dummies:</b> '+text(names(r['dummies']))+'</p>'
-            content+='<p><b>Replace the left side by:</b><br><code>'+text(r['replacement'])+'</code></p>'
+            content+='<p><b>Replace the left side by:</b><br>'+math(r['replacement'])+'</p>'
         if good:
             content+='<p><b>This definition’s own check:</b> '+text(r.get('local_check',r.get('certificate_kind','')))+'</p>'
             if r.get('essential_hypotheses'):
-                content+='<p><b>Defining-axiom hypotheses:</b><br>'+''.join('<code>'+text(h)+'</code><br>' for h in r['essential_hypotheses'])+'The conservativity check above verifies the stronger unconditional defining equation.</p>'
+                content+='<p><b>Defining-axiom hypotheses:</b><br>'+''.join(math(h)+'<br>' for h in r['essential_hypotheses'])+'The conservativity check above verifies the stronger unconditional defining equation.</p>'
             if r.get('hypothesis_discharges'):
                 content+='<p><b>Matched hypothesis discharge:</b><br>'+''.join(link(x['theorem'])+' proves <code>'+text(x['hypothesis'])+'</code>'+' — '+text(x['match'])+'<br>' for x in r['hypothesis_discharges'])+'</p>'
             match=r.get('justification_match',{})
             if match:
                 content+='<details><summary>Why '+text(r['justification'])+' is the direct justification</summary><ul>'+''.join('<li>'+text(c)+'</li>' for c in match['checked_conditions'])+'</ul><p>Matched theorem variables: '+text('; '.join(v+' = '+x['role']+' of '+x['definition_variable']+' ('+x['type']+')' for v,x in match['variable_roles'].items()))+'</p>'+theorem_details(r['justification'])+'</details>'
-            if r.get('dummies'):content+=backwards(r)
+            if r.get('dummies'):content+=forward_proofs(r)
             if not r.get('dummies'):
                 content+='<p>No dummy-independence theorem is needed: the replacement makes both sides literally the same expression.</p>'
             content+='<p><b>Earlier definitions in this RHS:</b> '+(', '.join(certificate_link(x) for x in r.get('rhs_definition_dependencies',[])) or 'None')+'</p>'
@@ -107,7 +129,7 @@ def page(report,name,definition_label=None,private_url='/private/'):
             content+='<p>'+text(r.get('certificate_reason',r['reason']))+'</p>'
             if r.get('rejected_justifications'):content+='<p><b>Rejected justification candidates:</b><br>'+ '<br>'.join(text(x) for x in r['rejected_justifications'])+'</p>'
             if r.get('obligations'):content+='<p><b>Unresolved:</b> '+text(', '.join(r['obligations']))+'</p>'
-        return '<tr id="def-'+quote(r['label'],safe='._-')+'"><td>'+link(r['label'])+'</td><td><code>'+text(r.get('syntax',''))+'</code></td><td>'+result+'</td><td>'+content+'</td></tr>'
+        return '<tr id="def-'+quote(r['label'],safe='._-')+'"><td>'+link(r['label'])+'</td><td>'+math(r.get('syntax',''))+'</td><td>'+result+'</td><td>'+content+'</td></tr>'
     def definition(r):
         good=r['status']=='certified' and report.get('certificate_verified',False)
         result=result_label(r,good)
@@ -115,9 +137,9 @@ def page(report,name,definition_label=None,private_url='/private/'):
         own=r.get('local_check',r['reason']) if good else r.get('certificate_reason',r['reason'])
         if not good and r.get('obligations'):own+='; '+', '.join(r['obligations'])
         if not good and r.get('rejected_justifications'):own+='; '+ '; '.join(r['rejected_justifications'])
-        return '<tr id="def-'+quote(r['label'],safe='._-')+'"><td>'+link(r['label'])+'</td><td><code>'+text(r.get('syntax',''))+'</code></td><td>'+result+'</td><td>'+text(own)+'<br><b>'+certificate_link(r['label']).replace('>'+text(r['label'])+'</a>','>Open complete certificate</a>')+'</b></td></tr>'
+        return '<tr id="def-'+quote(r['label'],safe='._-')+'"><td>'+link(r['label'])+'</td><td>'+math(r.get('syntax',''))+'</td><td>'+result+'</td><td>'+text(own)+'<br><b>'+certificate_link(r['label']).replace('>'+text(r['label'])+'</a>','>Open complete certificate</a>')+'</b></td></tr>'
     def table(items):return '<table><tr><th>Definition</th><th>Syntax</th><th>Result</th><th>Evidence</th></tr>'+''.join(definition(r) for r in items)+'</table>'
-    out='''<style>body{font:16px/1.5 system-ui,sans-serif;max-width:1400px;margin:24px auto;padding:0 24px;color:#202820}a{color:#006633}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #ddd;padding:9px}th{background:#edf4ef}code{white-space:pre-wrap;overflow-wrap:anywhere}td:last-child{min-width:420px}.notice{padding:12px;background:#fff0d5}.ok{padding:12px;background:#edf4ef}summary{cursor:pointer}h1,h2{color:#064e2b}</style>'''
+    out='''<style>body{font:16px/1.5 system-ui,sans-serif;max-width:1400px;margin:24px auto;padding:0 24px;color:#202820}a{color:#006633}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #ddd;padding:9px}th{background:#edf4ef}code{white-space:pre-wrap;overflow-wrap:anywhere}td:last-child{min-width:420px}.notice{padding:12px;background:#fff0d5}.ok{padding:12px;background:#edf4ef}summary{cursor:pointer}@font-face{font-family:XITSMath-Regular;src:url(native-assets/xits-math.woff)}.math{font-family:XITSMath-Regular,serif;font-size:18px;white-space:normal;overflow-wrap:anywhere}.wff{color:blue}.setvar{color:red}.class{color:#c3c}.certificate-proof-scroll{overflow-x:auto}.certificate-proof caption{font-weight:bold;text-align:center;margin-bottom:8px}.certificate-proof th{text-align:center}.certificate-proof .proof-step,.certificate-proof .proof-hyp{width:1%;white-space:nowrap;text-align:center}.certificate-proof .proof-ref{width:1%;white-space:nowrap}.certificate-proof td.proof-expression{min-width:20em}.certificate-proof details{margin-top:6px;font-size:14px}.certificate-proof tr:target{background:#fff0d5}h1,h2{color:#064e2b}</style>'''
     out+='<h1>Definition conservativity audit</h1><p><a href="mmtheorems.html">Theorems</a> · <a href="definition-audit.json">JSON evidence</a> · <a href="#bindings">Binding checks</a> · <a href="#rules">Supporting rules</a></p>'
     out+='<p><a href="'+text(private_url)+'">Open your own files in this browser</a></p>'
     reload_hint='Choose the files again after editing the database or its includes.' if report.get('execution')=='visitor browser only' else 'Refresh after editing the database or its includes.'
@@ -135,7 +157,7 @@ def page(report,name,definition_label=None,private_url='/private/'):
     out+='<h2 id="shared-rules">Shared identity rules</h2><p>These reusable rules are found by matching their typed statements, essential hypotheses and DV pairs. Their proofs must use the old theory for each application. Each definition uses the applicable rules below; their names are not repeated in its certificate.</p>'
     out+='<table><tr><th>Rule</th><th>Theorem</th><th>Statement and conditions</th></tr>'
     for rule in report.get('shared_rule_contracts',[]):
-        out+='<tr><td>'+text(describe_rule(rule['rule']))+'</td><td>'+link(rule['theorem'])+'</td><td><code>'+text(rule['conclusion'])+'</code><br>Essential hypotheses: '+text('; '.join(rule['hypotheses']) or 'None')+'<br>DV pairs: '+text(', '.join('('+', '.join(p)+')' for p in rule['dv']) or 'None')+'</td></tr>'
+        out+='<tr><td>'+text(describe_rule(rule['rule']))+'</td><td>'+link(rule['theorem'])+'</td><td>'+math(rule['conclusion'])+'<br>Essential hypotheses: '+('; '.join(math(h) for h in rule['hypotheses']) or 'None')+'<br>DV pairs: '+text(', '.join('('+', '.join(p)+')' for p in rule['dv']) or 'None')+'</td></tr>'
     out+='</table>'
     foundations=[r['label'] for r in rows if r.get('certificate_kind')=='elementary foundation requiring separate review']
     out+='<p><b>Using earlier definitions:</b> A completed check establishes that its RHS-only dummy choices give provably identical results with its displayed parameters fixed. Later certificates link to that completed check instead of repeating its theorems. Separately reviewed foundations: '+links(foundations)+'. A needed congruence or bound-renaming rule is still checked against an actual theorem or derived proof.</p>'
@@ -156,7 +178,7 @@ def page(report,name,definition_label=None,private_url='/private/'):
         out+='<tr><td>'+link(check['constructor'])+'</td><td>'+text(check['binder'])+'</td><td>'+text(check['argument'])+'</td><td>'+text(check['certificate_status'])+'</td><td>'+links(check.get('specific_support_theorems',[]))+('<br>'+text(', '.join(check.get('unresolved_obligations',[]))) if check.get('unresolved_obligations') else '')+'</td></tr>'
     out+='</table></details><h2 id="rules">Supporting rule contracts</h2>'
     for r in report.get('definition_rule_contracts',[]):
-        out+='<details><summary>'+link(r['theorem'])+' — '+text(r['rule'])+'</summary><p><code>'+text(r['conclusion'])+'</code></p><p>Essential hypotheses: '+text('; '.join(r['hypotheses']) or 'None')+'<br>DV pairs: '+text(r['dv'])+'<br>Definition dependencies: '+links(r['definition_dependencies'])+'<br>Axiom dependencies: '+links(r['axiom_dependencies'])+'</p></details>'
+        out+='<details><summary>'+link(r['theorem'])+' — '+text(r['rule'])+'</summary><p>'+math(r['conclusion'])+'</p><p>Essential hypotheses: '+('; '.join(math(h) for h in r['hypotheses']) or 'None')+'<br>DV pairs: '+text(r['dv'])+'<br>Definition dependencies: '+links(r['definition_dependencies'])+'<br>Axiom dependencies: '+links(r['axiom_dependencies'])+'</p></details>'
     out+='<details><summary>Independent logical axioms ('+text(len(report['base_axioms']))+')</summary><p>'+links(report['base_axioms'])+'</p></details>'
     out+='<details><summary>Source hashes</summary><pre>'+text('\n'.join(k+'  '+v for k,v in report.get('sources',{}).items()))+'</pre></details>'
     return out

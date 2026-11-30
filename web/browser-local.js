@@ -87,7 +87,7 @@ function setBusy(value){for(const mode of ['label','number']){const disabled=val
 function discardWorker(){finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
-  worker=new Worker('browser-worker.js');
+  worker=new Worker('browser-worker.js?v=certificate-table-1');
   const instance=worker;
   worker.onmessage=event=>{
     if(worker!==instance)return;

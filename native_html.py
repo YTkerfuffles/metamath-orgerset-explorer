@@ -98,13 +98,16 @@ def prepare(database,directory,available=(),progress=lambda message:None):
             if parts[0]=='althtmldef' and len(parts)>1:existing.add(string(parts[1:2]))
             settings.add(parts[0])
     additions=[]
-    for name in sorted(names-existing):
+    from browser import SafeMath
+    display_symbols={}
+    for name in sorted(names):
         value=own_symbols.get(name)
         if value is None:
             candidates={unescape(item['symbols'][name]):item['symbols'][name]
                         for item in available if name in item.get('symbols',{})}
             value=next(iter(candidates.values())) if len(candidates)==1 else escape(name)+' '
-        additions.append('althtmldef '+quote(name)+' as '+quote(value)+';')
+        safe=SafeMath();safe.feed(value);display_symbols[name]=''.join(safe.parts)
+        if name not in existing:additions.append('althtmldef '+quote(name)+' as '+quote(value)+';')
     for setting in ('htmlcss','htmlfont','htmlvarcolor'):
         if setting in settings:continue
         values=list(dict.fromkeys(item.get('settings',{}).get(setting) for item in available))
@@ -117,6 +120,7 @@ def prepare(database,directory,available=(),progress=lambda message:None):
         if blocks:
             end=blocks[0].end()-2;source=source[:end]+'\n'+'\n'.join(additions)+'\n'+source[end:]
         else:source+='\n$( $t\n'+'\n'.join(additions)+'\n$)'
+    database.symbols=display_symbols
     progress('Preparing display | Writing rendering copy ('+format(len(source),',')+' characters)…')
     target=Path(directory)/'render-source.mm';target.write_text(source+'\n',encoding='utf-8')
     return str(target)
