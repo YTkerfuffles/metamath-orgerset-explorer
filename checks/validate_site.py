@@ -4,14 +4,19 @@ import gzip
 import hashlib
 import json
 import zipfile
+import argparse
 
-ROOT = Path(__file__).resolve().parents[1] / 'docs'
+ROOT = Path(__file__).resolve().parents[1] / '_site'
 
 def raw(item, key):
     data = (ROOT / item[key]).read_bytes()
     return gzip.decompress(data) if item.get('encoding') == 'gzip' else data
 
 def main():
+    global ROOT
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--site',type=Path,default=ROOT)
+    ROOT=parser.parse_args().site.resolve()
     assert (ROOT / 'index.html').is_file()
     assert (ROOT / '.nojekyll').is_file()
     for path in ROOT.rglob('*'):

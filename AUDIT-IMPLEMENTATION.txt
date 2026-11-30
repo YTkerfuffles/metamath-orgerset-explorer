@@ -1,0 +1,514 @@
+METAMATH DEFINITION AUDIT — IMPLEMENTATION AND MAINTENANCE HANDOVER
+================================================================
+
+Purpose and current architecture
+-------------------------------
+This document is for a future developer or AI working on this project. The
+mathematical exposition for readers is conservativity.pdf, with its editable
+LaTeX source conservativity.tex. Read that proof before changing the criterion.
+Compiling the LaTeX is typesetting; it is not Lean or another formal verification
+of the metatheorem. The implementation checks actual Metamath proofs, grammar
+conditions and concrete definition certificates.
+
+The user's purpose is to check a complicated theorem without semantically
+reviewing every auxiliary definition in its proof. A small, explicit foundation
+can be reviewed separately. Later accepted definitions must have mechanical
+elimination certificates, not explanations saying that their variables look
+bound. The application must work for updated and different local databases.
+Do not special-case a list of known good definitions or theorem labels.
+
+There is ONE website audit workflow: the browser page at /private/ locally,
+or the exported index.html on a static host. It has browsing, progress, Save,
+Import and definition-certificate views. The native explorer's Definition audit
+links redirect to this page with db=<database>&view=audit and, when applicable,
+definition=<label>. The page selects the database, searches for a matching
+prepared JSON, and displays that report. If no report matches, the same browser
+checker generates one. There is no second native-server audit-generation path.
+
+Persistent reports are explicit .json files beside the root .mm files, or files
+the visitor downloads. The project has no .cache directory. Native Metamath must
+write HTML files to render its explorer; these necessary working files live in
+an operating-system temporary directory owned by LocalSite, not in the project.
+They are not definition-audit results. In-memory indexes, memoization and the
+currently loaded report also exist; these are not a persistent project cache.
+
+Project and deliverables
+------------------------
+Installed project:
+  C:/Users/ufker/Documents/Metamath project/metamath-browser
+Development staging copy:
+  C:/Users/ufker/Documents/Codex/2026-11-25/fro/work/hardened
+User deliverables:
+  C:/Users/ufker/Documents/Codex/2026-11-25/fro/outputs
+
+Important deliverables include conservativity.pdf/.tex, this document, the
+source update ZIP, PERFORMANCE.txt and the exported published-metamath-browser
+directory. Do not edit set.mm just to test the UI. Its recorded local SHA-256 is
+46c562d2de90688075fa51244185dcd48f64e311fcd1e6dd3e015a45c3583802.
+Preserve user-generated JSON files when changing storage arrangements.
+
+1. Mathematical condition being checked
+---------------------------------------
+For a new wff- or class-valued syntax constructor F, a defining assertion is
+schematically |- F(a) ~ E(a,d), where ~ is <-> for wffs and = for classes.
+a lists the displayed parameters. d lists variables on the RHS absent from
+the LHS. Those RHS-only variables are the dummies; a displayed setvar argument
+is NOT a dummy merely because the notation is quantifier-like.
+
+The left side must be one flat application to distinct formal variables.
+F(A,B,x) has that form; F(A union B,C,x) and F(A,A,x) do not. Actual later
+substitution instances may have complicated or repeated arguments: the flatness
+and distinctness requirement is on the definition's schema, not its instances.
+
+F must be fresh; the RHS must use old constructors. The checker must also reject
+earlier essential hypotheses or axioms already using the supposedly new symbol
+apart from its formation rule. Syntax formation rules have floating hypotheses
+only and no DV requirements. Sorts are setvar, class and wff; a setvar expression
+is one variable, and constructors cannot manufacture compound setvar expressions.
+
+There must be no definition DV pair between displayed parameters. Every dummy
+must be separated by definition DV conditions from all other variables of that
+defining assertion, including other dummies. Every relevant AXIOM DV pair must
+have a setvar endpoint. Non-setvar dummies are not silently assumed harmless:
+they need an admissible independence theorem. They cannot acquire a DV pair
+with their own non-setvar renamed copy just because a proof would find that
+convenient. The allowed pair must still have a setvar endpoint.
+
+The central obligation J is an old-theory proof of
+  |- E(a,d) ~ E(a,d')
+with displayed parameters fixed and fresh, appropriately typed dummy copies.
+No essential assumptions are left undischarged for the required independence
+claim. The selected theorem interface must not demand an extra parameter-pair
+DV restriction. Its required DV conditions must be justified by the definition
+and permitted fresh-variable conditions. A theorem proving the right displayed
+formula with an inadmissible $d x y between parameters is NOT a certificate.
+
+The code can use a direct theorem or assemble J using matched elementary rules.
+For a definition with no dummies, the obligation is reflexivity. Conditional
+definitions and local essential hypotheses are handled by explicit matching
+and discharge; do not simply delete hypotheses or treat them as globally true.
+The PDF explains the general guarded cases and the precise DV contracts.
+
+2. Foundation, earlier definitions and exceptions
+-------------------------------------------------
+The four principal elementary foundation definitions in the local set.mm are
+df-bi, df-clab, df-cleq and df-clel. Their role is separate review at the starting
+foundation. Foundation recognition uses the specified typed expression forms;
+do not assume an arbitrary theorem is correct because it has a familiar name.
+
+For a checked earlier definition, dummy independence is an established
+interface: with the displayed argument values fixed, varying its hidden dummy
+choices gives provably identical results. Later certificates can link to that
+earlier check instead of reproducing its whole proof graph in every row.
+This does NOT say that a formula parameter phi has no other free variables.
+The value substituted for phi can itself contain many variables. It also does
+NOT supply all congruence rules automatically. Any congruence/renaming step used
+in the later definition's derivation must still have an actual checked rule.
+
+An ordinary unresolved definition is not admitted as an assumed interface.
+Its dependants remain unresolved too. The foundation is the explicit exception
+to this dependency admission rule, not a general permission to assume all
+earlier definitions. Ready certificates grow by a fixed-point construction;
+circular dependence cannot bootstrap a definition into the ready set.
+
+The internal states include certified, exception and blocked. The visible page
+groups structural failures and blocked obligations as Exception near the top.
+Do not relabel a failed proof as success merely to reduce the exception count.
+The desired small exception set is a goal for proof search and good evidence,
+not a reason to weaken the acceptance condition.
+
+Unused definitions are labelled separately. definition_usage.py decodes actual
+compressed-proof instructions; it does not count an unused compressed-proof
+header entry as a use. In the recorded local run df-gmdl had no proof users, so
+it was not a manual-care exception for proofs using none of it. This is computed
+from the current database, not a hard-coded exemption for df-gmdl.
+
+3. Proof-translation rationale
+------------------------------
+The PDF proves conservativity by expansion into the old language. It expands
+cited theorem proofs to axiom applications before translating. This matters
+for theorem DV interfaces: a theorem may expose extra restrictions although
+its underlying axiom proof is usable after expansion. The global setvar-endpoint
+restriction concerns the axiom proof, not an unsupported claim that every
+theorem statement has only such DV pairs.
+
+Repeated occurrences of the SAME new-language term receive the same private
+dummy tuple. Different new terms get different tuples. Nesting cannot capture
+its own tuple because an argument is a strictly smaller subterm. Private names
+are unused names, not an instruction to declare DV pairs against everything.
+Only required pairs are added, with the setvar-endpoint constraint retained;
+no new restriction between original parameters is introduced.
+
+For an OLD schema S, define (R sigma)(v)=R(sigma(v)). Then
+  R(S sigma) = S(R sigma)
+is literal equality of expression strings, proved by induction on S. It is a
+metamathematical lemma, not an internal |- P <-> Q assertion. It still needs its
+proof. The restriction that S is old and the consistent choice of tuples are
+essential. Do not claim literal commutation for arbitrary schemas containing F.
+The concrete proof of J repairs actual definition instances whose dummy choices
+differ from the canonical expansion. The PDF gives the DV argument and an
+explicit worked proof conversion; preserve those explanations.
+
+4. Main modules
+----------------
+browser.py:
+  Database lexer/parser, source positions, scoped hypotheses/DVs, statements,
+  stored proofs and dependency information. _tokens uses a newline cursor;
+  equivalence was checked on all 5,178,267 tokens of the local set.mm, including
+  every source filename and line number. Do not discard source locations.
+
+definition_audit.py:
+  Typed expression trees, grammar and structural definition checks; primitive
+  roles/foundation forms; initial candidate justification matching and binding
+  signatures. An initial satisfied/justified result is NOT the final certificate.
+
+certificates.py:
+  Kernel contract matching, old-theory/support dependency validation, fixed-point
+  admission of definitions, shared-rule discovery, certificate status and evidence
+  organization. The theorem label is an identifier to link; the typed statement,
+  essential hypotheses and DV frame are what establish a rule's admissibility.
+
+derivations.py:
+  Symbolic comparison search, unchanged/guarded/unguarded comparisons, constructor
+  congruence and binder-renaming recipes. It composes recipes rather than eagerly
+  expanding huge texts. Missing premises remain obligations.
+
+explanation.py:
+  Instantiates symbolic recipes into concrete theorem applications, fresh names,
+  substituted essential premises and DV checks; lists individual occurrences;
+  independently replays the serialized proof. This is core evidence, not prose.
+
+definition_usage.py:
+  Actual defining-axiom uses, including compressed proof numbers and saved-step
+  instructions. It separates unused definitions from exceptions relevant to proofs.
+
+browser_lalr.py and browser_runtime.py:
+  Browser audit orchestration, complete proof verification, grammar certificate,
+  typed statement checks, saved-report checks and the loaded report. Native code
+  is NOT used for a second website audit path.
+
+audit_page.py:
+  Report presentation, definition-specific evidence, shared contracts, occurrence
+  traces and exception/unused lists. Do not weaken kernel checks in this renderer.
+
+web/browser-local.js, browser-worker.js, audit-resume.js:
+  Browser UI/lifecycle, worker/Pyodide bridge, and authenticated user saves.
+
+native_html.py, web/metamath-html.js and web/vendor/metamath:
+  Actual upstream Metamath C HTML generation, native executable or WebAssembly.
+  Keep it: the user explicitly requires Metamath's own explorer output, including
+  privately added databases. Do not substitute a hand-built proof table.
+
+site_server.py, launch_browser.py, Start Browser.bat:
+  Local routing, temporary native HTML work, exclusive sockets and launching.
+  site_server has no persistent audit cache and no native audit scheduling API.
+
+published_audits.py, build_static_site.py, audit_compatibility.py:
+  Match explicit root-folder JSON reports to databases/current compatible code,
+  export static bundles and carry narrowly recorded compatibility revisions.
+
+5. Fresh audit execution and verification gates
+-----------------------------------------------
+The browser worker loads trusted bundled Python files and the original bundled
+mmverify.py plus the Lark wheel into its virtual filesystem. User .mm text is
+data. It is never evaluated as Python or JavaScript. Include paths are confined
+to the selected database folder and every needed include must be supplied.
+
+Stage 1 checks EVERY stored proof with the bundled Metamath verifier, including
+DV conditions and compressed proofs. Snapshots expand includes once and retain
+the exact token stream. They stream 128-token batches to reduce memory and
+per-line work. The verifier itself was not replaced by a custom proof checker.
+
+Stage 2 constructs a strict conflict-free typed grammar certificate and parses
+every typed statement, checking declaration order and repeated-variable syntax
+constraints. Unit type-conversion paths must be unique and acyclic. The grammar
+search may use the reversible production expansions described in the PDF to
+separate prefixes. It may NOT silently resolve a parser conflict by preference.
+A final conflict rejects the grammar rather than accepting a preferred parse.
+
+Stages 3 and 4 search for definition evidence, assemble concrete proof traces
+and replay them. verification.gate combines all verification results with
+global criterion issues. A failed proof or grammar check cannot leave the
+overall report marked certificate_verified. The page can still show failures,
+but must not present the underlying provisional successes as verified.
+Conversely, certificate_verified=true does not mean that every definition row
+has passed. A source-verified report can contain the explicit foundation and
+other exceptions. Check each row's status and its dependency closure; the global
+verification flag does not erase the Exceptions list.
+
+browser_runtime._report is the current loaded result in worker memory. It is
+reused for certificate navigation within that database session. Switching
+databases clears it. This memory reuse is necessary to browse a result without
+rerunning the audit for each definition; it is not the removed disk cache.
+
+6. What a theorem contract actually checks
+-----------------------------------------
+Kernel matching identifies a typed schematic rule against actual database
+assertions. It accounts for all mandatory floating hypotheses, essential
+hypotheses and DV pairs. Argument order must follow the theorem's frame, not
+just the order arguments happen to be printed in a constructor's notation.
+Contract metavariables are represented distinctly from literal database tokens.
+Do not let an ordinary token collide with a search metavariable.
+
+Supporting proofs must be complete and use the old theory for the definition
+under review. Their transitive axiom/definition dependencies are checked; newer
+axioms, a constructor's own defining axiom, circular support and unresolved
+earlier interfaces must not be smuggled into the justification.
+
+The rule families include reflexivity, symmetry, transitivity, guarded variants,
+weakening/lifting, congruence for fixed constructors and binder renaming. Each
+family has an explicit conclusion, permitted premise forms and permitted DV
+pairs. The PDF states their standard forms. A candidate may be stronger by
+omitting an unnecessary premise; the matcher records the actual premise mapping.
+It may not introduce an unaccounted essential premise or additional DV condition.
+
+7. Concrete occurrence certificates
+-----------------------------------
+Recorder builds a typed substitution for each theorem application and requires
+every mandatory variable to have a value. Setvar substitutions are single
+setvars. Class/wff values are parsed with the declaration-order cutoff. Essential
+premises are instantiated and must equal the conclusions of the supplied
+previous steps. The conclusion is instantiated and compared to the requested
+conclusion. Mandatory DVs are expanded to concrete variable-pair obligations.
+
+Every displayed occurrence of every dummy gets its own token position and
+syntax-tree path. Two occurrences of x are not interchangeable evidence just
+because their names agree. The backwards display links the occurrence to its
+closing comparison step and ultimately actual old theorems and discharged
+hypotheses. replay reconstructs theorem applications and checks their premises,
+substitutions, conclusions, DVs, fresh-variable types, topological order, final
+independence goal and occurrence links. Mutating a displayed field must fail.
+
+The df-mbf investigation is an important regression case. A restricted builder
+{x e. A | phi} cannot be justified merely by naming a theorem about {x | phi}.
+The trace must use an actual restricted-constructor rule or explicitly unfold
+the restricted constructor, compare its old expression and show how it closes.
+The recorded local implementation uses actual cbvrabv/cbvralvw comparisons for
+the relevant occurrences. Do not hard-code those names: renamed matching rules
+in another database must work just as well.
+
+df-eu is another useful clarity test: its displayed x is not an RHS-only dummy.
+It needs no separate certificate that this parameter is bound. Earlier interfaces
+such as df-mo may still appear in its dependency graph. df-mo's own hypotheses
+can discharge a required matching premise, such as the recorded mojust.1 case;
+the generator must show that discharge rather than listing a fictitious extra
+theorem dependency. Shared identity rules such as biid belong in the shared
+panel, not repeated as mysterious definition-specific justifications.
+
+8. Report presentation and interpretation
+-----------------------------------------
+Use the top Exceptions list for definitions requiring manual care, the unused
+list for definitions not executed by stored proofs, and the per-definition
+certificate for the actual mechanical argument. Shared identity-rule contracts
+are separately linked. Earlier checked definitions appear as established
+interfaces. The full machine-readable proof/dependency graph remains in JSON
+even when the visible certificate avoids repeating inherited details.
+
+The local recorded full set.mm run had 1,472 completed definition certificates,
+four used elementary foundation exceptions, and 111 unused definitions. These
+are observations about that source revision, not constants to enforce for every
+database. Do not bake expected totals into production acceptance code.
+
+9. Prepared reports and user saves are different trust paths
+------------------------------------------------------------
+Prepared reports: a .json file deliberately supplied beside the website's .mm
+file is publisher-provided data. published_audits scans root-folder JSON files,
+recognises plain reports or saved-report envelopes, and matches all raw source
+SHA-256 hashes plus the producing checker/verifier revision. It does NOT search
+a .cache folder. Static export includes only matching reports and records their
+file checksum and expected version information in the database manifest.
+
+The page verifies the downloaded report against that manifest and the actually
+loaded source files, then restores it. This is reuse of the publisher's result,
+not an independent rerun of its mathematical computation. The publisher already
+supplies the site's executable checker. A hash by itself is not proof of a JSON
+report's assertions; do not describe this trust path as independent proof replay.
+
+Private saves: Save creates a report envelope authenticated with an HMAC key
+stored as a nonextractable CryptoKey in this browser profile's origin-scoped
+IndexedDB. The envelope contains the MAC/key identifier, not the key. Import
+verifies it before passing the report to the worker. The worker checks every
+source file, main filename, revision compatibility and successful verification
+statuses before replacing _report. A failed import preserves the existing result.
+
+A different profile, cleared site storage, or another scheme/host/port lacks
+that private key. Do not silently trust an arbitrary unsigned private JSON.
+Explicit imports may also match the exact checksum of a report supplied by the
+site, then use the prepared-report path. This requires no private save key.
+
+Save must visibly report serialization/signing and retain a clickable download
+link when automatic download is blocked. Do not revoke a large download Blob
+URL after one second. Large reports are transferred without JSON-escaping them
+inside another giant serialized control message. These were real failures.
+
+10. Version compatibility
+-------------------------
+audit_compatibility.py records specific previous revisions and the exact current
+revision allowed to accept them. It is supporting configuration, not included
+in the self-referential core hash. CORE module fingerprints include the actual
+Python checker sources. Verifier file hashes are checked separately.
+
+Do not indiscriminately accept old hashes after a mathematical bug fix. Known
+compatibility was added only for reporting/server changes or optimizations with
+equivalent outputs/token streams checked. Do not rewrite a report's producer
+hash merely to pretend it was recomputed with the current code. Imported reports
+record resume compatibility separately from the original computation provenance.
+
+Native report fingerprints remain supported for previously completed reports.
+native_version is a provenance/compatibility mechanism; it does not imply that
+there is still a second native website audit runner. Java/mmj2 is not required
+for visitors to run browser audits. Metamath.exe remains needed for the local
+native HTML explorer. The offline verify_source helper remains available for
+explicit verification tooling, not an alternate website audit page.
+
+11. Navigation, loading and Stop
+--------------------------------
+All native audit links redirect to /private/?db=NAME&view=audit. A definition
+query is retained. The client validates NAME against the manifest, opens its
+sources, automatically searches for a prepared report and then shows the audit.
+The same query scheme works in a static export. Links inside the browser's native
+HTML frame use that currently selected database and the same audit UI.
+
+The page normally preloads a matching prepared report while keeping the native
+statement explorer visible and shows Prepared audit ready. The audit button then
+opens that result. Private added files remain separate unless the user explicitly
+imports a saved report. A stale report does not silently count as a match.
+
+Stop terminates the worker, aborts pending prepared-report download, clears
+readiness and keeps source files selected. The next operation reloads a worker
+from current.loadRequest. Reload database is an explicit recovery control;
+selecting the same dropdown option need not emit a change event. Worker errors
+also restore usable controls. Epoch/generation checks prevent callbacks from
+discarded workers/requests overwriting a newer selection's status or result.
+
+12. Native HTML, typography and isolation
+-----------------------------------------
+The native explorer is upstream Metamath C using /ALT_HTML, including imports.
+Do not replace it with custom HTML. Generated pages render in a script-disabled
+iframe. Private styles, images/fonts and bibliography sidecars are resolved from
+selected files; hostile scripts and external-resource leakage have regression
+tests. User source files are not uploaded. Preserve this local-only behavior.
+
+For each token, the viewed database's own alternate declaration wins, then its
+own ordinary HTML declaration. Included files count as its own. Otherwise,
+other available website/selected .mm declarations supply the form when they
+agree. Different other forms cause literal undeclared-token fallback, not a blank
+glyph. Identical declarations agree. There is no fixed extracted set.mm symbol
+table. Native_html prepares a rendering copy only; proof inputs stay unchanged.
+
+13. Local launcher and deployment
+----------------------------------
+Start Browser.bat invokes launch_browser.py and opens the original links home
+page. Do not unexpectedly change it to /private/ again. The launcher checks
+/private/server-info.json for project identity and the loaded implementation.
+It reuses a matching current server or selects a free port. Windows servers use
+SO_EXCLUSIVEADDRUSE with address reuse disabled: an earlier regression allowed
+old and new listeners on the same port and made BAT restarts misleading.
+
+Python server code stays in memory until restart. Static frontend files can
+change on disk independently, producing a mixed-version situation. The worker
+has a bundled fallback URL for audit_compatibility.py so an older route allowlist
+does not abort browser startup. Both module locations must be included in export;
+missing mandatory support files fail the build. The fallback notice diagnoses
+module delivery, not mathematical validity of the selected database.
+
+A published static site has no Python process to restart. build_static_site.py
+exports default database bundles, the manifest, all worker Python/support files,
+WebAssembly, assets and matching explicit prepared reports. Publish the whole
+export directory. Re-export after changing source databases, reports or checker
+code. Owner deployment instructions belong in README, not in the reader's PDF.
+
+14. Performance work and safe optimization rules
+-------------------------------------------------
+Current optimizations: one-pass newline tracking; raw-text rendering preparation
+instead of second proof tokenization; streaming snapshots; integer bitsets for
+large lookahead alphabets; deduplication of contributions to the same reduction;
+precomputed per-rule declaration metadata; releasing grammar construction graphs
+after the strict table has been built. All verification stages remain active.
+
+Bitset OR represents union under a bijection between terminals and bit positions.
+Mutable holders preserve graph SCC sharing. Seed sets and final lookaheads were
+compared against original Lark, including cyclic graphs, shared seeds and nullable
+rules. Deduplicating a repeated contribution must not remove any terminal/rule
+pair. Declaration-order checks and nonlinear parse checks still run for every
+typed statement. Do not turn strict LALR into conflict-resolving parsing.
+
+Measured earlier: instrumented full-set.mm Python import work 106.65 -> 60.97 s;
+350-operator lookahead stage 25.50 -> 0.75 s. These are scoped measurements, not
+a prediction that a 44-minute full audit now takes a particular time. Browser
+small-fixture timings vary and fixed startup/rendering costs can dominate.
+No fresh full set.mm audit timing run was done for those optimizations.
+
+15. Testing obligations for the next maintainer
+-----------------------------------------------
+Run the test suite from the project directory, not a parent directory that
+discovers zero tests. The suite covers scope/DVs, counterexamples, proof failures,
+ambiguous grammars, occurrence tampering, rule contracts, imports, type conversions,
+version/source rejection and optimized grammar equivalence. Preserve the original
+23 November counterexample fixture byte-for-byte. Its bad definition must fail:
+the proposed witness demands an extra parameter DV pair.
+
+Use real browser tests, not just a button click handler or a mocked return value.
+Verify actual downloaded bytes, reopening and importing the exact file, fresh
+browser/profile behavior, prepared JSON discovery on a fresh local/static site,
+native-footer redirection, source/include updates, Stop/restart, Stop/browse,
+Reload, worker failure, custom typography/sidecars and no uploads. Block fresh
+audit generation explicitly when testing prepared-result reuse.
+
+For optimizations compare full small/medium reports after excluding only elapsed
+time and producing-code fingerprints. Compare full raw lexer tokens AND source
+locations, flattened verifier tokens and rendering-copy tokens where applicable.
+Do not weaken expected results just to make a performance test pass. A LaTeX
+build or a native table-of-contents render is not an audit correctness test.
+
+Do not launch a long full set.mm audit or timing run casually: the user's earlier
+browser run took 44 minutes. Use small/medium cases first. Reusing an already
+completed large JSON to test loading/saving is different and must be described
+honestly. Never say an audit was regenerated when only a report was opened, or
+say it was verified afresh when only provenance/source matching was performed.
+
+16. Operational notes after this simplification
+------------------------------------------------
+The authoritative prepared set.mm report remains the visible root-folder file
+set.mm.definition-audit.json. The old project .cache folder is removed from the
+runtime architecture and archived outside the project during migration so saved
+files are not destroyed. Details of the archive location are recorded with the
+migration verification output. The application does not read that archive.
+
+Do not restore a separate native /definition-audit page or background native
+audit job. Do not introduce another hidden filesystem report cache. Keep route
+entry points as redirects to the unified page and explicit report files as the
+persistent storage mechanism. Memory reuse while browsing and temporary native
+HTML working files are intentional and should not be confused with audit storage.
+
+Unified audit navigation and storage update
+106 unit tests passed. Real-browser small-database checks passed: native audit
+HTML/legacy JSON redirect, automatic database selection, main-folder prepared
+JSON load without regeneration, signed download, actual contents-footer link,
+and live generation when no prepared JSON exists. No project cache created.
+Existing set.mm source and main prepared JSON preserved byte-for-byte.
+Source SHA256: 46c562d2de90688075fa51244185dcd48f64e311fcd1e6dd3e015a45c3583802
+Prepared JSON SHA256: b2cc98d60602a8813edb1ceeadf41adcb60347a9bf4271e3c284f5342035559c
+Old .cache preserved outside project at: C:\Users\ufker\Documents\Codex\2026-11-25\fro\work\retired-native-server-cache
+This archive also preserves the distinct signed JSON that was inside .cache.
+No full set.mm audit was regenerated.
+
+Reader PDF overhaul, 26 November 2026
+The reader PDF is now 8 pages (previously 16): a three-page worked example,
+one page of conditions, a one-page general proof, and reader/report guidance.
+Only Yes is new notation in the main example. C and T are explicitly printed
+abbreviations for old expressions. The five-step old comparison theorem is
+proved before the defining axiom is used. The ten original/converted proof
+lines, both defining-step replacements and every instantiated DV pair are
+shown. Freshness, mandatory versus internal DVs, and theorem proof opening
+are explained. The general proof uses barred expressions and sigma-star;
+these are the same expansion operation described as R in this handover.
+The old N/W example is superseded by the Yes example in both supplied files.
+Both complete example databases pass native Metamath VERIFY PROOF *.
+The check also rejects the illegal direct overlapping comparison, matches the
+entire printed DV union, and verifies the same final mandatory frame (p,ph).
+The old-only database has no new syntax, defining axiom or restrictive legacy
+lemma. All eight rendered pages were inspected; no overflow or unresolved
+references remain. Standard theorem forms, binding rules, worked df-mo/df-eu
+checks, earlier-definition links and Save/Import instructions are retained.
+The mathematical checker and set.mm prepared audit have not changed.

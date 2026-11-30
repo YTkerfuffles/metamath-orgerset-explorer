@@ -1,4 +1,4 @@
-docs/** -text
+* -text
 *.gz binary
 *.wasm binary
 *.whl binary

@@ -1,0 +1,56 @@
+Metamath browser performance update
+
+Implemented
+1. One newline cursor replaces two per-token newline scans. Source names and
+   line numbers are unchanged for every token of the local set.mm.
+2. The rendering copy preserves original source and expands includes directly.
+   It no longer builds a second list of millions of proof tokens. Typesetting
+   priority, conflicts, includes, comments and native Metamath HTML are retained.
+3. Verifier snapshots stream modest token batches instead of holding the whole
+   token list and writing one token per line. The bundled verifier is unchanged.
+4. Large lookahead sets use integer bitsets: set union becomes bitwise OR.
+   The graph algorithm, SCC sharing and final sets are preserved. Small
+   alphabets keep ordinary sets to avoid conversion overhead.
+5. Repeated lookahead contributions to the same reduction are combined before
+   parser actions are emitted. No conflict or proof check is skipped.
+6. Syntax-declaration order metadata is precomputed per reduction. Construction
+   graphs are released once their checked parser table has been built.
+
+Measurements and limits
+Instrumented local Python runs on the complete 121,224-statement set.mm:
+  Database parse:                 61.25 -> 52.02 seconds
+  Rendering-copy preparation:     45.40 ->  8.95 seconds
+  Combined Python import work:   106.65 -> 60.97 seconds (about 43% lower)
+These figures include profiler overhead and exclude runtime downloading,
+native Metamath index generation, DOM rendering and any full audit.
+
+350-operator grammar, lookahead stage:
+  25.50 -> 0.75 seconds; resulting lookaheads and seed sets are identical.
+This is a grammar-stage stress test, not a full set.mm audit prediction.
+
+4,396-statement browser fixture, most recent paired run:
+  Loading after runtime startup: 2.60 -> 1.97 seconds
+  Audit:                        3.88 -> 3.64 seconds
+Short browser runs varied: earlier runs were roughly unchanged. Fixed browser
+startup and native rendering dominate small fixtures. These numbers should
+not be extrapolated to a 44-minute full audit. No full set.mm audit timing run
+was performed.
+
+Preservation checks
+106 tests passed, including rejection cases, cyclic graph propagation, shared
+seed sets, nullable grammars and duplicate reduction contributions.
+All 5,178,267 full-set.mm tokens, filenames and line numbers match the old lexer.
+Full rendering-copy and verifier-snapshot token-stream digests match the old
+versions. Source hashes match and source database files were not changed.
+The complete 4,396-statement audit report matches except elapsed time and the
+checker-version fingerprint. Browser report comparisons also matched.
+Actual signed save/reimport and recognized earlier-version save imports passed.
+Native Metamath HTML, author typesetting, private images/CSS/bibliography,
+navigation, script isolation, no-upload checks and Stop/Reload recovery passed.
+The installed native server reused the existing completed set.mm report;
+no new audit job was started. Prepared-audit discovery still recognises it.
+
+Use the updated Python files after restarting the local server. Re-export
+the static website to publish the optimized browser modules and compatible
+prepared-audit manifest. Existing reports remain usable through explicitly
+recorded, output-verified version compatibility.
