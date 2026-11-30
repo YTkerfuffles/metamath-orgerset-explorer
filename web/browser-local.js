@@ -232,7 +232,7 @@ async function openAudit(definition=null,preload=false){
       if(url.origin!==location.origin)throw new Error('Published audit must belong to this website.');
       const response=await fetch(url,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('Published audit download failed.');
       const bytes=await publicationBytes(response,publication);if(generation!==epoch)return;
-      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),byte=>byte.toString(16).padStart(2,'0')).join('');
+      const digest=await PublicationHash.sha256(bytes);
       if(generation!==epoch)return;
       if(digest!==publication.sha256)throw new Error('Published audit changed after the database list was loaded.');
       const result=await run({action:'published_audit',json:new TextDecoder('utf-8',{fatal:true}).decode(bytes),publication,preload});
@@ -270,7 +270,7 @@ $('audit-json').addEventListener('change',async event=>{
     const publications=[current.publicAudit,...Array.from(defaults.values(),item=>item.audit)].filter(Boolean);
     if(publications.length){
       const bytes=await file.arrayBuffer();
-      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),byte=>byte.toString(16).padStart(2,'0')).join('');
+      const digest=await PublicationHash.sha256(bytes);
       if(generation!==epoch)return;
       const publication=publications.find(item=>digest===item.sha256);
       if(publication){await run({action:'published_audit',json:new TextDecoder('utf-8',{fatal:true}).decode(bytes),publication});return;}
