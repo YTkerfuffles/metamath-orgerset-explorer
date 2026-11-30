@@ -1,0 +1,310 @@
+'use strict';
+const $=id=>document.getElementById(id);
+let worker=null,serial=0,epoch=0,active=false,current=null,hasReport=false;
+const pending=new Map(),imports=new Map(),defaults=new Map(),fileTexts=new WeakMap();
+let folderTypesetting=[];
+let manifestProblem='';
+let needsReload=false,publicFetch=null;
+const reloadButton=document.createElement('button');reloadButton.id='reload-database';reloadButton.type='button';reloadButton.textContent='Reload database';reloadButton.disabled=true;
+$('database').insertAdjacentElement('afterend',reloadButton);
+reloadButton.addEventListener('click',()=>{if($('database').value)selectDatabase($('database').value);});
+let auditTiming=null;
+const preparedNotice=document.createElement('p');preparedNotice.id='prepared-audit-status';preparedNotice.hidden=true;
+$('status').insertAdjacentElement('beforebegin',preparedNotice);
+let downloadURL=null;
+const downloadLink=document.createElement('a');downloadLink.id='audit-download-link';downloadLink.hidden=true;downloadLink.textContent='Download the prepared audit JSON';
+$('status').insertAdjacentElement('afterend',downloadLink);
+const auditProgress=document.createElement('p');auditProgress.id='audit-progress';auditProgress.hidden=true;
+$('status').insertAdjacentElement('afterend',auditProgress);
+function duration(milliseconds){const seconds=Math.floor(milliseconds/1000),minutes=Math.floor(seconds/60);return minutes?minutes+'m '+seconds%60+'s':seconds+'s';}
+function showAuditTime(){
+  if(!auditTiming)return;const now=performance.now(),timing=auditTiming;
+  auditProgress.textContent=timing.label+' elapsed: '+duration(now-timing.started)+' · Stage elapsed: '+duration(now-timing.stageStarted)+' · Last progress update: '+duration(now-timing.updated)+' ago';
+}
+function beginAudit(label='Audit'){
+  if(auditTiming)clearInterval(auditTiming.timer);
+  const now=performance.now();auditTiming={started:now,stageStarted:now,updated:now,stage:null,label};
+  auditProgress.hidden=false;showAuditTime();auditTiming.timer=setInterval(showAuditTime,1000);
+}
+function auditUpdate(message){
+  if(!auditTiming)return;const now=performance.now(),stage=message.match(/^Stage \d\/4[^|]*/)?.[0];
+  if(stage&&stage!==auditTiming.stage){auditTiming.stage=stage;auditTiming.stageStarted=now;}
+  auditTiming.updated=now;showAuditTime();
+}
+function finishAudit(result){
+  if(!auditTiming)return;clearInterval(auditTiming.timer);
+  auditProgress.textContent=result+' · '+auditTiming.label+' elapsed: '+duration(performance.now()-auditTiming.started);auditTiming=null;
+}
+function fileText(file){if(!fileTexts.has(file))fileTexts.set(file,file.arrayBuffer().then(bytes=>new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes)));return fileTexts.get(file);}
+async function publicationBytes(response,publication){
+  if(publication.encoding!=='gzip')return response.arrayBuffer();
+  if(typeof DecompressionStream==='undefined')throw new Error('Please use a current browser that supports compressed database downloads.');
+  return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+async function refreshDefaults(){
+  const response=await fetch('databases.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('The website-folder list is unavailable.');
+  const data=await response.json(),items=Array.isArray(data)?data:data.databases;
+  manifestProblem=Array.isArray(data)?(location.pathname.includes('/private/')?'This server is running an older database-list endpoint without prepared-audit entries. Restart the server using the updated project.':'This published database list predates prepared-audit detection. The site must be re-exported with its saved reports.'):'';
+  folderTypesetting=data.typesetting||[];
+  const selected=$('database').value;defaults.clear();$('defaults').replaceChildren();
+  for(const item of items){const id='default:'+item.name;defaults.set(id,item);addOption('defaults',id,item.name);}
+  $('database').value=selected;
+}
+async function importedTypesetting(){
+  const sources=Object.create(null),seen=new Set();
+  for(const entry of imports.values())for(const [name,file] of entry.entries){
+    if(!name.toLowerCase().endsWith('.mm')||seen.has(file))continue;seen.add(file);
+    const source=await fileText(file);sources[String(seen.size)+':'+name]=(source.match(/\$\([\s\S]*?\$\)/g)||[]).filter(comment=>/\$t\b/.test(comment)).join('\n');
+  }
+  return sources;
+}
+function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
+function setBusy(value){active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=value||!current;$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
+function discardWorker(){finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
+function getWorker(){
+  if(worker)return worker;
+  worker=new Worker('browser-worker.js');
+  const instance=worker;
+  worker.onmessage=event=>{
+    if(worker!==instance)return;
+    let data=event.data;
+    if(typeof data==='string')data=JSON.parse(data);
+    if(data.asset_request){const owner=worker;readNativeAsset(data.asset_request.path).then(file=>owner?.postMessage({asset_reply:{id:data.asset_request.id,file}})).catch(()=>owner?.postMessage({asset_reply:{id:data.asset_request.id,file:null}}));return;}
+    if(data.progress){status(data.progress);auditUpdate(data.progress);return;}
+    const item=pending.get(data.id);if(!item)return;
+    pending.delete(data.id);data.ok?item.resolve(data):item.reject(new Error(data.error));
+  };
+  worker.onerror=event=>{if(worker!==instance)return;const message=event.message||'The browser worker stopped unexpectedly.';discardWorker();$('view').replaceChildren();setBusy(false);status(message+' You can retry with the selected database.',true);};
+  return worker;
+}
+function ask(request){return new Promise((resolve,reject)=>{const id=++serial;pending.set(id,{resolve,reject});getWorker().postMessage({id,request});});}
+async function run(request){
+  const generation=epoch;setBusy(true);
+  if(request.action==='audit')beginAudit();
+  if(request.action==='load')beginAudit('Browser loading');
+  if(request.action==='import_audit')beginAudit('Audit import');
+  if(request.action==='published_audit')beginAudit('Published audit');
+  try{
+    if(needsReload&&request.action!=='load'){
+      if(!current?.loadRequest)throw new Error('Choose a database first.');
+      status('Reopening the selected database after Stop…');
+      await ask(current.loadRequest);if(generation!==epoch)return;needsReload=false;
+    }
+    const result=await ask(request);if(generation!==epoch)return;
+    if(request.action==='load')needsReload=false;
+    if(result.assertion_labels)current.assertionLabels=new Set(result.assertion_labels);
+    if(result.legacy_server){preparedNotice.hidden=false;preparedNotice.textContent='The browser loaded through a compatibility fallback because this server is still running older routes. Restart the server to enable prepared-audit detection for the updated code.';}
+    if(result.native_html!==undefined)await MetamathView.render($('view'),result,handleViewClick,(query,offset)=>run({action:'index',query,offset}),readNativeAsset);
+    else if(result.html!==undefined&&!request.preload)$('view').innerHTML=result.html;
+    if(generation!==epoch)return;
+    if(request.action==='audit'){hasReport=true;finishAudit('Audit complete');}
+    if(request.action==='load')finishAudit('Browser ready');
+    if(request.action==='import_audit'){hasReport=true;finishAudit('Saved audit imported');}
+    if(request.action==='published_audit'){
+      hasReport=true;current.preparedReady=true;finishAudit('Published audit loaded');
+      preparedNotice.hidden=false;preparedNotice.textContent='Prepared audit ready. Database contents and checker versions match. No audit computation was needed.';
+      $('audit').textContent='View prepared definition audit';
+    }
+    status(request.action==='audit'?'Audit complete for '+current.main+'.':request.action==='import_audit'?'Saved audit imported for '+current.main+'.':request.action==='published_audit'?'Published audit loaded for '+current.main+'.':'Browsing '+current.main+'.');
+    return result;
+  }catch(error){if(generation===epoch){finishAudit('Audit failed');status(error.message,true);}}
+  finally{if(generation===epoch)setBusy(false);}
+}
+function addOption(group,value,label){const option=document.createElement('option');option.value=value;option.textContent=label;$(group).append(option);}
+async function readNativeAsset(path,relativeTo=null){
+  if(!current||typeof path!=='string'||/^[a-z][a-z0-9+.-]*:/i.test(path))return null;
+  path=path.replace(/^\/work\//,'');
+  if(path.startsWith('/')||path.includes('\\'))return null;
+  const base=(relativeTo||current.main).split('/').slice(0,-1),parts=[...base];
+  for(const part of path.split('/')){if(!part||part==='.')continue;if(part==='..'){if(!parts.length)return null;parts.pop();}else parts.push(part);}
+  const name=parts.join('/');let file=current.assetEntries?.get(name);
+  if(!file)for(const entry of imports.values()){file=entry.entries.get(name);if(file)break;}
+  if(file)return {bytes:await file.arrayBuffer(),type:file.type||'',name,private:true};
+  if(MetamathView.support.has(path)){
+    const response=await fetch('./native-assets/'+path);
+    if(response.ok)return {bytes:await response.arrayBuffer(),type:response.headers.get('Content-Type')||'',name:path,private:false};
+  }
+  return null;
+}
+async function readImported(entry){
+  const files=Object.create(null);const base=entry.main.split('/').slice(0,-1);
+  function included(name){
+    if(name.startsWith('/')||name.includes('\\')||name.includes(':'))throw new Error('Use relative / paths for includes: '+name);
+    const parts=[...base];for(const part of name.split('/')){
+      if(!part||part==='.')continue;
+      if(part==='..'){if(parts.length<=base.length)throw new Error('Include leaves the database folder: '+name);parts.pop();}
+      else parts.push(part);
+    }return parts.join('/');
+  }
+  async function visit(name){
+    if(Object.hasOwn(files,name))return;
+    const file=entry.entries.get(name);if(!file)throw new Error('Missing include: '+name+'. Choose the main file and its includes, or choose their folder.');
+    const source=await fileText(file);files[name]=source;
+    const bare=source.replace(/\$\([\s\S]*?\$\)/g,'');
+    for(const match of bare.matchAll(/(?:^|\s)\$\[\s+(\S+)\s+\$\](?=\s|$)/g))await visit(included(match[1]));
+  }
+  await visit(entry.main);return {main:entry.main,files};
+}
+async function selectDatabase(value){
+  discardWorker();$('view').replaceChildren();current=null;setBusy(true);const generation=epoch;
+  preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';
+  try{
+    if(!value){status('Choose a database or your own files.');setBusy(false);return;}
+    await refreshDefaults().catch(error=>{manifestProblem='Prepared-audit lookup failed: '+error.message;});
+    if(generation!==epoch)return;
+    if(imports.has(value)){
+      const entry=imports.get(value);status('Reading '+entry.main+' and its includes…');
+      const data=await readImported(entry);if(generation!==epoch)return;current={...data,assetEntries:entry.entries};
+    }
+    else{
+      const item=defaults.get(value);if(!item)throw new Error('Unknown database.');
+      status('Reading '+item.name+' from the website folder…');
+      const response=await fetch(item.bundle);if(!response.ok)throw new Error('Could not read '+item.name);
+      const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await publicationBytes(response,item)));if(generation!==epoch)return;
+      current={main:data.main,files:data.files,publicAudit:item.audit||null};
+    }
+    preparedNotice.hidden=false;
+    preparedNotice.textContent=current.publicAudit?'Prepared audit found: '+current.publicAudit.file+'. It will be checked automatically after the database opens.':imports.has(value)?'Private database: generate an audit or import a matching saved report.':manifestProblem||'No matching prepared audit is available for this database.';
+    status('Reading '+current.main+' in this browser…');
+    const typesettingSources=await importedTypesetting();if(generation!==epoch)return;
+    current.loadRequest={action:'load',main:current.main,files:current.files,available_typesetting:folderTypesetting,typesetting_sources:typesettingSources};
+    const loaded=await run(current.loadRequest);
+    if(loaded&&generation===epoch&&current.publicAudit)await openAudit(null,true);
+  }catch(error){if(generation===epoch){status(error.message,true);setBusy(false);}}
+}
+async function chooseFiles(event){
+  const list=Array.from(event.target.files||[]);if(!list.length)return;
+  const entries=new Map();const folder=event.target.id==='folder';
+  try{
+    for(const file of list){
+      const relative=folder?file.webkitRelativePath.split('/').slice(1).join('/'):file.name;
+      if(entries.has(relative))throw new Error('Duplicate file name: '+relative+'. Use Choose folder to retain subfolders.');
+      entries.set(relative,file);
+    }
+    const all=[...entries.keys()].filter(name=>name.toLowerCase().endsWith('.mm')).sort();
+    const roots=all.filter(name=>!name.includes('/'));const names=roots.length?roots:all.filter(name=>!name.split('/').slice(0,-1).some(part=>part.startsWith('.')));
+    if(!names.length)throw new Error('Select the main .mm file and any includes.');
+    for(const main of names){const id='private:'+ ++serial;imports.set(id,{main,entries});addOption('imports',id,main);}
+    const first=[...imports.keys()].at(-names.length);$('database').value=first;await selectDatabase(first);
+  }catch(error){status(error.message,true);}finally{event.target.value='';}
+}
+$('files').addEventListener('change',chooseFiles);$('folder').addEventListener('change',chooseFiles);
+$('database').addEventListener('change',()=>selectDatabase($('database').value));
+$('clear').addEventListener('click',()=>{discardWorker();imports.clear();$('imports').replaceChildren();$('database').value='';current=null;$('view').replaceChildren();setBusy(false);status('Your files have been cleared. Website-folder choices are unchanged.');});
+$('cancel').addEventListener('click',()=>{
+  discardWorker();if(current)current.preparedReady=false;
+  if(current&&!current.loadRequest)current.loadRequest={action:'load',main:current.main,files:current.files,available_typesetting:folderTypesetting};
+  $('view').replaceChildren();preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';
+  setBusy(false);status(current?'Stopped. The database remains selected. Browse, restart the audit, or import a saved report.':'Stopped. Choose a database to continue.');
+});
+$('contents').addEventListener('click',()=>run({action:'index',query:$('search').value}));
+async function openAudit(definition=null,preload=false){
+  if(!hasReport&&current?.publicAudit){
+    const publication=current.publicAudit,generation=epoch;setBusy(true);status('Loading published audit for '+current.main+'…');
+    const controller=new AbortController();publicFetch=controller;
+    try{
+      const url=new URL(publication.url,location.href);
+      if(url.origin!==location.origin)throw new Error('Published audit must belong to this website.');
+      const response=await fetch(url,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('Published audit download failed.');
+      const bytes=await publicationBytes(response,publication);if(generation!==epoch)return;
+      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),byte=>byte.toString(16).padStart(2,'0')).join('');
+      if(generation!==epoch)return;
+      if(digest!==publication.sha256)throw new Error('Published audit changed after the database list was loaded.');
+      const result=await run({action:'published_audit',json:new TextDecoder('utf-8',{fatal:true}).decode(bytes),publication,preload});
+      if(!result)throw new Error($('status').textContent);
+      if(definition)await run({action:'audit',definition});
+      return result;
+    }catch(error){if(generation===epoch){current.publicAudit=null;preparedNotice.textContent='The prepared audit could not be loaded. No new audit has been generated.';status(error.message+' Click Definition audit and binding again to compute a fresh audit.',true);}}
+    finally{if(publicFetch===controller)publicFetch=null;if(generation===epoch)setBusy(false);}
+    return;
+  }
+  return run({action:'audit',definition:definition||undefined});
+}
+$('audit').addEventListener('click',()=>openAudit());
+$('search').addEventListener('keydown',event=>{if(event.key==='Enter')run({action:'index',query:event.target.value});});
+$('download').addEventListener('click',async()=>{
+  const generation=epoch,main=current?.main;
+  try{
+    status('Preparing audit download…');beginAudit('Preparing download');
+    const result=await run({action:'json'});if(!result||generation!==epoch)return;
+    setBusy(true);status('Signing reusable audit JSON…');
+    if(!result.verified)throw new Error('Only a completed audit with verification passed can be saved for reuse.');
+    const blob=await AuditResume.seal(result.json);if(generation!==epoch)return;
+    if(downloadURL)URL.revokeObjectURL(downloadURL);
+    downloadURL=URL.createObjectURL(blob);downloadLink.href=downloadURL;downloadLink.download=main+'.definition-audit.json';downloadLink.hidden=false;downloadLink.click();
+    finishAudit('Download ready');status('Audit JSON ready ('+(blob.size/1048576).toFixed(1)+' MiB). If the download did not start, click “Download the prepared audit JSON” below.');
+  }catch(error){if(generation===epoch){finishAudit('Save failed');status(error.message,true);}}
+  finally{if(generation===epoch)setBusy(false);}
+});
+$('import-report').addEventListener('click',()=>$('audit-json').click());
+$('audit-json').addEventListener('change',async event=>{
+  const file=event.target.files?.[0];event.target.value='';if(!file||!current)return;
+  const generation=epoch;setBusy(true);status('Checking saved audit signature…');
+  try{
+    const publications=[current.publicAudit,...Array.from(defaults.values(),item=>item.audit)].filter(Boolean);
+    if(publications.length){
+      const bytes=await file.arrayBuffer();
+      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),byte=>byte.toString(16).padStart(2,'0')).join('');
+      if(generation!==epoch)return;
+      const publication=publications.find(item=>digest===item.sha256);
+      if(publication){await run({action:'published_audit',json:new TextDecoder('utf-8',{fatal:true}).decode(bytes),publication});return;}
+    }
+    const reportJSON=await AuditResume.open(file);if(generation!==epoch)return;
+    await run({action:'import_audit',json:reportJSON});
+  }catch(error){if(generation===epoch)status(error.message,true);}
+  finally{if(generation===epoch)setBusy(false);}
+});
+$('view').addEventListener('submit',event=>{event.preventDefault();const definition=new FormData(event.target).get('definition');if(definition)openAudit(String(definition));});
+async function handleViewClick(event){
+  const button=event.target.closest('button[data-offset]');if(button){run({action:'index',query:$('search').value,offset:Number(button.dataset.offset)});return;}
+  const a=event.target.closest('a');if(!a)return;const href=a.getAttribute('href');if(!href)return;
+  event.preventDefault();
+  if(a.hasAttribute('data-statement')){run({action:'statement',label:a.getAttribute('data-statement')});return;}
+  if(href.startsWith('#')){
+    const doc=a.ownerDocument;let fragment=href.slice(1);try{fragment=decodeURIComponent(fragment);}catch{}
+    const target=doc.getElementById(fragment)||doc.getElementsByName(fragment)[0];
+    if(target){for(let node=target;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;target.scrollIntoView();}
+    return;
+  }
+  const url=new URL(href,location.href);const name=decodeURIComponent(url.pathname.split('/').at(-1));
+  if(url.origin!==location.origin&&['https:','http:'].includes(url.protocol)){window.open(url.href,'_blank','noopener,noreferrer');return;}
+  if(name==='definition-audit.json'){$('download').click();return;}
+  if(name==='definition-audit.html'){openAudit(url.searchParams.get('definition')).then(()=>document.getElementById('certificate')?.scrollIntoView());return;}
+  const fragment=decodeURIComponent(url.hash.slice(1));
+  if(/^mmtheorems\d*\.html$/.test(name)||['mmdefinitions.html','mmascii.html'].includes(name)){run({action:'native_page',filename:name,fragment});return;}
+  if(name.endsWith('.html')&&current?.assertionLabels?.has(name.slice(0,-5))){run({action:'statement',label:name.slice(0,-5),fragment});return;}
+  const source=Object.entries(current?.files||{}).find(([path])=>path===href||path===name||path===current.main&&name===path.split('/').at(-1));
+  if(source){const blob=URL.createObjectURL(new Blob([source[1]],{type:'text/plain;charset=utf-8'}));window.open(blob,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(blob),60000);return;}
+  const generation=epoch,basePath=a.ownerDocument.defaultView?.frameElement?.dataset.assetBase||null;
+  let file;try{file=await readNativeAsset(href.split(/[?#]/)[0],basePath);}catch(error){status(error.message,true);return;}
+  if(generation!==epoch)return;
+  if(file){
+    if(/\.html?$/i.test(file.name)||file.type.startsWith('text/html')){
+      if(file.private)await MetamathView.render($('view'),{native_html:new TextDecoder().decode(file.bytes),fragment,asset_base:file.name},handleViewClick,(query,offset)=>run({action:'index',query,offset}),readNativeAsset);
+      else window.open(new URL(file.name+url.hash,'https://us.metamath.org/mpeuni/').href,'_blank','noopener,noreferrer');
+    }else{const blob=URL.createObjectURL(new Blob([file.bytes],{type:file.type||'application/octet-stream'}));window.open(blob,'_blank','noopener,noreferrer');setTimeout(()=>URL.revokeObjectURL(blob),60000);}
+    return;
+  }
+  const asset=MetamathView.asset(href);
+  if(asset){window.open(asset,'_blank','noopener,noreferrer');return;}
+  const target=url.origin===location.origin?new URL(name+url.hash,'https://us.metamath.org/mpeuni/'):url;
+  if(['https:','http:'].includes(target.protocol))window.open(target.href,'_blank','noopener,noreferrer');
+}
+$('view').addEventListener('click',handleViewClick);
+(async()=>{
+  try{await refreshDefaults();
+    status(manifestProblem||'Choose a website-folder database or your own files.',Boolean(manifestProblem));
+    const query=new URLSearchParams(location.search),database=query.get('db');
+    if(database){
+      const choice='default:'+database;
+      if(!defaults.has(choice))throw new Error('The linked database is not available: '+database);
+      $('database').value=choice;
+      await selectDatabase(choice);
+      if(current&&current.main===database&&!$('status').classList.contains('error')&&query.get('view')==='audit'){
+        await openAudit(query.get('definition'));
+        if(query.has('definition'))document.getElementById('certificate')?.scrollIntoView();
+      }
+    }
+  }catch(error){status(error.message,true);}
+})();

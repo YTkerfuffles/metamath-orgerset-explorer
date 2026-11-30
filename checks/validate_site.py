@@ -1,0 +1,50 @@
+"""Check the deployed bundles, source hashes, runtime hashes and GitHub file limit."""
+from pathlib import Path
+import gzip
+import hashlib
+import json
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1] / 'docs'
+
+def raw(item, key):
+    data = (ROOT / item[key]).read_bytes()
+    return gzip.decompress(data) if item.get('encoding') == 'gzip' else data
+
+def main():
+    assert (ROOT / 'index.html').is_file()
+    assert (ROOT / '.nojekyll').is_file()
+    for path in ROOT.rglob('*'):
+        if path.is_file():
+            assert path.stat().st_size < 100 * 1024**2, f'GitHub file limit: {path}'
+            assert '__pycache__' not in path.parts and path.suffix != '.pyc', path
+    manifest = json.loads((ROOT / 'databases.json').read_text(encoding='utf-8'))
+    for item in manifest['databases']:
+        bundle = json.loads(raw(item, 'bundle'))
+        assert bundle['main'] == item['name'] and bundle['main'] in bundle['files']
+        if 'audit' in item:
+            audit = item['audit']
+            report_bytes = raw(audit, 'url')
+            assert hashlib.sha256(report_bytes).hexdigest() == audit['sha256']
+            report = json.loads(report_bytes)
+            if report.get('format') == 'metamath-browser-saved-audit-v1':
+                report = json.loads(report['report_json'])
+            expected = {name: hashlib.sha256(source.encode('utf-8')).hexdigest()
+                for name, source in bundle['files'].items()}
+            assert {name.replace('\\', '/'): value for name, value in report['sources'].items()} == expected
+            assert report['certificate_verified'] is True
+            assert report['proof_verification']['status'] == 'passed'
+            assert report['grammar_verification']['status'] == 'passed'
+        print('Validated:', item['name'], '(prepared audit)' if 'audit' in item else '')
+    provenance = json.loads((ROOT / 'vendor/metamath/build-provenance.json').read_text())
+    for name, digest in provenance['artifacts'].items():
+        assert hashlib.sha256((ROOT / 'vendor/metamath' / name).read_bytes()).hexdigest() == digest
+    # source_archive_sha256 identifies the original upstream archive; the bundled
+    # archive contains the compiled sources, including the WebAssembly additions.
+    with zipfile.ZipFile(ROOT / 'vendor/metamath/metamath-source.zip') as archive:
+        for name, digest in provenance['sources'].items():
+            assert hashlib.sha256(archive.read(name)).hexdigest() == digest, name
+    print('Runtime integrity and publication file checks passed.')
+
+if __name__ == '__main__':
+    main()

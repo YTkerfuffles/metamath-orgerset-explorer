@@ -1,0 +1,7 @@
+docs/** -text
+*.gz binary
+*.wasm binary
+*.whl binary
+*.zip binary
+*.woff binary
+*.pdf binary

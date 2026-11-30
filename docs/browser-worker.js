@@ -1,0 +1,111 @@
+/* Files and audit state live only in this worker's private WebAssembly memory. */
+let runtime;
+let htmlRenderer;
+let compatibilityFallback=false;
+let assetSerial=0;
+const assetRequests=new Map();
+function requestNativeAsset(path){return new Promise(resolve=>{const id=++assetSerial;assetRequests.set(id,resolve);postMessage({asset_request:{id,path}});});}
+let chain = Promise.resolve();
+let lastProgress = 0;
+function progress(message,force=false) {
+  const now = Date.now();
+  if (force||now-lastProgress > 250) { postMessage({progress:message}); lastProgress=now; }
+}
+async function initialize() {
+  const originalFetch=self.fetch,nativeFetch=originalFetch.bind(self),downloads=new Map();
+  const size=bytes=>bytes>=1048576?(bytes/1048576).toFixed(1)+' MiB':Math.ceil(bytes/1024)+' KiB';
+  function downloadProgress(force=false){
+    const entries=[...downloads.values()],active=entries.filter(item=>!item.done),complete=entries.filter(item=>item.done).length;
+    const detail=active.map(item=>item.name+': '+size(item.received)+(item.total?' / '+size(item.total):' received (size unknown)')).join('; ');
+    progress('Loading browser runtime | '+complete+' files downloaded'+(detail?' | '+detail:' | Initializing Python/WebAssembly…'),force);
+  }
+  async function trackedFetch(input,options){
+    const url=typeof input==='string'?input:input.url||String(input),name=new URL(url,self.location.href).pathname.split('/').at(-1);
+    const item={name,received:0,total:0,done:false};downloads.set(url,item);downloadProgress(true);
+    const response=await nativeFetch(input,options);
+    if(!response.ok)throw new Error('Cannot download '+name+' (HTTP '+response.status+').');
+    item.total=response.headers.get('Content-Encoding')?0:Number(response.headers.get('Content-Length'))||0;
+    if(!response.body){item.done=true;downloadProgress(true);return response;}
+    const reader=response.body.getReader();
+    const body=new ReadableStream({async pull(controller){
+      try{const {done,value}=await reader.read();
+        if(done){item.done=true;downloadProgress(true);controller.close();}
+        else{item.received+=value.byteLength;downloadProgress();controller.enqueue(value);}
+      }catch(error){controller.error(error);}
+    },cancel(reason){return reader.cancel(reason);}});
+    return new Response(body,{status:response.status,statusText:response.statusText,headers:response.headers});
+  }
+  // Pyodide's own WASM, standard-library and metadata downloads use this hook.
+  self.fetch=trackedFetch;
+  try{
+  progress('Loading browser runtime | Loading Python bootstrap script (pyodide.js)…',true);
+  importScripts('./vendor/pyodide/pyodide.js');
+  progress('Loading browser runtime | Starting Python/WebAssembly downloads…',true);
+  const py = await loadPyodide({indexURL:new URL('./vendor/pyodide/',self.location.href).href});
+  py.FS.mkdirTree('/app');
+  const modules=['browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','audit_compatibility.py'];
+  // Avoid exhausting a small local HTTP server's connection backlog.
+  for (const name of modules) {
+    progress('Loading browser runtime | Checker module '+(modules.indexOf(name)+1)+'/'+modules.length+': '+name,true);
+    let response=await nativeFetch('./python/'+name);
+    if(!response.ok&&name==='audit_compatibility.py'){
+      response=await nativeFetch('./vendor/audit_compatibility.py');compatibilityFallback=true;
+    }
+    if (!response.ok) throw new Error('Cannot load checker module '+name);
+    py.FS.writeFile('/app/'+name,await response.text(),{encoding:'utf8'});
+  }
+  for (const [url,path] of [['./vendor/mmverify.py','/app/mmverify.py'],['./vendor/lark.whl','/app/lark.whl']]) {
+    const response=await trackedFetch(url);
+    if (!response.ok) throw new Error('Cannot load '+url);
+    py.FS.writeFile(path,new Uint8Array(await response.arrayBuffer()));
+  }
+  progress('Loading browser runtime | Importing checker modules into Python…',true);
+  py.runPython("import sys; sys.path[:0]=['/app','/app/lark.whl']; import browser_runtime");
+  progress('Browser runtime ready.',true);
+  return py;
+  }finally{self.fetch=originalFetch;}
+}
+onmessage = event => {
+  if(event.data.asset_reply){const reply=event.data.asset_reply;const resolve=assetRequests.get(reply.id);assetRequests.delete(reply.id);if(resolve)resolve(reply.file);return;}
+  const {id,request}=event.data;
+  chain=chain.then(async()=>{
+    try {
+      runtime ||= initialize();
+      const py=await runtime;
+      if(request.action==='load')progress('Opening database | Reading source files and parsing statements…',true);
+      if(request.action==='json'){
+        progress('Preparing audit download | Serializing the completed report…',true);
+        const exported=py.runPython('browser_runtime.dispatch({"action":"json"})');
+        try{postMessage({id,ok:true,json:exported.get('json'),verified:exported.get('verified')});}
+        finally{exported.destroy();}
+        return;
+      }
+      const saved=request.action==='import_audit'||request.action==='published_audit';
+      let control=request;
+      if(saved){
+        // Avoid JSON-escaping a full database-sized report inside another JSON.
+        py.globals.set('_saved_report_json',request.json);control={...request};delete control.json;request.json=null;
+      }
+      py.globals.set('_request_json',JSON.stringify(control));
+      // The constant program parses data; source files are never Python code.
+      let result;
+      try{result=JSON.parse(py.runPython(saved?'browser_runtime.dispatch_json(_request_json, _saved_report_json)':'browser_runtime.dispatch_json(_request_json)'));}
+      finally{py.globals.delete('_request_json');if(saved)py.globals.delete('_saved_report_json');}
+      if(!result.ok){postMessage({id,...result});return;}
+      if(request.action==='load'){
+        result.legacy_server=compatibilityFallback;
+        progress('Loading Metamath’s HTML generator…');
+        if(!self.MetamathHTML)importScripts('./metamath-html.js');
+        htmlRenderer=await MetamathHTML.create(py.FS.readFile(result.render_source_path),result.render_source_name);
+        delete result.render_source_path;delete result.render_source_name;
+        result.native_page='mmtheorems.html';
+      }
+      if(result.native_page){
+        result.native_html=await htmlRenderer.page(result.native_page);
+        result.fragment=request.fragment||'';
+        result.html_renderer='Metamath C /ALT_HTML (WebAssembly)';
+      }
+      postMessage({id,...result});
+    } catch (error) { postMessage({id,ok:false,error:String(error.message||error)}); }
+  });
+};
