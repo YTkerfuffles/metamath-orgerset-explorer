@@ -1,3 +1,6 @@
 body{font:16px/1.5 system-ui,sans-serif;max-width:1400px;margin:28px auto;padding:0 24px;color:#202820}h1,h2{color:#064e2b}a{color:#006633}header,nav,.controls{border-bottom:1px solid #d6dfd8;padding-bottom:16px;margin-bottom:16px}.controls,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}button,input,select{font:inherit;max-width:100%}button,.pick{padding:6px 12px;border:1px solid #b2c1b5;border-radius:4px;background:#f2f7f3;cursor:pointer}.pick input{display:block;max-width:240px;font-size:13px}#status{padding:12px;background:#edf4ef;white-space:pre-wrap}.error{background:#fff0d5!important}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #ddd;padding:9px}th{background:#edf4ef}code,.math{overflow-wrap:anywhere;white-space:pre-wrap}.math{font-family:serif;font-size:18px}summary{cursor:pointer}footer{margin-top:30px;border-top:1px solid #ddd;padding-top:14px;color:#536157}
 
 iframe.metamath-native{display:block;width:100%;border:0;min-height:600px;background:white}
+
+#explorer-controls>summary{width:fit-content;margin-bottom:16px;padding:6px 12px;border:1px solid #b2c1b5;border-radius:4px;background:#f2f7f3}
+#explorer-controls[open]>summary .controls-collapsed,#explorer-controls:not([open])>summary .controls-expanded{display:none}
