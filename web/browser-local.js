@@ -28,6 +28,25 @@ const pending=new Map(),imports=new Map(),defaults=new Map(),fileTexts=new WeakM
 let folderTypesetting=[];
 let manifestProblem='';
 let needsReload=false,publicFetch=null;
+let premisesSnapshot=null,premisesVisible=false;
+const premisesBack=document.createElement('button');premisesBack.id='back-to-premises';premisesBack.type='button';premisesBack.hidden=true;
+$('toggle-controls').insertAdjacentElement('afterend',premisesBack);
+premisesBack.addEventListener('click',()=>{
+  if(active||!premisesSnapshot)return;
+  MetamathView.reset();$('view').innerHTML=premisesSnapshot.html;
+  $('trace-theorem').value=premisesSnapshot.label;
+  premisesVisible=true;premisesBack.hidden=true;
+  status('Essential premises for '+premisesSnapshot.label+'.');
+  window.scrollTo(premisesSnapshot.x,premisesSnapshot.y);
+});
+function rememberPremises(result){
+  if(result.essential_trace){
+    premisesSnapshot={html:result.html,label:result.essential_trace.theorem,x:window.scrollX,y:window.scrollY};
+    premisesBack.textContent='Back to essential premises for '+premisesSnapshot.label;
+    premisesVisible=true;
+  }else premisesVisible=false;
+  premisesBack.hidden=!premisesSnapshot||premisesVisible;
+}
 const reloadButton=document.createElement('button');reloadButton.id='reload-database';reloadButton.type='button';reloadButton.textContent='Reload database';reloadButton.disabled=true;
 $('database').insertAdjacentElement('afterend',reloadButton);
 reloadButton.addEventListener('click',()=>{if($('database').value)selectDatabase($('database').value);});
@@ -83,8 +102,8 @@ async function importedTypesetting(){
   return sources;
 }
 function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
-function setBusy(value){for(const mode of ['label','number']){const disabled=value||!current?.assertionOrder;$('jump-'+mode+'-toggle').disabled=disabled;$('jump-'+mode).disabled=disabled;$('jump-'+mode+'-form').querySelector('button').disabled=disabled;}$('trace-premises').disabled=value||!hasReport;$('trace-theorem').disabled=value||!current;active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=value||!current;$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
-function discardWorker(){finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
+function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','number']){const disabled=value||!current?.assertionOrder;$('jump-'+mode+'-toggle').disabled=disabled;$('jump-'+mode).disabled=disabled;$('jump-'+mode+'-form').querySelector('button').disabled=disabled;}$('trace-premises').disabled=value||!hasReport;$('trace-theorem').disabled=value||!current;active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=value||!current;$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
+function discardWorker(){premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
   worker=new Worker('browser-worker.js?v=certificate-table-1');
@@ -103,6 +122,7 @@ function getWorker(){
 }
 function ask(request){return new Promise((resolve,reject)=>{const id=++serial;pending.set(id,{resolve,reject});getWorker().postMessage({id,request});});}
 async function run(request){
+  if(premisesVisible&&premisesSnapshot){premisesSnapshot.x=window.scrollX;premisesSnapshot.y=window.scrollY;}
   const generation=epoch;setBusy(true);
   if(request.action==='audit')beginAudit();
   if(request.action==='load')beginAudit('Browser loading');
@@ -122,6 +142,7 @@ async function run(request){
     if(result.native_html!==undefined)await MetamathView.render($('view'),result,handleViewClick,(query,offset)=>run({action:'index',query,offset}),readNativeAsset);
     else if(result.html!==undefined&&!request.preload)$('view').innerHTML=result.html;
     if(generation!==epoch)return;
+    if(result.native_html!==undefined||result.html!==undefined&&!request.preload)rememberPremises(result);
     if(request.action==='audit'){hasReport=result.verified===true;finishAudit('Audit complete');}
     if(request.action==='load')finishAudit('Browser ready');
     if(request.action==='import_audit'){hasReport=true;finishAudit('Saved audit imported');}
