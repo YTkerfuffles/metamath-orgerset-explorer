@@ -33,11 +33,13 @@ const premisesBack=document.createElement('button');premisesBack.id='back-to-pre
 $('toggle-controls').insertAdjacentElement('afterend',premisesBack);
 premisesBack.addEventListener('click',()=>{
   if(active||!premisesSnapshot)return;
+  const ticket=viewHistory.begin();
   MetamathView.reset();$('view').innerHTML=premisesSnapshot.html;
   $('trace-theorem').value=premisesSnapshot.label;
   premisesVisible=true;premisesBack.hidden=true;
   status('Essential premises for '+premisesSnapshot.label+'.');
   window.scrollTo(premisesSnapshot.x,premisesSnapshot.y);
+  displayedResult={html:premisesSnapshot.html,essential_trace:{theorem:premisesSnapshot.label}};viewHistory.record(ticket);
 });
 function rememberPremises(result){
   if(result.essential_trace){
@@ -46,6 +48,29 @@ function rememberPremises(result){
     premisesVisible=true;
   }else premisesVisible=false;
   premisesBack.hidden=!premisesSnapshot||premisesVisible;
+}
+let displayedResult=null;
+const viewHistory=ExplorerHistory.create({
+  capture:()=>({result:displayedResult,premisesSnapshot,premisesVisible,trace:$('trace-theorem').value,
+    search:$('search').value,message:$('status').textContent,x:window.scrollX,y:window.scrollY}),
+  restore:async(saved,valid)=>{
+    MetamathView.reset();
+    await displayResult(saved.result);
+    if(!valid())return;
+    displayedResult=saved.result;premisesSnapshot=saved.premisesSnapshot;premisesVisible=saved.premisesVisible;
+    premisesBack.hidden=!premisesSnapshot||premisesVisible;
+    if(premisesSnapshot)premisesBack.textContent='Back to essential premises for '+premisesSnapshot.label;
+    $('trace-theorem').value=saved.trace;$('search').value=saved.search;status(saved.message);
+    const restoreScroll=()=>{if(valid())window.scrollTo(saved.x,saved.y);};
+    restoreScroll();
+    const frame=$('view').querySelector('iframe');
+    if(frame)frame.addEventListener('load',()=>frame.contentDocument.fonts.ready.then(restoreScroll),{once:true});
+  },
+  unavailable:()=>{MetamathView.reset();$('view').replaceChildren();status('This page belongs to an earlier database session. Reopen the database to browse it.');}
+});
+async function displayResult(result){
+  if(result.native_html!==undefined)await MetamathView.render($('view'),result,handleViewClick,(query,offset)=>run({action:'index',query,offset}),readNativeAsset);
+  else{MetamathView.reset();$('view').innerHTML=result.html;}
 }
 const reloadButton=document.createElement('button');reloadButton.id='reload-database';reloadButton.type='button';reloadButton.textContent='Reload database';reloadButton.disabled=true;
 $('database').insertAdjacentElement('afterend',reloadButton);
@@ -103,7 +128,7 @@ async function importedTypesetting(){
 }
 function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
 function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','number']){const disabled=value||!current?.assertionOrder;$('jump-'+mode+'-toggle').disabled=disabled;$('jump-'+mode).disabled=disabled;$('jump-'+mode+'-form').querySelector('button').disabled=disabled;}$('trace-premises').disabled=value||!hasReport;$('trace-theorem').disabled=value||!current;active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=value||!current;$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
-function discardWorker(){premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
+function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
   worker=new Worker('browser-worker.js?v=certificate-table-1');
@@ -123,7 +148,7 @@ function getWorker(){
 function ask(request){return new Promise((resolve,reject)=>{const id=++serial;pending.set(id,{resolve,reject});getWorker().postMessage({id,request});});}
 async function run(request){
   if(premisesVisible&&premisesSnapshot){premisesSnapshot.x=window.scrollX;premisesSnapshot.y=window.scrollY;}
-  const generation=epoch;setBusy(true);
+  const generation=epoch,ticket=viewHistory.begin();setBusy(true);
   if(request.action==='audit')beginAudit();
   if(request.action==='load')beginAudit('Browser loading');
   if(request.action==='import_audit')beginAudit('Audit import');
@@ -136,13 +161,15 @@ async function run(request){
     }
     const result=await ask(request);if(generation!==epoch)return;
     if(request.action==='load')needsReload=false;
-    if(result.navigation)$('trace-theorem').value=result.navigation.kind==='$p'?result.navigation.label:'';
     if(result.assertion_labels){current.assertionOrder=result.assertion_labels;current.assertionLabels=new Set(result.assertion_labels);}
     if(result.legacy_server){preparedNotice.hidden=false;preparedNotice.textContent='The browser loaded through a compatibility fallback because this server is still running older routes. Restart the server to enable prepared-audit detection for the updated code.';}
-    if(result.native_html!==undefined)await MetamathView.render($('view'),result,handleViewClick,(query,offset)=>run({action:'index',query,offset}),readNativeAsset);
-    else if(result.html!==undefined&&!request.preload)$('view').innerHTML=result.html;
+    const rendered=result.native_html!==undefined||result.html!==undefined&&!request.preload;
+    if(rendered&&viewHistory.valid(ticket))await displayResult(result);
     if(generation!==epoch)return;
-    if(result.native_html!==undefined||result.html!==undefined&&!request.preload)rememberPremises(result);
+    if(rendered&&viewHistory.valid(ticket)){
+      if(result.navigation)$('trace-theorem').value=result.navigation.kind==='$p'?result.navigation.label:'';
+      displayedResult=result;rememberPremises(result);
+    }
     if(request.action==='audit'){hasReport=result.verified===true;finishAudit('Audit complete');}
     if(request.action==='load')finishAudit('Browser ready');
     if(request.action==='import_audit'){hasReport=true;finishAudit('Saved audit imported');}
@@ -151,9 +178,11 @@ async function run(request){
       preparedNotice.hidden=false;preparedNotice.textContent='Prepared audit ready. Database contents and checker versions match. No audit computation was needed.';
       $('audit').textContent='View prepared definition audit';
     }
+    if(!viewHistory.valid(ticket))return result;
     status(request.action==='audit'?'Audit complete for '+current.main+'.':request.action==='import_audit'?'Saved audit imported for '+current.main+'.':request.action==='published_audit'?'Published audit loaded for '+current.main+'.':'Browsing '+current.main+'.');
+    if(rendered)viewHistory.record(ticket);
     return result;
-  }catch(error){if(generation===epoch){finishAudit('Audit failed');status(error.message,true);}}
+  }catch(error){if(generation===epoch&&viewHistory.valid(ticket)){finishAudit('Audit failed');status(error.message,true);}}
   finally{if(generation===epoch)setBusy(false);}
 }
 function addOption(group,value,label){const option=document.createElement('option');option.value=value;option.textContent=label;$(group).append(option);}

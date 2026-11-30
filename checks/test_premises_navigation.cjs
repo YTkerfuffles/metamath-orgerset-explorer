@@ -7,6 +7,7 @@ const nodes={view:{},'trace-theorem':{},'toggle-controls':{insertAdjacentElement
 let button,restoredScroll,resets=0;
 const context=vm.createContext({
   $:id=>nodes[id],active:false,
+  ExplorerHistory:{create:()=>({begin:()=>1,record:()=>{}})},
   window:{scrollX:0,scrollY:480,scrollTo:(x,y)=>{restoredScroll=[x,y];}},
   document:{createElement:()=>button={addEventListener:(name,callback)=>{button.click=callback;}}},
   MetamathView:{reset:()=>resets++},status:()=>{},
