@@ -71,6 +71,28 @@ def organize_evidence(report):
     return report
 
 
+def evidence_paths(ready,row):
+    """Run the same ordered BFS for all inherited theorems in shared batches."""
+    from collections import deque
+    wanted=set(row['support_theorems']);found={};seen=defaultdict(set)
+    queue=deque([(row['label'],[row['label']],wanted)])
+    while queue:
+        label,path,targets=queue.popleft()
+        targets=targets-seen[label]-found.keys()
+        if not targets:continue
+        seen[label].update(targets);origin=ready[label]
+        local=targets.intersection(origin.get('local_support_theorems',[]))
+        for theorem in local:found[theorem]=path+[theorem]
+        targets-=local
+        immediate=origin.get('rhs_definition_dependencies',[])
+        deps=immediate+[d for d in origin['definition_dependencies'] if d not in immediate]
+        for dep in deps:
+            if dep in ready:
+                inherited=targets.intersection(ready[dep]['support_theorems'])
+                if inherited:queue.append((dep,path+[dep],inherited))
+    return {theorem:found[theorem] for theorem in row['support_theorems'] if theorem in found}
+
+
 class Kernel:
     def __init__(self, audit, macros):
         self.audit, self.db, self.macros = audit, audit.db, macros
@@ -455,21 +477,8 @@ def certify(audit,report):
         row['certificate_reason']=report['explanation_failures'].get(label,'An earlier concrete certificate is unresolved')
         row['obligations']=[row['certificate_reason']]
     # Explain each inherited label by an explicit shortest certificate path.
-    from collections import deque
     for row in kernel.ready.values():
-        paths={}
-        for theorem in row['support_theorems']:
-            queue=deque([(row['label'],[row['label']])]);seen=set()
-            while queue:
-                label,path=queue.popleft()
-                if label in seen:continue
-                seen.add(label);origin=kernel.ready[label]
-                if theorem in origin.get('local_support_theorems',[]):
-                    paths[theorem]=path+[theorem];break
-                immediate=origin.get('rhs_definition_dependencies',[])
-                deps=immediate+[d for d in origin['definition_dependencies'] if d not in immediate]
-                queue.extend((d,path+[d]) for d in deps if d in kernel.ready and theorem in kernel.ready[d]['support_theorems'])
-        row['evidence_paths']=paths
+        row['evidence_paths']=evidence_paths(kernel.ready,row)
     support_names={x for r in kernel.ready.values() for x in r['support_theorems']}
     support_names.update(x['theorem'] for x in kernel.history.values())
     support_names.update(step['theorem'] for row in kernel.ready.values() for proof in row.get('backwards_proofs',[]) for step in proof['steps'])

@@ -234,13 +234,7 @@ def serve(root=ROOT, port=8765, launch=True, start_page=''):
                     mime='application/wasm' if target.suffix=='.wasm' else mimetypes.guess_type(target.name)[0] or 'application/octet-stream'
                     self.send(target.read_bytes(),mime,private_browser=True);return
                 if not parts or parts in [['index.html'], ['mm.html']]:
-                    name = query.get('db', [''])[0]
-                    if name in files or len(files) == 1:
-                        name = name if name in files else files[0]
-                        self.redirect('/d/' + quote(name, safe='') + '/mmtheorems.html')
-                        return
-                    items = ''.join('<li><a href="/d/' + quote(f, safe='') + '/mmtheorems.html">' + escape(f) + '</a></li>' for f in files)
-                    self.send(shell('Local Metamath databases', '<h2>Local databases</h2><ul>' + items + '</ul><p>Place a .mm file in this folder and refresh to browse it.</p><p><a href="/private/">Open your own files in this browser</a></p>'))
+                    self.redirect('/private/' + ('?' + parsed.query if parsed.query else ''))
                     return
                 if len(parts) == 3 and parts[0] == 'd':
                     name, filename = parts[1:]

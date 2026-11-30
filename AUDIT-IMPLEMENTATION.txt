@@ -1,13 +1,21 @@
+CURRENT WEBSITE UPDATE (30 November 2026)
+The website now bundles only orgerset.mm and its matching compressed audit.
+set.mm and the conservativity examples/documents mentioned in these historical
+notes have been removed from the website sources. See README.md for current
+publishing, navigation, and audit-gated essential traceback instructions.
+The ichjust theorem now proves df-ich dummy independence. Stage 4 uses bounded
+syntax-parse caching and batched evidence-path searches with equivalent results.
+
+Historical implementation notes follow.
+
 METAMATH DEFINITION AUDIT — IMPLEMENTATION AND MAINTENANCE HANDOVER
 ================================================================
 
 Purpose and current architecture
 -------------------------------
 This document is for a future developer or AI working on this project. The
-mathematical exposition for readers is conservativity.pdf, with its editable
-LaTeX source conservativity.tex. Read that proof before changing the criterion.
-Compiling the LaTeX is typesetting; it is not Lean or another formal verification
-of the metatheorem. The implementation checks actual Metamath proofs, grammar
+mathematical criterion and concrete proof machinery are described below. The
+website now ships Orgerset only; see README.md for current user instructions. The implementation checks actual Metamath proofs, grammar
 conditions and concrete definition certificates.
 
 The user's purpose is to check a complicated theorem without semantically

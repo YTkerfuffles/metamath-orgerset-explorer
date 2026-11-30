@@ -3,6 +3,61 @@ import sys,tempfile,types,unittest
 sys.path[:0]=[str(Path(__file__).parent/'web/vendor/lark.whl')]
 
 class PerformanceEquivalence(unittest.TestCase):
+    def test_parse_cache_respects_types_and_declaration_order(self):
+        from browser import Database
+        from definition_audit import Grammar
+        source='$c wff class K $. $v ph $. wph $f wff ph $. wk $a wff K $.'
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'main.mm';p.write_text(source);db=Database(p);grammar=Grammar(db)
+            for expression,types in [(('wff','K'),{}),(('wff','ph'),{'ph':'wff'})]:
+                result=grammar.parse(expression,variable_types=types)
+                self.assertEqual(result,grammar.parse_uncached(expression,variable_types=types))
+                self.assertIs(result,grammar.parse(expression,variable_types=types))
+            with self.assertRaises(ValueError):grammar.parse(('wff','ph'),variable_types={'ph':'class'})
+            with self.assertRaises(ValueError):grammar.parse(('wff','K'),before=db.statements['wk'].order)
+    def test_precomputed_grammar_filters_preserve_rules_and_parse_results(self):
+        from browser import Database
+        from definition_audit import Grammar
+        import random
+        source='$c wff |- ( ) -> K $. $v ph ps $. wph $f wff ph $. wps $f wff ps $. wi $a wff ( ph -> ps ) $. wk $a wff K $.'
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'main.mm';p.write_text(source);db=Database(p);grammar=Grammar(db)
+            def reference(before,present,count):
+                return [r for r in grammar.rules if db.statements[r[2]].order<before
+                        and all(x[1] in present for x in r[1] if x[0]=='T') and len(r[1])<=count]
+            rng=random.Random(7)
+            for _ in range(100):
+                present=set(rng.sample(['(',')','->','K','ph','ps'],rng.randrange(7)))
+                before=rng.randrange(12);count=rng.randrange(12)
+                self.assertEqual(reference(before,present,count),grammar.eligible_rules(before,present,count))
+            for expr in ('wff K','wff ( K -> ph )','wff ( ( ph -> ps ) -> K )'):
+                actual=grammar.parse(tuple(expr.split()))
+                with unittest.mock.patch.object(grammar,'eligible_rules',reference):
+                    self.assertEqual(actual,grammar.parse(tuple(expr.split())))
+    def test_batched_evidence_paths_preserve_individual_bfs_and_tie_order(self):
+        import random
+        from collections import deque
+        from certificates import evidence_paths
+        def original(ready,row):
+            paths={}
+            for theorem in row['support_theorems']:
+                queue=deque([(row['label'],[row['label']])]);seen=set()
+                while queue:
+                    label,path=queue.popleft()
+                    if label in seen:continue
+                    seen.add(label);origin=ready[label]
+                    if theorem in origin.get('local_support_theorems',[]):
+                        paths[theorem]=path+[theorem];break
+                    immediate=origin.get('rhs_definition_dependencies',[])
+                    deps=immediate+[d for d in origin['definition_dependencies'] if d not in immediate]
+                    queue.extend((d,path+[d]) for d in deps if d in ready and theorem in ready[d]['support_theorems'])
+            return paths
+        for seed in range(30):
+            rng=random.Random(seed);names=['d'+str(i) for i in range(40)];theorems=['t'+str(i) for i in range(20)]
+            ready={name:dict(label=name,support_theorems=rng.sample(theorems,15),local_support_theorems=rng.sample(theorems,2),
+                definition_dependencies=rng.sample(names,5),rhs_definition_dependencies=rng.sample(names,2)) for name in names}
+            for row in ready.values():
+                self.assertEqual(original(ready,row),evidence_paths(ready,row))
     def test_cyclic_bitset_graphs_shared_seeds_and_duplicate_assignments(self):
         import copy,random
         from collections import defaultdict

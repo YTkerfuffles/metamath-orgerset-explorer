@@ -1,7 +1,7 @@
 """Syntactic definition and binding audit; no third party dependencies."""
 from __future__ import annotations
 from dataclasses import dataclass
-from collections import defaultdict
+from collections import defaultdict,OrderedDict
 from functools import lru_cache
 from itertools import combinations
 import json
@@ -45,8 +45,30 @@ class Grammar:
                 rhs = tuple(('N', vs[t], t) if t in vs else ('T', t, '') for t in s.expression[1:])
                 self.rules.append((s.expression[0], rhs, s.label))
         self.variables = set(self.floats)
+        self.parse_cache=OrderedDict()
+        self.rule_filters=[(db.statements[label].order,len(rhs),frozenset(x[1] for x in rhs if x[0]=='T'),rule)
+                           for rule in self.rules for _,rhs,label in (rule,)]
+
+    def eligible_rules(self,before,present,count):
+        # Grammar is immutable. Precompute each rule's literal requirements once,
+        # rather than walking every RHS for every concrete certificate step.
+        return [rule for order,length,literals,rule in self.rule_filters
+                if order<before and literals<=present and length<=count]
 
     def parse(self, expression, before=10**12, variable_types=None):
+        expression=tuple(expression);present=set(expression[1:])
+        types=self.floats if variable_types is None else variable_types
+        context=tuple((v,t) for v,t in types.items() if v in present)
+        key=(expression,before,context)
+        if key in self.parse_cache:
+            self.parse_cache.move_to_end(key)
+            return self.parse_cache[key]
+        result=self.parse_uncached(expression,before,dict(context))
+        self.parse_cache[key]=result
+        if len(self.parse_cache)>8192:self.parse_cache.popitem(last=False)
+        return result
+
+    def parse_uncached(self, expression, before=10**12, variable_types=None):
         typ, *tokens = expression
         if typ == '|-': typ = 'wff'
         tokens = tuple(tokens)
@@ -54,9 +76,7 @@ class Grammar:
         rules = [(None, (('N', typ, '_'),), '')]
         variable_types = self.floats if variable_types is None else variable_types
         rules += [(t, (('T', v, ''),), '@' + v) for v, t in variable_types.items() if v in present]
-        rules += [r for r in self.rules if self.db.statements[r[2]].order < before
-                  and all(x[1] in present for x in r[1] if x[0] == 'T')
-                  and len(r[1]) <= len(tokens)]
+        rules += self.eligible_rules(before,present,len(tokens))
         by_type = defaultdict(list)
         for i, r in enumerate(rules[1:], 1): by_type[r[0]].append(i)
         chart = [dict() for _ in range(len(tokens) + 1)]

@@ -1,3 +1,23 @@
+CURRENT STAGE-4 UPDATE — 30 November 2026
+
+On the same full Orgerset source, profiled certificate generation took
+1495.596 seconds before optimization and 205.106 seconds afterward.
+Grammar parsing accounted for most of the original cost. The new implementation
+precomputes grammar-rule eligibility and keeps a bounded per-grammar cache keyed
+by expression, declaration order, and the actual types of variables present.
+Proof replay, instantiated hypotheses, and DV checks still run.
+
+The full reports agree, including every status, obligation, support theorem,
+evidence path, contract and proof recipe, modulo bijective fresh-variable
+renaming in 193 recipes (Python set order can choose different fresh names).
+The comparison covered all 1,345 definition rows. Batched evidence paths were
+also checked against individual ordered BFS on 1,472 real certificates and
+adversarial cyclic test graphs. Declaration-order and variable-type cache
+separation have explicit regression tests.
+
+Historical performance notes follow.
+-----------------------------------
+
 Metamath browser performance update
 
 Implemented

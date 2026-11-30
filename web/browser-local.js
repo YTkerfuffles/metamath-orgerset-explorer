@@ -60,7 +60,7 @@ async function importedTypesetting(){
   return sources;
 }
 function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
-function setBusy(value){active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=value||!current;$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
+function setBusy(value){$('trace-premises').disabled=value||!hasReport;$('trace-theorem').disabled=value||!current;active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=value||!current;$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
 function discardWorker(){finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
@@ -93,12 +93,13 @@ async function run(request){
     }
     const result=await ask(request);if(generation!==epoch)return;
     if(request.action==='load')needsReload=false;
+    if(result.navigation)$('trace-theorem').value=result.navigation.kind==='$p'?result.navigation.label:'';
     if(result.assertion_labels)current.assertionLabels=new Set(result.assertion_labels);
     if(result.legacy_server){preparedNotice.hidden=false;preparedNotice.textContent='The browser loaded through a compatibility fallback because this server is still running older routes. Restart the server to enable prepared-audit detection for the updated code.';}
     if(result.native_html!==undefined)await MetamathView.render($('view'),result,handleViewClick,(query,offset)=>run({action:'index',query,offset}),readNativeAsset);
     else if(result.html!==undefined&&!request.preload)$('view').innerHTML=result.html;
     if(generation!==epoch)return;
-    if(request.action==='audit'){hasReport=true;finishAudit('Audit complete');}
+    if(request.action==='audit'){hasReport=result.verified===true;finishAudit('Audit complete');}
     if(request.action==='load')finishAudit('Browser ready');
     if(request.action==='import_audit'){hasReport=true;finishAudit('Saved audit imported');}
     if(request.action==='published_audit'){
@@ -222,6 +223,7 @@ async function openAudit(definition=null,preload=false){
   return run({action:'audit',definition:definition||undefined});
 }
 $('audit').addEventListener('click',()=>openAudit());
+$('trace-premises').addEventListener('click',()=>run({action:'essential_trace',label:$('trace-theorem').value.trim()}));
 $('search').addEventListener('keydown',event=>{if(event.key==='Enter')run({action:'index',query:event.target.value});});
 $('download').addEventListener('click',async()=>{
   const generation=epoch,main=current?.main;

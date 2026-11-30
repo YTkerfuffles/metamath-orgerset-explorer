@@ -41,7 +41,6 @@ store is created: keep a JSON explicitly when you want to reuse a result.
 The report verifies proofs and grammar before checking definitions. It
 lists exceptions at the top and links concrete justification proofs for
 individual dummy occurrences. Shared elementary rules are listed separately.
-Read conservativity.pdf for the theorem, proof and worked checking example.
 Read AUDIT-IMPLEMENTATION.txt for the detailed future-maintainer handover.
 
 PUBLISHING THIS PROJECT

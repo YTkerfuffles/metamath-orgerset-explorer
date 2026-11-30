@@ -40450,6 +40450,23 @@ $)
   $}
 
   ${
+    $d a ph $. $d b ph $. $d a b $.
+    $d a x $. $d a y $. $d b x $. $d b y $.
+    $( The temporary variable used to interchange two variables does not
+       affect the result.  This old-language theorem justifies the dummy
+       choice in ~ df-ich without restricting its parameters.
+       (Contributed by Owen Orger, 30-Nov-2026.) $)
+    ichjust $p |- ( A. x A. y ( [ x / a ] [ y / x ] [ a / y ] ph <-> ph ) <-> A. x A. y ( [ x / b ] [ y / x ] [ b / y ] ph <-> ph ) ) $=
+      wph vy.tru va wsb vx.wal vy.tru wsb va vx.wal wsb wph wb vy.tru wal
+      wph vy.tru vb wsb vx.wal vy.tru wsb vb vx.wal wsb wph wb vy.tru wal
+      vx.wal wph vy.tru va wsb vx.wal vy.tru wsb va vx.wal wsb wph wb wph
+      vy.tru vb wsb vx.wal vy.tru wsb vb vx.wal wsb wph wb vy.tru wph vy.tru
+      va wsb vx.wal vy.tru wsb va vx.wal wsb wph vy.tru vb wsb vx.wal vy.tru
+      wsb vb vx.wal wsb wph wph vx.wal vy.tru vb va sbco4lem bibi1i albii
+      albii $.
+  $}
+
+  ${
     $d a ph $.  $d a x $.  $d a y $.
     $( Define the property of a wff ` ph ` that the setvar variables ` x `
        and ` y ` are interchangeable.  For an alternate definition using

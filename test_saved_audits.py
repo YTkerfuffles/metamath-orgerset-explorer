@@ -37,9 +37,11 @@ class SavedAuditTests(unittest.TestCase):
     def test_recognized_earlier_private_save_remains_importable(self):
         from audit_compatibility import compatible_versions
         current=local.implementation_info()
-        previous=next(version for backend,version in compatible_versions(current,None) if backend=='browser')
+        from audit_compatibility import PREVIOUS_BROWSERS
+        previous=PREVIOUS_BROWSERS[0]
         report=copy.deepcopy(self.report);report.update(previous)
-        restored=local.import_report(json.dumps(report))
+        with patch('audit_compatibility.CURRENT_BROWSER',current):
+            restored=local.import_report(json.dumps(report))
         self.assertEqual(restored['resume_compatibility'],current)
 
     def test_published_discovery_and_export(self):

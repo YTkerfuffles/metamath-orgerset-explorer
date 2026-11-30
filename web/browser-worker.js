@@ -7,7 +7,9 @@ const assetRequests=new Map();
 function requestNativeAsset(path){return new Promise(resolve=>{const id=++assetSerial;assetRequests.set(id,resolve);postMessage({asset_request:{id,path}});});}
 let chain = Promise.resolve();
 let lastProgress = 0;
+let backgroundRendering=false;
 function progress(message,force=false) {
+  if(backgroundRendering)return;
   const now = Date.now();
   if (force||now-lastProgress > 250) { postMessage({progress:message}); lastProgress=now; }
 }
@@ -43,7 +45,7 @@ async function initialize() {
   progress('Loading browser runtime | Starting Python/WebAssembly downloads…',true);
   const py = await loadPyodide({indexURL:new URL('./vendor/pyodide/',self.location.href).href});
   py.FS.mkdirTree('/app');
-  const modules=['browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','audit_compatibility.py'];
+  const modules=['browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py','audit_compatibility.py'];
   // Avoid exhausting a small local HTTP server's connection backlog.
   for (const name of modules) {
     progress('Loading browser runtime | Checker module '+(modules.indexOf(name)+1)+'/'+modules.length+': '+name,true);
@@ -106,6 +108,17 @@ onmessage = event => {
         result.html_renderer='Metamath C /ALT_HTML (WebAssembly)';
       }
       postMessage({id,...result});
+      // Warm adjacent numbered statements while the visitor reads this page.
+      // Use the same command queue as foreground rendering; the WASM engine has
+      // one command prompt and must never receive overlapping commands.
+      if(result.navigation){
+        backgroundRendering=true;
+        try{
+          for(const label of [result.navigation.next,result.navigation.previous]){
+            if(label)try{await htmlRenderer.page(label+'.html');}catch{}
+          }
+        }finally{backgroundRendering=false;}
+      }
     } catch (error) { postMessage({id,ok:false,error:String(error.message||error)}); }
   });
 };

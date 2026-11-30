@@ -17,6 +17,7 @@ _db=None
 _report=None
 _render_temporary=None
 _restored=False
+_essential_trace=None
 
 
 def safe_name(name):
@@ -70,10 +71,16 @@ def load_database(files,main,available_typesetting=(),typesetting_sources=None,p
 
 
 def native_plan(action,query='',offset=0,label=None,filename=None):
+    def statement_page(statement,**extra):
+        index=statement.number-1
+        assertions=_db.assertions
+        return dict(native_page=statement.label+'.html',navigation=dict(label=statement.label,number=statement.number,kind=statement.kind,
+            previous=assertions[index-1].label if index>0 else None,
+            next=assertions[index+1].label if index+1<len(assertions) else None),**extra)
     if action=='statement':
         statement=_db.statements.get(label)
         if statement is None or statement.kind not in ('$a','$p'):raise ValueError('Unknown assertion: '+str(label))
-        return dict(native_page=label+'.html')
+        return statement_page(statement)
     if action=='native_page':
         import re
         if not re.fullmatch(r'mmtheorems[0-9]*\.html|mmdefinitions\.html|mmascii\.html',filename or ''):
@@ -82,12 +89,12 @@ def native_plan(action,query='',offset=0,label=None,filename=None):
     if not query:return dict(native_page='mmtheorems.html')
     query=query.strip()
     if query in _db.statements and _db.statements[query].kind in ('$a','$p'):
-        return dict(native_page=query+'.html')
+        return statement_page(_db.statements[query])
     q=query.casefold()
     matches=[s for s in _db.assertions if q in s.label.casefold() or q in s.description.casefold()]
     if not matches:return dict(html='<p>No statements match this search.</p>')
     index=max(0,min(int(offset),len(matches)-1));statement=matches[index]
-    return dict(native_page=statement.label+'.html',search=dict(query=query,index=index,count=len(matches),label=statement.label))
+    return statement_page(statement,search=dict(query=query,index=index,count=len(matches),label=statement.label))
 
 
 def verify_proofs(db,progress=lambda message:None):
@@ -251,7 +258,7 @@ def run_audit(progress=lambda message:None):
 
 def implementation_info():
     app=Path(__file__).parent
-    modules=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py')
+    modules=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py')
     import mmverify
     result=dict(audit_implementation=hashlib.sha256(b''.join((app/name).read_bytes() for name in modules)).hexdigest(),
                 verifier_hashes={'mmverify.py':hashlib.sha256(Path(mmverify.__file__).read_bytes()).hexdigest()})
@@ -307,9 +314,16 @@ def report_page(definition=None):
 
 
 def dispatch(request,progress=lambda message:None):
+    global _essential_trace
     action=request['action']
     if action=='load':return load_database(request['files'],request['main'],request.get('available_typesetting',()),request.get('typesetting_sources'),progress)
     if _db is None:raise ValueError('Choose a database first.')
+    if action=='essential_trace':
+        from essential_trace import EssentialTrace,page
+        if _essential_trace is None or _essential_trace.db is not _db or _essential_trace.report is not _report:
+            _essential_trace=EssentialTrace(_db,_report)
+        result=_essential_trace.trace(request['label'])
+        return dict(html=page(result),essential_trace=result)
     if action=='index':return native_plan('index',request.get('query',''),request.get('offset',0))
     if action=='statement':return native_plan('statement',label=request['label'])
     if action=='native_page':return native_plan('native_page',filename=request['filename'])

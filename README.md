@@ -2,10 +2,21 @@
 
 [Open the live explorer](https://ytkerfuffles.github.io/metamath-orgerset-explorer/)
 
-Browse Orgerset and set.mm, search statements, inspect Metamath proof pages, and
+Browse Orgerset, search statements, inspect Metamath proof pages, and
 check definitions. You can also open your own files or folders; those files stay
 in your browser. No batch file or Python installation is needed to use the website.
 The first full database load can take a minute or two.
+
+The Windows launcher opens the file-selection UI by default. Orgerset is the only
+bundled database. On a statement page, Previous and Next follow the global
+statement numbers across all theorem-list pages. The first has no Previous link;
+the last has no Next link. Adjacent pages are prepared while you read.
+
+After generating or loading a verified audit, enter a theorem label under
+**Essential premises for theorem**. The result lists logical axioms used by its
+proof, definitions needed by its statement and essential hypotheses (recursively),
+and proof-used audit exceptions. Syntax declarations and certified definitions
+that are only auxiliary to the proof are omitted. Each premise links to its page.
 
 ## Updating the website
 
@@ -22,7 +33,10 @@ its source contents and checker/verifier versions. No audit computation is neede
 Reports for a different source revision or incompatible checker are not advertised.
 If there is no matching report, visitors can generate an audit in their browser.
 
-GitHub limits individual files to 100 MB. For a larger audit, run:
+To compress an audit on Windows, drag its JSON file onto **Compress Audit.bat**.
+The `.json.gz` file is created beside it, and the original is kept.
+
+GitHub limits individual files to 100 MB. Alternatively, use the command:
 
 ```powershell
 python compress_audit.py your-audit.json
@@ -30,7 +44,7 @@ python compress_audit.py your-audit.json
 
 Commit the resulting `your-audit.json.gz` instead of the large JSON. The original
 file is kept locally. Both `.json` and `.json.gz` reports are discovered automatically.
-The included set.mm report is compressed this way. Reports saved by the browser,
+Reports saved by the browser,
 including signed private saves, can be published through this workflow.
 
 [Watch builds and deployment](https://github.com/YTkerfuffles/metamath-orgerset-explorer/actions)
@@ -66,5 +80,5 @@ verified against the checksums in the published database manifest.
 Bundled licenses are retained in `web/vendor/` and `tools/`. The Metamath WebAssembly
 distribution includes its GPL license, corresponding source archive, and build
 provenance. Database notices and contributor credits remain in the source files.
-See `conservativity.pdf` and `AUDIT-IMPLEMENTATION.txt` for the definition checker's
+See `AUDIT-IMPLEMENTATION.txt` for the definition checker's
 mathematical criterion and implementation.

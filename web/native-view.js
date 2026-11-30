@@ -34,8 +34,11 @@
     }
     return out+value.slice(end);
   }
-  async function documentHTML(raw,readFile,context,basePath){
+  async function documentHTML(raw,readFile,context,basePath,navigation){
     const template=document.createElement('template');template.innerHTML=raw;
+    if(navigation)for(const link of template.content.querySelectorAll('a')){
+      if(/^(?:<\s*(?:Previous|Wrap)|(?:Next|Wrap)\s*>)$/.test(link.textContent.trim()))link.remove();
+    }
     template.content.querySelectorAll('script,base,iframe,object,embed,form,input,button,meta').forEach(node=>node.remove());
     for(const node of template.content.querySelectorAll('*')){
       for(const attribute of [...node.attributes]){
@@ -57,9 +60,20 @@
     return '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+policy+'"></head><body bgcolor="#FFFFFF">'+template.innerHTML+'</body></html>';
   }
   async function render(container,result,onClick,onSearch,readFile) {
-    const generation=++serial,context=session;const html=await documentHTML(result.native_html,readFile,context,result.asset_base||null);
+    const generation=++serial,context=session;const html=await documentHTML(result.native_html,readFile,context,result.asset_base||null,result.navigation);
     if(generation!==serial||!context.active)return;
     disconnect();container.replaceChildren();
+    if(result.navigation){
+      const nav=document.createElement('nav'),item=result.navigation;
+      nav.setAttribute('aria-label','Statement navigation');
+      for(const [title,label] of [['Previous',item.previous],['Next',item.next]]){
+        if(!label)continue;
+        const link=document.createElement('a');link.href=label+'.html';link.textContent=title;
+        nav.append(link,document.createTextNode(' '));
+      }
+      const current=document.createElement('span');current.textContent=item.label+' · '+item.number;
+      nav.append(current);container.append(nav);
+    }
     if(result.search){
       const search=result.search,bar=document.createElement('p');
       bar.append(document.createTextNode('Match '+(search.index+1)+' of '+search.count+': '+search.label+' '));
