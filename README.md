@@ -34,6 +34,12 @@ To regenerate from the maintained local explorer, run from its folder:
 python build_static_site.py --output ../metamath-orgerset-explorer/docs --compress
 ```
 
+Place completed audit JSON files beside their matching `.mm` files in that local
+explorer folder before exporting. Export discovers reports with matching source
+hashes and compatible checker/verifier versions; the website automatically loads
+the matching report when its database opens. Export and publish again whenever
+you add or replace a database or its audit.
+
 Export to a fresh directory when removing or renaming databases, so old generated
 files are not retained. Review the exported files, run the validation below, then
 commit and push `main`. GitHub Pages redeploys automatically.
