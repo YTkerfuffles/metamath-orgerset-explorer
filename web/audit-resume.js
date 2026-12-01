@@ -34,6 +34,13 @@ window.AuditResume=(()=>{
     const authentication={key_id:saved.id,mac:btoa(String.fromCharCode(...signature))};
     return new Blob(['{"format":',JSON.stringify(format),',"report_json":',JSON.stringify(reportJSON),',"authentication":',JSON.stringify(authentication),'}\n'],{type:'application/json'});
   }
+  async function prepareDownload(reportJSON){
+    try{
+      return {blob:await seal(reportJSON),signed:true};
+    }catch{
+      return {blob:new Blob([reportJSON],{type:'application/json'}),signed:false};
+    }
+  }
   async function open(file){
     let envelope;
     try{envelope=JSON.parse(await file.text());}catch{throw new Error('Choose a valid saved audit JSON file.');}
@@ -48,5 +55,5 @@ window.AuditResume=(()=>{
       throw new Error('The saved audit has been altered or its signature is invalid. Import the original saved file or run a new audit.');
     return envelope.report_json;
   }
-  return {seal,open};
+  return {seal,open,prepareDownload};
 })();

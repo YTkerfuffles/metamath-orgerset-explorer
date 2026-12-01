@@ -303,12 +303,14 @@ $('download').addEventListener('click',async()=>{
   try{
     status('Preparing audit download…');beginAudit('Preparing download');
     const result=await run({action:'json'});if(!result||generation!==epoch)return;
-    setBusy(true);status('Signing reusable audit JSON…');
-    if(!result.verified)throw new Error('Only a completed audit with verification passed can be saved for reuse.');
-    const blob=await AuditResume.seal(result.json);if(generation!==epoch)return;
+    setBusy(true);status('Preparing audit JSON…');
+    if(!result.verified)throw new Error('Only a completed audit with verification passed can be downloaded.');
+    const {blob,signed}=await AuditResume.prepareDownload(result.json);if(generation!==epoch)return;
     if(downloadURL)URL.revokeObjectURL(downloadURL);
     downloadURL=URL.createObjectURL(blob);downloadLink.href=downloadURL;downloadLink.download=main+'.definition-audit.json';downloadLink.hidden=false;downloadLink.click();
-    finishAudit('Download ready');status('Audit JSON ready ('+(blob.size/1048576).toFixed(1)+' MiB). If the download did not start, click “Download the prepared audit JSON” below.');
+    const format=signed?'Signed audit JSON':'Audit JSON';
+    const reuse=signed?'':' This file can be published beside its matching database. Direct browser import requires a signed save.';
+    finishAudit('Download ready');status(format+' ready ('+(blob.size/1048576).toFixed(1)+' MiB).'+reuse+' If the download did not start, click “Download the prepared audit JSON” below.');
   }catch(error){if(generation===epoch){finishAudit('Save failed');status(error.message,true);}}
   finally{if(generation===epoch)setBusy(false);}
 });

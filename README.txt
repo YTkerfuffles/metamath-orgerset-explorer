@@ -28,10 +28,11 @@ If none matches, the browser generates the report with live progress.
 Opening a database normally also preloads a matching report, while leaving
 the statement explorer visible until View prepared definition audit is chosen.
 
-Save audit JSON downloads a reusable signed save; a persistent download link
-is shown if the browser does not start the download automatically. Import
-audit JSON restores it after checking source contents, checker versions and
-the signature. Private saves require the same browser profile and website
+Save audit JSON downloads a signed save when signing is available, or plain
+JSON when it is not. A download link remains available if the browser does
+not start the download automatically. Plain reports can be published beside
+the matching database. Import audit JSON restores signed files after checking
+source contents, checker versions and the signature. Private saves require the same browser profile and website
 origin because their signing key is stored there. A report advertised by
 the website is instead checked against that website's report checksum.
 Stop keeps the selection; Reload database or the next action can reopen it.

@@ -44,8 +44,8 @@ python compress_audit.py your-audit.json
 
 Commit the resulting `your-audit.json.gz` instead of the large JSON. The original
 file is kept locally. Both `.json` and `.json.gz` reports are discovered automatically.
-Reports saved by the browser,
-including signed private saves, can be published through this workflow.
+Reports downloaded by the browser, including plain JSON from HTTP or when
+browser storage is unavailable, can be published through this workflow.
 
 [Watch builds and deployment](https://github.com/YTkerfuffles/metamath-orgerset-explorer/actions)
 
