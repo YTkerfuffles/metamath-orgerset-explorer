@@ -6,6 +6,10 @@ publishing, navigation, and audit-gated essential traceback instructions.
 The ichjust theorem now proves df-ich dummy independence. Stage 4 uses bounded
 syntax-parse caching and batched evidence-path searches with equivalent results.
 
+Each supporting theorem, axiom and inherited definition must precede the
+definition being checked. This applies to direct witnesses and every step of
+a generated proof, including concrete replay.
+
 Historical implementation notes follow.
 
 METAMATH DEFINITION AUDIT — IMPLEMENTATION AND MAINTENANCE HANDOVER

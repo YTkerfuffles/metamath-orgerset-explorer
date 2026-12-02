@@ -146,11 +146,19 @@ class Kernel:
         self.dependency_cache[label]=result
         return result
 
+    def require_earlier(self,labels,reason):
+        if self.context is not None:
+            late=tuple(sorted(name for name in labels if self.db.statements[name].order>=self.context.order))
+            if late:raise Missing(reason+': '+', '.join(late),late)
+
     def admissible(self,label):
         defs,axioms=self.dependencies(label)
-        if self.context is not None:
-            late=[name for name in axioms if self.db.statements[name].order>=self.context.order]
-            if late:raise Missing('Supporting proof is not in the old theory: '+', '.join(sorted(late)),tuple(sorted(late)))
+        # A syntax axiom can precede the definition of its constructor.
+        # Include inferred interfaces and directly used foundation definitions.
+        definitions=defs | (axioms & self.audit.definition_labels)
+        self.require_earlier(definitions,'Supporting proof depends on a non-earlier definition')
+        self.require_earlier(axioms,'Supporting axiom must precede the definition')
+        self.require_earlier((label,), 'Supporting statement must precede the definition')
         missing=defs-set(self.ready)-self.audit.foundation_labels
         if missing:raise Missing('Supporting proof depends on uncertified definitions: '+', '.join(sorted(missing)),tuple(sorted(missing)))
         return defs,axioms
@@ -347,19 +355,18 @@ def certify(audit,report):
             dependencies={all_definitions[c] for c in constructors(macro['rhs']) if c in all_definitions and all_definitions[c] not in audit.foundation_labels}
             row['definition_dependencies']=sorted(dependencies)
             row['rhs_definition_dependencies']=sorted(dependencies)
-            if dependencies-set(kernel.ready):
-                row['obligations']=sorted(dependencies-set(kernel.ready));continue
             try:
+                kernel.require_earlier(dependencies,'Replacement depends on a non-earlier definition')
+                if dependencies-set(kernel.ready):
+                    row['obligations']=sorted(dependencies-set(kernel.ready));continue
                 typ=macro['rhs'].typ;used=set();witness=row.get('justification')
                 row['dummy_derivations']=[]
                 if not macro['dummies']:
-                    used|=kernel.basic('refl',typ)
                     method='literal macro substitution; reflexivity'
                     row['local_check']='No RHS-only dummies. Replacing the new constructor by this RHS makes the defining equation reflexive.'
                 elif witness:
                     deps,_=kernel.admissible(witness);dependencies.update(deps)
                     used.add(witness)
-                    used|=kernel.basic('sym',typ)|kernel.basic('trans',typ)
                     method='literal macro substitution; checked dummy-independence theorem'
                     row['local_check']='Dummy choices are reconciled by '+witness+', then symmetry and transitivity.'
                     if s.label not in getattr(audit,'justification_matches',{}):
@@ -380,12 +387,13 @@ def certify(audit,report):
                     for dummy in sorted(macro['dummies']):
                         evidence=prover.prove(macro['rhs'],dummy);used|=evidence
                         row['dummy_derivations'].append(dict(dummy=dummy,support_theorems=sorted(evidence,key=lambda x:audit.db.statements[x].order)))
-                    used|=kernel.basic('sym',typ)|kernel.basic('trans',typ)
                     method='literal macro substitution; checked structural renaming derivation'
                     row['local_check']='A checked renaming derivation removes each RHS dummy choice; symmetry and transitivity combine the comparisons.'
-                for label in tuple(used):
-                    if label in audit.db.statements and audit.db.statements[label].kind=='$p':
-                        deps,_=kernel.admissible(label);dependencies.update(deps)
+                # The written criterion requires all three DV-free identity rules.
+                for identity in ('refl','sym','trans'):
+                    used.update(kernel.basic(identity,typ))
+                for label in used:
+                    deps,_=kernel.admissible(label);dependencies.update(deps)
                 supports={x for x in used if audit.db.statements[x].kind=='$p'}
                 row['local_support_theorems']=sorted(supports,key=lambda x:audit.db.statements[x].order)
                 for dep in dependencies:

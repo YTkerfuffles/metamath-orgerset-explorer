@@ -240,7 +240,7 @@ class Audit:
             if extra:
                 self.rejected.append(candidate.label + ' requires extra parameter $d ' + ', '.join(a + ' ' + b for a,b in extra))
                 continue
-            # Only old syntax in the proof dependency closure is allowed.
+            # The certificate kernel checks inferred definition interfaces too.
             pending, seen = [candidate.label], set()
             safe = True
             while pending:
@@ -248,7 +248,8 @@ class Audit:
                 if lab in seen: continue
                 seen.add(lab)
                 rule = self.db.statements[lab]
-                if rule.order >= s.order or '?' in rule.proof: safe = False; break
+                if rule.order >= s.order or '?' in rule.proof:
+                    safe = False; break
                 if rule.kind == '$a' and rule.expression[0] in TYPES and rule.label == self.current_constructor:
                     safe = False; break
                 pending.extend(rule.dependencies)
@@ -261,7 +262,7 @@ class Audit:
                                    'definition_variable':original or formal,'type':cts[actual]}
                 self.justification_matches[s.label]=dict(theorem=candidate.label,variable_roles=roles,
                     checked_conditions=['Exact typed dummy-renaming pattern','No essential hypotheses',
-                        'No parameter-pair DV requirements','Every DV pair has a setvar endpoint','Proof uses only the old theory'])
+                        'No parameter-pair DV requirements','Every DV pair has a setvar endpoint','The theorem and every proof dependency precede the definition'])
                 self.witness_evidence = set().union(*(self.definition_evidence.get(lab,set()) for lab in seen))
                 return candidate.label
         return None
@@ -334,7 +335,7 @@ class Audit:
                                                               for v,bound in sig if v in pmap))
                 self.evidence[lhs.label] = evidence
                 self.definition_evidence[s.label] = evidence
-                row.update(status='justified' if witness else 'satisfied', reason='Old theorem with no parameter-pair $d restrictions' if witness else 'Flat fresh definition; dummies are syntactically bound' if dummies else 'Flat fresh definition; no dummies', justification=witness)
+                row.update(status='justified' if witness else 'satisfied', reason='Matching theorem with no parameter-pair $d restrictions' if witness else 'Flat fresh definition; dummies are syntactically bound' if dummies else 'Flat fresh definition; no dummies', justification=witness)
             except (ValueError, StopIteration) as e:
                 row['reason'] = str(e) + ('; rejected: ' + '; '.join(self.rejected) if self.rejected else '')
             row['rejected_justifications'] = self.rejected

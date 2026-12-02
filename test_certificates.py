@@ -49,20 +49,78 @@ class Certificates(unittest.TestCase):
         self.wrap(True);self.source=self.source.replace('arbitrary-name $p',' $d A B $. arbitrary-name $p')
         self.assertNotEqual(self.row(self.check())['status'],'certified')
     def test_circular_renaming_proof_is_rejected(self):
-        self.basics();self.source+='cg $a class G x $. cf $a class F $. df-new $a |- F = G x $.\n'
+        self.basics()
         self.rule('three','B = C',('A = B','A = C'))
+        self.source+='cg $a class G x $. cf $a class F $. df-new $a |- F = G x $.\n'
         self.source+='circular $p |- G x = G y $= cf vx cg vy cg vx df-new vy df-new three $.\n'
-        r=self.row(self.check());self.assertNotEqual(r['status'],'certified')
-    def test_later_helper_using_only_old_axioms_is_allowed(self):
+        self.source+='indirect $p |- G x = G y $= ( circular ) ABC $.\n'
+        r=self.row(self.check());self.assertEqual(r['status'],'blocked')
+        self.assertIn('df-new',r['obligations'])
+    def test_later_helper_using_only_old_axioms_is_rejected(self):
         self.basics();self.source+='cg $a class G x $. cf $a class F $. ax-independent $a |- G x = G y $. df-new $a |- F = G x $.\n'
         self.source+='fresh-label $p |- G x = G y $= vx vy ax-independent $.\n'
-        r=self.row(self.check());self.assertEqual(r['status'],'certified');self.assertIn('fresh-label',r['support_theorems'])
-    def test_target_cannot_use_later_independent_axiom_as_support(self):
+        r=self.row(self.check());self.assertEqual(r['status'],'blocked');self.assertIn('fresh-label',r['obligations'])
+
+    def test_dummy_free_definition_requires_earlier_identity_rules(self):
+        self.rule('refl','A = A')
+        self.rule('trans','A = C',('A = B','B = C'))
+        self.source+='cf $a class F A $. df-new $a |- F A = A $.\n'
+        self.rule('sym','B = A',('A = B',))
+        row=self.row(self.check())
+        self.assertEqual(row['status'],'blocked')
+        self.assertIn('ax-sym',row['obligations'])
+    def test_direct_witness_cannot_use_later_independent_axiom(self):
         self.basics();self.source+='cg $a class G x $. cf $a class F $. df-new $a |- F = G x $. ax-late $a |- G x = G y $. late $p |- G x = G y $= vx vy ax-late $.\n'
-        self.assertNotEqual(self.row(self.check())['status'],'certified')
+        report=self.check()
+        row=self.row(report)
+        self.assertEqual(row['status'],'blocked')
+        self.assertIsNone(row['justification'])
+        self.assertIn('ax-late',row['obligations'])
+
+    def test_generated_derivation_cannot_use_later_independent_axiom(self):
+        self.wrap()
+        self.rule('later-congruence','K A = K B',('A = B',))
+        report=self.check()
+        row=self.row(report)
+        self.assertEqual(row['status'],'blocked')
+        self.assertIsNone(row['justification'])
+        self.assertIn('ax-later-congruence',row['obligations'])
+
+    def test_later_definition_cannot_supply_inherited_justification(self):
+        self.basics()
+        self.source+='cg $a class G x $. cf $a class F $. ck $a class K A $.\n'
+        self.source+='${ h $e |- C = C $. ax-transport $a |- { y | y = y } = { x | x = x } $. $}\n'
+        self.source+='early-renaming $p |- { y | y = y } = { x | x = x } $= vx vy vx cg vx cg refl ax-transport $.\n'
+        self.source+='df-new $a |- F = { y | y = y } $.\n'
+        self.rule('late-renaming','K { y | y = y } = K { x | x = x }')
+        self.source+='${ $d x y $. df-late $a |- G x = K { y | y = y } $. $}\n'
+        report=self.check()
+        later=self.row(report,'df-late')
+        self.assertEqual(later['status'],'certified')
+        self.assertIn('late-renaming',later['support_theorems'])
+        self.assertEqual(self.row(report)['status'],'blocked')
+        self.assertIn('df-late',self.row(report)['obligations'])
+
     def test_unknown_class_coercion_is_not_assumed_to_preserve_identity(self):
         self.basics();self.source+='coerce $a class ph $. cf $a class F x $. ${ $d x ph $. df-new $a |- F x = ph $. $}\n'
         self.assertNotEqual(self.row(self.check())['status'],'certified')
+
+    def test_two_definitions_cannot_certify_each_other_via_syntax(self):
+        self.basics()
+        self.source += '''
+        cg $a class G x $. cf $a class F $. ck $a class K A $.
+        ${ h $e |- C = C $. ax-one $a |- { y | y = y } = { x | x = x } $. $}
+        use-g $p |- { y | y = y } = { x | x = x } $= vx vy vx cg vx cg refl ax-one $.
+        df-first $a |- F = { y | y = y } $.
+        ${ h2 $e |- C = C $. ax-two $a |- K { y | y = y } = K { x | x = x } $. $}
+        use-f $p |- K { y | y = y } = K { x | x = x } $= vx vy cf cf refl ax-two $.
+        ${ $d x y $. df-second $a |- G x = K { y | y = y } $. $}
+        '''
+        report = self.check()
+        for label, dependency in [('df-first','df-second'), ('df-second','df-first')]:
+            row = self.row(report, label)
+            self.assertEqual(row['status'], 'blocked')
+            self.assertIn(dependency, row['obligations'])
     def test_no_green_when_native_or_grammar_check_is_missing(self):
         self.wrap(True);r=self.check();self.assertEqual(self.row(r)['status'],'certified')
         gate(r);self.assertFalse(r['certificate_verified']);self.assertEqual(self.row(r)['status'],'blocked')

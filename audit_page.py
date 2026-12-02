@@ -155,7 +155,7 @@ def page(report,name,definition_label=None,private_url='/private/',symbols=None)
     if issues:out+='<ul>'+''.join('<li>'+text(x)+'</li>' for x in issues)+'</ul>'
     out+='<h2>Exceptions</h2>'+table(exceptions)
     out+='<h2>Unused in proofs ('+str(len(unused))+')</h2><p>Usage counts applications of the defining axiom in stored proof instructions. Unused definitions are listed separately from exceptions; each retains its checker result.</p><details><summary>Show unused definitions</summary>'+table(unused)+'</details>'
-    out+='<h2 id="shared-rules">Shared identity rules</h2><p>These reusable rules are found by matching their typed statements, essential hypotheses and DV pairs. Their proofs must use the old theory for each application. Each definition uses the applicable rules below; their names are not repeated in its certificate.</p>'
+    out+='<h2 id="shared-rules">Shared identity rules</h2><p>These reusable rules are found by matching their typed statements, essential hypotheses and DV pairs. Each supporting theorem, axiom and definition must precede the definition being checked.</p>'
     out+='<table><tr><th>Rule</th><th>Theorem</th><th>Statement and conditions</th></tr>'
     for rule in report.get('shared_rule_contracts',[]):
         out+='<tr><td>'+text(describe_rule(rule['rule']))+'</td><td>'+link(rule['theorem'])+'</td><td>'+math(rule['conclusion'])+'<br>Essential hypotheses: '+('; '.join(math(h) for h in rule['hypotheses']) or 'None')+'<br>DV pairs: '+text(', '.join('('+', '.join(p)+')' for p in rule['dv']) or 'None')+'</td></tr>'
