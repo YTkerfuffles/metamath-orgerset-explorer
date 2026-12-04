@@ -21,7 +21,7 @@ async function checkPreparedLoading(){
   const context=vm.createContext({setTimeout,URL,AbortController,TextDecoder,
     location:{href:'http://metamath.example/',origin:'http://metamath.example'},
     current:{main:'fixture.mm',publicAudit:publication},epoch:1,hasReport:false,publicFetch:null,
-    preparedNotice:{},setBusy:()=>{},status:message=>messages.push(message),
+    preparedNotice:{},viewHistory:{begin:()=>1},setBusy:()=>{},status:message=>messages.push(message),
     fetch:async()=>({ok:true,arrayBuffer:async()=>bytes.buffer}),
     publicationBytes:async response=>response.arrayBuffer(),
     run:async request=>{assert.equal(request.action,'published_audit','must not regenerate audit');requests.push(request);return {verified:true};}});

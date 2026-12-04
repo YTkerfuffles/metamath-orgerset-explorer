@@ -14,12 +14,18 @@ test('Statements reuses the generated list during and after an audit', async () 
   const progress = [];
   const elements = new Map();
   let finish;
+  let finishFetch;
   let ticket = 0;
   const context = vm.createContext({
     current: {main: 'first.mm'}, epoch: 0, active: false, needsReload: false,
-    premisesVisible: false, premisesSnapshot: null, hasReport: false,
+    premisesVisible: false, premisesSnapshot: null, hasReport: false, publicFetch: null,
     preparedNotice: {}, premisesBack: {}, reloadButton: {},
     window: {scrollX: 0, scrollY: 0},
+    URL, AbortController, TextDecoder,
+    location: new URL('https://example.com/'),
+    fetch: () => new Promise(resolve => { finishFetch = resolve; }),
+    publicationBytes: async () => new TextEncoder().encode('{}'),
+    PublicationHash: {sha256: async () => 'test-published-audit'},
     $: id => {
       if (!elements.has(id)) elements.set(id, {querySelector: () => ({})});
       return elements.get(id);
@@ -27,6 +33,7 @@ test('Statements reuses the generated list during and after an audit', async () 
     ask: request => {
       actions.push(request.action);
       if (request.action === 'audit') return new Promise(resolve => { finish = resolve; });
+      if (request.action === 'published_audit') return Promise.resolve({html: '<h1>Published audit</h1>'});
       assert.equal(request.action, 'load');
       return Promise.resolve(request.page);
     },
@@ -37,7 +44,8 @@ test('Statements reuses the generated list during and after an audit', async () 
   });
   vm.runInContext(section('function setBusy', 'function discardWorker') +
     section('async function run', 'function addOption') +
-    section('async function showStatements', "$('contents').addEventListener"), context);
+    section('async function showStatements', "$('contents').addEventListener") +
+    section('async function openAudit', "$('audit').addEventListener"), context);
 
   await context.run({action: 'load', page: index});
   const audit = context.run({action: 'audit'});
@@ -62,4 +70,14 @@ test('Statements reuses the generated list during and after an audit', async () 
   await context.showStatements();
   assert.deepEqual(rendered.slice(-2), [secondIndex, secondIndex]);
   assert.deepEqual(actions, ['load', 'audit', 'load']);
+
+  context.hasReport = false;
+  context.current.publicAudit = {url: '/second-audit.json', sha256: 'test-published-audit'};
+  const publishedAudit = context.openAudit();
+  await context.showStatements();
+  finishFetch({ok: true});
+  await publishedAudit;
+  assert.equal(context.current.preparedReady, true);
+  assert.equal(rendered.at(-1), secondIndex);
+  assert.deepEqual(actions, ['load', 'audit', 'load', 'published_audit']);
 });

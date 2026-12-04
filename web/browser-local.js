@@ -146,9 +146,9 @@ function getWorker(){
   return worker;
 }
 function ask(request){return new Promise((resolve,reject)=>{const id=++serial;pending.set(id,{resolve,reject});getWorker().postMessage({id,request});});}
-async function run(request){
+async function run(request,ticket=viewHistory.begin()){
   if(premisesVisible&&premisesSnapshot){premisesSnapshot.x=window.scrollX;premisesSnapshot.y=window.scrollY;}
-  const generation=epoch,ticket=viewHistory.begin();setBusy(true);
+  const generation=epoch;setBusy(true);
   if(request.action==='audit')beginAudit();
   if(request.action==='load')beginAudit('Browser loading');
   if(request.action==='import_audit')beginAudit('Audit import');
@@ -293,7 +293,7 @@ async function showStatements(){
 $('contents').addEventListener('click',showStatements);
 async function openAudit(definition=null,preload=false){
   if(!hasReport&&current?.publicAudit){
-    const publication=current.publicAudit,generation=epoch;setBusy(true);status('Loading published audit for '+current.main+'…');
+    const publication=current.publicAudit,generation=epoch,ticket=viewHistory.begin();setBusy(true);status('Loading published audit for '+current.main+'…');
     const controller=new AbortController();publicFetch=controller;
     try{
       const url=new URL(publication.url,location.href);
@@ -303,9 +303,9 @@ async function openAudit(definition=null,preload=false){
       const digest=await PublicationHash.sha256(bytes);
       if(generation!==epoch)return;
       if(digest!==publication.sha256)throw new Error('Published audit changed after the database list was loaded.');
-      const result=await run({action:'published_audit',json:new TextDecoder('utf-8',{fatal:true}).decode(bytes),publication,preload});
+      const result=await run({action:'published_audit',json:new TextDecoder('utf-8',{fatal:true}).decode(bytes),publication,preload},ticket);
       if(!result)throw new Error($('status').textContent);
-      if(definition)await run({action:'audit',definition});
+      if(definition&&viewHistory.valid(ticket))await run({action:'audit',definition});
       return result;
     }catch(error){if(generation===epoch){current.publicAudit=null;preparedNotice.textContent='The prepared audit could not be loaded. No new audit has been generated.';status(error.message+' Click Definition audit and binding again to compute a fresh audit.',true);}}
     finally{if(publicFetch===controller)publicFetch=null;if(generation===epoch)setBusy(false);}
