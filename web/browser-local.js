@@ -127,7 +127,7 @@ async function importedTypesetting(){
   return sources;
 }
 function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
-function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','number']){const disabled=value||!current?.assertionOrder;$('jump-'+mode+'-toggle').disabled=disabled;$('jump-'+mode).disabled=disabled;$('jump-'+mode+'-form').querySelector('button').disabled=disabled;}$('trace-premises').disabled=value||!hasReport;$('trace-theorem').disabled=value||!current;active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=value||!current;$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
+function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','number']){const disabled=value||!current?.assertionOrder;$('jump-'+mode+'-toggle').disabled=disabled;$('jump-'+mode).disabled=disabled;$('jump-'+mode+'-form').querySelector('button').disabled=disabled;}$('trace-premises').disabled=value||!hasReport;$('trace-theorem').disabled=value||!current;active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=!current||(value&&!current.statementsPage);$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
 function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
@@ -160,7 +160,10 @@ async function run(request){
       await ask(current.loadRequest);if(generation!==epoch)return;needsReload=false;
     }
     const result=await ask(request);if(generation!==epoch)return;
-    if(request.action==='load')needsReload=false;
+    if(request.action==='load'){
+      needsReload=false;
+      if(result.native_html!==undefined||result.html!==undefined)current.statementsPage=result;
+    }
     if(result.assertion_labels){current.assertionOrder=result.assertion_labels;current.assertionLabels=new Set(result.assertion_labels);}
     if(result.legacy_server){preparedNotice.hidden=false;preparedNotice.textContent='The browser loaded through a compatibility fallback because this server is still running older routes. Restart the server to enable prepared-audit detection for the updated code.';}
     const rendered=result.native_html!==undefined||result.html!==undefined&&!request.preload;
@@ -182,7 +185,7 @@ async function run(request){
     status(request.action==='audit'?'Audit complete for '+current.main+'.':request.action==='import_audit'?'Saved audit imported for '+current.main+'.':request.action==='published_audit'?'Published audit loaded for '+current.main+'.':'Browsing '+current.main+'.');
     if(rendered)viewHistory.record(ticket);
     return result;
-  }catch(error){if(generation===epoch&&viewHistory.valid(ticket)){finishAudit('Audit failed');status(error.message,true);}}
+  }catch(error){if(generation===epoch){finishAudit('Audit failed');if(viewHistory.valid(ticket))status(error.message,true);}}
   finally{if(generation===epoch)setBusy(false);}
 }
 function addOption(group,value,label){const option=document.createElement('option');option.value=value;option.textContent=label;$(group).append(option);}
@@ -272,7 +275,22 @@ $('cancel').addEventListener('click',()=>{
   $('view').replaceChildren();preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';
   setBusy(false);status(current?'Stopped. The database remains selected. Browse, restart the audit, or import a saved report.':'Stopped. Choose a database to continue.');
 });
-$('contents').addEventListener('click',()=>run({action:'index',query:$('search').value}));
+async function showStatements(){
+  const database=current;
+  if(!database)return;
+  if(!database.statementsPage){if(!active)await run({action:'index'});return;}
+  if(premisesVisible&&premisesSnapshot){premisesSnapshot.x=window.scrollX;premisesSnapshot.y=window.scrollY;}
+  const ticket=viewHistory.begin(),generation=epoch;
+  try{
+    await displayResult(database.statementsPage);
+    if(generation!==epoch||!viewHistory.valid(ticket))return;
+    displayedResult=database.statementsPage;
+    rememberPremises(displayedResult);
+    if(!active)status('Browsing '+database.main+'.');
+    viewHistory.record(ticket);
+  }catch(error){if(generation===epoch&&viewHistory.valid(ticket))status(error.message,true);}
+}
+$('contents').addEventListener('click',showStatements);
 async function openAudit(definition=null,preload=false){
   if(!hasReport&&current?.publicAudit){
     const publication=current.publicAudit,generation=epoch;setBusy(true);status('Loading published audit for '+current.main+'…');
@@ -334,9 +352,10 @@ $('audit-json').addEventListener('change',async event=>{
 });
 $('view').addEventListener('submit',event=>{event.preventDefault();const definition=new FormData(event.target).get('definition');if(definition)openAudit(String(definition));});
 async function handleViewClick(event){
-  const button=event.target.closest('button[data-offset]');if(button){run({action:'index',query:$('search').value,offset:Number(button.dataset.offset)});return;}
+  const button=event.target.closest('button[data-offset]');if(button){if(!active)run({action:'index',query:$('search').value,offset:Number(button.dataset.offset)});return;}
   const a=event.target.closest('a');if(!a)return;const href=a.getAttribute('href');if(!href)return;
   event.preventDefault();
+  if(active&&!href.startsWith('#'))return;
   if(a.hasAttribute('data-statement')){run({action:'statement',label:a.getAttribute('data-statement')});return;}
   if(href.startsWith('#')){
     const doc=a.ownerDocument;let fragment=href.slice(1);try{fragment=decodeURIComponent(fragment);}catch{}
