@@ -83,5 +83,25 @@ class NativeSiteTests(unittest.TestCase):
         self.assertIn('OWN_GLYPH',page);self.assertNotIn('FIRST_GLYPH',page);self.assertNotIn('SECOND_GLYPH',page)
 
 
+class StaticExportTests(unittest.TestCase):
+    def test_static_database_url_changes_with_source_revision(self):
+        from build_static_site import export
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'web').mkdir()
+            source = root / 'sample.mm'
+            source.write_text('$c wff $.', encoding='utf-8')
+            output = root / '_site'
+            with patch('build_static_site.MODULES', ()), patch('build_static_site.SUPPORT_MODULES', ()):
+                initial = export(root, output, compress=True)[0]['bundle']
+                self.assertEqual(initial, export(root, output, compress=True)[0]['bundle'])
+                source.write_text('$c wff class $.', encoding='utf-8')
+                updated = export(root, output, compress=True)[0]['bundle']
+            self.assertNotEqual(initial, updated)
+            self.assertTrue((output / initial).is_file())
+            self.assertTrue((output / updated).is_file())
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,6 +1,6 @@
 """Export the browser-local explorer and every root .mm database to a static site."""
 from pathlib import Path
-import argparse,gzip,json,shutil
+import argparse,gzip,hashlib,json,shutil
 from verification import inventory
 
 MODULES=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py')
@@ -37,7 +37,9 @@ def export(root,output,compress=False):
         return path
     for path in sorted(p for p in root.iterdir() if p.is_file() and p.suffix.lower()=='.mm'):
         bundle=database_bundle(root,path.name)
-        target=write_json(output/'databases'/(path.name+'.json'),json.dumps(bundle).encode('utf-8'))
+        bundle_bytes=json.dumps(bundle).encode('utf-8')
+        digest=hashlib.sha256(bundle_bytes).hexdigest()
+        target=write_json(output/'databases'/(path.name+'-'+digest+'.json'),bundle_bytes)
         manifest.append(dict(name=path.name,bundle='databases/'+quote(target.name,safe='')))
         if compress:manifest[-1]['encoding']='gzip'
     from published_audits import published_audits,report_bytes

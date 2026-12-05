@@ -237,7 +237,7 @@ async function selectDatabase(value){
     else{
       const item=defaults.get(value);if(!item)throw new Error('Unknown database.');
       status('Reading '+item.name+' from the website folder…');
-      const response=await fetch(item.bundle);if(!response.ok)throw new Error('Could not read '+item.name);
+      const response=await fetch(item.bundle,{cache:'no-store'});if(!response.ok)throw new Error('Could not read '+item.name);
       const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await publicationBytes(response,item)));if(generation!==epoch)return;
       current={main:data.main,files:data.files,publicAudit:item.audit||null};
     }

@@ -5,6 +5,7 @@ import hashlib
 import json
 import zipfile
 import argparse
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1] / '_site'
 
@@ -25,7 +26,13 @@ def main():
             assert '__pycache__' not in path.parts and path.suffix != '.pyc', path
     manifest = json.loads((ROOT / 'databases.json').read_text(encoding='utf-8'))
     for item in manifest['databases']:
-        bundle = json.loads(raw(item, 'bundle'))
+        if item['name'] == 'orgerset.mm':
+            assert 'audit' in item, 'Orgerset requires its matching prepared audit.'
+        bundle_bytes = raw(item, 'bundle')
+        digest = hashlib.sha256(bundle_bytes).hexdigest()
+        suffix = '.json.gz' if item.get('encoding') == 'gzip' else '.json'
+        assert unquote(Path(item['bundle']).name) == f"{item['name']}-{digest}{suffix}"
+        bundle = json.loads(bundle_bytes)
         assert bundle['main'] == item['name'] and bundle['main'] in bundle['files']
         if 'audit' in item:
             audit = item['audit']
