@@ -86,7 +86,10 @@ df-u $a |- U $.
     def test_count_dispatch_requires_a_verified_audit(self):
         from unittest.mock import patch
         import browser_runtime as local
-        with patch.object(local,'_db',self.db),patch.object(local,'_report',None),patch.object(local,'_essential_trace',None):
+        self.report['grammar_verification']['detail']='Strict conflict-free LALR grammar (fixture)'
+        with (patch.object(local,'_db',self.db),patch.object(local,'_report',None),
+              patch.object(local,'_essential_trace',None),
+              patch.object(local,'verify_grammar',side_effect=AssertionError('Counts must reuse the audit'))):
             with self.assertRaisesRegex(ValueError,'verified audit'):
                 local.dispatch({'action':'premise_counts'})
             local._report=self.report
@@ -94,3 +97,20 @@ df-u $a |- U $.
             self.assertIn('Theorems by all proof premises',page)
             self.assertIn('Theorems by essential premises',page)
             self.assertIn('data-statement="wk"',page)
+
+    def test_shared_literal_does_not_count_a_constructor_absent_from_the_parse(self):
+        from essential_trace import StatementDefinitionRank
+        self.db.path.write_text('''$c wff |- K F ( ) -> $.
+$v ph ps $. wph $f wff ph $. wps $f wff ps $.
+wk $a wff K $. wi $a wff ( ph -> ps ) $.
+wf $a wff F ph $. wg $a wff ( F ph ) $.
+${ h $e |- F K $. ax-expand $a |- ( F K -> K ) $. $}
+df-f $a |- F K $. df-g $a |- ( F K ) $.
+goal $p |- ( F K -> K ) $= df-f ax-expand $.
+''')
+        self.report['definitions']=[dict(label='df-'+letter,constructor='w'+letter,status='certified') for letter in 'fg']
+        trace=EssentialTrace(Database(self.db.path),self.report)
+        positions={s.label:i for i,s in enumerate((s for s in trace.db.assertions if s.kind=='$a'),1)}
+        rank=StatementDefinitionRank(trace,positions)
+        self.assertEqual(rank.expression(trace.db.statements['goal']),positions['df-f'])
+        self.assertEqual(trace.premise_counts()[-2]['essential_count'],1)

@@ -30,8 +30,8 @@ def safe_name(name):
 
 
 def load_database(files,main,available_typesetting=(),typesetting_sources=None,progress=lambda message:None):
-    global _temporary,_db,_report,_render_temporary,_restored
-    _db=None;_report=None;_restored=False
+    global _temporary,_db,_report,_render_temporary,_restored,_essential_trace
+    _db=None;_report=None;_essential_trace=None;_restored=False
     if _temporary:_temporary.cleanup()
     if _render_temporary:_render_temporary.cleanup()
     _temporary=tempfile.TemporaryDirectory(prefix='visitor-mm-')
@@ -119,7 +119,7 @@ def verify_proofs(db,progress=lambda message:None):
     return sources
 
 
-def verify_grammar(db,progress=lambda message:None,on_parse=None):
+def verify_grammar(db,progress=lambda message:None):
     from itertools import product
     from lark.grammar import Rule,Terminal,NonTerminal
     from lark.common import ParserConf
@@ -180,7 +180,7 @@ def verify_grammar(db,progress=lambda message:None,on_parse=None):
             if action is Reduce and id(arg) not in reductions:
                 labels,nonlinear=metadata[arg.alias] if arg.alias else ((),False)
                 reductions[id(arg)]=(len(arg.expansion),arg.origin.name,
-                                     max((db.statements[label].order for label in labels),default=-1),nonlinear,labels)
+                                     max((db.statements[label].order for label in labels),default=-1),nonlinear)
     total=len(db.statements);last_update=0
     for index,statement in enumerate(db.statements.values(),1):
         typ=statement.expression[0]
@@ -190,7 +190,6 @@ def verify_grammar(db,progress=lambda message:None,on_parse=None):
         types=dict(statement.expression_types)
         if statement.kind=='$f':types[tokens[0]]=typ
         start=starts[typ];states=[table.start_states[start]];spans=[];position=0;needs_constraint_parse=False
-        seen_constructors=set() if on_parse is not None else None
         while True:
             terminal='$END' if position==len(tokens) else ('VAR_'+types[tokens[position]].upper() if tokens[position] in types else terminals[tokens[position]].name)
             while True:
@@ -199,8 +198,7 @@ def verify_grammar(db,progress=lambda message:None,on_parse=None):
                     states.append(arg);spans.append((position,position+1,-1));position+=1
                     break
                 if action is not Reduce:raise ValueError('Unknown LALR action')
-                count,origin,rule_order,nonlinear,labels=reductions[id(arg)]
-                if seen_constructors is not None:seen_constructors.update(labels)
+                count,origin,rule_order,nonlinear=reductions[id(arg)]
                 children=spans[-count:] if count else []
                 if count:del states[-count:];del spans[-count:]
                 oldest=max(rule_order,max((x[2] for x in children),default=-1))
@@ -214,7 +212,6 @@ def verify_grammar(db,progress=lambda message:None,on_parse=None):
         own_syntax=statement.kind=='$a' and statement.expression[0] in TYPES
         if spans[-1][2]>=statement.order+(1 if own_syntax else 0):raise ValueError('Syntax used before its declaration: '+statement.label)
         if needs_constraint_parse:grammar.parse(statement.expression,statement.order+(1 if own_syntax else 0),types)
-        if on_parse is not None:on_parse(statement,seen_constructors)
         now=time.monotonic()
         if now-last_update>=.25 or index==total:
             last_update=now
@@ -331,12 +328,6 @@ def dispatch(request,progress=lambda message:None):
         if _essential_trace is None or _essential_trace.db is not _db or _essential_trace.report is not _report:
             _essential_trace=EssentialTrace(_db,_report)
         if action=='premise_counts':
-            if not _essential_trace.parsed_all and 'Strict conflict-free LALR grammar' in _report['grammar_verification'].get('detail',''):
-                def remember(statement,constructors):
-                    if statement.kind in ('$e','$p') or statement.label in _essential_trace.rows:
-                        _essential_trace.parsed[statement.label]=constructors
-                verify_grammar(_db,progress,remember)
-                _essential_trace.parsed_all=True
             rows=_essential_trace.premise_counts(progress)
             return dict(html=counts_page(rows))
         result=_essential_trace.trace(request['label'])
