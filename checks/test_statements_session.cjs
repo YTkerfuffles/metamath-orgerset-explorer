@@ -34,6 +34,7 @@ test('Statements reuses the generated list during and after an audit', async () 
       actions.push(request.action);
       if (request.action === 'audit') return new Promise(resolve => { finish = resolve; });
       if (request.action === 'published_audit') return Promise.resolve({html: '<h1>Published audit</h1>'});
+      if (request.action === 'premise_counts') return Promise.resolve({html: '<h1>Theorem premise counts</h1>'});
       assert.equal(request.action, 'load');
       return Promise.resolve(request.page);
     },
@@ -48,12 +49,14 @@ test('Statements reuses the generated list during and after an audit', async () 
     section('async function openAudit', "$('audit').addEventListener"), context);
 
   await context.run({action: 'load', page: index});
+  assert.equal(elements.get('premise-counts').disabled, true);
   const audit = context.run({action: 'audit'});
   assert.equal(elements.get('contents').disabled, false);
   await context.showStatements();
   finish({html: '<h1>Audit</h1>', verified: true});
   await audit;
   assert.equal(context.hasReport, true);
+  assert.equal(elements.get('premise-counts').disabled, false);
   assert.ok(progress.includes('Audit complete'));
   assert.deepEqual(rendered, [index, index]);
   assert.deepEqual(actions, ['load', 'audit']);
@@ -80,4 +83,8 @@ test('Statements reuses the generated list during and after an audit', async () 
   assert.equal(context.current.preparedReady, true);
   assert.equal(rendered.at(-1), secondIndex);
   assert.deepEqual(actions, ['load', 'audit', 'load', 'published_audit']);
+  assert.equal(elements.get('premise-counts').disabled, false);
+  await context.run({action: 'premise_counts'});
+  assert.equal(actions.at(-1), 'premise_counts');
+  assert.equal(rendered.at(-1).html, '<h1>Theorem premise counts</h1>');
 });

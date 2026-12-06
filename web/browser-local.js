@@ -127,7 +127,7 @@ async function importedTypesetting(){
   return sources;
 }
 function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
-function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','number']){const disabled=value||!current?.assertionOrder;$('jump-'+mode+'-toggle').disabled=disabled;$('jump-'+mode).disabled=disabled;$('jump-'+mode+'-form').querySelector('button').disabled=disabled;}$('trace-premises').disabled=value||!hasReport;$('trace-theorem').disabled=value||!current;active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=!current||(value&&!current.statementsPage);$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
+function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','number']){const disabled=value||!current?.assertionOrder;$('jump-'+mode+'-toggle').disabled=disabled;$('jump-'+mode).disabled=disabled;$('jump-'+mode+'-form').querySelector('button').disabled=disabled;}$('trace-premises').disabled=$('premise-counts').disabled=value||!hasReport;$('trace-theorem').disabled=value||!current;active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=!current||(value&&!current.statementsPage);$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
 function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
@@ -153,6 +153,7 @@ async function run(request,ticket=viewHistory.begin()){
   if(request.action==='load')beginAudit('Browser loading');
   if(request.action==='import_audit')beginAudit('Audit import');
   if(request.action==='published_audit')beginAudit('Published audit');
+  if(request.action==='premise_counts')status('Counting theorem premises…');
   try{
     if(needsReload&&request.action!=='load'){
       if(!current?.loadRequest)throw new Error('Choose a database first.');
@@ -182,7 +183,7 @@ async function run(request,ticket=viewHistory.begin()){
       $('audit').textContent='View prepared definition audit';
     }
     if(!viewHistory.valid(ticket))return result;
-    status(request.action==='audit'?'Audit complete for '+current.main+'.':request.action==='import_audit'?'Saved audit imported for '+current.main+'.':request.action==='published_audit'?'Published audit loaded for '+current.main+'.':'Browsing '+current.main+'.');
+    status(request.action==='audit'?'Audit complete for '+current.main+'.':request.action==='import_audit'?'Saved audit imported for '+current.main+'.':request.action==='published_audit'?'Published audit loaded for '+current.main+'.':request.action==='premise_counts'?'Theorem premise counts for '+current.main+'.':'Browsing '+current.main+'.');
     if(rendered)viewHistory.record(ticket);
     return result;
   }catch(error){if(generation===epoch){finishAudit('Audit failed');if(viewHistory.valid(ticket))status(error.message,true);}}
@@ -315,6 +316,7 @@ async function openAudit(definition=null,preload=false){
 }
 $('audit').addEventListener('click',()=>openAudit());
 $('trace-premises').addEventListener('click',()=>run({action:'essential_trace',label:$('trace-theorem').value.trim()}));
+$('premise-counts').addEventListener('click',()=>run({action:'premise_counts'}));
 $('search').addEventListener('keydown',event=>{if(event.key==='Enter')run({action:'index',query:event.target.value});});
 $('download').addEventListener('click',async()=>{
   const generation=epoch,main=current?.main;

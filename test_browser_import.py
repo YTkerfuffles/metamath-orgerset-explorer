@@ -156,6 +156,7 @@ class PrivateImports(unittest.TestCase):
             (root/'THIRD.MM').write_text(self.good())
             items=export(root,Path(temp)/'published')
             self.assertCountEqual([x['name'] for x in items],['THIRD.MM','first.mm','second.mm'])
-            bundle=json.loads((Path(temp)/'published/databases/first.mm.json').read_text())
+            first=next(item for item in items if item['name']=='first.mm')
+            bundle=json.loads((Path(temp)/'published'/first['bundle']).read_text())
             self.assertEqual(set(bundle['files']),{'first.mm','part.data'})
             self.assertEqual((root/'first.mm').read_text(),'$[ part.data $]')

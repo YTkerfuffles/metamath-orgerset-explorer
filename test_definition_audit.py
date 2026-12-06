@@ -45,6 +45,43 @@ class DefinitionTests(unittest.TestCase):
         self.assertEqual(self.audit(src)['definitions'][0]['status'],'satisfied')
         self.assertIn('Repeated parameter', self.audit(src.replace('Foo ph ps <->','Foo ph ph <->'))['definitions'][0]['reason'])
 
+    def test_both_different_definitions_are_exceptions_in_either_order(self):
+        rule='wf $a wff Foo ph ps $.'
+        first='df-foo $a |- ( Foo ph ps <-> ( ph -> ps ) ) $.'
+        second='zz-other $a |- ( Foo ps ph <-> ( ph -> ps ) ) $.'
+        for definitions in ((first,second),(second,first)):
+            with self.subTest(definitions=definitions):
+                result=self.audit(' '.join((CORE,rule,*definitions)))
+                self.assertEqual(set(result['definition_conflicts']['wf']),{'df-foo','zz-other'})
+                self.assertEqual([row['status'] for row in result['definitions']],['exception','exception'])
+                for row,other in zip(result['definitions'],reversed(result['definitions'])):
+                    self.assertIn(other['label'],row['reason'])
+
+    def test_renaming_parameters_does_not_make_a_different_definition(self):
+        result=self.audit(CORE+'wf $a wff Foo ph ps $. '
+            'df-foo $a |- ( Foo ph ps <-> ( ph -> ps ) ) $. '
+            'df-copy $a |- ( Foo ps ph <-> ( ps -> ph ) ) $.')
+        self.assertEqual(result['definition_conflicts'],{})
+        self.assertEqual(result['definitions'][0]['status'],'satisfied')
+        self.assertIn('Earlier axiom uses constructor',result['definitions'][1]['reason'])
+
+    def test_conflicting_definitions_cannot_be_restored_from_an_older_audit(self):
+        import json
+        import sys
+        sys.path[:0]=[str(Path(__file__).parent/'web/vendor'),str(Path(__file__).parent/'web/vendor/lark.whl')]
+        import browser_runtime as local
+        source=CORE+'wf $a wff Foo ph ps $. '
+        source+='df-foo $a |- ( Foo ph ps <-> ( ph -> ps ) ) $. '
+        source+='df-other $a |- ( Foo ph ps <-> ( ps -> ph ) ) $.'
+        local.load_database({'main.mm':source},'main.mm')
+        report=local.run_audit()
+        self.assertTrue(report['certificate_verified'])
+        self.assertEqual([row['status'] for row in report['definitions']],['exception','exception'])
+        report=dict(report);del report['definition_conflicts']
+        local.load_database({'main.mm':source},'main.mm')
+        with self.assertRaisesRegex(ValueError,'predates conflict checks'):
+            local.import_report(json.dumps(report))
+
     def test_binding_is_composed_and_domain_scope_is_precise(self):
         src = CORE + r'''
 cw $a class Wrap x ph $.

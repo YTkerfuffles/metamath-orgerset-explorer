@@ -16,6 +16,7 @@ FOUNDATION_FORMS = (
     '|- ( A = B <-> A. x ( x e. A <-> x e. B ) )',
     '|- ( A e. B <-> E. x ( x = A /\\ x e. B ) )',
 )
+FOUNDATION_ROLES = ('wb', 'cab', 'wceq', 'wcel')
 PRIMITIVE_SYNTAX = {
     'wn': 'wff -. ph', 'wi': 'wff ( ph -> ps )', 'wb': 'wff ( ph <-> ps )',
     'cv': 'class x', 'wceq': 'wff A = B', 'wcel': 'wff A e. B',
@@ -147,9 +148,11 @@ class Audit:
                 label=candidates[0].label
                 valid_primitives.add(label);self.roles[label]=role;self.role_labels[role]=label
         ftypes=dict(expected_types,y='setvar')
-        forms={self.normal(tuple(expr.split()),ftypes) for expr in FOUNDATION_FORMS}
-        self.foundation_labels={s.label for s in db.assertions if s.label in self.definition_labels
-                                and self.normal(s.expression,self.types(s)) in forms}
+        forms={self.normal(tuple(expr.split()),ftypes):role for expr,role in zip(FOUNDATION_FORMS,FOUNDATION_ROLES)}
+        self.foundation_constructors={s.label:self.role_labels.get(forms[form]) for s in db.assertions
+                                      if s.label in self.definition_labels
+                                      and (form:=self.normal(s.expression,self.types(s))) in forms}
+        self.foundation_labels=set(self.foundation_constructors)
         self.normal_theorems = defaultdict(list)
         # Conservative default for a primitive: every argument may be free.
         # Definitions refine this only after their own check succeeds.
@@ -267,8 +270,31 @@ class Audit:
                 return candidate.label
         return None
 
+    def conflicting_definitions(self):
+        """Group different defining equations for the same syntax constructor."""
+        equations=defaultdict(dict)
+        for statement in self.db.assertions:
+            name=statement.label
+            if name not in self.definition_labels:continue
+            types=self.types(statement)
+            if name in self.foundation_labels:
+                constructor=self.foundation_constructors[name]
+            else:
+                try:tree=self.g.parse(statement.expression,statement.order,types)
+                except ValueError:continue  # The ordinary audit reports this parse failure.
+                if self.roles.get(tree.label) not in {'wb','wceq'}:continue
+                lhs,rhs=(child for _,child in tree.args)
+                parameters=[arg.variable for _,arg in lhs.args]
+                if not lhs.label or '' in parameters or len(set(parameters))!=len(parameters):continue
+                constructor=lhs.label
+            if constructor:
+                equations[constructor][name]=self.normal(statement.expression,types)
+        return {constructor:tuple(rows) for constructor,rows in equations.items() if len(set(rows.values()))>1}
+
     def run(self):
         logical_axioms = [s for s in self.db.assertions if s.kind == '$a' and s.expression[0] == '|-']
+        conflicts=self.conflicting_definitions()
+        conflict_for={name:(constructor,names) for constructor,names in conflicts.items() for name in names}
         for s in logical_axioms:
             # ax-* are separately exposed assumptions. Every other logical
             # axiom is a candidate, including the regression's zz-df-foo.
@@ -277,6 +303,10 @@ class Audit:
             self.rows.append(row)
             self.rejected = []
             try:
+                if s.label in conflict_for:
+                    constructor,names=conflict_for[s.label]
+                    row['constructor']=constructor
+                    raise ValueError('Conflicting definitions of '+constructor+': '+', '.join(n for n in names if n!=s.label))
                 if s.label in self.foundation_labels: raise ValueError('Elementary foundation; requires separate justification')
                 tree = self.g.parse(s.expression, s.order, self.types(s))
                 if self.roles.get(tree.label) not in {'wb','wceq'}: raise ValueError('Definition root is not biconditional or equality')
@@ -357,7 +387,7 @@ class Audit:
                                                   justifications=sorted(self.evidence.get(label,set()), key=lambda x:self.db.statements[x].order),
                                                   syntax=' '.join(s.expression[1:])))
         base_axioms = [s.label for s in logical_axioms if s.label.startswith('ax-')]
-        return dict(version=1, definitions=self.rows, bindings=self.bindings,
+        return dict(version=1, definitions=self.rows, bindings=self.bindings, definition_conflicts=conflicts,
                     global_issues=self.global_issues, foundational_exceptions=sorted(self.foundation_labels),
                     base_axioms=base_axioms,
                     counts={status:sum(r['status']==status for r in self.rows) for status in ('satisfied','justified','exception')})

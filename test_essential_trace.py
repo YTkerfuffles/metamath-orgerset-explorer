@@ -55,3 +55,42 @@ goal $p |- K $= df-g df-t ax-mid ax-drop $.
         path.write_text(path.read_text()+' ax-unused $a |- T $. compressed $p |- K $= ( df-g df-t ax-unused ax-mid ax-drop ) ABDE $.')
         result=EssentialTrace(Database(path),self.report).trace('compressed')
         self.assertNotIn('ax-unused',{row['label'] for row in result['premises']})
+
+    def test_counts_follow_source_order_and_distinguish_proof_and_statement_premises(self):
+        self.db.path.write_text('''$c wff |- K G T U $.
+wk $a wff K $. wg $a wff G $. wt $a wff T $. wu $a wff U $.
+df-k $a |- K $. df-g $a |- G $. df-t $a |- T $.
+${ hg $e |- G $. ht $e |- T $. ax-start $a |- U $. $}
+ax-unused $a |- T $.
+inner $p |- U $= ( df-g df-t ax-start ax-unused ) ABC $.
+${ hu $e |- U $. ax-end $a |- K $. $}
+outer $p |- K $= inner ax-end $.
+df-u $a |- U $.
+''')
+        self.report['definitions'].append(dict(label='df-u',constructor='wu',status='certified'))
+        trace=EssentialTrace(Database(self.db.path),self.report)
+        rows=trace.premise_counts()
+        counts={row['label']:(row['all_count'],row['essential_count']) for row in rows}
+        self.assertEqual(list(counts),[s.label for s in trace.db.assertions if s.kind=='$a'])
+        self.assertEqual(counts['df-t'],(0,0))
+        self.assertEqual(counts['ax-start'],(1,0))
+        self.assertEqual(counts['ax-unused'],(1,0))
+        self.assertEqual(counts['ax-end'],(2,1))
+        self.assertEqual(counts['df-u'],(2,2))
+        for row in rows:
+            order=trace.db.statements[row['label']].order
+            self.assertEqual(row['essential_count'],sum(
+                all(trace.db.statements[p['label']].order<=order for p in trace.trace(name)['premises'])
+                for name in ('inner','outer')))
+
+    def test_count_dispatch_requires_a_verified_audit(self):
+        from unittest.mock import patch
+        import browser_runtime as local
+        with patch.object(local,'_db',self.db),patch.object(local,'_report',None),patch.object(local,'_essential_trace',None):
+            with self.assertRaisesRegex(ValueError,'verified audit'):
+                local.dispatch({'action':'premise_counts'})
+            local._report=self.report
+            page=local.dispatch({'action':'premise_counts'})['html']
+            self.assertIn('Theorems by all proof premises',page)
+            self.assertIn('Theorems by essential premises',page)
+            self.assertIn('data-statement="wk"',page)
