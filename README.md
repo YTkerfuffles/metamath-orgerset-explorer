@@ -10,7 +10,7 @@ The first full database load can take a minute or two.
 The Windows launcher opens the file-selection UI by default. Orgerset is the only
 bundled database. On a statement page, Previous and Next follow the global
 statement numbers across all theorem-list pages. The first has no Previous link;
-the last has no Next link. Adjacent pages are prepared while you read.
+the last has no Next link.
 
 After generating or loading a verified audit, enter a theorem label under
 **Essential premises for theorem**. The result lists logical axioms used by its

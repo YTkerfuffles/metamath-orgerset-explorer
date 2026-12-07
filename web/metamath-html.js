@@ -2,12 +2,12 @@
 class MetamathHTML {
   static async create(source,name) {
     progress('Preparing explorer | Starting Metamath WebAssembly…',true);
-    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js');
+    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=statement-rendering-1');
     const renderer=new MetamathHTML();renderer.bytes=[];
     let ready;
     const prompt=new Promise(resolve=>ready=resolve);
     renderer.module=await createMetamath({
-      locateFile:name=>new URL('./vendor/metamath/'+name,self.location.href).href,
+      locateFile:name=>new URL('./vendor/metamath/'+name+'?v=statement-rendering-1',self.location.href).href,
       mmReadLine:()=>new Promise(resolve=>{
         renderer.reader=resolve;
         if(renderer.complete){const done=renderer.complete;renderer.complete=null;done();}

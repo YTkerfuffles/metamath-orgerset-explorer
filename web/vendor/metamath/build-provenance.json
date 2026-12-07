@@ -4,14 +4,14 @@
   "sources": {
     "src/metamath.c": "a7e76378fc5102fd28adf92a040b0a4af55883e74441b7b0d262d8f950edf8a7",
     "src/mmcmdl.c": "b18a87fb91517b91113981c82e1e7c16948ff501d6c16013417fbe863da62883",
-    "src/mmcmds.c": "d02f9998fc4caff24b0fc4fddaaaf49e9d31a597b4e735c5899eaee2f8c8d1d4",
+    "src/mmcmds.c": "1fe300b7d82d59a544f09bd2e45b08ce1f0cbdde863f0f7abc981be7cf71254b",
     "src/mmdata.c": "b44bebaf1afb85ddfd3e4b5dbeb7d44b82f06b7df372bbf016696a3cc116506f",
     "src/mmfatl.c": "a43e4e67918e2287b0b762ea657853f557c927fdeaae383754e9ed984f5c3a8f",
     "src/mmhlpa.c": "bcaa401c1b1232ef013905248f3faf6e4a25f6549111b3eae77255b3b45c98b8",
     "src/mmhlpb.c": "ec0bffc48c101bb87233bc509c7ea693313d1241015b1a2cbf2a7711ad6a093b",
     "src/mminou.c": "5186548e6debf09d884a7fa1d6cf4b72db2e078fa166ac00f2ba745a9e1ea70d",
     "src/mmpars.c": "5a33e8ac7862394d7998a043bc82568069591c8a8aa7f0f4d458659cf3fcb28c",
-    "src/mmpfas.c": "b97d18319d04a9469adb51641b7742a469a7bf19959986ab58f107463de5fd71",
+    "src/mmpfas.c": "4621dd6bc3213f843bb05f433dba39dc8ed4c836c81a0a8be6ae29c6b545bb3e",
     "src/mmtest.c": "f6f9fc448e25eb8b505e675e559728275ed1e051bf3332886f436fb7ad9c7208",
     "src/mmunif.c": "960ef90e8bfcc6dfc1e5bd3cbe8ed76cf65dc8014043a943d9d907041c034319",
     "src/mmveri.c": "8e394c593e16dc0cfeb7f1b64a81ce8a1f8c648a5555364189bb795e6c5e3671",
@@ -19,11 +19,13 @@
     "src/mmword.c": "bd8b660ac60e3a8dfbec55b32c75270e6f02b6637cd6edfa40d9c1c439fb0d43",
     "src/mmwtex.c": "341982b942913c41db0f0e24228ec60c89ec1b221f97bc1816340d5e1d26f420",
     "wasm/mmwasm_fs.c": "a2d51786263ca153ccb930378fd10c4f900250d3a1d0cfaaab837b3d9a4213e8",
-    "wasm/mmemscripten.js": "e9fb3765392ec80432eb1cce4ac90d36c27d1d386da1da14cf259d7b9f307c98"
+    "wasm/mmemscripten.js": "e9fb3765392ec80432eb1cce4ac90d36c27d1d386da1da14cf259d7b9f307c98",
+    "src/mmpfas.h": "5d48810f2f359bb3ac740340b80caed2d844d80592e61c3b033fc8d9b30d2eac"
   },
   "flags": [
     "-O3",
     "-DINLINE=inline",
+    "-DMM_BROWSER_PAGE_INDEXES",
     "-sALLOW_MEMORY_GROWTH=1",
     "-sMODULARIZE=1",
     "-sEXPORT_NAME=createMetamath",
@@ -35,10 +37,10 @@
     "-sFORCE_FILESYSTEM=1",
     "-sASYNCIFY",
     "--js-library",
-    "C:\\Users\\ufker\\Documents\\Codex\\2026-11-25\\fro\\work\\wasm-build\\metamath\\wasm\\mmemscripten.js"
+    "wasm/mmemscripten.js"
   ],
   "artifacts": {
     "metamath-browser.js": "b86d34050a10b247b6f1a9c8fb1d68ae93cf840d6bb182f745148e6e6bb52a47",
-    "metamath-browser.wasm": "3dc1887bb5917e1141b3a95ab26a5b06cd6b39546dbd18381192314a2da63c3e"
+    "metamath-browser.wasm": "cc37c38584a6c252d2e756e0d0fcfb49a979fea20fe526b172752baa80d8d5ef"
   }
 }

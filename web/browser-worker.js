@@ -7,9 +7,7 @@ const assetRequests=new Map();
 function requestNativeAsset(path){return new Promise(resolve=>{const id=++assetSerial;assetRequests.set(id,resolve);postMessage({asset_request:{id,path}});});}
 let chain = Promise.resolve();
 let lastProgress = 0;
-let backgroundRendering=false;
 function progress(message,force=false) {
-  if(backgroundRendering)return;
   const now = Date.now();
   if (force||now-lastProgress > 250) { postMessage({progress:message}); lastProgress=now; }
 }
@@ -97,7 +95,7 @@ onmessage = event => {
       if(request.action==='load'){
         result.legacy_server=compatibilityFallback;
         progress('Loading Metamath’s HTML generator…');
-        if(!self.MetamathHTML)importScripts('./metamath-html.js');
+        if(!self.MetamathHTML)importScripts('./metamath-html.js?v=statement-rendering-1');
         htmlRenderer=await MetamathHTML.create(py.FS.readFile(result.render_source_path),result.render_source_name);
         delete result.render_source_path;delete result.render_source_name;
         result.native_page='mmtheorems.html';
@@ -108,17 +106,6 @@ onmessage = event => {
         result.html_renderer='Metamath C /ALT_HTML (WebAssembly)';
       }
       postMessage({id,...result});
-      // Warm adjacent numbered statements while the visitor reads this page.
-      // Use the same command queue as foreground rendering; the WASM engine has
-      // one command prompt and must never receive overlapping commands.
-      if(result.navigation){
-        backgroundRendering=true;
-        try{
-          for(const label of [result.navigation.next,result.navigation.previous]){
-            if(label)try{await htmlRenderer.page(label+'.html');}catch{}
-          }
-        }finally{backgroundRendering=false;}
-      }
     } catch (error) { postMessage({id,ok:false,error:String(error.message||error)}); }
   });
 };

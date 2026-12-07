@@ -131,7 +131,7 @@ function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','
 function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
-  worker=new Worker('browser-worker.js?v=certificate-table-1');
+  worker=new Worker('browser-worker.js?v=statement-rendering-1');
   const instance=worker;
   worker.onmessage=event=>{
     if(worker!==instance)return;
