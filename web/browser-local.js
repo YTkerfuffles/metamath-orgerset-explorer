@@ -131,7 +131,7 @@ function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','
 function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
-  worker=new Worker('browser-worker.js?v=load-memory-1');
+  worker=new Worker('browser-worker.js?v=exit-recovery-1');
   const instance=worker;
   worker.onmessage=event=>{
     if(worker!==instance)return;
@@ -184,7 +184,7 @@ async function run(request,ticket=viewHistory.begin()){
       $('audit').textContent='View prepared definition audit';
     }
     if(!viewHistory.valid(ticket))return result;
-    status(request.action==='audit'?'Audit complete for '+current.main+'.':request.action==='import_audit'?'Saved audit imported for '+current.main+'.':request.action==='published_audit'?'Published audit loaded for '+current.main+'.':request.action==='premise_counts'?'Theorem premise counts for '+current.main+'.':'Browsing '+current.main+'.');
+    status(request.action==='audit'?'Audit complete for '+current.main+'.':request.action==='import_audit'?'Saved audit imported for '+current.main+'.':request.action==='published_audit'?'Published audit loaded for '+current.main+'.':request.action==='premise_counts'?'Theorem premise counts for '+current.main+'.':'Browsing '+current.main+(result.compact_view?' in compatibility view.':'.'));
     if(rendered)viewHistory.record(ticket);
     return result;
   }catch(error){if(generation===epoch){finishAudit('Audit failed');if(viewHistory.valid(ticket))status(error.message,true);}}
@@ -247,7 +247,12 @@ async function selectDatabase(value){
     current.loadRequest={action:'load',main:current.main,files:current.files,publication:current.publication,
       available_typesetting:folderTypesetting,typesetting_sources:typesettingSources};
     const loaded=await run(current.loadRequest);
-    if(loaded&&generation===epoch&&current.publicAudit)await openAudit(null,true);
+    if(loaded&&generation===epoch&&current.publicAudit){
+      if(loaded.compact_view){
+        preparedNotice.textContent='A prepared audit is available. Open it when you need the audit tools.';
+        $('audit').textContent='View prepared definition audit';
+      }else await openAudit(null,true);
+    }
   }catch(error){if(generation===epoch){status(error.message,true);setBusy(false);}}
 }
 async function chooseFiles(event){
@@ -371,7 +376,14 @@ async function handleViewClick(event){
   if(name==='definition-audit.html'){openAudit(url.searchParams.get('definition')).then(()=>document.getElementById('certificate')?.scrollIntoView());return;}
   const fragment=decodeURIComponent(url.hash.slice(1));
   if(/^mmtheorems\d*\.html$/.test(name)||['mmdefinitions.html','mmascii.html'].includes(name)){run({action:'native_page',filename:name,fragment});return;}
-  if(name.endsWith('.html')&&current?.assertionLabels?.has(name.slice(0,-5))){run({action:'statement',label:name.slice(0,-5),fragment});return;}
+  if(name.endsWith('.html')&&current?.assertionLabels?.has(name.slice(0,-5))){
+    const pageNumber=parameter=>{
+      const value=Number(url.searchParams.get(parameter));
+      return value>0&&Number.isSafeInteger(value)?value:undefined;
+    };
+    run({action:'statement',label:name.slice(0,-5),fragment,proofPage:pageNumber('proof'),usesPage:pageNumber('uses')});
+    return;
+  }
   const generation=epoch;
   const sourceNames=current?.sourcePaths||Object.keys(current?.files||{});
   const source=sourceNames.find(path=>path===href||path===name||path===current.main&&name===path.split('/').at(-1));

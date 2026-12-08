@@ -44,3 +44,23 @@ $)
   assert.deepEqual(await usage('th-one'), ['th-three']);
   assert.deepEqual(await usage('th-three'), []);
 });
+
+test('a clean exit before the database is read rejects the pending load', async () => {
+  const isolated = {createMetamath, location: self.location};
+  vm.runInNewContext(fs.readFileSync(path.join(web, 'metamath-html.js'), 'utf8'), {
+    self: isolated, URL, TextDecoder, Uint8Array,
+    progress() {},
+    requestNativeAsset: async () => null,
+    createMetamath: options => createMetamath({
+      ...options, locateFile: name => path.join(vendor, name),
+      mmReadLine: async () => {
+        const command = await options.mmReadLine();
+        return command.startsWith('read ') ? null : command;
+      },
+    }),
+  });
+  await assert.rejects(
+    isolated.MetamathHTML.create(Buffer.from('$c x $.\n'), 'references.mm'),
+    /Metamath exited: 0/,
+  );
+});

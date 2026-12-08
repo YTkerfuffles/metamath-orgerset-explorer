@@ -71,6 +71,20 @@ class PrivateImports(unittest.TestCase):
             with self.subTest(filename=filename),self.assertRaises(ValueError):
                 local.native_plan('native_page',filename=filename)
 
+    def test_compatibility_view_can_browse_and_expand_a_loaded_proof(self):
+        from compact_pages import page
+        source = '$(\n#*#*#*#*#*#*\nLogic\n#*#*#*#*#*#*\n$)\n' + self.good()
+        local.load_database({'main.mm': source}, 'main.mm')
+        contents = page(local._db, 'mmtheorems.html')
+        self.assertIn('Table of Contents', contents)
+        self.assertIn('Logic', contents)
+        self.assertIn('mmtheorems1.html#', contents)
+        self.assertIn('birefl.html', page(local._db, 'mmtheorems1.html'))
+        theorem = page(local._db, 'birefl.html')
+        self.assertIn('Proof of Theorem', theorem)
+        self.assertIn('Conclusion at step', theorem)
+        self.assertIn('ax-birefl.html', theorem)
+
     def good(self):
         fixture=test_certificates.Certificates();fixture.setUp();fixture.wrap(True)
         self.addCleanup(fixture.doCleanups)

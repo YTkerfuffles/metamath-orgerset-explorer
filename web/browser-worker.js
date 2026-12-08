@@ -1,6 +1,8 @@
 /* Files and audit state live only in this worker's private WebAssembly memory. */
 let runtime;
 let htmlRenderer;
+let compactRenderer=false;
+let renderCompact;
 let publicationFiles=null;
 const publicationRoot='/published-db';
 let compatibilityFallback=false;
@@ -97,6 +99,21 @@ function takeRenderSource(py,path){
   py.FS.unlink(path);
   return contents.subarray(0,usedBytes);
 }
+function recoverRendering(error){
+  console.warn('Switching to the compatibility viewer.',error);
+  htmlRenderer=null;
+  compactRenderer=true;
+  progress('Opening the database in compatibility view…',true);
+}
+async function compactPage(py,filename,request){
+  if(!renderCompact){
+    const response=await fetch('./python/compact_pages.py',{cache:'no-store'});
+    if(!response.ok)throw new Error('Could not load the compatibility viewer.');
+    py.FS.writeFile('/app/compact_pages.py',await response.text(),{encoding:'utf8'});
+    renderCompact=py.runPython('import compact_pages; lambda filename, proof_page, uses_page: compact_pages.page(browser_runtime._db, filename, proof_page, uses_page)');
+  }
+  return renderCompact(filename,request.proofPage??1,request.usesPage??1);
+}
 onmessage = event => {
   if(event.data.asset_reply){const reply=event.data.asset_reply;const resolve=assetRequests.get(reply.id);assetRequests.delete(reply.id);if(resolve)resolve(reply.file);return;}
   const {id,request}=event.data;
@@ -137,16 +154,23 @@ onmessage = event => {
       if(request.action==='load'){
         result.legacy_server=compatibilityFallback;
         progress('Loading Metamath’s HTML generator…');
-        if(!self.MetamathHTML)importScripts('./metamath-html.js?v=load-memory-1');
-        htmlRenderer=await MetamathHTML.create(takeRenderSource(py,result.render_source_path),result.render_source_name);
+        compactRenderer=false;
+        try{
+          if(!self.MetamathHTML)importScripts('./metamath-html.js?v=exit-recovery-1');
+          htmlRenderer=await MetamathHTML.create(takeRenderSource(py,result.render_source_path),result.render_source_name);
+        }catch(error){recoverRendering(error);}
         if(request.publication)result.source_paths=[...publicationFiles];
         delete result.render_source_path;delete result.render_source_name;
         result.native_page='mmtheorems.html';
       }
       if(result.native_page){
-        result.native_html=await htmlRenderer.page(result.native_page);
+        if(!compactRenderer){
+          try{result.native_html=await htmlRenderer.page(result.native_page);}
+          catch(error){recoverRendering(error);}
+        }
+        if(compactRenderer)result.native_html=await compactPage(py,result.native_page,request);
         result.fragment=request.fragment||'';
-        result.html_renderer='Metamath C /ALT_HTML (WebAssembly)';
+        result.compact_view=compactRenderer;
       }
       postMessage({id,...result});
     } catch (error) { postMessage({id,ok:false,error:String(error.message||error)}); }
