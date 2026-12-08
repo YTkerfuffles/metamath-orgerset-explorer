@@ -37,11 +37,15 @@ class MetamathHTML {
     renderer.module.FS.mkdir('/work');renderer.module.FS.chdir('/work');
     if(!name||/[\r\n"\/\\]/.test(name))throw new Error('Unsupported Metamath input filename.');
     progress('Preparing explorer | Loading '+name+' ('+(source.byteLength/1048576).toFixed(1)+' MiB) into Metamath…',true);
-    renderer.module.FS.writeFile('/work/'+name,source);
+    const path='/work/'+name;
+    renderer.module.FS.writeFile(path,source,{canOwn:true});
+    source=null;
     renderer.module.callMain([]);
     await prompt;
     await renderer.command('set scroll continuous');
     await renderer.command('read "'+name+'"');
+    // READ keeps its own parsed source. The virtual input file can be released.
+    renderer.module.FS.unlink(path);
     return renderer;
   }
   async command(text) {

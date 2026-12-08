@@ -32,6 +32,7 @@ althtmldef "x" as "x ";
 $)
 `);
   const renderer = await self.MetamathHTML.create(source, 'references.mm');
+  assert.equal(renderer.module.FS.analyzePath('/work/references.mm').exists, false);
   const usage = async label => {
     const html = await renderer.page(label + '.html');
     const row = html.match(/is used by:<\/B>(.*?)<\/TR>/s);

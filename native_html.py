@@ -81,14 +81,15 @@ def prepare(database,directory,available=(),progress=lambda message:None):
         if path in seen:return ''
         seen.add(path);source=path.read_text(encoding='utf-8-sig')
         progress('Preparing display | Reading '+path.relative_to(root).as_posix()+' ('+format(len(source),',')+' characters)…')
+        if not any(match[1] is not None for match in pieces.finditer(source)):
+            return source
         return pieces.sub(lambda match:expand(root/match[1]) if match[1] is not None else match[0],source)
     source=expand(database.path)
     progress('Preparing display | Collecting typesetting declarations…')
     comments=list(re.finditer(r'\$\([\s\S]*?\$\)',source))
     bare=re.sub(r'\$\([\s\S]*?\$\)',' ',source)
     names={name for match in re.finditer(r'(?<!\S)\$[cv](?=\s)([\s\S]*?)\$\.',bare) for name in match[1].split()}
-    own=catalog({'view':source})
-    own_symbols=own[0]['symbols'] if own else {}
+    del bare
     existing=set();settings=set();blocks=[]
     for match in comments:
         comment=match[0]
@@ -97,6 +98,8 @@ def prepare(database,directory,available=(),progress=lambda message:None):
         for parts,raw in commands(comment):
             if parts[0]=='althtmldef' and len(parts)>1:existing.add(string(parts[1:2]))
             settings.add(parts[0])
+    own=catalog({'view':'\n'.join(match[0] for match in blocks)})
+    own_symbols=own[0]['symbols'] if own else {}
     additions=[]
     from browser import SafeMath
     display_symbols={}
@@ -116,11 +119,17 @@ def prepare(database,directory,available=(),progress=lambda message:None):
             value='\n'.join(values) if setting=='htmlcss' else values[0]
             additions.append(setting+' '+quote(value)+';')
     if 'htmltitle' not in settings:additions.append('htmltitle "Local Metamath Proof Explorer";')
-    if additions:
-        if blocks:
-            end=blocks[0].end()-2;source=source[:end]+'\n'+'\n'.join(additions)+'\n'+source[end:]
-        else:source+='\n$( $t\n'+'\n'.join(additions)+'\n$)'
     database.symbols=display_symbols
     progress('Preparing display | Writing rendering copy ('+format(len(source),',')+' characters)…')
-    target=Path(directory)/'render-source.mm';target.write_text(source+'\n',encoding='utf-8')
+    target=Path(directory)/'render-source.mm'
+    end=blocks[0].end()-2 if blocks and additions else len(source)
+    with target.open('w',encoding='utf-8') as output:
+        for start in range(0,end,1024*1024):
+            output.write(source[start:min(start+1024*1024,end)])
+        if additions:
+            declarations='\n'.join(additions)
+            output.write('\n'+declarations+'\n' if blocks else '\n$( $t\n'+declarations+'\n$)')
+        for start in range(end,len(source),1024*1024):
+            output.write(source[start:start+1024*1024])
+        output.write('\n')
     return str(target)

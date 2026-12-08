@@ -17,6 +17,18 @@ class PrivateImports(unittest.TestCase):
         self.assertTrue(any('tokens,' in message and 'statements read' in message for message in messages))
         self.assertTrue(any('Collecting typesetting' in message for message in messages))
         self.assertTrue(any('Writing rendering copy' in message for message in messages))
+
+    def test_staged_database_loads_includes_without_rewriting_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'main.mm').write_bytes(b'$[ part.mm $]\r\n')
+            included = self.good().encode('utf-8')
+            (root / 'part.mm').write_bytes(included)
+            result = local.dispatch({'action': 'load', 'main': 'main.mm', 'staged_root': directory})
+            self.assertIn('birefl', result['assertion_labels'])
+            self.assertEqual((root / 'main.mm').read_bytes(), b'$[ part.mm $]\r\n')
+            self.assertEqual((root / 'part.mm').read_bytes(), included)
+            self.assertEqual(local.native_plan('statement', label='birefl')['native_page'], 'birefl.html')
     def test_bare_import_inherits_standard_symbols_without_changing_source(self):
         source=self.good()
         from native_html import catalog

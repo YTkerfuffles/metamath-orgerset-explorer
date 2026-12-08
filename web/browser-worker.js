@@ -1,6 +1,8 @@
 /* Files and audit state live only in this worker's private WebAssembly memory. */
 let runtime;
 let htmlRenderer;
+let publicationFiles=null;
+const publicationRoot='/published-db';
 let compatibilityFallback=false;
 let assetSerial=0;
 const assetRequests=new Map();
@@ -65,6 +67,36 @@ async function initialize() {
   return py;
   }finally{self.fetch=originalFetch;}
 }
+
+async function stagePublication(py,publication){
+  progress('Opening database | Downloading '+publication.name+'…',true);
+  const response=await fetch(publication.bundle,{cache:'no-store'});
+  if(!response.ok)throw new Error('Could not read '+publication.name);
+  const body=publication.encoding==='gzip'?
+    new Response(response.body.pipeThrough(new DecompressionStream('gzip'))):response;
+  const {main,files}=await body.json();
+  const names=Object.keys(files);
+  if(main!==publication.name||!Object.hasOwn(files,main))throw new Error('Invalid published database.');
+  const encoder=new TextEncoder();
+  for(const name of names){
+    if(/[\\:\0]/.test(name)||name.split('/').some(part=>!part||part==='.'||part==='..'))
+      throw new Error('Invalid published source path: '+name);
+    if(typeof files[name]!=='string')throw new Error('Invalid published source: '+name);
+    const path=publicationRoot+'/'+name;
+    py.FS.mkdirTree(path.slice(0,path.lastIndexOf('/')));
+    const bytes=encoder.encode(files[name]);
+    delete files[name];
+    py.FS.writeFile(path,bytes,{canOwn:true});
+  }
+  publicationFiles=new Set(names);
+  return main;
+}
+function takeRenderSource(py,path){
+  // Both runtimes use MEMFS. Hand off the existing bytes without copying them.
+  const {contents,usedBytes}=py.FS.lookupPath(path).node;
+  py.FS.unlink(path);
+  return contents.subarray(0,usedBytes);
+}
 onmessage = event => {
   if(event.data.asset_reply){const reply=event.data.asset_reply;const resolve=assetRequests.get(reply.id);assetRequests.delete(reply.id);if(resolve)resolve(reply.file);return;}
   const {id,request}=event.data;
@@ -72,6 +104,11 @@ onmessage = event => {
     try {
       runtime ||= initialize();
       const py=await runtime;
+      if(request.action==='publication_source'){
+        if(!publicationFiles?.has(request.name))throw new Error('Unknown published source.');
+        const bytes=py.FS.readFile(publicationRoot+'/'+request.name);
+        postMessage({id,ok:true,bytes},[bytes.buffer]);return;
+      }
       if(request.action==='load')progress('Opening database | Reading source files and parsing statements…',true);
       if(request.action==='json'){
         progress('Preparing audit download | Serializing the completed report…',true);
@@ -82,6 +119,11 @@ onmessage = event => {
       }
       const saved=request.action==='import_audit'||request.action==='published_audit';
       let control=request;
+      if(request.action==='load'&&request.publication){
+        const main=await stagePublication(py,request.publication);
+        control={action:'load',main,staged_root:publicationRoot,available_typesetting:request.available_typesetting,
+          typesetting_sources:request.typesetting_sources};
+      }
       if(saved){
         // Avoid JSON-escaping a full database-sized report inside another JSON.
         py.globals.set('_saved_report_json',request.json);control={...request};delete control.json;request.json=null;
@@ -95,8 +137,9 @@ onmessage = event => {
       if(request.action==='load'){
         result.legacy_server=compatibilityFallback;
         progress('Loading Metamath’s HTML generator…');
-        if(!self.MetamathHTML)importScripts('./metamath-html.js?v=statement-rendering-1');
-        htmlRenderer=await MetamathHTML.create(py.FS.readFile(result.render_source_path),result.render_source_name);
+        if(!self.MetamathHTML)importScripts('./metamath-html.js?v=load-memory-1');
+        htmlRenderer=await MetamathHTML.create(takeRenderSource(py,result.render_source_path),result.render_source_name);
+        if(request.publication)result.source_paths=[...publicationFiles];
         delete result.render_source_path;delete result.render_source_name;
         result.native_page='mmtheorems.html';
       }

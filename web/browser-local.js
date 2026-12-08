@@ -131,7 +131,7 @@ function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','
 function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
-  worker=new Worker('browser-worker.js?v=statement-rendering-1');
+  worker=new Worker('browser-worker.js?v=load-memory-1');
   const instance=worker;
   worker.onmessage=event=>{
     if(worker!==instance)return;
@@ -163,6 +163,7 @@ async function run(request,ticket=viewHistory.begin()){
     const result=await ask(request);if(generation!==epoch)return;
     if(request.action==='load'){
       needsReload=false;
+      current.sourcePaths=result.source_paths;
       if(result.native_html!==undefined||result.html!==undefined)current.statementsPage=result;
     }
     if(result.assertion_labels){current.assertionOrder=result.assertion_labels;current.assertionLabels=new Set(result.assertion_labels);}
@@ -237,16 +238,14 @@ async function selectDatabase(value){
     }
     else{
       const item=defaults.get(value);if(!item)throw new Error('Unknown database.');
-      status('Reading '+item.name+' from the website folder…');
-      const response=await fetch(item.bundle,{cache:'no-store'});if(!response.ok)throw new Error('Could not read '+item.name);
-      const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await publicationBytes(response,item)));if(generation!==epoch)return;
-      current={main:data.main,files:data.files,publicAudit:item.audit||null};
+      current={main:item.name,publication:item,publicAudit:item.audit||null};
     }
     preparedNotice.hidden=false;
     preparedNotice.textContent=current.publicAudit?'Prepared audit found: '+current.publicAudit.file+'. It will be checked automatically after the database opens.':imports.has(value)?'Private database: generate an audit or import a matching saved report.':manifestProblem||'No matching prepared audit is available for this database.';
     status('Reading '+current.main+' in this browser…');
     const typesettingSources=await importedTypesetting();if(generation!==epoch)return;
-    current.loadRequest={action:'load',main:current.main,files:current.files,available_typesetting:folderTypesetting,typesetting_sources:typesettingSources};
+    current.loadRequest={action:'load',main:current.main,files:current.files,publication:current.publication,
+      available_typesetting:folderTypesetting,typesetting_sources:typesettingSources};
     const loaded=await run(current.loadRequest);
     if(loaded&&generation===epoch&&current.publicAudit)await openAudit(null,true);
   }catch(error){if(generation===epoch){status(error.message,true);setBusy(false);}}
@@ -272,7 +271,8 @@ $('database').addEventListener('change',()=>selectDatabase($('database').value))
 $('clear').addEventListener('click',()=>{discardWorker();imports.clear();$('imports').replaceChildren();$('database').value='';current=null;$('view').replaceChildren();setBusy(false);status('Your files have been cleared. Website-folder choices are unchanged.');});
 $('cancel').addEventListener('click',()=>{
   discardWorker();if(current)current.preparedReady=false;
-  if(current&&!current.loadRequest)current.loadRequest={action:'load',main:current.main,files:current.files,available_typesetting:folderTypesetting};
+  if(current&&!current.loadRequest)current.loadRequest={action:'load',main:current.main,files:current.files,
+    publication:current.publication,available_typesetting:folderTypesetting};
   $('view').replaceChildren();preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';
   setBusy(false);status(current?'Stopped. The database remains selected. Browse, restart the audit, or import a saved report.':'Stopped. Choose a database to continue.');
 });
@@ -372,9 +372,19 @@ async function handleViewClick(event){
   const fragment=decodeURIComponent(url.hash.slice(1));
   if(/^mmtheorems\d*\.html$/.test(name)||['mmdefinitions.html','mmascii.html'].includes(name)){run({action:'native_page',filename:name,fragment});return;}
   if(name.endsWith('.html')&&current?.assertionLabels?.has(name.slice(0,-5))){run({action:'statement',label:name.slice(0,-5),fragment});return;}
-  const source=Object.entries(current?.files||{}).find(([path])=>path===href||path===name||path===current.main&&name===path.split('/').at(-1));
-  if(source){const blob=URL.createObjectURL(new Blob([source[1]],{type:'text/plain;charset=utf-8'}));window.open(blob,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(blob),60000);return;}
-  const generation=epoch,basePath=a.ownerDocument.defaultView?.frameElement?.dataset.assetBase||null;
+  const generation=epoch;
+  const sourceNames=current?.sourcePaths||Object.keys(current?.files||{});
+  const source=sourceNames.find(path=>path===href||path===name||path===current.main&&name===path.split('/').at(-1));
+  if(source){
+    try{
+      const content=current.publication?(await ask({action:'publication_source',name:source})).bytes:current.files[source];
+      if(generation!==epoch)return;
+      const blob=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+      window.open(blob,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(blob),60000);
+    }catch(error){if(generation===epoch)status(error.message,true);}
+    return;
+  }
+  const basePath=a.ownerDocument.defaultView?.frameElement?.dataset.assetBase||null;
   let file;try{file=await readNativeAsset(href.split(/[?#]/)[0],basePath);}catch(error){status(error.message,true);return;}
   if(generation!==epoch)return;
   if(file){
