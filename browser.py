@@ -63,8 +63,6 @@ class Database:
         self.assertions = []
         self.sections = []
         self.symbols = {}
-        self.declared_symbols = set()
-        self.typesetting_comments = []
         self.users = {}
         self.proof_cache = OrderedDict()
         self.lock = threading.RLock()
@@ -106,7 +104,6 @@ class Database:
 
     def _comment(self, text):
         if "$t" in text:
-            self.typesetting_comments.append("$(" + text + "$)")
             # Strip C-style comments so examples cannot override real definitions.
             defs = re.sub(r"/\*[\s\S]*?\*/", "", text)
             quoted = r'''(?:"(?:[^"]|"")*"|'(?:[^']|'')*')'''
@@ -175,11 +172,8 @@ class Database:
                     destination.append(token)
             else:
                 raise ValueError(f"Unterminated {kind} statement in {source}:{line}")
-            if kind == "$c":
-                self.declared_symbols.update(body)
-            elif kind == "$v":
+            if kind == "$v":
                 variables.update(body)
-                self.declared_symbols.update(body)
             elif kind == "$d":
                 disjoint.extend(combinations(body, 2))
             elif kind in {"$f", "$e", "$a", "$p"}:

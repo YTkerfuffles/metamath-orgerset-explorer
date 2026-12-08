@@ -71,31 +71,6 @@ class PrivateImports(unittest.TestCase):
             with self.subTest(filename=filename),self.assertRaises(ValueError):
                 local.native_plan('native_page',filename=filename)
 
-    def test_compatibility_view_can_browse_and_expand_a_loaded_proof(self):
-        from compact_pages import page
-        source = '$(\n#*#*#*#*#*#*\nLogic\n#*#*#*#*#*#*\n$)\n' + self.good()
-        local.load_database({'main.mm': source}, 'main.mm')
-        contents = page(local._db, 'mmtheorems.html')
-        self.assertIn('Table of Contents', contents)
-        self.assertIn('Logic', contents)
-        self.assertIn('mmtheorems1.html#', contents)
-        self.assertIn('<strong>1</strong>', contents)
-        self.assertIn(f'href="{local._db.assertions[0].label}.html">1 {local._db.assertions[0].label}</a>', contents)
-        self.assertIn('birefl.html', page(local._db, 'mmtheorems1.html'))
-        theorem = page(local._db, 'birefl.html')
-        self.assertIn('Proof of Theorem', theorem)
-        self.assertIn('Conclusion at step', theorem)
-        self.assertIn('ax-birefl.html', theorem)
-
-    def test_compact_load_uses_typesetting_without_a_native_source_copy(self):
-        source = self.good() + "\n$( $t htmldef 'ph' as '&#x3C6;'; $)"
-        result = local.dispatch({'action': 'load', 'main': 'main.mm', 'compact': True,
-                                 'files': {'main.mm': source}})
-        self.assertIn('birefl', result['assertion_labels'])
-        self.assertNotIn('render_source_path', result)
-        self.assertIsNone(local._render_temporary)
-        self.assertEqual(local._db.symbols['ph'], 'φ')
-
     def good(self):
         fixture=test_certificates.Certificates();fixture.setUp();fixture.wrap(True)
         self.addCleanup(fixture.doCleanups)

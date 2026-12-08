@@ -29,12 +29,11 @@ def safe_name(name):
     return str(path)
 
 
-def load_database(files,main,available_typesetting=(),typesetting_sources=None,progress=lambda message:None,
-                  *,staged_root=None,compact=False):
+def load_database(files,main,available_typesetting=(),typesetting_sources=None,progress=lambda message:None,*,staged_root=None):
     global _temporary,_db,_report,_render_temporary,_restored,_essential_trace
     _db=None;_report=None;_essential_trace=None;_restored=False
     if _temporary:_temporary.cleanup()
-    if _render_temporary:_render_temporary.cleanup();_render_temporary=None
+    if _render_temporary:_render_temporary.cleanup()
     _temporary=None if staged_root is not None else tempfile.TemporaryDirectory(prefix='visitor-mm-')
     root=Path(staged_root if staged_root is not None else _temporary.name)
     main=safe_name(main)
@@ -66,15 +65,10 @@ def load_database(files,main,available_typesetting=(),typesetting_sources=None,p
     progress('Opening database | Parsing source statements and proof references…')
     _db=LoadingDatabase(root/main,include_root)
     progress('Opening database | Parsed '+format(len(_db.statements),',')+' statements; preparing typesetting…')
-    from native_html import prepare,prepare_compact,catalog
-    available=list(available_typesetting)+catalog(typesetting_sources or {})
-    result=dict(main=main,assertions=len(_db.assertions),assertion_labels=[s.label for s in _db.assertions])
-    if compact:
-        prepare_compact(_db,available)
-        return result
+    from native_html import prepare,catalog
     _render_temporary=tempfile.TemporaryDirectory(prefix='metamath-html-')
-    return dict(result,render_source_path=prepare(_db,_render_temporary.name,available,progress),
-                render_source_name=_db.path.name)
+    return dict(main=main,assertions=len(_db.assertions),render_source_path=prepare(_db,_render_temporary.name,list(available_typesetting)+catalog(typesetting_sources or {}),progress),render_source_name=_db.path.name,
+                assertion_labels=[s.label for s in _db.assertions])
 
 
 def native_plan(action,query='',offset=0,label=None,filename=None):
@@ -330,8 +324,7 @@ def dispatch(request,progress=lambda message:None):
     action=request['action']
     if action=='load':
         return load_database(request.get('files'),request['main'],request.get('available_typesetting',()),
-                             request.get('typesetting_sources'),progress,staged_root=request.get('staged_root'),
-                             compact=request.get('compact',False))
+                             request.get('typesetting_sources'),progress,staged_root=request.get('staged_root'))
     if _db is None:raise ValueError('Choose a database first.')
     if action in ('essential_trace','premise_counts'):
         from essential_trace import EssentialTrace,counts_page,page

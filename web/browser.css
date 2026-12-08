@@ -5,11 +5,3 @@ iframe.metamath-native{display:block;width:100%;border:0;min-height:600px;backgr
 .explorer-toolbar,.statement-jump{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .statement-jump[hidden]{display:none}
 .statement-jump [role="status"]{color:#8a3100}
-
-.compact-toc{list-style:none;padding:0}
-.compact-toc li{margin:.35em 0}
-.compact-toc small{display:block}
-.compact-toc .level-2{padding-left:.7em}
-.compact-toc .level-3{padding-left:1.4em}
-.compact-toc .level-4{padding-left:2.1em}
-.compact-metamath td,.compact-metamath th{overflow-wrap:anywhere}
