@@ -199,7 +199,7 @@ function takeMemoryFile(py,path){
 }
 async function loadMetamath(bytes,name){
   progress('Loading Metamath’s HTML generator…');
-  if(!self.MetamathHTML)importScripts('./metamath-html.js?v=exit-recovery-1');
+  if(!self.MetamathHTML)importScripts('./metamath-html.js?v=native-read-1');
   return MetamathHTML.create(bytes,name);
 }
 async function handleNativeRequest(request){

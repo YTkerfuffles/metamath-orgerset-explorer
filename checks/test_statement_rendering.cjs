@@ -45,7 +45,30 @@ $)
   assert.deepEqual(await usage('th-three'), []);
 });
 
-test('a clean exit before the database is read rejects the pending load', async () => {
+test('startup reads staged sources before the first prompt and still loads missing includes', async () => {
+  const isolated = {createMetamath, location: self.location};
+  const opened = [];
+  const messages = [];
+  vm.runInNewContext(fs.readFileSync(path.join(web, 'metamath-html.js'), 'utf8'), {
+    self: isolated, URL, TextDecoder, Uint8Array,
+    progress: message => messages.push(message),
+    requestNativeAsset: async name => {
+      opened.push(name);
+      return name === 'included.mm' ? {bytes: Buffer.from('$c x $.\n')} : null;
+    },
+    createMetamath: options => createMetamath({
+      ...options, locateFile: name => path.join(vendor, name),
+      mmReadLine: () => {
+        assert.ok(messages.some(message => message.includes('Reading source file "references.mm"')));
+        return options.mmReadLine();
+      },
+    }),
+  });
+  await isolated.MetamathHTML.create(Buffer.from('$[ included.mm $]\nax $a x $.\n'), 'references.mm');
+  assert.deepEqual(opened, ['included.mm']);
+});
+
+test('a clean Metamath exit without reaching a prompt rejects the pending load', async () => {
   const isolated = {createMetamath, location: self.location};
   vm.runInNewContext(fs.readFileSync(path.join(web, 'metamath-html.js'), 'utf8'), {
     self: isolated, URL, TextDecoder, Uint8Array,
@@ -53,10 +76,7 @@ test('a clean exit before the database is read rejects the pending load', async 
     requestNativeAsset: async () => null,
     createMetamath: options => createMetamath({
       ...options, locateFile: name => path.join(vendor, name),
-      mmReadLine: async () => {
-        const command = await options.mmReadLine();
-        return command.startsWith('read ') ? null : command;
-      },
+      mmReadLine: async () => null,
     }),
   });
   await assert.rejects(

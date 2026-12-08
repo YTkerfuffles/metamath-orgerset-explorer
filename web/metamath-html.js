@@ -2,19 +2,15 @@
 class MetamathHTML {
   static async create(source,name) {
     progress('Preparing explorer | Starting Metamath WebAssembly…',true);
-    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=statement-rendering-1');
+    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=native-read-1');
     const renderer=new MetamathHTML();renderer.bytes=[];renderer.recentLines=[];
-    let ready;
-    const prompt=new Promise(resolve=>ready=resolve);
     renderer.module=await createMetamath({
       locateFile:name=>new URL('./vendor/metamath/'+name+'?v=statement-rendering-1',self.location.href).href,
       mmReadLine:()=>new Promise(resolve=>{
         renderer.reader=resolve;
         if(renderer.complete){const done=renderer.complete;renderer.complete=null;done();}
-        ready();
       }),
       mmMaterialize:async path=>{
-        if(renderer.module?.FS.analyzePath(path).exists)return;
         const file=await requestNativeAsset(path);
         if(file){
           const full=path.startsWith('/')?path:'/work/'+path;
@@ -47,15 +43,10 @@ class MetamathHTML {
     const path='/work/'+name;
     renderer.module.FS.writeFile(path,source,{canOwn:true});
     source=null;
-    try{
-      await Promise.race([prompt,new Promise((_,reject)=>{
-        renderer.fail=reject;
-        if(renderer.failure)reject(renderer.failure);
-        else renderer.module.callMain([]);
-      })]);
-    }finally{renderer.fail=null;}
-    await renderer.command('set scroll continuous');
-    await renderer.command('read "'+name+'"');
+    // Run READ as a startup argument, before Metamath waits for interactive input.
+    await renderer.untilPrompt('Metamath is reading the database',()=>{
+      renderer.module.callMain(['set scroll continuous','read "'+name+'"']);
+    });
     // READ keeps its own parsed source. The virtual input file can be released.
     renderer.module.FS.unlink(path);
     return renderer;
@@ -68,20 +59,27 @@ class MetamathHTML {
     this.complete=null;
     this.fail?.(this.failure);
   }
-  async command(text) {
+  async untilPrompt(activity,start) {
     if(this.failure)throw this.failure;
-    this.activity=text.startsWith('read ')?'Metamath is reading the database':text.startsWith('write theorem_list')?'Metamath is building the table of contents':'Metamath is generating the page';
+    this.activity=activity;
     progress(this.activity+'…',true);
     this.bytes=[];
     try{
       await new Promise((resolve,reject)=>{
         this.complete=resolve;this.fail=reject;
-        const input=this.reader;this.reader=null;input(text);
+        start();
       });
     }finally{this.fail=null;this.complete=null;}
+    if(this.failure)throw this.failure;
     const log=new TextDecoder().decode(new Uint8Array(this.bytes));
     if(/\?Error\b/.test(log))throw new Error(log.slice(-6000));
     return log;
+  }
+  command(text) {
+    const activity=text.startsWith('write theorem_list')?'Metamath is building the table of contents':'Metamath is generating the page';
+    return this.untilPrompt(activity,()=>{
+      const input=this.reader;this.reader=null;input(text);
+    });
   }
   async page(filename) {
     const FS=this.module.FS,path='/work/'+filename;

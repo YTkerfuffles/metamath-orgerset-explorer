@@ -19,7 +19,7 @@
     "src/mmword.c": "bd8b660ac60e3a8dfbec55b32c75270e6f02b6637cd6edfa40d9c1c439fb0d43",
     "src/mmwtex.c": "341982b942913c41db0f0e24228ec60c89ec1b221f97bc1816340d5e1d26f420",
     "wasm/mmwasm_fs.c": "a2d51786263ca153ccb930378fd10c4f900250d3a1d0cfaaab837b3d9a4213e8",
-    "wasm/mmemscripten.js": "e9fb3765392ec80432eb1cce4ac90d36c27d1d386da1da14cf259d7b9f307c98",
+    "wasm/mmemscripten.js": "4cb29a9f03ff40b3d95ce1f3d75b4bc2246dbccaab313a51a99724b17eeadf1c",
     "src/mmpfas.h": "5d48810f2f359bb3ac740340b80caed2d844d80592e61c3b033fc8d9b30d2eac"
   },
   "flags": [
@@ -40,7 +40,7 @@
     "wasm/mmemscripten.js"
   ],
   "artifacts": {
-    "metamath-browser.js": "b86d34050a10b247b6f1a9c8fb1d68ae93cf840d6bb182f745148e6e6bb52a47",
+    "metamath-browser.js": "d0c028ab0c5b057ce0c7ab85e539cd4a88ac0e7e6115e7a88ac351df0d98b162",
     "metamath-browser.wasm": "cc37c38584a6c252d2e756e0d0fcfb49a979fea20fe526b172752baa80d8d5ef"
   }
 }
