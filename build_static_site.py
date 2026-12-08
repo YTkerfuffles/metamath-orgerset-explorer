@@ -45,7 +45,13 @@ def export(root,output,compress=False):
             raw=source.encode('utf-8')
             source_target=output/'databases'/('source-'+hashlib.sha256(raw).hexdigest()+'.mm')
             source_target=write_payload(source_target,raw)
-            source_files.append(dict(name=name,url='databases/'+source_target.name,size=len(raw)))
+            parts=[]
+            with source_target.open('rb') as stream:
+                for index,part in enumerate(iter(lambda:stream.read(512*1024),b''),1):
+                    part_target=source_target.with_name(f'{source_target.name}.{index}.bin')
+                    part_target.write_bytes(part)
+                    parts.append('databases/'+part_target.name)
+            source_files.append(dict(name=name,url='databases/'+source_target.name,size=len(raw),parts=parts))
         manifest.append(dict(name=path.name,bundle='databases/'+quote(target.name,safe=''),source_files=source_files))
         if compress:manifest[-1]['encoding']='gzip'
     from published_audits import published_audits,report_bytes

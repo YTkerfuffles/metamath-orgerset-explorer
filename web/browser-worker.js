@@ -84,31 +84,67 @@ function storeSource(py,path,bytes){
   py.FS.mkdirTree(path.slice(0,path.lastIndexOf('/')));
   py.FS.writeFile(path,bytes,{canOwn:true});
 }
+async function downloadPart(url){
+  for(let attempt=0;;attempt++){
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),25000);
+    try{
+      const response=await fetch(url,{signal:controller.signal});
+      if(!response.ok)throw new Error('Source download failed (HTTP '+response.status+').');
+      return new Uint8Array(await response.arrayBuffer());
+    }catch(error){if(attempt===1)throw error;}
+    finally{clearTimeout(timeout);}
+  }
+}
+async function readSourceParts(py,file,encoding){
+  const content=new Uint8Array(file.size);
+  const gzip=encoding==='gzip';
+  const input='/tmp/orgerset-source.part',output='/tmp/orgerset-source.unpacked';
+  if(gzip)py.runPython('import zlib; from pathlib import Path; _source_decoder = zlib.decompressobj(31)');
+  let offset=0;
+  try{
+    for(const [index,url] of file.parts.entries()){
+      progress('Downloading '+file.name+' | Part '+(index+1)+' of '+file.parts.length+
+        ' · '+Math.round(100*offset/Math.max(1,content.length))+'% ready',true);
+      let bytes=await downloadPart(url);
+      if(gzip){
+        py.FS.writeFile(input,bytes,{canOwn:true});
+        py.runPython("Path('/tmp/orgerset-source.unpacked').write_bytes(_source_decoder.decompress(Path('/tmp/orgerset-source.part').read_bytes()))");
+        bytes=takeMemoryFile(py,output);
+        py.FS.unlink(input);
+      }
+      if(offset+bytes.length>content.length)throw new Error('Published source is larger than expected.');
+      content.set(bytes,offset);
+      offset+=bytes.length;
+    }
+    if(offset!==content.length||gzip&&!py.runPython('_source_decoder.eof'))
+      throw new Error('Published source ended early.');
+    return content;
+  }finally{
+    if(gzip)py.globals.delete('_source_decoder');
+    for(const path of [input,output])if(py.FS.analyzePath(path).exists)py.FS.unlink(path);
+  }
+}
 async function stagePublication(py,publication,compact){
   progress('Opening database | Downloading '+publication.name+'…',true);
-  if(compact&&publication.source_files?.length){
+  if(compact&&publication.source_files?.length&&publication.source_files.every(file=>file.parts?.length)){
     const names=new Set(publication.source_files.map(file=>file.name));
     if(!names.has(publication.name)||names.size!==publication.source_files.length)
       throw new Error('Invalid published database.');
-    for(const file of publication.source_files){
-      const path=sourcePath(file.name);
-      const content=new Uint8Array(file.size);
-      const reader=(await publicationStream(file.url,publication.encoding,file.name)).getReader();
-      let offset=0;
-      try{
-        for(;;){
-          const {done,value}=await reader.read();
-          if(done)break;
-          if(offset+value.length>content.length)throw new Error('Published source is larger than expected.');
-          content.set(value,offset);
-          offset+=value.length;
-        }
-      }finally{await reader.cancel().catch(()=>{});}
-      if(offset!==content.length)throw new Error('Published source ended early.');
-      storeSource(py,path,content);
+    const staged=[];
+    try{
+      for(const file of publication.source_files){
+        const path=sourcePath(file.name);
+        storeSource(py,path,await readSourceParts(py,file,publication.encoding));
+        staged.push(path);
+      }
+      publicationFiles=names;
+      return publication.name;
+    }catch(error){
+      for(const path of staged)py.FS.unlink(path);
+      console.warn('Trying the original database download.',error);
+      progress('Retrying '+publication.name+' with the original download…',true);
     }
-    publicationFiles=names;
-    return publication.name;
   }
   const body=new Response(await publicationStream(publication.bundle,publication.encoding,publication.name));
   const {main,files}=await body.json();
@@ -125,7 +161,7 @@ async function stagePublication(py,publication,compact){
   publicationFiles=new Set(names);
   return main;
 }
-function takeRenderSource(py,path){
+function takeMemoryFile(py,path){
   // Both runtimes use MEMFS. Hand off the existing bytes without copying them.
   const {contents,usedBytes}=py.FS.lookupPath(path).node;
   py.FS.unlink(path);
@@ -190,7 +226,7 @@ onmessage = event => {
           progress('Loading Metamath’s HTML generator…');
           try{
             if(!self.MetamathHTML)importScripts('./metamath-html.js?v=exit-recovery-1');
-            htmlRenderer=await MetamathHTML.create(takeRenderSource(py,result.render_source_path),result.render_source_name);
+            htmlRenderer=await MetamathHTML.create(takeMemoryFile(py,result.render_source_path),result.render_source_name);
           }catch(error){recoverRendering(error);}
         }
         if(request.publication)result.source_paths=[...publicationFiles];

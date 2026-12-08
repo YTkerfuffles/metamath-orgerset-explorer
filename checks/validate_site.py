@@ -36,6 +36,7 @@ def main():
         assert bundle['main'] == item['name'] and bundle['main'] in bundle['files']
         assert {source['name'] for source in item['source_files']} == set(bundle['files'])
         for source in item['source_files']:
+            assert b''.join((ROOT / part).read_bytes() for part in source['parts']) == (ROOT / source['url']).read_bytes()
             source_bytes = raw({**source, 'encoding': item.get('encoding')}, 'url')
             assert len(source_bytes) == source['size']
             assert source_bytes == bundle['files'][source['name']].encode('utf-8')
