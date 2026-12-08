@@ -4,7 +4,7 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 
-const source = fs.readFileSync(path.join(__dirname, '../web/browser-local.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../web/low-memory-browser-local.js'), 'utf8');
 const section = (start, end) => source.slice(source.indexOf(start), source.indexOf(end));
 
 test('Statements reuses the generated list during and after an audit', async () => {
@@ -14,18 +14,13 @@ test('Statements reuses the generated list during and after an audit', async () 
   const progress = [];
   const elements = new Map();
   let finish;
-  let finishFetch;
+  let finishPublishedAudit;
   let ticket = 0;
   const context = vm.createContext({
     current: {main: 'first.mm'}, epoch: 0, active: false, needsReload: false,
-    premisesVisible: false, premisesSnapshot: null, hasReport: false, publicFetch: null,
+    premisesVisible: false, premisesSnapshot: null, hasReport: false,
     preparedNotice: {}, premisesBack: {}, reloadButton: {},
     window: {scrollX: 0, scrollY: 0},
-    URL, AbortController, TextDecoder,
-    location: new URL('https://example.com/'),
-    fetch: () => new Promise(resolve => { finishFetch = resolve; }),
-    publicationBytes: async () => new TextEncoder().encode('{}'),
-    PublicationHash: {sha256: async () => 'test-published-audit'},
     $: id => {
       if (!elements.has(id)) elements.set(id, {querySelector: () => ({})});
       return elements.get(id);
@@ -33,7 +28,7 @@ test('Statements reuses the generated list during and after an audit', async () 
     ask: request => {
       actions.push(request.action);
       if (request.action === 'audit') return new Promise(resolve => { finish = resolve; });
-      if (request.action === 'published_audit') return Promise.resolve({html: '<h1>Published audit</h1>'});
+      if (request.action === 'published_audit') return new Promise(resolve => { finishPublishedAudit = resolve; });
       if (request.action === 'premise_counts') return Promise.resolve({html: '<h1>Theorem premise counts</h1>'});
       assert.equal(request.action, 'load');
       return Promise.resolve(request.page);
@@ -78,7 +73,7 @@ test('Statements reuses the generated list during and after an audit', async () 
   context.current.publicAudit = {url: '/second-audit.json', sha256: 'test-published-audit'};
   const publishedAudit = context.openAudit();
   await context.showStatements();
-  finishFetch({ok: true});
+  finishPublishedAudit({html: '<h1>Published audit</h1>'});
   await publishedAudit;
   assert.equal(context.current.preparedReady, true);
   assert.equal(rendered.at(-1), secondIndex);

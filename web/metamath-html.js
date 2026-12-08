@@ -1,18 +1,20 @@
 /* Metamath's upstream C HTML generator, compiled to WebAssembly. */
 class MetamathHTML {
-  static async create(source,name,{lowMemory=false}={}) {
+  static async create(source,name) {
     progress('Preparing explorer | Starting Metamath WebAssembly…',true);
-    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=phone-proof-render-1');
-    const renderer=new MetamathHTML();renderer.bytes=[];renderer.recentLines=[];
-    renderer.lowMemory=lowMemory;
+    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=statement-rendering-1');
+    const renderer=new MetamathHTML();renderer.bytes=[];
+    let ready;
+    const prompt=new Promise(resolve=>ready=resolve);
     renderer.module=await createMetamath({
-      locateFile:name=>new URL('./vendor/metamath/'+name+'?v=phone-proof-render-1',self.location.href).href,
-      buildProofUsageIndex:!lowMemory,
+      locateFile:name=>new URL('./vendor/metamath/'+name+'?v=statement-rendering-1',self.location.href).href,
       mmReadLine:()=>new Promise(resolve=>{
         renderer.reader=resolve;
         if(renderer.complete){const done=renderer.complete;renderer.complete=null;done();}
+        ready();
       }),
       mmMaterialize:async path=>{
+        if(renderer.module?.FS.analyzePath(path).exists)return;
         const file=await requestNativeAsset(path);
         if(file){
           const full=path.startsWith('/')?path:'/work/'+path;
@@ -24,79 +26,44 @@ class MetamathHTML {
         let line='';
         const sink=byte=>{
           if(byte!==null&&renderer.bytes.length<2000000)renderer.bytes.push(byte);
-          if(byte===10){
-            if(line.trim()){
-              renderer.recentLines.push(line.trim());
-              if(renderer.recentLines.length>12)renderer.recentLines.shift();
-              if(renderer.activity)progress(renderer.activity+' | '+line.trim().slice(-180));
-            }
-            line='';
-          }
+          if(byte===10){if(line.trim()&&renderer.activity)progress(renderer.activity+' | '+line.trim().slice(-180));line='';}
           else if(byte!==null&&byte>=32&&line.length<500)line+=String.fromCharCode(byte);
         };
         module.FS.init(null,sink,sink);
       }],
-      onAbort:reason=>renderer.stop('Metamath: '+reason),
-      onExit:code=>renderer.stop('Metamath exited: '+code)
+      onAbort:reason=>{if(renderer.fail)renderer.fail(new Error('Metamath: '+reason));},
+      onExit:code=>{if(renderer.fail)renderer.fail(new Error('Metamath exited: '+code));}
     });
     renderer.module.FS.mkdir('/work');renderer.module.FS.chdir('/work');
     if(!name||/[\r\n"\/\\]/.test(name))throw new Error('Unsupported Metamath input filename.');
     progress('Preparing explorer | Loading '+name+' ('+(source.byteLength/1048576).toFixed(1)+' MiB) into Metamath…',true);
-    const path='/work/'+name;
-    renderer.module.FS.writeFile(path,source,{canOwn:true});
-    source=null;
-    // Run READ as a startup argument, before Metamath waits for interactive input.
-    await renderer.untilPrompt('Metamath is reading the database',()=>{
-      renderer.module.callMain(['set scroll continuous','read "'+name+'"']);
-    });
-    // READ keeps its own parsed source. The virtual input file can be released.
-    renderer.module.FS.unlink(path);
+    renderer.module.FS.writeFile('/work/'+name,source);
+    renderer.module.callMain([]);
+    await prompt;
+    await renderer.command('set scroll continuous');
+    await renderer.command('read "'+name+'"');
     return renderer;
   }
-  stop(message) {
-    if(this.failure)return;
-    const detail=this.recentLines.join('\n');
-    this.failure=new Error(message+(detail?'\n'+detail:''));
-    this.reader=null;
-    this.complete=null;
-    this.fail?.(this.failure);
-  }
-  async untilPrompt(activity,start) {
-    if(this.failure)throw this.failure;
-    this.activity=activity;
+  async command(text) {
+    this.activity=text.startsWith('read ')?'Metamath is reading the database':text.startsWith('write theorem_list')?'Metamath is building the table of contents':'Metamath is generating the page';
     progress(this.activity+'…',true);
     this.bytes=[];
-    try{
-      await new Promise((resolve,reject)=>{
-        this.complete=resolve;this.fail=reject;
-        start();
-      });
-    }finally{this.fail=null;this.complete=null;}
-    if(this.failure)throw this.failure;
+    await new Promise((resolve,reject)=>{
+      this.complete=resolve;this.fail=reject;
+      const input=this.reader;this.reader=null;input(text);
+    });
+    this.fail=null;
     const log=new TextDecoder().decode(new Uint8Array(this.bytes));
     if(/\?Error\b/.test(log))throw new Error(log.slice(-6000));
     return log;
   }
-  command(text,activity='Metamath is generating the page') {
-    return this.untilPrompt(activity,()=>{
-      const input=this.reader;this.reader=null;input(text);
-    });
-  }
   async page(filename) {
     const FS=this.module.FS,path='/work/'+filename;
-    const theoremList=/^mmtheorems(\d*)\.html$/.exec(filename);
     if(!FS.analyzePath(path).exists){
       progress('Generating Metamath HTML…');
-      if(theoremList) {
-        const page=Number(theoremList[1]);
-        if(page>2147483647)throw new Error('Invalid theorem list page.');
-        // Mobile browsers can reload while hundreds of pages accumulate in MEMFS.
-        // Low-memory mode requests one native list page at a time on any device.
-        if(this.lowMemory)this.module.theoremListPage=page;
-        const activity=this.lowMemory&&page?'Metamath is building theorem list page '+page:'Metamath is building the table of contents';
-        try{await this.command('write theorem_list /alt_html /no_versioning',activity);}
-        finally{delete this.module.theoremListPage;}
-      } else if(['mmdefinitions.html','mmascii.html'].includes(filename))
+      if(/^mmtheorems\d*\.html$/.test(filename))
+        await this.command('write theorem_list /alt_html /no_versioning');
+      else if(['mmdefinitions.html','mmascii.html'].includes(filename))
         await this.command('show statement *! /alt_html /no_versioning');
       else {
         if(!/^[A-Za-z0-9_.-]+\.html$/.test(filename))throw new Error('Invalid statement page.');
@@ -106,10 +73,6 @@ class MetamathHTML {
     if(!FS.analyzePath(path).exists)throw new Error('Metamath did not create '+filename+'.');
     const html=FS.readFile(path,{encoding:'utf8'});
     if(!/<\/html>\s*$/i.test(html))throw new Error('Metamath returned an incomplete HTML page.');
-    if(this.lowMemory&&theoremList?.[1]&&this.lastNumberedList!==path){
-      if(this.lastNumberedList)FS.unlink(this.lastNumberedList);
-      this.lastNumberedList=path;
-    }
     return html;
   }
 }

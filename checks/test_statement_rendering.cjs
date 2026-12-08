@@ -5,10 +5,10 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const web = path.join(__dirname, '../web');
-const vendor = path.join(web, 'vendor/metamath');
+const vendor = path.join(web, 'vendor/metamath-low-memory');
 const createMetamath = require(path.join(vendor, 'metamath-browser.js'));
 const self = {createMetamath, location: {href: 'https://example.test/browser-worker.js'}};
-vm.runInNewContext(fs.readFileSync(path.join(web, 'metamath-html.js'), 'utf8'), {
+vm.runInNewContext(fs.readFileSync(path.join(web, 'low-memory-metamath-html.js'), 'utf8'), {
   self, URL, TextDecoder, Uint8Array,
   progress() {},
   requestNativeAsset: async () => null,
@@ -81,7 +81,7 @@ test('startup reads staged sources before the first prompt and still loads missi
   const isolated = {createMetamath, location: self.location};
   const opened = [];
   const messages = [];
-  vm.runInNewContext(fs.readFileSync(path.join(web, 'metamath-html.js'), 'utf8'), {
+  vm.runInNewContext(fs.readFileSync(path.join(web, 'low-memory-metamath-html.js'), 'utf8'), {
     self: isolated, URL, TextDecoder, Uint8Array,
     progress: message => messages.push(message),
     requestNativeAsset: async name => {
@@ -102,7 +102,7 @@ test('startup reads staged sources before the first prompt and still loads missi
 
 test('a clean Metamath exit without reaching a prompt rejects the pending load', async () => {
   const isolated = {createMetamath, location: self.location};
-  vm.runInNewContext(fs.readFileSync(path.join(web, 'metamath-html.js'), 'utf8'), {
+  vm.runInNewContext(fs.readFileSync(path.join(web, 'low-memory-metamath-html.js'), 'utf8'), {
     self: isolated, URL, TextDecoder, Uint8Array,
     progress() {},
     requestNativeAsset: async () => null,

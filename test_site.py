@@ -93,7 +93,9 @@ class StaticExportTests(unittest.TestCase):
             source = root / 'sample.mm'
             source.write_text('$c wff $.', encoding='utf-8')
             output = root / '_site'
-            with patch('build_static_site.MODULES', ()), patch('build_static_site.SUPPORT_MODULES', ()):
+            with (patch('build_static_site.MODULES', ()),
+                  patch('build_static_site.SUPPORT_MODULES', ()),
+                  patch('build_static_site.LOW_MEMORY_MODULES', ())):
                 initial = export(root, output, compress=True)[0]['bundle']
                 self.assertEqual(initial, export(root, output, compress=True)[0]['bundle'])
                 source.write_text('$c wff class $.', encoding='utf-8')

@@ -5,7 +5,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 test('phone browsing releases the checker before running Metamath and opens audits separately', async () => {
-  const src = fs.readFileSync(path.join(__dirname, '../web/browser-local.js'), 'utf8');
+  const src = fs.readFileSync(path.join(__dirname, '../web/low-memory-browser-local.js'), 'utf8');
   const actions = [];
   const bytes = new Uint8Array([1, 2, 3]);
   const request = {action:'load', phone:true, lowMemory:true};

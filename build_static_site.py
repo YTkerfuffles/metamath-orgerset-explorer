@@ -6,6 +6,12 @@ from verification import inventory
 MODULES=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py')
 SUPPORT_MODULES=('audit_compatibility.py',)
 SPLIT_RUNTIME_FILES={'pyodide.asm.wasm':'application/wasm', 'python_stdlib.zip':'application/zip'}
+LOW_MEMORY_MODULES=('audit_compatibility.py','browser.py','browser_runtime.py','native_html.py')
+
+
+def standard_module(root,name):
+    snapshot=root/'web'/'standard-python'/name
+    return snapshot if snapshot.is_file() else root/name
 
 
 def publish_parts(path,revision=''):
@@ -29,7 +35,7 @@ def export(root,output,compress=False):
     root=Path(root).resolve();output=Path(output).resolve()
     if output==root or root.is_relative_to(output) or output.is_relative_to(root/'web'):raise ValueError('Choose a separate export directory outside the web assets.')
     output.mkdir(parents=True,exist_ok=True)
-    shutil.copytree(root/'web',output,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+    shutil.copytree(root/'web',output,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc','standard-python'))
     runtime_dir=output/'vendor/pyodide'
     if all((runtime_dir/name).is_file() for name in SPLIT_RUNTIME_FILES):
         runtime_parts={}
@@ -40,11 +46,13 @@ def export(root,output,compress=False):
         (runtime_dir/'runtime-parts.json').write_text(json.dumps(runtime_parts),encoding='utf-8')
     (output/'vendor/metamath/typesetting.json').unlink(missing_ok=True)
     (output/'python').mkdir(exist_ok=True)
-    for name in MODULES:shutil.copy2(root/name,output/'python'/name)
+    for name in MODULES:shutil.copy2(standard_module(root,name),output/'python'/name)
     for name in SUPPORT_MODULES:
-        shutil.copy2(root/name,output/'python'/name)
+        shutil.copy2(standard_module(root,name),output/'python'/name)
         (output/'vendor').mkdir(exist_ok=True)
-        shutil.copy2(root/name,output/'vendor'/name)
+        shutil.copy2(standard_module(root,name),output/'vendor'/name)
+    (output/'low-memory-python').mkdir(exist_ok=True)
+    for name in LOW_MEMORY_MODULES:shutil.copy2(root/name,output/'low-memory-python'/name)
     (output/'databases').mkdir(exist_ok=True)
     manifest=[]
     from urllib.parse import quote
@@ -68,14 +76,16 @@ def export(root,output,compress=False):
             source_files.append(dict(name=name,url='databases/'+source_target.name,size=len(raw),parts=parts))
         manifest.append(dict(name=path.name,bundle='databases/'+quote(target.name,safe=''),source_files=source_files))
         if compress:manifest[-1]['encoding']='gzip'
-    from published_audits import published_audits,report_bytes
+    from published_audits import browser_version,published_audits,report_bytes
     saved=published_audits(root,[item['name'] for item in manifest])
+    standard=browser_version(root,standard=True) if saved else None
     for item in manifest:
         if item['name'] in saved:
             audit=saved[item['name']];(output/'audits').mkdir(exist_ok=True)
             exported='audit-'+audit['sha256']+'.json'
             target=write_payload(output/'audits'/exported,report_bytes(root/audit['file']))
             item['audit']={**{key:value for key,value in audit.items() if key!='encoding'},'url':'audits/'+target.name}
+            item['audit'].update(compatibility=standard,low_memory_compatibility=audit['compatibility'])
             if compress:item['audit']['encoding']='gzip'
     from native_html import folder_catalog
     published=dict(databases=manifest,typesetting=folder_catalog(root))

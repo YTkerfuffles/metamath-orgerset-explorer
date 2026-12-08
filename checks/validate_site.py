@@ -58,7 +58,6 @@ def main():
             assert report['proof_verification']['status'] == 'passed'
             assert report['grammar_verification']['status'] == 'passed'
         print('Validated:', item['name'], '(prepared audit)' if 'audit' in item else '')
-    provenance = json.loads((ROOT / 'vendor/metamath/build-provenance.json').read_text())
     runtime_dir = ROOT / 'vendor/pyodide'
     runtime_parts = json.loads((runtime_dir / 'runtime-parts.json').read_text())
     assert set(runtime_parts) == {'pyodide.asm.wasm', 'python_stdlib.zip'}
@@ -66,13 +65,15 @@ def main():
         original = (runtime_dir / name).read_bytes()
         assert len(original) == item['size']
         assert b''.join((runtime_dir / part).read_bytes() for part in item['parts']) == original
-    for name, digest in provenance['artifacts'].items():
-        assert hashlib.sha256((ROOT / 'vendor/metamath' / name).read_bytes()).hexdigest() == digest
-    # source_archive_sha256 identifies the original upstream archive; the bundled
-    # archive contains the compiled sources, including the WebAssembly additions.
-    with zipfile.ZipFile(ROOT / 'vendor/metamath/metamath-source.zip') as archive:
-        for name, digest in provenance['sources'].items():
-            assert hashlib.sha256(archive.read(name)).hexdigest() == digest, name
+    for name in ('metamath','metamath-low-memory'):
+        vendor = ROOT / 'vendor' / name
+        provenance = json.loads((vendor / 'build-provenance.json').read_text())
+        for name, digest in provenance['artifacts'].items():
+            assert hashlib.sha256((vendor / name).read_bytes()).hexdigest() == digest
+        # The source archive includes the sources and the WebAssembly additions.
+        with zipfile.ZipFile(vendor / 'metamath-source.zip') as archive:
+            for name, digest in provenance['sources'].items():
+                assert hashlib.sha256(archive.read(name)).hexdigest() == digest, name
     print('Runtime integrity and publication file checks passed.')
 
 if __name__ == '__main__':

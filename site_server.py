@@ -202,7 +202,7 @@ def serve(root=ROOT, port=8765, launch=True, start_page=''):
                 query = parse_qs(parsed.query)
                 files = site.files()
                 if parts and parts[0]=='private':
-                    from build_static_site import MODULES,SUPPORT_MODULES,database_bundle
+                    from build_static_site import MODULES,SUPPORT_MODULES,LOW_MEMORY_MODULES,database_bundle,standard_module
                     rest=parts[1:]
                     if rest==['server-info.json']:
                         self.send(json.dumps(dict(root=str(site.root),loaded_implementation=site.loaded_implementation)).encode(),'application/json',private_browser=True);return
@@ -210,8 +210,12 @@ def serve(root=ROOT, port=8765, launch=True, start_page=''):
                         self.redirect(parsed.path+'/');return
                     if rest==['databases.json']:
                         from native_html import folder_catalog
-                        from published_audits import published_audits
+                        from published_audits import browser_version,published_audits
                         saved=published_audits(site.root,files)
+                        if saved:
+                            standard=browser_version(site.root,standard=True)
+                            for report in saved.values():
+                                report.update(low_memory_compatibility=report['compatibility'],compatibility=standard)
                         items=[dict(name=name,bundle='databases/'+quote(name,safe='')+'.json',**({'audit':{**saved[name],'url':'audits/'+quote(saved[name]['file'],safe='')}} if name in saved else {})) for name in files]
                         data=dict(databases=items,typesetting=folder_catalog(site.root))
                         self.send(json.dumps(data).encode(),'application/json; charset=utf-8',private_browser=True);return
@@ -225,6 +229,8 @@ def serve(root=ROOT, port=8765, launch=True, start_page=''):
                         if name not in files:raise ValueError('Database not found in the website folder.')
                         self.send(json.dumps(database_bundle(site.root,name)).encode(),'application/json; charset=utf-8',private_browser=True);return
                     if len(rest)==2 and rest[0]=='python' and rest[1] in MODULES+SUPPORT_MODULES:
+                        target=standard_module(site.root,rest[1])
+                    elif len(rest)==2 and rest[0]=='low-memory-python' and rest[1] in LOW_MEMORY_MODULES:
                         target=site.root/rest[1]
                     else:
                         target=(site.root/'web'/('/'.join(rest) or 'index.html')).resolve()
