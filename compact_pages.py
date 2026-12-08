@@ -33,16 +33,28 @@ def description(db, text):
 
 def contents(db):
     items = []
+    levels = [0, 0, 0, 0]
     for section in db.sections:
-        number = section['start']
-        if number <= len(db.assertions):
-            label = db.assertions[number - 1].label
-            href = f'mmtheorems{(number - 1) // PAGE_SIZE + 1}.html#{quote(label, safe="")}'
-            items.append(f'<li class="level-{section["level"]}">{link(href, section["title"])}</li>')
+        start = section['start']
+        if start > len(db.assertions):
+            continue
+        level = section['level']
+        levels[level - 1] += 1
+        levels[level:] = [0] * (len(levels) - level)
+        section_number = '.'.join(str(number) for number in levels[:level] if number)
+        end = max(start, section['end'])
+        first = db.assertions[start - 1]
+        last = db.assertions[end - 1]
+        href = f'mmtheorems{(start - 1) // PAGE_SIZE + 1}.html#{quote(first.label, safe="")}'
+        statements = link(statement_url(first.label), f'{first.number} {first.label}')
+        if end != start:
+            statements += ' – ' + link(statement_url(last.label), f'{last.number} {last.label}')
+        items.append(f'<li class="level-{level}"><strong>{section_number}</strong> '
+                     f'{link(href, section["title"])} <small>{statements}</small></li>')
     return ('<h1>Table of Contents</h1><p>' +
             link('mmtheorems1.html', 'Theorem list') + ' · ' +
             link('mmdefinitions.html', 'Definitions') + ' · ' +
-            link('mmascii.html', 'Symbols') + '</p><ul>' + ''.join(items) + '</ul>')
+            link('mmascii.html', 'Symbols') + '</p><ul class="compact-toc">' + ''.join(items) + '</ul>')
 
 
 def pagination(filename, parameter, requested, count, size):
@@ -134,8 +146,4 @@ def page(db, filename, proof_page=1, uses_page=1):
         ) + '</ul>'
     else:
         body = statement(db, filename.removesuffix('.html'), proof_page, uses_page)
-    return ("""<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-body{margin:1em} table{border-collapse:collapse} th,td{border:1px solid #aaa;padding:.35em;text-align:left}
-.math{font-size:1.05em} .level-2{margin-left:1em}.level-3{margin-left:2em}.level-4{margin-left:3em}
-</style></head><body>""" + body + '</body></html>')
+    return body

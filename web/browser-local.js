@@ -114,14 +114,21 @@ async function publicationBytes(response,publication){
   return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 async function refreshDefaults(){
-  const response=await fetch('databases.json',{cache:'no-store'});
-  if(!response.ok)throw new Error('The website-folder list is unavailable.');
-  const data=await response.json(),items=Array.isArray(data)?data:data.databases;
+  const embedded=$('published-databases')?.textContent;
+  let data;
+  if(embedded)data=JSON.parse(embedded);
+  else{
+    const response=await fetch('databases.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('The website-folder list is unavailable.');
+    data=await response.json();
+  }
+  const items=Array.isArray(data)?data:data.databases;
   manifestProblem=Array.isArray(data)?(location.pathname.includes('/private/')?'This server is running an older database-list endpoint without prepared-audit entries. Restart the server using the updated project.':'This published database list predates prepared-audit detection. The site must be re-exported with its saved reports.'):'';
   folderTypesetting=data.typesetting||[];
   const selected=$('database').value;defaults.clear();$('defaults').replaceChildren();
   for(const item of items){const id='default:'+item.name;defaults.set(id,item);addOption('defaults',id,item.name);}
   $('database').value=selected;
+  $('database').disabled=false;
 }
 async function importedTypesetting(){
   const sources=Object.create(null),seen=new Set();
@@ -364,8 +371,9 @@ $('audit-json').addEventListener('change',async event=>{
 });
 $('view').addEventListener('submit',event=>{event.preventDefault();const definition=new FormData(event.target).get('definition');if(definition)openAudit(String(definition));});
 async function handleViewClick(event){
-  const button=event.target.closest('button[data-offset]');if(button){if(!active)run({action:'index',query:$('search').value,offset:Number(button.dataset.offset)});return;}
-  const a=event.target.closest('a');if(!a)return;const href=a.getAttribute('href');if(!href)return;
+  const eventTarget=event.target.closest?event.target:event.target.parentElement;
+  const button=eventTarget?.closest('button[data-offset]');if(button){if(!active)run({action:'index',query:$('search').value,offset:Number(button.dataset.offset)});return;}
+  const a=eventTarget?.closest('a');if(!a)return;const href=a.dataset.explorerHref||a.getAttribute('href');if(!href)return;
   event.preventDefault();
   if(active&&!href.startsWith('#'))return;
   if(a.hasAttribute('data-statement')){run({action:'statement',label:a.getAttribute('data-statement')});return;}
@@ -431,5 +439,5 @@ $('view').addEventListener('click',handleViewClick);
         if(query.has('definition'))document.getElementById('certificate')?.scrollIntoView();
       }
     }
-  }catch(error){status(error.message,true);}
+  }catch(error){$('database').disabled=false;status(error.message,true);}
 })();

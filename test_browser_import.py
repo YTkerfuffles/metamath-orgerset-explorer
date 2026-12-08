@@ -79,6 +79,8 @@ class PrivateImports(unittest.TestCase):
         self.assertIn('Table of Contents', contents)
         self.assertIn('Logic', contents)
         self.assertIn('mmtheorems1.html#', contents)
+        self.assertIn('<strong>1</strong>', contents)
+        self.assertIn(f'href="{local._db.assertions[0].label}.html">1 {local._db.assertions[0].label}</a>', contents)
         self.assertIn('birefl.html', page(local._db, 'mmtheorems1.html'))
         theorem = page(local._db, 'birefl.html')
         self.assertIn('Proof of Theorem', theorem)

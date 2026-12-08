@@ -78,7 +78,19 @@ def export(root,output,compress=False):
             item['audit']={**{key:value for key,value in audit.items() if key!='encoding'},'url':'audits/'+target.name}
             if compress:item['audit']['encoding']='gzip'
     from native_html import folder_catalog
-    (output/'databases.json').write_text(json.dumps(dict(databases=manifest,typesetting=folder_catalog(root)),indent=2),encoding='utf-8')
+    published=dict(databases=manifest,typesetting=folder_catalog(root))
+    (output/'databases.json').write_text(json.dumps(published,indent=2),encoding='utf-8')
+    index=output/'index.html'
+    if index.is_file():
+        from html import escape
+        options=''.join(f'<option value="default:{escape(item["name"],quote=True)}">{escape(item["name"])}</option>'
+                        for item in manifest)
+        embedded=json.dumps(published,separators=(',',':')).replace('<','\\u003c')
+        html=index.read_text(encoding='utf-8')
+        html=html.replace('<!-- Published database options -->',options)
+        html=html.replace('<script type="application/json" id="published-databases"></script>',
+                          '<script type="application/json" id="published-databases">'+embedded+'</script>')
+        index.write_text(html,encoding='utf-8')
     (output/'.nojekyll').touch()
     return manifest
 

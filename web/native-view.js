@@ -69,6 +69,7 @@
       for(const [title,label] of [['Previous',item.previous],['Next',item.next]]){
         if(!label)continue;
         const link=document.createElement('a');link.href=label+'.html';link.textContent=title;
+        if(result.compact_view){link.dataset.explorerHref=link.getAttribute('href');link.href='#view';}
         nav.append(link,document.createTextNode(' '));
       }
       const current=document.createElement('span');current.textContent=item.label+' · '+item.number;
@@ -82,6 +83,20 @@
         button.addEventListener('click',()=>onSearch(search.query,offset));bar.append(button);
       }
       container.append(bar);
+    }
+    if(result.compact_view){
+      // Use the explorer's own document and delegated click handler for phone
+      // browsing. A compatibility link is never a request for a static page.
+      const body=new DOMParser().parseFromString(html,'text/html').body;
+      const page=document.createElement('section');page.className='compact-metamath';
+      page.append(...body.childNodes);
+      for(const link of page.querySelectorAll('a[href]')){
+        const href=link.getAttribute('href');
+        if(!href.startsWith('#')){link.dataset.explorerHref=href;link.href='#view';}
+      }
+      container.append(page);
+      if(result.fragment)page.querySelector('#'+CSS.escape(result.fragment))?.scrollIntoView();
+      return;
     }
     const frame=document.createElement('iframe');frame.className='metamath-native';frame.title='Metamath generated HTML';
     if(result.asset_base)frame.dataset.assetBase=result.asset_base;

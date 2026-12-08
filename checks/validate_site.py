@@ -3,6 +3,7 @@ from pathlib import Path
 import gzip
 import hashlib
 import json
+import re
 import zipfile
 import argparse
 from urllib.parse import unquote
@@ -25,6 +26,9 @@ def main():
             assert path.stat().st_size < 100 * 1024**2, f'GitHub file limit: {path}'
             assert '__pycache__' not in path.parts and path.suffix != '.pyc', path
     manifest = json.loads((ROOT / 'databases.json').read_text(encoding='utf-8'))
+    embedded = re.search(r'<script type="application/json" id="published-databases">(.*?)</script>',
+                         (ROOT / 'index.html').read_text(encoding='utf-8'), re.DOTALL)
+    assert embedded and json.loads(embedded[1]) == manifest
     for item in manifest['databases']:
         if item['name'] == 'orgerset.mm':
             assert 'audit' in item, 'Orgerset requires its matching prepared audit.'
