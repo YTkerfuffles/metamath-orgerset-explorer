@@ -77,10 +77,11 @@ $)
   assert.deepEqual(files(), ['mmtheorems.html', 'mmtheorems2.html']);
 });
 
-test('startup reads staged sources before the first prompt and still loads missing includes', async () => {
+test('direct READ loads missing includes without entering the interactive terminal', async () => {
   const isolated = {createMetamath, location: self.location};
   const opened = [];
   const messages = [];
+  let terminalReads = 0;
   vm.runInNewContext(fs.readFileSync(path.join(web, 'low-memory-metamath-html.js'), 'utf8'), {
     self: isolated, URL, TextDecoder, Uint8Array,
     progress: message => messages.push(message),
@@ -90,19 +91,19 @@ test('startup reads staged sources before the first prompt and still loads missi
     },
     createMetamath: options => createMetamath({
       ...options, locateFile: name => path.join(vendor, name),
-      mmReadLine: () => {
-        assert.ok(messages.some(message => message.includes('Reading source file "references.mm"')));
-        return options.mmReadLine();
-      },
+      mmReadLine: () => { terminalReads++; return null; },
     }),
   });
   await isolated.MetamathHTML.create(Buffer.from('$[ included.mm $]\nax $a x $.\n'), 'references.mm');
   assert.deepEqual(opened, ['included.mm']);
+  assert.ok(messages.some(message => message.includes('Reading source file "references.mm"')));
+  assert.equal(terminalReads, 0);
 });
 
-test('low-memory proofs open the native bibliography without an asset request during rendering', async () => {
+test('low-memory proof commands use a staged bibliography without a terminal prompt', async () => {
   const isolated = {createMetamath, location: self.location};
   let proofStarted = false;
+  let terminalReads = 0;
   vm.runInNewContext(fs.readFileSync(path.join(web, 'low-memory-metamath-html.js'), 'utf8'), {
     self: isolated, URL, TextDecoder, Uint8Array,
     progress() {},
@@ -112,6 +113,7 @@ test('low-memory proofs open the native bibliography without an asset request du
     },
     createMetamath: options => createMetamath({
       ...options, locateFile: name => path.join(vendor, name),
+      mmReadLine: () => { terminalReads++; return null; },
     }),
   });
   const source = Buffer.from(`$c |- x $.
@@ -130,18 +132,24 @@ $)
   const html = await renderer.page('th.html');
   assert.match(html, /HREF="mmset\.html#Citation"/i);
   assert.ok(renderer.recentLines.some(line => line.includes('Reading HTML bibliographic tags')));
+  assert.equal(terminalReads, 0);
 });
 
-test('a clean Metamath exit without reaching a prompt rejects the pending load', async () => {
+test('an exit from a direct native command still rejects the pending load', async () => {
   const isolated = {createMetamath, location: self.location};
   vm.runInNewContext(fs.readFileSync(path.join(web, 'low-memory-metamath-html.js'), 'utf8'), {
     self: isolated, URL, TextDecoder, Uint8Array,
     progress() {},
     requestNativeAsset: async () => null,
-    createMetamath: options => createMetamath({
-      ...options, locateFile: name => path.join(vendor, name),
-      mmReadLine: async () => null,
-    }),
+    createMetamath: async options => {
+      const module = await createMetamath({...options, locateFile: name => path.join(vendor, name)});
+      const ccall = module.ccall;
+      module.ccall = (name, type, args, values, settings) => {
+        if (name === 'mmBrowserCommand' && values[0].startsWith('read ')) throw {status: 0};
+        return ccall(name, type, args, values, settings);
+      };
+      return module;
+    },
   });
   await assert.rejects(
     isolated.MetamathHTML.create(Buffer.from('$c x $.\n'), 'references.mm'),

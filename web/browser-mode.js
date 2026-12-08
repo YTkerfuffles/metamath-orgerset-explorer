@@ -33,7 +33,7 @@
     });
   }
   const prefix=lowMemory?'low-memory-':'';
-  const version=lowMemory?'native-bibliography-1':'dec-07-1';
+  const version=lowMemory?'native-commands-1':'dec-07-1';
   loadScript(prefix+'native-view.js?v='+version).then(()=>loadScript(prefix+'browser-local.js?v='+version))
     .catch(error=>{
       const status=document.getElementById('status');status.textContent=error.message;status.classList.add('error');

@@ -244,7 +244,7 @@ function takeMemoryFile(py,path){
 }
 async function loadMetamath(bytes,name,lowMemory){
   progress('Loading Metamath’s HTML generator…');
-  if(!self.MetamathHTML)importScripts('./low-memory-metamath-html.js?v=native-bibliography-1');
+  if(!self.MetamathHTML)importScripts('./low-memory-metamath-html.js?v=native-commands-1');
   return MetamathHTML.create(bytes,name,{lowMemory});
 }
 async function readNativeInput(input,label){

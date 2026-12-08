@@ -2,16 +2,14 @@
 class MetamathHTML {
   static async create(source,name,{lowMemory=false}={}) {
     progress('Preparing explorer | Starting Metamath WebAssembly…',true);
-    if(!self.createMetamath)importScripts('./vendor/metamath-low-memory/metamath-browser.js?v=worker-audit-1');
+    if(!self.createMetamath)importScripts('./vendor/metamath-low-memory/metamath-browser.js?v=native-commands-1');
     const renderer=new MetamathHTML();renderer.bytes=[];renderer.recentLines=[];
     renderer.lowMemory=lowMemory;
     renderer.module=await createMetamath({
-      locateFile:name=>new URL('./vendor/metamath-low-memory/'+name+'?v=worker-audit-1',self.location.href).href,
+      locateFile:name=>new URL('./vendor/metamath-low-memory/'+name+'?v=native-commands-1',self.location.href).href,
+      noExitRuntime:true,
       buildProofUsageIndex:!lowMemory,
-      mmReadLine:()=>new Promise(resolve=>{
-        renderer.reader=resolve;
-        if(renderer.complete){const done=renderer.complete;renderer.complete=null;done();}
-      }),
+      mmReadLine:()=>null,
       mmMaterialize:path=>renderer.materialize(path),
       preRun:[module=>{
         let line='';
@@ -29,8 +27,7 @@ class MetamathHTML {
         };
         module.FS.init(null,sink,sink);
       }],
-      onAbort:reason=>renderer.stop('Metamath: '+reason),
-      onExit:code=>renderer.stop('Metamath exited: '+code)
+      onAbort:reason=>renderer.stop('Metamath: '+reason)
     });
     renderer.module.FS.mkdir('/work');renderer.module.FS.chdir('/work');
     if(!name||/[\r\n"\/\\]/.test(name))throw new Error('Unsupported Metamath input filename.');
@@ -44,10 +41,11 @@ class MetamathHTML {
     const path='/work/'+name;
     renderer.module.FS.writeFile(path,source,{canOwn:true});
     source=null;
-    // Run READ as a startup argument, before Metamath waits for interactive input.
-    await renderer.untilPrompt('Metamath is reading the database',()=>{
-      renderer.module.callMain(['set scroll continuous','read "'+name+'"']);
-    });
+    // A native command returns with the database still loaded. There is no
+    // suspended interactive terminal to keep alive between page requests.
+    renderer.module.ccall('mmBrowserInitialize',null,[],[]);
+    await renderer.command('set scroll continuous');
+    await renderer.command('read "'+name+'"','Metamath is reading the database');
     // READ keeps its own parsed source. The virtual input file can be released.
     renderer.module.FS.unlink(path);
     return renderer;
@@ -64,30 +62,22 @@ class MetamathHTML {
     if(this.failure)return;
     const detail=this.recentLines.join('\n');
     this.failure=new Error(message+(detail?'\n'+detail:''));
-    this.reader=null;
-    this.complete=null;
-    this.fail?.(this.failure);
   }
-  async untilPrompt(activity,start) {
+  async command(text,activity='Metamath is generating the page') {
     if(this.failure)throw this.failure;
     this.activity=activity;
     progress(this.activity+'…',true);
     this.bytes=[];
     try{
-      await new Promise((resolve,reject)=>{
-        this.complete=resolve;this.fail=reject;
-        start();
-      });
-    }finally{this.fail=null;this.complete=null;}
+      await this.module.ccall('mmBrowserCommand',null,['string'],[text],{async:true});
+    }catch(error){
+      if(Number.isInteger(error?.status))this.stop('Metamath exited: '+error.status);
+      throw this.failure||error;
+    }
     if(this.failure)throw this.failure;
     const log=new TextDecoder().decode(new Uint8Array(this.bytes));
     if(/\?Error\b/.test(log))throw new Error(log.slice(-6000));
     return log;
-  }
-  command(text,activity='Metamath is generating the page') {
-    return this.untilPrompt(activity,()=>{
-      const input=this.reader;this.reader=null;input(text);
-    });
   }
   async page(filename) {
     const FS=this.module.FS,path='/work/'+filename;
