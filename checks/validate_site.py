@@ -20,10 +20,14 @@ def main():
     ROOT=parser.parse_args().site.resolve()
     assert (ROOT / 'index.html').is_file()
     assert (ROOT / '.nojekyll').is_file()
+    total = 0
     for path in ROOT.rglob('*'):
         if path.is_file():
-            assert path.stat().st_size < 100 * 1024**2, f'GitHub file limit: {path}'
+            size = path.stat().st_size
+            total += size
+            assert size < 100 * 1024**2, f'GitHub file limit: {path}'
             assert '__pycache__' not in path.parts and path.suffix != '.pyc', path
+    assert total < 1024**3, 'Published site exceeds the GitHub Pages size limit.'
     manifest = json.loads((ROOT / 'databases.json').read_text(encoding='utf-8'))
     for item in manifest['databases']:
         if item['name'] == 'orgerset.mm':
@@ -34,6 +38,13 @@ def main():
         assert unquote(Path(item['bundle']).name) == f"{item['name']}-{digest}{suffix}"
         bundle = json.loads(bundle_bytes)
         assert bundle['main'] == item['name'] and bundle['main'] in bundle['files']
+        browse = ROOT / item['browse']
+        index = json.loads(gzip.decompress((browse / 'index.json.gz').read_bytes()))
+        assert len(index) == len({row[0] for row in index})
+        for number in range(1, len(index) + 1):
+            assert (browse / f'{number}.html.gz').is_file(), f'Missing statement {number}'
+        contents = gzip.decompress((browse / 'mmtheorems.html.gz').read_bytes())
+        assert b'Table of Contents' in contents
         if 'audit' in item:
             audit = item['audit']
             report_bytes = raw(audit, 'url')

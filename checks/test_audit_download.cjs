@@ -21,6 +21,7 @@ async function checkDownload(crypto, indexedDB, verified) {
     epoch: 1, current: {main: 'test.mm'}, downloadLink, downloadURL: null,
     status: message => messages.push(message),
     beginAudit() {}, finishAudit() {}, setBusy() {},
+    ensureReport: async () => true,
     run: async () => ({verified, json: report}),
     URL: {createObjectURL: blob => { files.push(blob); return 'blob:report'; }},
   });

@@ -1,6 +1,8 @@
 """Export the browser-local explorer and every root .mm database to a static site."""
 from pathlib import Path
 import argparse,gzip,hashlib,json,shutil
+import subprocess
+import tempfile
 from verification import inventory
 
 MODULES=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py')
@@ -12,6 +14,22 @@ def database_bundle(root,name):
     if Path(name).name!=name or Path(name).suffix.lower()!='.mm':raise ValueError('Choose a root .mm database.')
     sources=inventory(root/name,root)
     return dict(main=name,files={p.relative_to(root).as_posix():raw.decode('utf-8') for p,raw in sources.items()})
+
+
+def export_browse(root, source, directory, typesetting):
+    from browser import Database
+    from native_html import prepare
+
+    database = Database(source, root)
+    directory.mkdir(parents=True, exist_ok=True)
+    index = [[item.label, item.kind, item.description] for item in database.assertions]
+    with tempfile.TemporaryDirectory() as temp:
+        index_path = Path(temp) / 'index.json'
+        index_path.write_text(json.dumps(index, ensure_ascii=False), encoding='utf-8')
+        render_source = prepare(database, temp, typesetting)
+        subprocess.run(['node', str(Path(__file__).with_name('tools') / 'export_native_pages.cjs'),
+                        render_source, str(index_path), str(directory)], check=True)
+        (directory / 'index.json.gz').write_bytes(gzip.compress(index_path.read_bytes(), mtime=0))
 
 
 def export(root,output,compress=False):
@@ -27,6 +45,13 @@ def export(root,output,compress=False):
         (output/'vendor').mkdir(exist_ok=True)
         shutil.copy2(root/name,output/'vendor'/name)
     (output/'databases').mkdir(exist_ok=True)
+    from native_html import folder_catalog
+    typesetting=folder_catalog(root)
+    # Include display inputs and renderer changes in the immutable browse URL.
+    browse_version=hashlib.sha256(json.dumps(typesetting,sort_keys=True).encode())
+    for relative in ('web/metamath-html.js','web/vendor/metamath/build-provenance.json',
+                     'native_html.py','browser.py','tools/export_native_pages.cjs','build_static_site.py'):
+        browse_version.update((Path(__file__).parent/relative).read_bytes())
     manifest=[]
     from urllib.parse import quote
     def write_json(path,raw):
@@ -42,6 +67,11 @@ def export(root,output,compress=False):
         target=write_json(output/'databases'/(path.name+'-'+digest+'.json'),bundle_bytes)
         manifest.append(dict(name=path.name,bundle='databases/'+quote(target.name,safe='')))
         if compress:manifest[-1]['encoding']='gzip'
+        revision=browse_version.copy()
+        revision.update(bundle_bytes)
+        browse='browse/'+revision.hexdigest()
+        export_browse(root,path,output/browse,typesetting)
+        manifest[-1]['browse']=browse+'/'
     from published_audits import published_audits,report_bytes
     saved=published_audits(root,[item['name'] for item in manifest])
     for item in manifest:
@@ -51,8 +81,7 @@ def export(root,output,compress=False):
             target=write_json(output/'audits'/exported,report_bytes(root/audit['file']))
             item['audit']={**{key:value for key,value in audit.items() if key!='encoding'},'url':'audits/'+target.name}
             if compress:item['audit']['encoding']='gzip'
-    from native_html import folder_catalog
-    (output/'databases.json').write_text(json.dumps(dict(databases=manifest,typesetting=folder_catalog(root)),indent=2),encoding='utf-8')
+    (output/'databases.json').write_text(json.dumps(dict(databases=manifest,typesetting=typesetting),indent=2),encoding='utf-8')
     (output/'.nojekyll').touch()
     return manifest
 
