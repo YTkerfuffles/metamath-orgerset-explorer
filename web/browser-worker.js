@@ -15,8 +15,17 @@ function progress(message,force=false) {
   const now = Date.now();
   if (force||now-lastProgress > 250) { postMessage({progress:message}); lastProgress=now; }
 }
-async function initialize() {
+async function initialize(compact) {
   const originalFetch=self.fetch,nativeFetch=originalFetch.bind(self),downloads=new Map();
+  const indexURL=new URL('./vendor/pyodide/',self.location.href);
+  let runtimeParts={};
+  if(compact){
+    progress('Loading browser runtime | Checking download parts…',true);
+    try{
+      const bytes=await downloadPart(new URL('runtime-parts.json?v=phone-load-3',indexURL),nativeFetch);
+      runtimeParts=JSON.parse(new TextDecoder().decode(bytes));
+    }catch(error){console.warn('Runtime parts unavailable. Trying the standard runtime files.',error);}
+  }
   const size=bytes=>bytes>=1048576?(bytes/1048576).toFixed(1)+' MiB':Math.ceil(bytes/1024)+' KiB';
   function downloadProgress(force=false){
     const entries=[...downloads.values()],active=entries.filter(item=>!item.done),complete=entries.filter(item=>item.done).length;
@@ -25,7 +34,25 @@ async function initialize() {
   }
   async function trackedFetch(input,options){
     const url=typeof input==='string'?input:input.url||String(input),name=new URL(url,self.location.href).pathname.split('/').at(-1);
-    const item={name,received:0,total:0,done:false};downloads.set(url,item);downloadProgress(true);
+    const split=Object.hasOwn(runtimeParts,name)?runtimeParts[name]:null;
+    const item={name,received:0,total:split?.size||0,done:false};downloads.set(url,item);downloadProgress(true);
+    if(split){
+      const data=new Uint8Array(split.size);
+      for(const part of split.parts){
+        const bytes=await downloadPart(new URL(part,indexURL),nativeFetch);
+        data.set(bytes,item.received);
+        item.received+=bytes.length;
+        downloadProgress();
+      }
+      if(item.received!==item.total)throw new Error('Incomplete runtime download: '+name);
+      item.done=true;downloadProgress(true);
+      return new Response(data,{headers:{'Content-Type':split.content_type}});
+    }
+    if(compact){
+      const bytes=await downloadPart(new URL(url,self.location.href),nativeFetch);
+      item.total=item.received=bytes.byteLength;item.done=true;downloadProgress(true);
+      return new Response(bytes,{headers:{'Content-Type':name.endsWith('.wasm')?'application/wasm':'application/octet-stream'}});
+    }
     const response=await nativeFetch(input,options);
     if(!response.ok)throw new Error('Cannot download '+name+' (HTTP '+response.status+').');
     item.total=response.headers.get('Content-Encoding')?0:Number(response.headers.get('Content-Length'))||0;
@@ -45,7 +72,7 @@ async function initialize() {
   progress('Loading browser runtime | Loading Python bootstrap script (pyodide.js)…',true);
   importScripts('./vendor/pyodide/pyodide.js');
   progress('Loading browser runtime | Starting Python/WebAssembly downloads…',true);
-  const py = await loadPyodide({indexURL:new URL('./vendor/pyodide/',self.location.href).href});
+  const py = await loadPyodide({indexURL:indexURL.href});
   py.FS.mkdirTree('/app');
   const modules=['browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py','audit_compatibility.py'];
   // Avoid exhausting a small local HTTP server's connection backlog.
@@ -84,15 +111,18 @@ function storeSource(py,path,bytes){
   py.FS.mkdirTree(path.slice(0,path.lastIndexOf('/')));
   py.FS.writeFile(path,bytes,{canOwn:true});
 }
-async function downloadPart(url){
+async function downloadPart(url,fetcher=fetch){
   for(let attempt=0;;attempt++){
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),25000);
     try{
-      const response=await fetch(url,{signal:controller.signal});
-      if(!response.ok)throw new Error('Source download failed (HTTP '+response.status+').');
+      const response=await fetcher(url,{signal:controller.signal});
+      if(!response.ok)throw new Error('Download failed (HTTP '+response.status+'): '+new URL(url,self.location.href).pathname.split('/').at(-1));
       return new Uint8Array(await response.arrayBuffer());
-    }catch(error){if(attempt===1)throw error;}
+    }catch(error){
+      if(attempt===1)throw new Error('Could not download '+new URL(url,self.location.href).pathname.split('/').at(-1)+
+        ' after retry. '+(error.message||error));
+    }
     finally{clearTimeout(timeout);}
   }
 }
@@ -187,8 +217,10 @@ onmessage = event => {
   const {id,request}=event.data;
   chain=chain.then(async()=>{
     try {
-      runtime ||= initialize();
-      const py=await runtime;
+      runtime ||= initialize(request.compact===true);
+      let py;
+      try{py=await runtime;}
+      catch(error){runtime=null;throw error;}
       if(request.action==='publication_source'){
         if(!publicationFiles?.has(request.name))throw new Error('Unknown published source.');
         const bytes=py.FS.readFile(publicationRoot+'/'+request.name);

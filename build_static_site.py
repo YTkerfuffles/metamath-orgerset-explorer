@@ -5,6 +5,17 @@ from verification import inventory
 
 MODULES=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py')
 SUPPORT_MODULES=('audit_compatibility.py','compact_pages.py')
+SPLIT_RUNTIME_FILES={'pyodide.asm.wasm':'application/wasm', 'python_stdlib.zip':'application/zip'}
+
+
+def publish_parts(path,revision=''):
+    parts=[]
+    with path.open('rb') as stream:
+        for index,part in enumerate(iter(lambda:stream.read(512*1024),b''),1):
+            part_target=path.with_name(f'{path.name}{revision}.{index}.bin')
+            part_target.write_bytes(part)
+            parts.append(part_target.name)
+    return parts
 
 
 def database_bundle(root,name):
@@ -19,6 +30,14 @@ def export(root,output,compress=False):
     if output==root or root.is_relative_to(output) or output.is_relative_to(root/'web'):raise ValueError('Choose a separate export directory outside the web assets.')
     output.mkdir(parents=True,exist_ok=True)
     shutil.copytree(root/'web',output,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+    runtime_dir=output/'vendor/pyodide'
+    if all((runtime_dir/name).is_file() for name in SPLIT_RUNTIME_FILES):
+        runtime_parts={}
+        for name,content_type in SPLIT_RUNTIME_FILES.items():
+            path=runtime_dir/name
+            revision='-'+hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+            runtime_parts[name]=dict(size=path.stat().st_size,content_type=content_type,parts=publish_parts(path,revision))
+        (runtime_dir/'runtime-parts.json').write_text(json.dumps(runtime_parts),encoding='utf-8')
     (output/'vendor/metamath/typesetting.json').unlink(missing_ok=True)
     (output/'python').mkdir(exist_ok=True)
     for name in MODULES:shutil.copy2(root/name,output/'python'/name)
@@ -45,12 +64,7 @@ def export(root,output,compress=False):
             raw=source.encode('utf-8')
             source_target=output/'databases'/('source-'+hashlib.sha256(raw).hexdigest()+'.mm')
             source_target=write_payload(source_target,raw)
-            parts=[]
-            with source_target.open('rb') as stream:
-                for index,part in enumerate(iter(lambda:stream.read(512*1024),b''),1):
-                    part_target=source_target.with_name(f'{source_target.name}.{index}.bin')
-                    part_target.write_bytes(part)
-                    parts.append('databases/'+part_target.name)
+            parts=['databases/'+part for part in publish_parts(source_target)]
             source_files.append(dict(name=name,url='databases/'+source_target.name,size=len(raw),parts=parts))
         manifest.append(dict(name=path.name,bundle='databases/'+quote(target.name,safe=''),source_files=source_files))
         if compress:manifest[-1]['encoding']='gzip'
