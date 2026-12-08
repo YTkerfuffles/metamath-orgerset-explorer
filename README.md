@@ -5,8 +5,7 @@
 Browse Orgerset, search statements, inspect Metamath proof pages, and
 check definitions. You can also open your own files or folders; those files stay
 in your browser. No batch file or Python installation is needed to use the website.
-Published statements and proofs open one page at a time. Opening a private
-database or first using an audit tool can take a minute or two.
+The first full database load can take a minute or two.
 
 The Windows launcher opens the file-selection UI by default. Orgerset is the only
 bundled database. On a statement page, Previous and Next follow the global
@@ -29,8 +28,8 @@ that are only auxiliary to the proof are omitted. Each premise links to its page
 3. Commit and push to `main`.
 
 GitHub Actions builds and publishes the website automatically. When a visitor
-uses an audit tool, the matching prepared audit loads after checking its source
-contents and checker/verifier versions. No audit computation is needed.
+opens a database, its matching prepared audit loads automatically after checking
+its source contents and checker/verifier versions. No audit computation is needed.
 Reports for a different source revision or incompatible checker are not advertised.
 If there is no matching report, visitors can generate an audit in their browser.
 
@@ -55,8 +54,7 @@ browser storage is unavailable, can be published through this workflow.
 On Windows, double-click **Start Browser.bat** with Python 3.10+ installed. See
 `README.txt` for the local explorer's features and audit documentation.
 
-To test the exact static website without publishing, install Node.js for the
-Metamath page generation step:
+To test the exact static website without publishing:
 
 ```powershell
 python build_static_site.py --output _site --compress

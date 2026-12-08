@@ -82,13 +82,6 @@ onmessage = event => {
       }
       const saved=request.action==='import_audit'||request.action==='published_audit';
       let control=request;
-      if(request.action==='load'&&request.publication){
-        const {bundle,encoding}=request.publication;
-        const response=await fetch(bundle);
-        if(!response.ok)throw new Error('Could not read the published source database.');
-        const body=encoding==='gzip'?new Response(response.body.pipeThrough(new DecompressionStream('gzip'))):response;
-        control={...await body.json(),action:'load',available_typesetting:request.available_typesetting};
-      }
       if(saved){
         // Avoid JSON-escaping a full database-sized report inside another JSON.
         py.globals.set('_saved_report_json',request.json);control={...request};delete control.json;request.json=null;
@@ -101,11 +94,6 @@ onmessage = event => {
       if(!result.ok){postMessage({id,...result});return;}
       if(request.action==='load'){
         result.legacy_server=compatibilityFallback;
-        if(request.publication){
-          py.FS.unlink(result.render_source_path);
-          postMessage({id,ok:true,legacy_server:compatibilityFallback});
-          return;
-        }
         progress('Loading Metamath’s HTML generator…');
         if(!self.MetamathHTML)importScripts('./metamath-html.js?v=statement-rendering-1');
         htmlRenderer=await MetamathHTML.create(py.FS.readFile(result.render_source_path),result.render_source_name);

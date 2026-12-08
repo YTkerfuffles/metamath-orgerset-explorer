@@ -23,17 +23,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Discover root databases and matching audits, then export
         run: python build_static_site.py --output _site --compress
       - name: Validate database bundles, prepared audits and runtime files
         run: python checks/validate_site.py
-      - name: Check published statement navigation
-        run: node --test checks/test_published_browse.cjs
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
