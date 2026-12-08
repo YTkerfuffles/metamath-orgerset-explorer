@@ -1,6 +1,8 @@
 /* Files and audit state live only in this worker's private WebAssembly memory. */
 let runtime;
 let htmlRenderer;
+let nativeIndex;
+let nativePositions;
 let publicationFiles=null;
 const publicationRoot='/published-db';
 let compatibilityFallback=false;
@@ -195,11 +197,57 @@ function takeMemoryFile(py,path){
   py.FS.unlink(path);
   return contents.subarray(0,usedBytes);
 }
+async function loadMetamath(bytes,name){
+  progress('Loading Metamath’s HTML generator…');
+  if(!self.MetamathHTML)importScripts('./metamath-html.js?v=exit-recovery-1');
+  return MetamathHTML.create(bytes,name);
+}
+async function handleNativeRequest(request){
+  let result;
+  if(request.action==='load_native'){
+    nativeIndex=request.index;
+    nativePositions=new Map(nativeIndex.map(([label],position)=>[label,position]));
+    htmlRenderer=await loadMetamath(request.bytes,request.name);
+    result={native_page:'mmtheorems.html',assertion_labels:[...nativePositions.keys()]};
+  }else if(request.action==='native_page'){
+    if(!/^(?:mmtheorems\d*|mmdefinitions|mmascii)\.html$/.test(request.filename))
+      throw new Error('Unknown Metamath index page');
+    result={native_page:request.filename};
+  }else if(request.action==='index'&&!request.query){
+    result={native_page:'mmtheorems.html'};
+  }else if(request.action==='statement'||request.action==='index'){
+    const query=request.query?.trim();
+    let position=nativePositions.get(request.label??query);
+    let search;
+    if(position===undefined&&request.action==='index'){
+      const term=query.toLowerCase(),matches=[];
+      for(const [i,[label,,description]] of nativeIndex.entries()){
+        if(label.toLowerCase().includes(term)||description.includes(term))matches.push(i);
+      }
+      if(!matches.length)return {html:'<p>No statements match this search.</p>'};
+      const offset=Math.max(0,Math.min(request.offset||0,matches.length-1));
+      position=matches[offset];
+      search={query,index:offset,count:matches.length,label:nativeIndex[position][0]};
+    }
+    if(position===undefined)throw new Error('Unknown assertion: '+request.label);
+    const [label,kind]=nativeIndex[position];
+    result={native_page:label+'.html',search,navigation:{label,kind,number:position+1,
+      previous:nativeIndex[position-1]?.[0],next:nativeIndex[position+1]?.[0]}};
+  }else throw new Error('Unknown native browser action');
+  result.native_html=await htmlRenderer.page(result.native_page);
+  result.fragment=request.fragment||'';
+  result.html_renderer='Metamath C /ALT_HTML (WebAssembly)';
+  return result;
+}
 onmessage = event => {
   if(event.data.asset_reply){const reply=event.data.asset_reply;const resolve=assetRequests.get(reply.id);assetRequests.delete(reply.id);if(resolve)resolve(reply.file);return;}
   const {id,request}=event.data;
   chain=chain.then(async()=>{
     try {
+      if(request.action==='load_native'||nativeIndex){
+        postMessage({id,ok:true,...await handleNativeRequest(request)});
+        return;
+      }
       runtime ||= initialize(request.phone===true);
       let py;
       try{py=await runtime;}
@@ -236,10 +284,20 @@ onmessage = event => {
       if(!result.ok){postMessage({id,...result});return;}
       if(request.action==='load'){
         result.legacy_server=compatibilityFallback;
-        progress('Loading Metamath’s HTML generator…');
-        if(!self.MetamathHTML)importScripts('./metamath-html.js?v=exit-recovery-1');
-        htmlRenderer=await MetamathHTML.create(takeMemoryFile(py,result.render_source_path),result.render_source_name);
         if(request.publication)result.source_paths=[...publicationFiles];
+        if(request.prepareNative){
+          const index=JSON.parse(py.runPython('import json; json.dumps([(s.label, s.kind, s.description.casefold()) for s in browser_runtime._db.assertions])'));
+          const bytes=takeMemoryFile(py,result.render_source_path);
+          postMessage({id,ok:true,index,bytes,name:result.render_source_name,source_paths:result.source_paths,
+            legacy_server:result.legacy_server},[bytes.buffer]);
+          return;
+        }
+        if(request.auditOnly){
+          py.FS.unlink(result.render_source_path);
+          postMessage({id,ok:true});
+          return;
+        }
+        htmlRenderer=await loadMetamath(takeMemoryFile(py,result.render_source_path),result.render_source_name);
         delete result.render_source_path;delete result.render_source_name;
         result.native_page='mmtheorems.html';
       }

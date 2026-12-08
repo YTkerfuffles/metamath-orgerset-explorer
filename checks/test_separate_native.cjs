@@ -1,0 +1,47 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+
+test('phone browsing releases the checker before running Metamath and opens audits separately', async () => {
+  const src = fs.readFileSync(path.join(__dirname, '../web/browser-local.js'), 'utf8');
+  const actions = [];
+  const bytes = new Uint8Array([1, 2, 3]);
+  const request = {action:'load', phone:true};
+  const context = vm.createContext({
+    current:{loadRequest:request,separateNative:true},
+    epoch:0,workerMode:null,worker:null,parkedChecker:null,hasReport:false,
+    releaseWorker(){
+      if(context.workerMode)actions.push('release '+context.workerMode);
+      context.worker=null;
+      context.workerMode=null;
+    },
+    async askWorker(message,mode,transfer){
+      if(context.workerMode)assert.equal(context.workerMode,mode);
+      actions.push(mode+' '+message.action);
+      context.workerMode=mode;
+      context.worker={};
+      if(mode==='prepare'){
+        assert.equal(message.prepareNative,true);
+        return {bytes,name:'orgerset.mm',index:[['id','$p','identity']],source_paths:['orgerset.mm']};
+      }
+      if(message.action==='load_native'){
+        assert.equal(transfer[0],bytes.buffer);
+        assert.equal(message.bytes,bytes);
+        return {native_html:'<h1>Table of Contents</h1>',assertion_labels:['id']};
+      }
+      if(message.action==='load') assert.equal(message.auditOnly,true);
+      return {ok:true};
+    },
+  });
+  vm.runInContext(src.slice(src.indexOf('async function startNative'),src.indexOf('async function run(')),context);
+  const opened = await context.ask(request);
+  assert.match(opened.native_html,/Table of Contents/);
+  await context.ask({action:'statement',label:'id'});
+  await context.ask({action:'published_audit'});
+  assert.deepEqual(actions,[
+    'prepare load','release prepare','native load_native','native statement',
+    'release native','checker load','checker published_audit',
+  ]);
+});

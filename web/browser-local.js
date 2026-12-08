@@ -28,6 +28,7 @@ const pending=new Map(),imports=new Map(),defaults=new Map(),fileTexts=new WeakM
 let folderTypesetting=[];
 let manifestProblem='';
 let needsReload=false,publicFetch=null;
+let workerMode=null,parkedChecker=null;
 function phoneDownloads(){
   return navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||
     matchMedia('(pointer: coarse) and (hover: none)').matches;
@@ -139,10 +140,12 @@ async function importedTypesetting(){
 }
 function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
 function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','number']){const disabled=value||!current?.assertionOrder;$('jump-'+mode+'-toggle').disabled=disabled;$('jump-'+mode).disabled=disabled;$('jump-'+mode+'-form').querySelector('button').disabled=disabled;}$('trace-premises').disabled=$('premise-counts').disabled=value||!hasReport;$('trace-theorem').disabled=value||!current;active=value;reloadButton.disabled=!$('database').value;$('cancel').disabled=!value;$('audit').disabled=value||!current;$('contents').disabled=!current||(value&&!current.statementsPage);$('search').disabled=value||!current;$('download').disabled=value||!hasReport;$('import-report').disabled=value||!current;}
-function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
-function getWorker(){
+function releaseWorker(){worker?.terminate();worker=null;workerMode=null;}
+function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;releaseWorker();parkedChecker?.terminate();parkedChecker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
+function getWorker(mode){
   if(worker)return worker;
-  worker=new Worker('browser-worker.js?v=native-html-only-1');
+  worker=new Worker('browser-worker.js?v=separate-native-load-1');
+  workerMode=mode;
   const instance=worker;
   worker.onmessage=event=>{
     if(worker!==instance)return;
@@ -156,7 +159,52 @@ function getWorker(){
   worker.onerror=event=>{if(worker!==instance)return;const message=event.message||'The browser worker stopped unexpectedly.';discardWorker();$('view').replaceChildren();setBusy(false);status(message+' You can retry with the selected database.',true);};
   return worker;
 }
-function ask(request){return new Promise((resolve,reject)=>{const id=++serial;pending.set(id,{resolve,reject});getWorker().postMessage({id,request});});}
+function askWorker(request,mode='combined',transfer=[]){
+  return new Promise((resolve,reject)=>{
+    const id=++serial;
+    pending.set(id,{resolve,reject});
+    try{getWorker(mode).postMessage({id,request},transfer);}
+    catch(error){pending.delete(id);reject(error);}
+  });
+}
+async function startNative(request){
+  const generation=epoch;
+  if(workerMode==='checker'&&hasReport&&!current.preparedReady){
+    parkedChecker=worker;worker=null;workerMode=null;
+  }else{
+    releaseWorker();
+    if(current.preparedReady){hasReport=false;current.preparedReady=false;}
+  }
+  const prepared=await askWorker({...request,prepareNative:true},'prepare');
+  if(generation!==epoch)throw new Error('Stopped.');
+  releaseWorker();
+  const result=await askWorker({action:'load_native',name:prepared.name,bytes:prepared.bytes,index:prepared.index},
+    'native',[prepared.bytes.buffer]);
+  return {...result,source_paths:prepared.source_paths,legacy_server:prepared.legacy_server};
+}
+async function activateChecker(){
+  if(workerMode==='checker')return;
+  releaseWorker();
+  if(parkedChecker){
+    worker=parkedChecker;workerMode='checker';parkedChecker=null;
+    return;
+  }
+  try{await askWorker({...current.loadRequest,auditOnly:true},'checker');}
+  catch(error){if(workerMode==='checker')releaseWorker();throw error;}
+}
+async function ask(request){
+  if(!current?.separateNative)return askWorker(request);
+  if(request.action==='load')return startNative(request);
+  const generation=epoch;
+  if(['index','statement','native_page'].includes(request.action)){
+    if(workerMode!=='native')await startNative(current.loadRequest);
+    if(generation!==epoch)throw new Error('Stopped.');
+    return askWorker(request,'native');
+  }
+  await activateChecker();
+  if(generation!==epoch)throw new Error('Stopped.');
+  return askWorker(request,'checker');
+}
 async function run(request,ticket=viewHistory.begin()){
   if(premisesVisible&&premisesSnapshot){premisesSnapshot.x=window.scrollX;premisesSnapshot.y=window.scrollY;}
   const generation=epoch;setBusy(true);
@@ -251,14 +299,19 @@ async function selectDatabase(value){
       const item=defaults.get(value);if(!item)throw new Error('Unknown database.');
       current={main:item.name,publication:item,publicAudit:item.audit||null};
     }
+    current.separateNative=Boolean(current.publication&&phoneDownloads());
     preparedNotice.hidden=false;
-    preparedNotice.textContent=current.publicAudit?'Prepared audit found: '+current.publicAudit.file+'. It will be checked automatically after the database opens.':imports.has(value)?'Private database: generate an audit or import a matching saved report.':manifestProblem||'No matching prepared audit is available for this database.';
+    preparedNotice.textContent=current.publicAudit?
+      current.separateNative?'A prepared audit is available. Open Definition audit and binding to view it.':
+        'Prepared audit found: '+current.publicAudit.file+'. It will be checked automatically after the database opens.':
+      imports.has(value)?'Private database: generate an audit or import a matching saved report.':
+        manifestProblem||'No matching prepared audit is available for this database.';
     status('Reading '+current.main+' in this browser…');
     const typesettingSources=await importedTypesetting();if(generation!==epoch)return;
     current.loadRequest={action:'load',main:current.main,files:current.files,publication:current.publication,phone:phoneDownloads(),
       available_typesetting:folderTypesetting,typesetting_sources:typesettingSources};
     const loaded=await run(current.loadRequest);
-    if(loaded&&generation===epoch&&current.publicAudit)await openAudit(null,true);
+    if(loaded&&generation===epoch&&current.publicAudit&&!current.separateNative)await openAudit(null,true);
   }catch(error){if(generation===epoch){status(error.message,true);setBusy(false);}}
 }
 async function chooseFiles(event){
@@ -308,6 +361,11 @@ async function openAudit(definition=null,preload=false){
     const publication=current.publicAudit,generation=epoch,ticket=viewHistory.begin();setBusy(true);status('Loading published audit for '+current.main+'…');
     const controller=new AbortController();publicFetch=controller;
     try{
+      if(current.separateNative){
+        await activateChecker();
+        if(generation!==epoch)return;
+        status('Loading published audit for '+current.main+'…');
+      }
       const url=new URL(publication.url,location.href);
       if(url.origin!==location.origin)throw new Error('Published audit must belong to this website.');
       const response=await fetch(url,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('Published audit download failed.');
@@ -367,7 +425,7 @@ $('view').addEventListener('submit',event=>{event.preventDefault();const definit
 async function handleViewClick(event){
   const eventTarget=event.target.closest?event.target:event.target.parentElement;
   const button=eventTarget?.closest('button[data-offset]');if(button){if(!active)run({action:'index',query:$('search').value,offset:Number(button.dataset.offset)});return;}
-  const a=eventTarget?.closest('a');if(!a)return;const href=a.getAttribute('href');if(!href)return;
+  const a=eventTarget?.closest('a');if(!a)return;const href=a.dataset.nativeHref||a.getAttribute('href');if(!href)return;
   event.preventDefault();
   if(active&&!href.startsWith('#'))return;
   if(a.hasAttribute('data-statement')){run({action:'statement',label:a.getAttribute('data-statement')});return;}
