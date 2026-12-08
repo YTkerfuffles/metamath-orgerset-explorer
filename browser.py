@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 TOKEN = re.compile(r"\$\([\s\S]*?\$\)|[^\s]+")
 
 
-@dataclass
+@dataclass(slots=True)
 class Statement:
     label: str
     kind: str
@@ -133,6 +133,7 @@ class Database:
     def _parse(self):
         tokens = iter(self._tokens(self.path))
         floats, essentials, disjoint, variables, scopes = [], [], [], set(), []
+        symbols = {}
         pending = ""
         label = None
         for value, source, line in tokens:
@@ -164,6 +165,8 @@ class Database:
                     break
                 if token == "$=":
                     destination = proof
+                elif destination is body:
+                    body.append(symbols.setdefault(token, token))
                 else:
                     destination.append(token)
             else:
@@ -195,12 +198,19 @@ class Database:
                     statement.disjoint = tuple(sorted({tuple(sorted((a, b))) for a, b in disjoint if a in needed and b in needed}))
                     statement.number = len(self.assertions) + 1
                     statement.section = len(self.sections) - 1
+                    # Only the reference list of a compressed proof contains
+                    # labels. Reuse their strings across expressions and proofs.
+                    start = 1 if proof and proof[0] == "(" else 0
+                    end = proof.index(")") if start else len(proof)
+                    dependencies = {}
+                    for i in range(start, end):
+                        reference = self.statements.get(proof[i])
+                        if reference is not None:
+                            proof[i] = reference.label
+                            if reference.number:
+                                dependencies[reference.label] = None
                     statement.proof = tuple(proof)
-                    if proof and proof[0] == "(":
-                        dependencies = proof[1:proof.index(")")]
-                    else:
-                        dependencies = proof
-                    statement.dependencies = tuple(dict.fromkeys(x for x in dependencies if x in self.statements and self.statements[x].number))
+                    statement.dependencies = tuple(dependencies)
                     for dep in statement.dependencies:
                         self.users.setdefault(dep, []).append(label)
                     self.assertions.append(statement)
