@@ -63,6 +63,8 @@ class Database:
         self.assertions = []
         self.sections = []
         self.symbols = {}
+        self.declared_symbols = set()
+        self.typesetting_comments = []
         self.users = {}
         self.proof_cache = OrderedDict()
         self.lock = threading.RLock()
@@ -104,6 +106,7 @@ class Database:
 
     def _comment(self, text):
         if "$t" in text:
+            self.typesetting_comments.append("$(" + text + "$)")
             # Strip C-style comments so examples cannot override real definitions.
             defs = re.sub(r"/\*[\s\S]*?\*/", "", text)
             quoted = r'''(?:"(?:[^"]|"")*"|'(?:[^']|'')*')'''
@@ -134,6 +137,7 @@ class Database:
         tokens = iter(self._tokens(self.path))
         floats, essentials, disjoint, variables, scopes = [], [], [], set(), []
         symbols = {}
+        floating_types = {}
         pending = ""
         label = None
         for value, source, line in tokens:
@@ -171,8 +175,11 @@ class Database:
                     destination.append(token)
             else:
                 raise ValueError(f"Unterminated {kind} statement in {source}:{line}")
-            if kind == "$v":
+            if kind == "$c":
+                self.declared_symbols.update(body)
+            elif kind == "$v":
                 variables.update(body)
+                self.declared_symbols.update(body)
             elif kind == "$d":
                 disjoint.extend(combinations(body, 2))
             elif kind in {"$f", "$e", "$a", "$p"}:
@@ -182,11 +189,11 @@ class Database:
                                       source=label_source, line=label_line,
                                       order=len(self.statements))
                 present=set(body)
-                statement.expression_types=tuple((self.statements[h].expression[1],self.statements[h].expression[0])
-                                                 for h in floats if self.statements[h].expression[1] in present)
+                statement.expression_types=tuple(floating_types[h] for h in floats if floating_types[h][0] in present)
                 self.statements[label] = statement
                 if kind == "$f":
                     floats.append(label)
+                    floating_types[label] = (statement.expression[1], statement.expression[0])
                 elif kind == "$e":
                     essentials.append(label)
                 else:

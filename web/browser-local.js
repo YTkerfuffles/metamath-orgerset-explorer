@@ -28,6 +28,11 @@ const pending=new Map(),imports=new Map(),defaults=new Map(),fileTexts=new WeakM
 let folderTypesetting=[];
 let manifestProblem='';
 let needsReload=false,publicFetch=null;
+function preferCompact(){
+  return new URLSearchParams(location.search).get('renderer')==='compact'||
+    navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||
+    matchMedia('(pointer: coarse) and (hover: none)').matches;
+}
 let premisesSnapshot=null,premisesVisible=false;
 const premisesBack=document.createElement('button');premisesBack.id='back-to-premises';premisesBack.type='button';premisesBack.hidden=true;
 $('toggle-controls').insertAdjacentElement('afterend',premisesBack);
@@ -131,7 +136,7 @@ function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','
 function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
-  worker=new Worker('browser-worker.js?v=exit-recovery-1');
+  worker=new Worker('browser-worker.js?v=phone-load-1');
   const instance=worker;
   worker.onmessage=event=>{
     if(worker!==instance)return;
@@ -244,7 +249,7 @@ async function selectDatabase(value){
     preparedNotice.textContent=current.publicAudit?'Prepared audit found: '+current.publicAudit.file+'. It will be checked automatically after the database opens.':imports.has(value)?'Private database: generate an audit or import a matching saved report.':manifestProblem||'No matching prepared audit is available for this database.';
     status('Reading '+current.main+' in this browser…');
     const typesettingSources=await importedTypesetting();if(generation!==epoch)return;
-    current.loadRequest={action:'load',main:current.main,files:current.files,publication:current.publication,
+    current.loadRequest={action:'load',main:current.main,files:current.files,publication:current.publication,compact:preferCompact(),
       available_typesetting:folderTypesetting,typesetting_sources:typesettingSources};
     const loaded=await run(current.loadRequest);
     if(loaded&&generation===epoch&&current.publicAudit){
@@ -277,7 +282,7 @@ $('clear').addEventListener('click',()=>{discardWorker();imports.clear();$('impo
 $('cancel').addEventListener('click',()=>{
   discardWorker();if(current)current.preparedReady=false;
   if(current&&!current.loadRequest)current.loadRequest={action:'load',main:current.main,files:current.files,
-    publication:current.publication,available_typesetting:folderTypesetting};
+    publication:current.publication,compact:preferCompact(),available_typesetting:folderTypesetting};
   $('view').replaceChildren();preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';
   setBusy(false);status(current?'Stopped. The database remains selected. Browse, restart the audit, or import a saved report.':'Stopped. Choose a database to continue.');
 });

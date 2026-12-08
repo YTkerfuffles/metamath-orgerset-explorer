@@ -85,6 +85,15 @@ class PrivateImports(unittest.TestCase):
         self.assertIn('Conclusion at step', theorem)
         self.assertIn('ax-birefl.html', theorem)
 
+    def test_compact_load_uses_typesetting_without_a_native_source_copy(self):
+        source = self.good() + "\n$( $t htmldef 'ph' as '&#x3C6;'; $)"
+        result = local.dispatch({'action': 'load', 'main': 'main.mm', 'compact': True,
+                                 'files': {'main.mm': source}})
+        self.assertIn('birefl', result['assertion_labels'])
+        self.assertNotIn('render_source_path', result)
+        self.assertIsNone(local._render_temporary)
+        self.assertEqual(local._db.symbols['ph'], 'φ')
+
     def good(self):
         fixture=test_certificates.Certificates();fixture.setUp();fixture.wrap(True)
         self.addCleanup(fixture.doCleanups)

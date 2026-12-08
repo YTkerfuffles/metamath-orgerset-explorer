@@ -29,7 +29,7 @@ def export(root,output,compress=False):
     (output/'databases').mkdir(exist_ok=True)
     manifest=[]
     from urllib.parse import quote
-    def write_json(path,raw):
+    def write_payload(path,raw):
         if compress:
             path=path.with_suffix(path.suffix+'.gz')
             path.write_bytes(gzip.compress(raw,mtime=0))
@@ -39,8 +39,14 @@ def export(root,output,compress=False):
         bundle=database_bundle(root,path.name)
         bundle_bytes=json.dumps(bundle).encode('utf-8')
         digest=hashlib.sha256(bundle_bytes).hexdigest()
-        target=write_json(output/'databases'/(path.name+'-'+digest+'.json'),bundle_bytes)
-        manifest.append(dict(name=path.name,bundle='databases/'+quote(target.name,safe='')))
+        target=write_payload(output/'databases'/(path.name+'-'+digest+'.json'),bundle_bytes)
+        source_files=[]
+        for name,source in bundle['files'].items():
+            raw=source.encode('utf-8')
+            source_target=output/'databases'/('source-'+hashlib.sha256(raw).hexdigest()+'.mm')
+            source_target=write_payload(source_target,raw)
+            source_files.append(dict(name=name,url='databases/'+source_target.name,size=len(raw)))
+        manifest.append(dict(name=path.name,bundle='databases/'+quote(target.name,safe=''),source_files=source_files))
         if compress:manifest[-1]['encoding']='gzip'
     from published_audits import published_audits,report_bytes
     saved=published_audits(root,[item['name'] for item in manifest])
@@ -48,7 +54,7 @@ def export(root,output,compress=False):
         if item['name'] in saved:
             audit=saved[item['name']];(output/'audits').mkdir(exist_ok=True)
             exported='audit-'+audit['sha256']+'.json'
-            target=write_json(output/'audits'/exported,report_bytes(root/audit['file']))
+            target=write_payload(output/'audits'/exported,report_bytes(root/audit['file']))
             item['audit']={**{key:value for key,value in audit.items() if key!='encoding'},'url':'audits/'+target.name}
             if compress:item['audit']['encoding']='gzip'
     from native_html import folder_catalog

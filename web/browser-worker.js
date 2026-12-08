@@ -70,25 +70,57 @@ async function initialize() {
   }finally{self.fetch=originalFetch;}
 }
 
-async function stagePublication(py,publication){
+async function publicationStream(url,encoding,name){
+  const response=await fetch(url,{cache:'no-store'});
+  if(!response.ok||!response.body)throw new Error('Could not read '+name);
+  return encoding==='gzip'?response.body.pipeThrough(new DecompressionStream('gzip')):response.body;
+}
+function sourcePath(name){
+  if(/[\\:\0]/.test(name)||name.split('/').some(part=>!part||part==='.'||part==='..'))
+    throw new Error('Invalid published source path: '+name);
+  return publicationRoot+'/'+name;
+}
+function storeSource(py,path,bytes){
+  py.FS.mkdirTree(path.slice(0,path.lastIndexOf('/')));
+  py.FS.writeFile(path,bytes,{canOwn:true});
+}
+async function stagePublication(py,publication,compact){
   progress('Opening database | Downloading '+publication.name+'…',true);
-  const response=await fetch(publication.bundle,{cache:'no-store'});
-  if(!response.ok)throw new Error('Could not read '+publication.name);
-  const body=publication.encoding==='gzip'?
-    new Response(response.body.pipeThrough(new DecompressionStream('gzip'))):response;
+  if(compact&&publication.source_files?.length){
+    const names=new Set(publication.source_files.map(file=>file.name));
+    if(!names.has(publication.name)||names.size!==publication.source_files.length)
+      throw new Error('Invalid published database.');
+    for(const file of publication.source_files){
+      const path=sourcePath(file.name);
+      const content=new Uint8Array(file.size);
+      const reader=(await publicationStream(file.url,publication.encoding,file.name)).getReader();
+      let offset=0;
+      try{
+        for(;;){
+          const {done,value}=await reader.read();
+          if(done)break;
+          if(offset+value.length>content.length)throw new Error('Published source is larger than expected.');
+          content.set(value,offset);
+          offset+=value.length;
+        }
+      }finally{await reader.cancel().catch(()=>{});}
+      if(offset!==content.length)throw new Error('Published source ended early.');
+      storeSource(py,path,content);
+    }
+    publicationFiles=names;
+    return publication.name;
+  }
+  const body=new Response(await publicationStream(publication.bundle,publication.encoding,publication.name));
   const {main,files}=await body.json();
   const names=Object.keys(files);
   if(main!==publication.name||!Object.hasOwn(files,main))throw new Error('Invalid published database.');
   const encoder=new TextEncoder();
   for(const name of names){
-    if(/[\\:\0]/.test(name)||name.split('/').some(part=>!part||part==='.'||part==='..'))
-      throw new Error('Invalid published source path: '+name);
+    const path=sourcePath(name);
     if(typeof files[name]!=='string')throw new Error('Invalid published source: '+name);
-    const path=publicationRoot+'/'+name;
-    py.FS.mkdirTree(path.slice(0,path.lastIndexOf('/')));
     const bytes=encoder.encode(files[name]);
     delete files[name];
-    py.FS.writeFile(path,bytes,{canOwn:true});
+    storeSource(py,path,bytes);
   }
   publicationFiles=new Set(names);
   return main;
@@ -137,9 +169,9 @@ onmessage = event => {
       const saved=request.action==='import_audit'||request.action==='published_audit';
       let control=request;
       if(request.action==='load'&&request.publication){
-        const main=await stagePublication(py,request.publication);
+        const main=await stagePublication(py,request.publication,request.compact);
         control={action:'load',main,staged_root:publicationRoot,available_typesetting:request.available_typesetting,
-          typesetting_sources:request.typesetting_sources};
+          typesetting_sources:request.typesetting_sources,compact:request.compact};
       }
       if(saved){
         // Avoid JSON-escaping a full database-sized report inside another JSON.
@@ -153,12 +185,14 @@ onmessage = event => {
       if(!result.ok){postMessage({id,...result});return;}
       if(request.action==='load'){
         result.legacy_server=compatibilityFallback;
-        progress('Loading Metamath’s HTML generator…');
-        compactRenderer=false;
-        try{
-          if(!self.MetamathHTML)importScripts('./metamath-html.js?v=exit-recovery-1');
-          htmlRenderer=await MetamathHTML.create(takeRenderSource(py,result.render_source_path),result.render_source_name);
-        }catch(error){recoverRendering(error);}
+        compactRenderer=Boolean(request.compact);
+        if(!compactRenderer){
+          progress('Loading Metamath’s HTML generator…');
+          try{
+            if(!self.MetamathHTML)importScripts('./metamath-html.js?v=exit-recovery-1');
+            htmlRenderer=await MetamathHTML.create(takeRenderSource(py,result.render_source_path),result.render_source_name);
+          }catch(error){recoverRendering(error);}
+        }
         if(request.publication)result.source_paths=[...publicationFiles];
         delete result.render_source_path;delete result.render_source_name;
         result.native_page='mmtheorems.html';

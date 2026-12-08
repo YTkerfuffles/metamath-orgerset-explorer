@@ -70,6 +70,29 @@ def quote(value):
                       for part in re.split("('|\\$)",value) if part) or "''"
 
 
+def display_values(names, own, available):
+    for name in sorted(names):
+        value = own.get(name)
+        if value is None:
+            candidates = {unescape(item['symbols'][name]): item['symbols'][name]
+                          for item in available if name in item.get('symbols', {})}
+            value = next(iter(candidates.values())) if len(candidates) == 1 else escape(name) + ' '
+        yield name, value
+
+
+def safe_symbol(value):
+    from browser import SafeMath
+    safe = SafeMath()
+    safe.feed(value)
+    return ''.join(safe.parts)
+
+
+def prepare_compact(database, available):
+    own = catalog({'view': '\n'.join(database.typesetting_comments)})
+    database.symbols = {name: safe_symbol(value) for name, value in
+                        display_values(database.declared_symbols, own[0]['symbols'] if own else {}, available)}
+
+
 def prepare(database,directory,available=(),progress=lambda message:None):
     # Preserve source text; only include directives and $t comments need edits.
     # In particular, do not tokenize millions of proof tokens a second time.
@@ -101,15 +124,9 @@ def prepare(database,directory,available=(),progress=lambda message:None):
     own=catalog({'view':'\n'.join(match[0] for match in blocks)})
     own_symbols=own[0]['symbols'] if own else {}
     additions=[]
-    from browser import SafeMath
     display_symbols={}
-    for name in sorted(names):
-        value=own_symbols.get(name)
-        if value is None:
-            candidates={unescape(item['symbols'][name]):item['symbols'][name]
-                        for item in available if name in item.get('symbols',{})}
-            value=next(iter(candidates.values())) if len(candidates)==1 else escape(name)+' '
-        safe=SafeMath();safe.feed(value);display_symbols[name]=''.join(safe.parts)
+    for name,value in display_values(names,own_symbols,available):
+        display_symbols[name]=safe_symbol(value)
         if name not in existing:additions.append('althtmldef '+quote(name)+' as '+quote(value)+';')
     for setting in ('htmlcss','htmlfont','htmlvarcolor'):
         if setting in settings:continue

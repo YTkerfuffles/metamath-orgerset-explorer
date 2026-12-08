@@ -34,6 +34,11 @@ def main():
         assert unquote(Path(item['bundle']).name) == f"{item['name']}-{digest}{suffix}"
         bundle = json.loads(bundle_bytes)
         assert bundle['main'] == item['name'] and bundle['main'] in bundle['files']
+        assert {source['name'] for source in item['source_files']} == set(bundle['files'])
+        for source in item['source_files']:
+            source_bytes = raw({**source, 'encoding': item.get('encoding')}, 'url')
+            assert len(source_bytes) == source['size']
+            assert source_bytes == bundle['files'][source['name']].encode('utf-8')
         if 'audit' in item:
             audit = item['audit']
             report_bytes = raw(audit, 'url')
