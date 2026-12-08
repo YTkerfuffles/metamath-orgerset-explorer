@@ -8,7 +8,7 @@ test('phone browsing releases the checker before running Metamath and opens audi
   const src = fs.readFileSync(path.join(__dirname, '../web/browser-local.js'), 'utf8');
   const actions = [];
   const bytes = new Uint8Array([1, 2, 3]);
-  const request = {action:'load', phone:true};
+  const request = {action:'load', phone:true, lowMemory:true};
   const context = vm.createContext({
     current:{loadRequest:request,separateNative:true},
     epoch:0,workerMode:null,worker:null,parkedChecker:null,hasReport:false,
@@ -29,6 +29,7 @@ test('phone browsing releases the checker before running Metamath and opens audi
       if(message.action==='load_native'){
         assert.equal(transfer[0],bytes.buffer);
         assert.equal(message.bytes,bytes);
+        assert.equal(message.lowMemory,true);
         return {native_html:'<h1>Table of Contents</h1>',assertion_labels:['id']};
       }
       if(message.action==='load') assert.equal(message.auditOnly,true);

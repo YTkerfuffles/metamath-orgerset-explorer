@@ -31,9 +31,9 @@ althtmldef "|-" as "|- ";
 althtmldef "x" as "x ";
 $)
 `);
-  for (const buildProofUsageIndex of [true, false]) {
-    const renderer = await self.MetamathHTML.create(source, 'references.mm', {buildProofUsageIndex});
-    assert.equal(renderer.recentLines.some(line => line.includes('Indexing direct proof references')), buildProofUsageIndex);
+  for (const lowMemory of [false, true]) {
+    const renderer = await self.MetamathHTML.create(source, 'references.mm', {lowMemory});
+    assert.equal(renderer.recentLines.some(line => line.includes('Indexing direct proof references')), !lowMemory);
     assert.equal(renderer.module.FS.analyzePath('/work/references.mm').exists, false);
     const usage = async label => {
       const html = await renderer.page(label + '.html');
@@ -46,6 +46,32 @@ $)
     assert.deepEqual(await usage('th-one'), ['th-three']);
     assert.deepEqual(await usage('th-three'), []);
   }
+});
+
+test('on-demand theorem lists keep the native numbering and only the current numbered page', async () => {
+  const rules = Array.from({length: 201}, (_, index) => `$( Assertion ${index + 1}. $)\nax-${index + 1} $a |- x $.`).join('\n');
+  const source = Buffer.from(`$c wff |- x $.
+${rules}
+$( $t
+althtmldef "wff" as "wff ";
+althtmldef "|-" as "|- ";
+althtmldef "x" as "x ";
+$)
+`);
+  const batch = await self.MetamathHTML.create(source, 'list.mm');
+  await batch.command('write theorem_list /alt_html /no_versioning');
+  const explorer = await self.MetamathHTML.create(source, 'list.mm', {lowMemory: true});
+  const files = () => explorer.module.FS.readdir('/work').filter(name => name.startsWith('mmtheorems')).sort();
+
+  assert.equal(await explorer.page('mmtheorems3.html'), await batch.page('mmtheorems3.html'));
+  assert.deepEqual(files(), ['mmtheorems3.html']);
+  assert.equal(await explorer.page('mmtheorems.html'), await batch.page('mmtheorems.html'));
+  assert.deepEqual(files(), ['mmtheorems.html', 'mmtheorems3.html']);
+  assert.equal(await explorer.page('mmtheorems1.html'), await batch.page('mmtheorems1.html'));
+  assert.deepEqual(files(), ['mmtheorems.html', 'mmtheorems1.html']);
+  await assert.rejects(explorer.page('mmtheorems4.html'), /Theorem list page 4 is out of range/);
+  assert.equal(await explorer.page('mmtheorems2.html'), await batch.page('mmtheorems2.html'));
+  assert.deepEqual(files(), ['mmtheorems.html', 'mmtheorems2.html']);
 });
 
 test('startup reads staged sources before the first prompt and still loads missing includes', async () => {

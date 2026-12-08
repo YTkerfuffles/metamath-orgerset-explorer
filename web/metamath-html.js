@@ -1,12 +1,13 @@
 /* Metamath's upstream C HTML generator, compiled to WebAssembly. */
 class MetamathHTML {
-  static async create(source,name,{buildProofUsageIndex=true}={}) {
+  static async create(source,name,{lowMemory=false}={}) {
     progress('Preparing explorer | Starting Metamath WebAssembly…',true);
-    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=phone-proof-usage-1');
+    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=phone-native-lists-1');
     const renderer=new MetamathHTML();renderer.bytes=[];renderer.recentLines=[];
+    renderer.lowMemory=lowMemory;
     renderer.module=await createMetamath({
-      locateFile:name=>new URL('./vendor/metamath/'+name+'?v=phone-proof-usage-1',self.location.href).href,
-      buildProofUsageIndex,
+      locateFile:name=>new URL('./vendor/metamath/'+name+'?v=phone-native-lists-1',self.location.href).href,
+      buildProofUsageIndex:!lowMemory,
       mmReadLine:()=>new Promise(resolve=>{
         renderer.reader=resolve;
         if(renderer.complete){const done=renderer.complete;renderer.complete=null;done();}
@@ -76,19 +77,26 @@ class MetamathHTML {
     if(/\?Error\b/.test(log))throw new Error(log.slice(-6000));
     return log;
   }
-  command(text) {
-    const activity=text.startsWith('write theorem_list')?'Metamath is building the table of contents':'Metamath is generating the page';
+  command(text,activity='Metamath is generating the page') {
     return this.untilPrompt(activity,()=>{
       const input=this.reader;this.reader=null;input(text);
     });
   }
   async page(filename) {
     const FS=this.module.FS,path='/work/'+filename;
+    const theoremList=/^mmtheorems(\d*)\.html$/.exec(filename);
     if(!FS.analyzePath(path).exists){
       progress('Generating Metamath HTML…');
-      if(/^mmtheorems\d*\.html$/.test(filename))
-        await this.command('write theorem_list /alt_html /no_versioning');
-      else if(['mmdefinitions.html','mmascii.html'].includes(filename))
+      if(theoremList) {
+        const page=Number(theoremList[1]);
+        if(page>2147483647)throw new Error('Invalid theorem list page.');
+        // Mobile browsers can reload while hundreds of pages accumulate in MEMFS.
+        // Low-memory mode requests one native list page at a time on any device.
+        if(this.lowMemory)this.module.theoremListPage=page;
+        const activity=this.lowMemory&&page?'Metamath is building theorem list page '+page:'Metamath is building the table of contents';
+        try{await this.command('write theorem_list /alt_html /no_versioning',activity);}
+        finally{delete this.module.theoremListPage;}
+      } else if(['mmdefinitions.html','mmascii.html'].includes(filename))
         await this.command('show statement *! /alt_html /no_versioning');
       else {
         if(!/^[A-Za-z0-9_.-]+\.html$/.test(filename))throw new Error('Invalid statement page.');
@@ -98,6 +106,10 @@ class MetamathHTML {
     if(!FS.analyzePath(path).exists)throw new Error('Metamath did not create '+filename+'.');
     const html=FS.readFile(path,{encoding:'utf8'});
     if(!/<\/html>\s*$/i.test(html))throw new Error('Metamath returned an incomplete HTML page.');
+    if(this.lowMemory&&theoremList?.[1]&&this.lastNumberedList!==path){
+      if(this.lastNumberedList)FS.unlink(this.lastNumberedList);
+      this.lastNumberedList=path;
+    }
     return html;
   }
 }

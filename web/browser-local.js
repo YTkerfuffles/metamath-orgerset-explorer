@@ -80,6 +80,12 @@ async function displayResult(result){
 const reloadButton=document.createElement('button');reloadButton.id='reload-database';reloadButton.type='button';reloadButton.textContent='Reload database';reloadButton.disabled=true;
 $('database').insertAdjacentElement('afterend',reloadButton);
 reloadButton.addEventListener('click',()=>{if($('database').value)selectDatabase($('database').value);});
+const lowMemory=$('low-memory'),lowMemoryKey='metamath-low-memory';
+lowMemory.checked=phoneDownloads();
+try{const saved=localStorage.getItem(lowMemoryKey);if(saved!==null)lowMemory.checked=saved==='true';}catch{}
+lowMemory.addEventListener('change',()=>{
+  try{localStorage.setItem(lowMemoryKey,String(lowMemory.checked));}catch{}
+});
 let auditTiming=null;
 const preparedNotice=document.createElement('p');preparedNotice.id='prepared-audit-status';preparedNotice.hidden=true;
 $('status').insertAdjacentElement('beforebegin',preparedNotice);
@@ -144,7 +150,7 @@ function releaseWorker(){worker?.terminate();worker=null;workerMode=null;}
 function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;releaseWorker();parkedChecker?.terminate();parkedChecker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(mode){
   if(worker)return worker;
-  worker=new Worker('browser-worker.js?v=phone-proof-usage-1');
+  worker=new Worker('browser-worker.js?v=phone-native-lists-1');
   workerMode=mode;
   const instance=worker;
   worker.onmessage=event=>{
@@ -178,7 +184,7 @@ async function startNative(request){
   const prepared=await askWorker({...request,prepareNative:true},'prepare');
   if(generation!==epoch)throw new Error('Stopped.');
   releaseWorker();
-  const result=await askWorker({action:'load_native',name:prepared.name,bytes:prepared.bytes,index:prepared.index},
+  const result=await askWorker({action:'load_native',name:prepared.name,bytes:prepared.bytes,index:prepared.index,lowMemory:request.lowMemory},
     'native',[prepared.bytes.buffer]);
   return {...result,source_paths:prepared.source_paths,legacy_server:prepared.legacy_server};
 }
@@ -286,6 +292,7 @@ async function readImported(entry){
 }
 async function selectDatabase(value){
   discardWorker();$('view').replaceChildren();current=null;for(const mode of ['label','number'])$('jump-'+mode+'-message').textContent='';setBusy(true);const generation=epoch;
+  const useLowMemory=lowMemory.checked;
   preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';
   try{
     if(!value){status('Choose a database or your own files.');setBusy(false);return;}
@@ -308,7 +315,7 @@ async function selectDatabase(value){
         manifestProblem||'No matching prepared audit is available for this database.';
     status('Reading '+current.main+' in this browser…');
     const typesettingSources=await importedTypesetting();if(generation!==epoch)return;
-    current.loadRequest={action:'load',main:current.main,files:current.files,publication:current.publication,phone:phoneDownloads(),
+    current.loadRequest={action:'load',main:current.main,files:current.files,publication:current.publication,phone:phoneDownloads(),lowMemory:useLowMemory,
       available_typesetting:folderTypesetting,typesetting_sources:typesettingSources};
     const loaded=await run(current.loadRequest);
     if(loaded&&generation===epoch&&current.publicAudit&&!current.separateNative)await openAudit(null,true);
@@ -336,7 +343,7 @@ $('clear').addEventListener('click',()=>{discardWorker();imports.clear();$('impo
 $('cancel').addEventListener('click',()=>{
   discardWorker();if(current)current.preparedReady=false;
   if(current&&!current.loadRequest)current.loadRequest={action:'load',main:current.main,files:current.files,
-    publication:current.publication,phone:phoneDownloads(),available_typesetting:folderTypesetting};
+    publication:current.publication,phone:phoneDownloads(),lowMemory:lowMemory.checked,available_typesetting:folderTypesetting};
   $('view').replaceChildren();preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';
   setBusy(false);status(current?'Stopped. The database remains selected. Browse, restart the audit, or import a saved report.':'Stopped. Choose a database to continue.');
 });
