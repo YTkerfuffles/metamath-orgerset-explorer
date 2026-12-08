@@ -100,6 +100,38 @@ test('startup reads staged sources before the first prompt and still loads missi
   assert.deepEqual(opened, ['included.mm']);
 });
 
+test('low-memory proofs open the native bibliography without an asset request during rendering', async () => {
+  const isolated = {createMetamath, location: self.location};
+  let proofStarted = false;
+  vm.runInNewContext(fs.readFileSync(path.join(web, 'low-memory-metamath-html.js'), 'utf8'), {
+    self: isolated, URL, TextDecoder, Uint8Array,
+    progress() {},
+    requestNativeAsset: async name => {
+      assert.equal(proofStarted, false, 'Metamath should already have its bibliography');
+      return name === 'mmset.html' ? {bytes: Buffer.from('<A NAME="Citation"></A>\n')} : null;
+    },
+    createMetamath: options => createMetamath({
+      ...options, locateFile: name => path.join(vendor, name),
+    }),
+  });
+  const source = Buffer.from(`$c |- x $.
+ax $a |- x $.
+$( Example [Citation]. $)
+th $p |- x $= ax $.
+$( $t
+htmlbibliography "mmset.html";
+althtmldef "|-" as "|- ";
+althtmldef "x" as "x ";
+$)
+`);
+  const renderer = await isolated.MetamathHTML.create(source, 'citation.mm', {lowMemory: true});
+  assert.equal(renderer.module.FS.analyzePath('/work/mmset.html').exists, true);
+  proofStarted = true;
+  const html = await renderer.page('th.html');
+  assert.match(html, /HREF="mmset\.html#Citation"/i);
+  assert.ok(renderer.recentLines.some(line => line.includes('Reading HTML bibliographic tags')));
+});
+
 test('a clean Metamath exit without reaching a prompt rejects the pending load', async () => {
   const isolated = {createMetamath, location: self.location};
   vm.runInNewContext(fs.readFileSync(path.join(web, 'low-memory-metamath-html.js'), 'utf8'), {

@@ -12,14 +12,7 @@ class MetamathHTML {
         renderer.reader=resolve;
         if(renderer.complete){const done=renderer.complete;renderer.complete=null;done();}
       }),
-      mmMaterialize:async path=>{
-        const file=await requestNativeAsset(path);
-        if(file){
-          const full=path.startsWith('/')?path:'/work/'+path;
-          renderer.module.FS.mkdirTree(full.slice(0,full.lastIndexOf('/')));
-          renderer.module.FS.writeFile(full,new Uint8Array(file.bytes));
-        }
-      },
+      mmMaterialize:path=>renderer.materialize(path),
       preRun:[module=>{
         let line='';
         const sink=byte=>{
@@ -41,6 +34,12 @@ class MetamathHTML {
     });
     renderer.module.FS.mkdir('/work');renderer.module.FS.chdir('/work');
     if(!name||/[\r\n"\/\\]/.test(name))throw new Error('Unsupported Metamath input filename.');
+    // Mobile Metamath can exit while waiting on its first bibliography read.
+    // Put the available files in MEMFS before running any native command.
+    if(lowMemory){
+      progress('Preparing Metamath bibliography files…',true);
+      await Promise.all(['mmset.html','mmhil.html','mmbiblio.html'].map(path=>renderer.materialize(path)));
+    }
     progress('Preparing explorer | Loading '+name+' ('+(source.byteLength/1048576).toFixed(1)+' MiB) into Metamath…',true);
     const path='/work/'+name;
     renderer.module.FS.writeFile(path,source,{canOwn:true});
@@ -52,6 +51,14 @@ class MetamathHTML {
     // READ keeps its own parsed source. The virtual input file can be released.
     renderer.module.FS.unlink(path);
     return renderer;
+  }
+  async materialize(path) {
+    const file=await requestNativeAsset(path);
+    if(!file)return;
+    const full=path.startsWith('/')?path:'/work/'+path;
+    const FS=this.module.FS;
+    FS.mkdirTree(full.slice(0,full.lastIndexOf('/')));
+    FS.writeFile(full,new Uint8Array(file.bytes));
   }
   stop(message) {
     if(this.failure)return;
