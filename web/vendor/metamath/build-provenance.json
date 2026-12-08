@@ -4,13 +4,14 @@
   "sources": {
     "src/metamath.c": "a7e76378fc5102fd28adf92a040b0a4af55883e74441b7b0d262d8f950edf8a7",
     "src/mmcmdl.c": "b18a87fb91517b91113981c82e1e7c16948ff501d6c16013417fbe863da62883",
-    "src/mmcmds.c": "302af42950c5850506137e23207bf3d8be2d68943f6fe95da434be78feddd06f",
+    "src/mmcmds.c": "756c9f8657ab6df56165fc065d5992b1e7577a85d81659f71110a44ba1282c03",
     "src/mmdata.c": "b44bebaf1afb85ddfd3e4b5dbeb7d44b82f06b7df372bbf016696a3cc116506f",
     "src/mmfatl.c": "a43e4e67918e2287b0b762ea657853f557c927fdeaae383754e9ed984f5c3a8f",
     "src/mmhlpa.c": "bcaa401c1b1232ef013905248f3faf6e4a25f6549111b3eae77255b3b45c98b8",
     "src/mmhlpb.c": "ec0bffc48c101bb87233bc509c7ea693313d1241015b1a2cbf2a7711ad6a093b",
     "src/mminou.c": "5186548e6debf09d884a7fa1d6cf4b72db2e078fa166ac00f2ba745a9e1ea70d",
     "src/mmpars.c": "5a33e8ac7862394d7998a043bc82568069591c8a8aa7f0f4d458659cf3fcb28c",
+    "src/mmpars.h": "ecfe984f116c879e0a77c7c24fff2efa4bccd6b57c1ea5ebd16ebbb6f5b1fe7b",
     "src/mmpfas.c": "4621dd6bc3213f843bb05f433dba39dc8ed4c836c81a0a8be6ae29c6b545bb3e",
     "src/mmtest.c": "f6f9fc448e25eb8b505e675e559728275ed1e051bf3332886f436fb7ad9c7208",
     "src/mmunif.c": "960ef90e8bfcc6dfc1e5bd3cbe8ed76cf65dc8014043a943d9d907041c034319",
@@ -41,6 +42,6 @@
   ],
   "artifacts": {
     "metamath-browser.js": "9e138ac07cc2c1d7f9a7a32ff8c22f05aae824e9b9fa9d293b6b4bc682af9081",
-    "metamath-browser.wasm": "9d8e8ed23d9c85b0a584b5c61213f07d4d086ef1c49db3fb6991de36fdd470b0"
+    "metamath-browser.wasm": "da102bf237c03ab0b7da49a97bd55e5789be9a2dedd1d6b253f0eeae3582873a"
   }
 }

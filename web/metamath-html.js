@@ -2,11 +2,11 @@
 class MetamathHTML {
   static async create(source,name,{lowMemory=false}={}) {
     progress('Preparing explorer | Starting Metamath WebAssembly…',true);
-    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=phone-native-lists-1');
+    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=phone-proof-render-1');
     const renderer=new MetamathHTML();renderer.bytes=[];renderer.recentLines=[];
     renderer.lowMemory=lowMemory;
     renderer.module=await createMetamath({
-      locateFile:name=>new URL('./vendor/metamath/'+name+'?v=phone-native-lists-1',self.location.href).href,
+      locateFile:name=>new URL('./vendor/metamath/'+name+'?v=phone-proof-render-1',self.location.href).href,
       buildProofUsageIndex:!lowMemory,
       mmReadLine:()=>new Promise(resolve=>{
         renderer.reader=resolve;

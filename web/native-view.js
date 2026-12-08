@@ -65,8 +65,11 @@
     const policy="default-src 'none'; script-src 'none'; style-src 'unsafe-inline' blob:; img-src blob: data:; font-src blob:; base-uri 'none'; form-action 'none'";
     return '<!doctype html><html><head><meta charset="utf-8"><meta name="metamath-native-view"><meta http-equiv="Content-Security-Policy" content="'+policy+'"></head><body bgcolor="#FFFFFF">'+template.innerHTML+'</body></html>';
   }
-  async function render(container,result,onClick,onSearch,readFile) {
-    const generation=++serial,context=session;const html=await documentHTML(result.native_html,readFile,context,result.asset_base||null,result.navigation);
+  async function render(container,result,onClick,onSearch,readFile,lowMemory=false) {
+    const generation=++serial,context=session;
+    const boundedProof=lowMemory&&Boolean(result.navigation);
+    if(boundedProof){disconnect();container.replaceChildren();}
+    const html=await documentHTML(result.native_html,readFile,context,result.asset_base||null,result.navigation);
     if(generation!==serial||!context.active)return;
     disconnect();container.replaceChildren();
     if(result.navigation){
@@ -103,7 +106,13 @@
       if(!doc?.body||!doc.querySelector('meta[name="metamath-native-view"]'))return;
       connected=true;
       doc.addEventListener('click',onClick,true);
-      const resize=()=>{frame.style.height=Math.max(600,doc.documentElement.scrollHeight+20)+'px';};
+      const resize=()=>{
+        const height=Math.max(600,(boundedProof?doc.body.scrollHeight:doc.documentElement.scrollHeight)+20);
+        // Huge used-by lists can create very tall frames. Keep a bounded viewport
+        // in low-memory mode while the native document remains fully scrollable.
+        const limit=boundedProof?Math.max(1400,window.innerHeight*3):Infinity;
+        frame.style.height=Math.min(height,limit)+'px';
+      };
       const observer=new ResizeObserver(resize);observer.observe(doc.body);disconnect=()=>observer.disconnect();
       resize();frame.style.visibility='';doc.fonts.ready.then(resize);
       if(result.fragment){const target=doc.getElementById(result.fragment)||doc.getElementsByName(result.fragment)[0];target?.scrollIntoView();}

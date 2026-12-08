@@ -56,8 +56,12 @@ function rememberPremises(result){
 }
 let displayedResult=null;
 const viewHistory=ExplorerHistory.create({
-  capture:()=>({result:displayedResult,premisesSnapshot,premisesVisible,trace:$('trace-theorem').value,
-    search:$('search').value,message:$('status').textContent,x:window.scrollX,y:window.scrollY}),
+  capture:()=>{
+    const proof=$('view').querySelector('iframe.metamath-native')?.contentDocument?.scrollingElement;
+    return {result:displayedResult,premisesSnapshot,premisesVisible,trace:$('trace-theorem').value,
+      search:$('search').value,message:$('status').textContent,x:window.scrollX,y:window.scrollY,
+      proofX:proof?.scrollLeft||0,proofY:proof?.scrollTop||0};
+  },
   restore:async(saved,valid)=>{
     MetamathView.reset();
     await displayResult(saved.result);
@@ -69,12 +73,16 @@ const viewHistory=ExplorerHistory.create({
     const restoreScroll=()=>{if(valid())window.scrollTo(saved.x,saved.y);};
     restoreScroll();
     const frame=$('view').querySelector('iframe');
-    if(frame)frame.addEventListener('load',()=>frame.contentDocument.fonts.ready.then(restoreScroll),{once:true});
+    if(frame)frame.addEventListener('load',()=>frame.contentDocument.fonts.ready.then(()=>{
+      if(!valid())return;
+      frame.contentWindow.scrollTo(saved.proofX,saved.proofY);
+      restoreScroll();
+    }),{once:true});
   },
   unavailable:()=>{MetamathView.reset();$('view').replaceChildren();status('This page belongs to an earlier database session. Reopen the database to browse it.');}
 });
 async function displayResult(result){
-  if(result.native_html!==undefined)await MetamathView.render($('view'),result,handleViewClick,(query,offset)=>run({action:'index',query,offset}),readNativeAsset);
+  if(result.native_html!==undefined)await MetamathView.render($('view'),result,handleViewClick,(query,offset)=>run({action:'index',query,offset}),readNativeAsset,current?.loadRequest?.lowMemory===true);
   else{MetamathView.reset();$('view').innerHTML=result.html;}
 }
 const reloadButton=document.createElement('button');reloadButton.id='reload-database';reloadButton.type='button';reloadButton.textContent='Reload database';reloadButton.disabled=true;
@@ -150,7 +158,7 @@ function releaseWorker(){worker?.terminate();worker=null;workerMode=null;}
 function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;releaseWorker();parkedChecker?.terminate();parkedChecker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(mode){
   if(worker)return worker;
-  worker=new Worker('browser-worker.js?v=phone-native-lists-1');
+  worker=new Worker('browser-worker.js?v=phone-proof-render-1');
   workerMode=mode;
   const instance=worker;
   worker.onmessage=event=>{
@@ -234,7 +242,10 @@ async function run(request,ticket=viewHistory.begin()){
     if(result.assertion_labels){current.assertionOrder=result.assertion_labels;current.assertionLabels=new Set(result.assertion_labels);}
     if(result.legacy_server){preparedNotice.hidden=false;preparedNotice.textContent='The browser loaded through a compatibility fallback because this server is still running older routes. Restart the server to enable prepared-audit detection for the updated code.';}
     const rendered=result.native_html!==undefined||result.html!==undefined&&!request.preload;
-    if(rendered&&viewHistory.valid(ticket))await displayResult(result);
+    if(rendered&&viewHistory.valid(ticket)){
+      if(result.native_page)status('Displaying '+result.native_page+'…');
+      await displayResult(result);
+    }
     if(generation!==epoch)return;
     if(rendered&&viewHistory.valid(ticket)){
       if(result.navigation)$('trace-theorem').value=result.navigation.kind==='$p'?result.navigation.label:'';

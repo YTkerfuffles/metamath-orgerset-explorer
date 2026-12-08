@@ -199,7 +199,7 @@ function takeMemoryFile(py,path){
 }
 async function loadMetamath(bytes,name,lowMemory){
   progress('Loading Metamath’s HTML generator…');
-  if(!self.MetamathHTML)importScripts('./metamath-html.js?v=phone-native-lists-1');
+  if(!self.MetamathHTML)importScripts('./metamath-html.js?v=phone-proof-render-1');
   return MetamathHTML.create(bytes,name,{lowMemory});
 }
 async function handleNativeRequest(request){

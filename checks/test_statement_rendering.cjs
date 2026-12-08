@@ -22,9 +22,11 @@ test('native proof pages list direct uses in source order with and without the s
 wx $a wff x $.
 ax-used $a |- x $.
 ax-unused $a |- x $.
+ax-used.extra $a |- x $.
 th-one $p |- x $= ( ax-used ax-unused ) A $.
 th-two $p |- x $= ax-used $.
 th-three $p |- x $= th-one $.
+th-extra $p |- x $= ( ax-used.extra ) A $.
 $( $t
 althtmldef "wff" as "wff ";
 althtmldef "|-" as "|- ";
@@ -43,6 +45,7 @@ $)
     };
     assert.deepEqual(await usage('ax-used'), ['th-one', 'th-two']);
     assert.deepEqual(await usage('ax-unused'), []);
+    assert.deepEqual(await usage('ax-used.extra'), ['th-extra']);
     assert.deepEqual(await usage('th-one'), ['th-three']);
     assert.deepEqual(await usage('th-three'), []);
   }
