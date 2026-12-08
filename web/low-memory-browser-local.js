@@ -143,7 +143,7 @@ function releaseWorker(){worker?.terminate();worker=null;workerMode=null;}
 function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');releaseWorker();parkedChecker?.terminate();parkedChecker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(mode){
   if(worker)return worker;
-  worker=new Worker('low-memory-browser-worker.js?v=worker-audit-1');
+  worker=new Worker('low-memory-browser-worker.js?v=native-input-1');
   workerMode=mode;
   const instance=worker;
   worker.onmessage=event=>{
@@ -173,6 +173,17 @@ async function startNative(request){
   }else{
     releaseWorker();
     if(current.preparedReady){hasReport=false;current.preparedReady=false;}
+  }
+  if(request.publication?.native_input&&typeof DecompressionStream==='function'&&
+      !Object.keys(request.typesetting_sources||{}).length){
+    try{
+      return await askWorker({action:'load_native',publication:request.publication,lowMemory:true},'native');
+    }catch(error){
+      if(generation!==epoch)throw new Error('Stopped.');
+      releaseWorker();
+      console.warn('Could not open the prepared native input. Trying in-browser preparation.',error);
+      status('Retrying with in-browser preparation…');
+    }
   }
   const prepared=await askWorker({...request,prepareNative:true},'prepare');
   if(generation!==epoch)throw new Error('Stopped.');

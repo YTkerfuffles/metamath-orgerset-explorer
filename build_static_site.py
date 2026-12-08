@@ -1,6 +1,6 @@
 """Export the browser-local explorer and every root .mm database to a static site."""
 from pathlib import Path
-import argparse,gzip,hashlib,json,shutil
+import argparse,gzip,hashlib,json,shutil,tempfile
 from verification import inventory
 
 MODULES=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py')
@@ -29,6 +29,47 @@ def database_bundle(root,name):
     if Path(name).name!=name or Path(name).suffix.lower()!='.mm':raise ValueError('Choose a root .mm database.')
     sources=inventory(root/name,root)
     return dict(main=name,files={p.relative_to(root).as_posix():raw.decode('utf-8') for p,raw in sources.items()})
+
+
+def publish_native_input(root,output,item,typesetting):
+    from browser import Database
+    from native_html import prepare
+
+    signature=hashlib.sha256(json.dumps([item['bundle'],typesetting],sort_keys=True).encode())
+    for name in ('browser.py','native_html.py'):
+        signature.update((root/name).read_bytes())
+    revision=signature.hexdigest()
+    cache=root/'published'/'native-input-cache'/revision
+    metadata=cache/'sizes.json'
+    if metadata.is_file():
+        sizes=json.loads(metadata.read_text())
+    else:
+        cache.mkdir(parents=True,exist_ok=True)
+        print('Preparing native browser input:',item['name'],flush=True)
+        main=root/item['name']
+        with tempfile.TemporaryDirectory(dir=cache) as directory:
+            scratch=Path(directory)
+            database=Database(main,main.parent)
+            source=Path(prepare(database,directory,typesetting)).read_bytes()
+            index=json.dumps([(s.label,s.kind,s.description.casefold()) for s in database.assertions],
+                             separators=(',',':')).encode('utf-8')
+            files={'source.mm':source,'index.json':index}
+            sizes={name:len(data) for name,data in files.items()}
+            for name,data in files.items():
+                compressed=scratch/(name+'.gz')
+                compressed.write_bytes(gzip.compress(data,compresslevel=4,mtime=0))
+                compressed.replace(cache/compressed.name)
+            sizes_file=scratch/metadata.name
+            sizes_file.write_text(json.dumps(sizes),encoding='utf-8')
+            sizes_file.replace(metadata)
+
+    result={}
+    for field,name in (('source','source.mm'),('index','index.json')):
+        target=output/'databases'/('native-'+revision+'-'+name+'.gz')
+        shutil.copy2(cache/(name+'.gz'),target)
+        result[field]=dict(size=sizes[name],parts=['databases/'+part for part in publish_parts(target)])
+        target.unlink()
+    return result
 
 
 def export(root,output,compress=False):
@@ -88,7 +129,12 @@ def export(root,output,compress=False):
             item['audit'].update(compatibility=standard,low_memory_compatibility=audit['compatibility'])
             if compress:item['audit']['encoding']='gzip'
     from native_html import folder_catalog
-    published=dict(databases=manifest,typesetting=folder_catalog(root))
+    typesetting=folder_catalog(root)
+    if (root/'web'/'low-memory-browser-worker.js').is_file():
+        for item in manifest:
+            try:item['native_input']=publish_native_input(root,output,item,typesetting)
+            except ValueError as error:print(f"Preparing {item['name']} in the browser instead: {error}")
+    published=dict(databases=manifest,typesetting=typesetting)
     (output/'databases.json').write_text(json.dumps(published,indent=2),encoding='utf-8')
     index=output/'index.html'
     if index.is_file():

@@ -44,6 +44,16 @@ def main():
             source_bytes = raw({**source, 'encoding': item.get('encoding')}, 'url')
             assert len(source_bytes) == source['size']
             assert source_bytes == bundle['files'][source['name']].encode('utf-8')
+        if 'native_input' in item:
+            native = item['native_input']
+            assert set(native) == {'source','index'}
+            for name, entry in native.items():
+                unpacked = gzip.decompress(b''.join((ROOT / part).read_bytes() for part in entry['parts']))
+                assert len(unpacked) == entry['size'], name
+                if name == 'index':
+                    rows = json.loads(unpacked)
+                    assert all(len(row) == 3 and row[1] in {'$a','$p'} for row in rows)
+                    assert len({row[0] for row in rows}) == len(rows)
         if 'audit' in item:
             audit = item['audit']
             report_bytes = raw(audit, 'url')

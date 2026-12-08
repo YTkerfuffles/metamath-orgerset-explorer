@@ -247,13 +247,44 @@ async function loadMetamath(bytes,name,lowMemory){
   if(!self.MetamathHTML)importScripts('./low-memory-metamath-html.js?v=worker-audit-1');
   return MetamathHTML.create(bytes,name,{lowMemory});
 }
+async function readNativeInput(input,label){
+  let part=0;
+  const source=new ReadableStream({async pull(controller){
+    if(part===input.parts.length){controller.close();return;}
+    progress('Downloading '+label+' | Part '+(part+1)+' of '+input.parts.length,true);
+    controller.enqueue(await downloadPart(input.parts[part++]));
+  }});
+  const reader=source.pipeThrough(new DecompressionStream('gzip')).getReader();
+  const bytes=new Uint8Array(input.size);
+  let received=0;
+  try{
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      if(received+value.length>bytes.length)throw new Error('Published '+label+' exceeds its expected size.');
+      bytes.set(value,received);received+=value.length;
+    }
+  }finally{reader.releaseLock();}
+  if(received!==bytes.length)throw new Error('Published '+label+' ended early.');
+  return bytes;
+}
 async function handleNativeRequest(request){
   let result;
   if(request.action==='load_native'){
-    nativeIndex=request.index;
+    const publication=request.publication;
+    let bytes=request.bytes;
+    let name=request.name;
+    if(publication){
+      name=publication.name;
+      const input=publication.native_input;
+      nativeIndex=JSON.parse(new TextDecoder().decode(await readNativeInput(input.index,'statement index')));
+      bytes=await readNativeInput(input.source,name);
+    }else nativeIndex=request.index;
     nativePositions=new Map(nativeIndex.map(([label],position)=>[label,position]));
-    htmlRenderer=await loadMetamath(request.bytes,request.name,request.lowMemory===true);
-    result={native_page:'mmtheorems.html',assertion_labels:[...nativePositions.keys()]};
+    const started=loadMetamath(bytes,name,request.lowMemory===true);
+    bytes=null;request.bytes=null;
+    htmlRenderer=await started;
+    result={native_page:'mmtheorems.html',assertion_labels:[...nativePositions.keys()],source_paths:publication?.source_files.map(file=>file.name)};
   }else if(request.action==='native_page'){
     if(!/^(?:mmtheorems\d*|mmdefinitions|mmascii)\.html$/.test(request.filename))
       throw new Error('Unknown Metamath index page');

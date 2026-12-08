@@ -46,3 +46,21 @@ test('phone browsing releases the checker before running Metamath and opens audi
     'release native','checker load','checker published_audit',
   ]);
 });
+
+test('prepared native inputs open directly in the native worker', async () => {
+  const src = fs.readFileSync(path.join(__dirname, '../web/low-memory-browser-local.js'), 'utf8');
+  const publication = {name:'orgerset.mm',native_input:{source:{},index:{}}};
+  const calls = [];
+  const context = vm.createContext({
+    current:{separateNative:true},epoch:0,workerMode:null,hasReport:false,
+    DecompressionStream: function () {},releaseWorker() {},
+    async askWorker(message,mode){
+      calls.push([message.action,mode]);
+      assert.equal(message.publication,publication);
+      return {native_html:'<h1>Contents</h1>'};
+    },
+  });
+  vm.runInContext(src.slice(src.indexOf('async function startNative'),src.indexOf('async function run(')),context);
+  assert.match((await context.ask({action:'load',publication})).native_html,/Contents/);
+  assert.deepEqual(calls,[['load_native','native']]);
+});
