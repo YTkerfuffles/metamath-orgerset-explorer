@@ -197,17 +197,17 @@ function takeMemoryFile(py,path){
   py.FS.unlink(path);
   return contents.subarray(0,usedBytes);
 }
-async function loadMetamath(bytes,name){
+async function loadMetamath(bytes,name,phone){
   progress('Loading Metamath’s HTML generator…');
-  if(!self.MetamathHTML)importScripts('./metamath-html.js?v=native-read-1');
-  return MetamathHTML.create(bytes,name);
+  if(!self.MetamathHTML)importScripts('./metamath-html.js?v=phone-proof-usage-1');
+  return MetamathHTML.create(bytes,name,{buildProofUsageIndex:!phone});
 }
 async function handleNativeRequest(request){
   let result;
   if(request.action==='load_native'){
     nativeIndex=request.index;
     nativePositions=new Map(nativeIndex.map(([label],position)=>[label,position]));
-    htmlRenderer=await loadMetamath(request.bytes,request.name);
+    htmlRenderer=await loadMetamath(request.bytes,request.name,true);
     result={native_page:'mmtheorems.html',assertion_labels:[...nativePositions.keys()]};
   }else if(request.action==='native_page'){
     if(!/^(?:mmtheorems\d*|mmdefinitions|mmascii)\.html$/.test(request.filename))
@@ -297,7 +297,7 @@ onmessage = event => {
           postMessage({id,ok:true});
           return;
         }
-        htmlRenderer=await loadMetamath(takeMemoryFile(py,result.render_source_path),result.render_source_name);
+        htmlRenderer=await loadMetamath(takeMemoryFile(py,result.render_source_path),result.render_source_name,request.phone===true);
         delete result.render_source_path;delete result.render_source_name;
         result.native_page='mmtheorems.html';
       }

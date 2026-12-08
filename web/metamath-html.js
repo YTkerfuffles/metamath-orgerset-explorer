@@ -1,11 +1,12 @@
 /* Metamath's upstream C HTML generator, compiled to WebAssembly. */
 class MetamathHTML {
-  static async create(source,name) {
+  static async create(source,name,{buildProofUsageIndex=true}={}) {
     progress('Preparing explorer | Starting Metamath WebAssembly…',true);
-    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=native-read-1');
+    if(!self.createMetamath)importScripts('./vendor/metamath/metamath-browser.js?v=phone-proof-usage-1');
     const renderer=new MetamathHTML();renderer.bytes=[];renderer.recentLines=[];
     renderer.module=await createMetamath({
-      locateFile:name=>new URL('./vendor/metamath/'+name+'?v=statement-rendering-1',self.location.href).href,
+      locateFile:name=>new URL('./vendor/metamath/'+name+'?v=phone-proof-usage-1',self.location.href).href,
+      buildProofUsageIndex,
       mmReadLine:()=>new Promise(resolve=>{
         renderer.reader=resolve;
         if(renderer.complete){const done=renderer.complete;renderer.complete=null;done();}

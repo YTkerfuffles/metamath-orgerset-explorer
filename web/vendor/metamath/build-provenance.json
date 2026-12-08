@@ -4,7 +4,7 @@
   "sources": {
     "src/metamath.c": "a7e76378fc5102fd28adf92a040b0a4af55883e74441b7b0d262d8f950edf8a7",
     "src/mmcmdl.c": "b18a87fb91517b91113981c82e1e7c16948ff501d6c16013417fbe863da62883",
-    "src/mmcmds.c": "1fe300b7d82d59a544f09bd2e45b08ce1f0cbdde863f0f7abc981be7cf71254b",
+    "src/mmcmds.c": "302af42950c5850506137e23207bf3d8be2d68943f6fe95da434be78feddd06f",
     "src/mmdata.c": "b44bebaf1afb85ddfd3e4b5dbeb7d44b82f06b7df372bbf016696a3cc116506f",
     "src/mmfatl.c": "a43e4e67918e2287b0b762ea657853f557c927fdeaae383754e9ed984f5c3a8f",
     "src/mmhlpa.c": "bcaa401c1b1232ef013905248f3faf6e4a25f6549111b3eae77255b3b45c98b8",
@@ -40,7 +40,7 @@
     "wasm/mmemscripten.js"
   ],
   "artifacts": {
-    "metamath-browser.js": "d0c028ab0c5b057ce0c7ab85e539cd4a88ac0e7e6115e7a88ac351df0d98b162",
-    "metamath-browser.wasm": "cc37c38584a6c252d2e756e0d0fcfb49a979fea20fe526b172752baa80d8d5ef"
+    "metamath-browser.js": "4e14e82c713c95e7faed792d7a05feedc5d0d7e07f5a6c3a6fce1442eb5fc018",
+    "metamath-browser.wasm": "15ea743273b85cc6f02dece01a01d446f41317f5bae7f08e5a12fd128447e9ec"
   }
 }

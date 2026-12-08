@@ -17,7 +17,7 @@ vm.runInNewContext(fs.readFileSync(path.join(web, 'metamath-html.js'), 'utf8'), 
   }),
 });
 
-test('statement pages list actual direct proof uses in source order', async () => {
+test('native proof pages list direct uses in source order with and without the startup index', async () => {
   const source = Buffer.from(`$c wff |- x $.
 wx $a wff x $.
 ax-used $a |- x $.
@@ -31,18 +31,21 @@ althtmldef "|-" as "|- ";
 althtmldef "x" as "x ";
 $)
 `);
-  const renderer = await self.MetamathHTML.create(source, 'references.mm');
-  assert.equal(renderer.module.FS.analyzePath('/work/references.mm').exists, false);
-  const usage = async label => {
-    const html = await renderer.page(label + '.html');
-    const row = html.match(/is used by:<\/B>(.*?)<\/TR>/s);
-    assert.ok(row, label + ' used-by row');
-    return [...row[1].matchAll(/<A HREF="([^"]+)\.html">/g)].map(match => match[1]);
-  };
-  assert.deepEqual(await usage('ax-used'), ['th-one', 'th-two']);
-  assert.deepEqual(await usage('ax-unused'), []);
-  assert.deepEqual(await usage('th-one'), ['th-three']);
-  assert.deepEqual(await usage('th-three'), []);
+  for (const buildProofUsageIndex of [true, false]) {
+    const renderer = await self.MetamathHTML.create(source, 'references.mm', {buildProofUsageIndex});
+    assert.equal(renderer.recentLines.some(line => line.includes('Indexing direct proof references')), buildProofUsageIndex);
+    assert.equal(renderer.module.FS.analyzePath('/work/references.mm').exists, false);
+    const usage = async label => {
+      const html = await renderer.page(label + '.html');
+      const row = html.match(/is used by:<\/B>(.*?)<\/TR>/s);
+      assert.ok(row, label + ' used-by row');
+      return [...row[1].matchAll(/<A HREF="([^"]+)\.html">/g)].map(match => match[1]);
+    };
+    assert.deepEqual(await usage('ax-used'), ['th-one', 'th-two']);
+    assert.deepEqual(await usage('ax-unused'), []);
+    assert.deepEqual(await usage('th-one'), ['th-three']);
+    assert.deepEqual(await usage('th-three'), []);
+  }
 });
 
 test('startup reads staged sources before the first prompt and still loads missing includes', async () => {
