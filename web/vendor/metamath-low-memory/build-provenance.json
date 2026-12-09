@@ -39,10 +39,13 @@
     "-sASYNCIFY",
     "--js-library",
     "wasm/mmemscripten.js",
-    "-DMM_BROWSER_COMMAND_WORKER"
+    "-DMM_BROWSER_COMMAND_WORKER",
+    "-sSTACK_SIZE=512KB",
+    "-sSTACK_OVERFLOW_CHECK=2",
+    "-g2"
   ],
   "artifacts": {
-    "metamath-browser.js": "d56e0ef1aa68f3eb998d928c6cae8314ed379176815991c0225ddece70e86a9b",
-    "metamath-browser.wasm": "bbe7c43414a7153b884fba09cdb66227f18172999af0b0484518d8be9434a749"
+    "metamath-browser.js": "f7ec8f8d00fdd916b1a78133246cf1434c8eb555e5da65648c47cc78b66beaa8",
+    "metamath-browser.wasm": "097c87150dbff59c36436f8d3cc540e9462684be2801627f60b4ba534763211b"
   }
 }

@@ -99,7 +99,12 @@
     // and event attributes, and its CSP denies all child script execution.
     frame.setAttribute('sandbox','allow-same-origin allow-scripts');frame.referrerPolicy='no-referrer';
     frame.style.visibility='hidden';
-    let connected=false;
+    let connected=false,observer,documentURL;
+    const releaseDocument=()=>{
+      if(!documentURL)return;
+      URL.revokeObjectURL(documentURL);context.urls.delete(documentURL);documentURL=null;
+    };
+    disconnect=()=>{observer?.disconnect();releaseDocument();};
     function connect(){
       if(connected||generation!==serial||!context.active)return;
       const doc=frame.contentDocument;
@@ -113,12 +118,17 @@
         const limit=boundedProof?Math.max(1400,window.innerHeight*3):Infinity;
         frame.style.height=Math.min(height,limit)+'px';
       };
-      const observer=new ResizeObserver(resize);observer.observe(doc.body);disconnect=()=>observer.disconnect();
+      observer=new ResizeObserver(resize);observer.observe(doc.body);releaseDocument();
       resize();frame.style.visibility='';doc.fonts.ready.then(resize);
       if(result.fragment){const target=doc.getElementById(result.fragment)||doc.getElementsByName(result.fragment)[0];target?.scrollIntoView();}
     }
     frame.addEventListener('load',connect);
-    frame.srcdoc=html;container.append(frame);
+    if(boundedProof&&html.length>768*1024){
+      // Large proof documents can be loaded without passing the whole page to srcdoc.
+      documentURL=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+      context.urls.add(documentURL);frame.src=documentURL;
+    }else frame.srcdoc=html;
+    container.append(frame);
     const checkDocument=()=>{
       connect();
       if(!connected&&generation===serial&&context.active)requestAnimationFrame(checkDocument);

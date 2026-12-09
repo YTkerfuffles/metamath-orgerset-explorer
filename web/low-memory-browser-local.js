@@ -78,7 +78,10 @@ const viewHistory=ExplorerHistory.create({
   unavailable:()=>{MetamathView.reset();$('view').replaceChildren();status('This page belongs to an earlier database session. Reopen the database to browse it.');}
 });
 async function displayResult(result){
-  if(result.native_html!==undefined)await MetamathView.render($('view'),result,handleViewClick,(query,offset)=>run({action:'index',query,offset}),readNativeAsset,current?.loadRequest?.lowMemory===true);
+  if(result.native_html!==undefined){
+    try{await MetamathView.render($('view'),result,handleViewClick,(query,offset)=>run({action:'index',query,offset}),readNativeAsset,current?.loadRequest?.lowMemory===true);}
+    catch(error){throw new Error('Displaying '+result.native_page+' failed. '+(error.message||error));}
+  }
   else{MetamathView.reset();$('view').innerHTML=result.html;}
 }
 const reloadButton=document.createElement('button');reloadButton.id='reload-database';reloadButton.type='button';reloadButton.textContent='Reload database';reloadButton.disabled=true;
@@ -143,7 +146,7 @@ function releaseWorker(){worker?.terminate();worker=null;workerMode=null;}
 function discardWorker(){viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');releaseWorker();parkedChecker?.terminate();parkedChecker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(mode){
   if(worker)return worker;
-  worker=new Worker('low-memory-browser-worker.js?v=native-commands-1');
+  worker=new Worker('low-memory-browser-worker.js?v=proof-stack-1');
   workerMode=mode;
   const instance=worker;
   worker.onmessage=event=>{

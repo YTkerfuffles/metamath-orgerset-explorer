@@ -2,11 +2,11 @@
 class MetamathHTML {
   static async create(source,name,{lowMemory=false}={}) {
     progress('Preparing explorer | Starting Metamath WebAssembly…',true);
-    if(!self.createMetamath)importScripts('./vendor/metamath-low-memory/metamath-browser.js?v=native-commands-1');
+    if(!self.createMetamath)importScripts('./vendor/metamath-low-memory/metamath-browser.js?v=proof-stack-1');
     const renderer=new MetamathHTML();renderer.bytes=[];renderer.recentLines=[];
     renderer.lowMemory=lowMemory;
     renderer.module=await createMetamath({
-      locateFile:name=>new URL('./vendor/metamath-low-memory/'+name+'?v=native-commands-1',self.location.href).href,
+      locateFile:name=>new URL('./vendor/metamath-low-memory/'+name+'?v=proof-stack-1',self.location.href).href,
       noExitRuntime:true,
       buildProofUsageIndex:!lowMemory,
       mmReadLine:()=>null,
@@ -72,6 +72,10 @@ class MetamathHTML {
       await this.module.ccall('mmBrowserCommand',null,['string'],[text],{async:true});
     }catch(error){
       if(Number.isInteger(error?.status))this.stop('Metamath exited: '+error.status);
+      if(/call stack|stack overflow/i.test(String(error?.message||error))){
+        const frames=String(error?.stack||'').split('\n').slice(0,6).join('\n');
+        this.failure=new Error('Stack error during Metamath command '+text+'\n'+frames+'\n'+this.recentLines.join('\n'));
+      }
       throw this.failure||error;
     }
     if(this.failure)throw this.failure;
@@ -101,7 +105,9 @@ class MetamathHTML {
       }
     }
     if(!FS.analyzePath(path).exists)throw new Error('Metamath did not create '+filename+'.');
-    const html=FS.readFile(path,{encoding:'utf8'});
+    let html;
+    try{html=FS.readFile(path,{encoding:'utf8'});}
+    catch(error){throw new Error('Reading generated '+filename+' failed. '+(error.message||error));}
     if(!/<\/html>\s*$/i.test(html))throw new Error('Metamath returned an incomplete HTML page.');
     if(this.lowMemory&&theoremList?.[1]&&this.lastNumberedList!==path){
       if(this.lastNumberedList)FS.unlink(this.lastNumberedList);
