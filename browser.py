@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 TOKEN = re.compile(r"\$\([\s\S]*?\$\)|[^\s]+")
 
 
-@dataclass(slots=True)
+@dataclass
 class Statement:
     label: str
     kind: str
@@ -133,8 +133,6 @@ class Database:
     def _parse(self):
         tokens = iter(self._tokens(self.path))
         floats, essentials, disjoint, variables, scopes = [], [], [], set(), []
-        symbols = {}
-        floating_types = {}
         pending = ""
         label = None
         for value, source, line in tokens:
@@ -166,8 +164,6 @@ class Database:
                     break
                 if token == "$=":
                     destination = proof
-                elif destination is body:
-                    body.append(symbols.setdefault(token, token))
                 else:
                     destination.append(token)
             else:
@@ -183,11 +179,11 @@ class Database:
                                       source=label_source, line=label_line,
                                       order=len(self.statements))
                 present=set(body)
-                statement.expression_types=tuple(floating_types[h] for h in floats if floating_types[h][0] in present)
+                statement.expression_types=tuple((self.statements[h].expression[1],self.statements[h].expression[0])
+                                                 for h in floats if self.statements[h].expression[1] in present)
                 self.statements[label] = statement
                 if kind == "$f":
                     floats.append(label)
-                    floating_types[label] = (statement.expression[1], statement.expression[0])
                 elif kind == "$e":
                     essentials.append(label)
                 else:
@@ -199,19 +195,12 @@ class Database:
                     statement.disjoint = tuple(sorted({tuple(sorted((a, b))) for a, b in disjoint if a in needed and b in needed}))
                     statement.number = len(self.assertions) + 1
                     statement.section = len(self.sections) - 1
-                    # Only the reference list of a compressed proof contains
-                    # labels. Reuse their strings across expressions and proofs.
-                    start = 1 if proof and proof[0] == "(" else 0
-                    end = proof.index(")") if start else len(proof)
-                    dependencies = {}
-                    for i in range(start, end):
-                        reference = self.statements.get(proof[i])
-                        if reference is not None:
-                            proof[i] = reference.label
-                            if reference.number:
-                                dependencies[reference.label] = None
                     statement.proof = tuple(proof)
-                    statement.dependencies = tuple(dependencies)
+                    if proof and proof[0] == "(":
+                        dependencies = proof[1:proof.index(")")]
+                    else:
+                        dependencies = proof
+                    statement.dependencies = tuple(dict.fromkeys(x for x in dependencies if x in self.statements and self.statements[x].number))
                     for dep in statement.dependencies:
                         self.users.setdefault(dep, []).append(label)
                     self.assertions.append(statement)

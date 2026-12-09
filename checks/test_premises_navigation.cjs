@@ -3,7 +3,6 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../web/browser-local.js'),'utf8');
-new vm.Script(source, {filename:'browser-local.js'});
 const nodes={view:{},'trace-theorem':{},'toggle-controls':{insertAdjacentElement(){}}};
 let button,restoredScroll,resets=0;
 const context=vm.createContext({

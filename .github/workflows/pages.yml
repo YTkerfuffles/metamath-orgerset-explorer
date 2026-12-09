@@ -25,11 +25,6 @@ jobs:
           python-version: '3.12'
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Reuse prepared native browser inputs
-        uses: actions/cache@v5
-        with:
-          path: published/native-input-cache
-          key: native-browser-input-v1-${{ hashFiles('**/*.mm', 'browser.py', 'native_html.py') }}
       - name: Discover root databases and matching audits, then export
         run: python build_static_site.py --output _site --compress
       - name: Validate database bundles, prepared audits and runtime files

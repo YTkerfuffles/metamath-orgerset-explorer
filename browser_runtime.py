@@ -29,21 +29,20 @@ def safe_name(name):
     return str(path)
 
 
-def load_database(files,main,available_typesetting=(),typesetting_sources=None,progress=lambda message:None,*,staged_root=None):
+def load_database(files,main,available_typesetting=(),typesetting_sources=None,progress=lambda message:None):
     global _temporary,_db,_report,_render_temporary,_restored,_essential_trace
     _db=None;_report=None;_essential_trace=None;_restored=False
     if _temporary:_temporary.cleanup()
     if _render_temporary:_render_temporary.cleanup()
-    _temporary=None if staged_root is not None else tempfile.TemporaryDirectory(prefix='visitor-mm-')
-    root=Path(staged_root if staged_root is not None else _temporary.name)
+    _temporary=tempfile.TemporaryDirectory(prefix='visitor-mm-')
+    root=Path(_temporary.name)
     main=safe_name(main)
-    if staged_root is None:
-        for index,(name,content) in enumerate(files.items(),1):
-            progress('Opening database | Copying source file '+str(index)+'/'+str(len(files))+' · '+name)
-            name=safe_name(name)
-            target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_text(content,encoding='utf-8')
-    if not (root/main).is_file():raise ValueError('Choose the main .mm file.')
+    for index,(name,content) in enumerate(files.items(),1):
+        progress('Opening database | Copying source file '+str(index)+'/'+str(len(files))+' · '+name)
+        name=safe_name(name)
+        target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(content,encoding='utf-8')
+    if main not in files:raise ValueError('Choose the main .mm file.')
     # Resolve and confine every include before constructing a database.
     from verification import inventory
     include_root=(root/main).parent
@@ -322,9 +321,7 @@ def report_page(definition=None):
 def dispatch(request,progress=lambda message:None):
     global _essential_trace
     action=request['action']
-    if action=='load':
-        return load_database(request.get('files'),request['main'],request.get('available_typesetting',()),
-                             request.get('typesetting_sources'),progress,staged_root=request.get('staged_root'))
+    if action=='load':return load_database(request['files'],request['main'],request.get('available_typesetting',()),request.get('typesetting_sources'),progress)
     if _db is None:raise ValueError('Choose a database first.')
     if action in ('essential_trace','premise_counts'):
         from essential_trace import EssentialTrace,counts_page,page
@@ -346,7 +343,6 @@ def dispatch(request,progress=lambda message:None):
         return dict(html=report_page(),verified=True)
     if action=='published_audit':
         import_report(request['json'],progress,published=request['publication'])
-        if request.get('preload'):return dict(verified=True)
         return dict(html=report_page(),verified=True)
     if action=='json':
         if _report is None:raise ValueError('Generate or import an audit first.')

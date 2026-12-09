@@ -10,11 +10,10 @@ def report_bytes(path):
     raw=path.read_bytes()
     return gzip.decompress(raw) if path.name.lower().endswith('.json.gz') else raw
 
-def browser_version(root,*,standard=False):
-    from build_static_site import MODULES,standard_module
+def browser_version(root):
+    from build_static_site import MODULES
     root=Path(root)
-    sources=(standard_module(root,name) if standard else root/name for name in MODULES)
-    return dict(audit_implementation=hashlib.sha256(b''.join(path.read_bytes() for path in sources)).hexdigest(),
+    return dict(audit_implementation=hashlib.sha256(b''.join((root/name).read_bytes() for name in MODULES)).hexdigest(),
                 verifier_hashes={name:hashlib.sha256((root/'web/vendor'/name).read_bytes()).hexdigest() for name in ('mmverify.py','lark.whl')})
 
 def native_version(root):

@@ -27,10 +27,9 @@ that are only auxiliary to the proof are omitted. Each premise links to its page
    does not have to match the database filename: source hashes determine the match.
 3. Commit and push to `main`.
 
-GitHub Actions builds and publishes the website automatically. On desktop, opening
-a database also loads its matching prepared audit. On phones, open
-**Definition audit and binding** to load it. The explorer checks the source
-contents and checker/verifier versions before opening a prepared report.
+GitHub Actions builds and publishes the website automatically. When a visitor
+opens a database, its matching prepared audit loads automatically after checking
+its source contents and checker/verifier versions. No audit computation is needed.
 Reports for a different source revision or incompatible checker are not advertised.
 If there is no matching report, visitors can generate an audit in their browser.
 
