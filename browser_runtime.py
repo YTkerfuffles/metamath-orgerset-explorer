@@ -234,7 +234,11 @@ def run_audit(progress=lambda message:None):
     try:
         states=verify_grammar(_db,grammar_progress)
         grammar=dict(status='passed',detail='Strict conflict-free LALR grammar ('+str(states)+' states); every typed statement parsed in source order.')
-    except Exception as error:grammar=dict(status='FAILED',detail=str(error)[:6000])
+    except MemoryError as error:
+        # Continuing cannot produce a verified report and may exhaust the
+        # worker again during certificate generation. Report the failed stage.
+        raise ValueError('Stage 2/4 stopped. The browser ran out of memory while checking the typed grammar. Reload the database before retrying.') from error
+    except Exception as error:grammar=dict(status='FAILED',detail=(str(error) or type(error).__name__)[:6000])
     progress('Stage 3/4: Definitions | Finding justification theorems…')
     audit=Audit(_db);considered=set();concrete=set();attempts=0
     def definition_progress(label):

@@ -1,8 +1,43 @@
 from pathlib import Path
 import sys,tempfile,types,unittest
+import unittest.mock
 sys.path[:0]=[str(Path(__file__).parent/'web/vendor/lark.whl')]
 
 class PerformanceEquivalence(unittest.TestCase):
+    def test_shared_prefix_expansion_preserves_both_syntax_paths(self):
+        from browser_lalr import compile_grammar
+        from lark.grammar import Rule,NonTerminal,Terminal
+        from lark.parsers.lalr_analysis import Shift,Reduce
+        start,arg=map(NonTerminal,('start','arg'))
+        k,t,u,v,w=map(Terminal,'KTUVW')
+        rules=[Rule(origin,body,order=i,alias=name) for i,(origin,body,name) in enumerate([
+            (arg,[k],'short'),(arg,[w],'other'),
+            (start,[arg,t,u],'wrapped'),(start,[k,t,v],'literal')])]
+        metadata={r.alias:((r.alias,),False) for r in rules}
+        lr,passes=compile_grammar(rules,metadata,['start'])
+        self.assertEqual(passes,1)
+        table=lr.parse_table
+        def parse(text):
+            states=[table.start_states['start']]
+            labels=[]
+            for token in [*text,'$END']:
+                while True:
+                    action,value=table.states[states[-1]][token]
+                    if action is Shift:
+                        states.append(value)
+                        break
+                    self.assertIs(action,Reduce)
+                    labels.extend(metadata[value.alias][0])
+                    del states[-len(value.expansion):]
+                    states.append(table.states[states[-1]][value.origin.name][1])
+                    if states[-1]==table.end_states['start']:
+                        self.assertEqual(token,'$END')
+                        return sorted(labels)
+        self.assertEqual(parse('KTU'),['short','wrapped'])
+        self.assertEqual(parse('KTV'),['literal'])
+        self.assertEqual(parse('WTU'),['other','wrapped'])
+        with self.assertRaises(KeyError):parse('WTV')
+
     def test_parse_cache_respects_types_and_declaration_order(self):
         from browser import Database
         from definition_audit import Grammar

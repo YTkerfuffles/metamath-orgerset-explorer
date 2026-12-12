@@ -9,6 +9,7 @@ by preference. Acceptance requires a final conflict-free strict LALR table.
 """
 from collections import defaultdict
 from itertools import product
+import gc
 import time
 
 
@@ -87,7 +88,9 @@ def analyzer_class(progress=lambda message:None):
             nullable_suffix={}
             total=len(self.lr0_itemsets)
             for index,state in enumerate(self.lr0_itemsets,1):
-                completed[state]={rp.rule for rp in state.closure if rp.is_satisfied}
+                # The same completed item can occur in thousands of lookbacks.
+                # Share its immutable pair across the sets that refer to it.
+                completed[state]={rp.rule:(state,rp.rule) for rp in state.closure if rp.is_satisfied}
                 grouped=defaultdict(list)
                 for rp in state.closure:
                     grouped[rp.rule.origin].append(rp)
@@ -107,7 +110,7 @@ def analyzer_class(progress=lambda message:None):
                     for i in range(rp.index,len(rp.rule.expansion)):
                         symbol=rp.rule.expansion[i];nt2=(state2,symbol);state2=state2.transitions[symbol]
                         if nt2 in self.reads and nullable_suffix[rp.rule][i+1]:includes.append(nt2)
-                    if rp.index==0 and rp.rule in completed[state2]:lookback.add((state2,rp.rule))
+                    if rp.index==0 and rp.rule in completed[state2]:lookback.add(completed[state2][rp.rule])
                 for nt2 in includes:self.includes[nt2].add(nt)
                 self.tick('Computing grammar lookbacks',index,total)
             self.tick('Grammar lookbacks complete',total,total,force=True)
@@ -195,13 +198,41 @@ def analyzer_class(progress=lambda message:None):
             self.tick('Assigning reduction lookaheads',0,total,force=True)
             while combined:
                 (state,rule),mask=combined.popitem()
-                for symbol in decode(mask):state.lookaheads[symbol].add(rule)
+                # Most tokens in a state have the same single reduction. Keep
+                # all competing rules on overlaps without mutating shared sets.
+                one=frozenset((rule,))
+                actions=state.lookaheads
+                for symbol in decode(mask):
+                    existing=actions.get(symbol)
+                    actions[symbol]=one if existing is None else existing | one
                 done+=mask.bit_count();self.tick('Assigning reduction lookaheads',done,total)
             self.tick('Assigning reduction lookaheads',done,total,force=True)
             # Preserve the original analyzer's observable seed sets as well.
             for identity,values in originals.items():
                 values.clear();values.update(holders[identity])
     return IndexedLALR
+
+
+def _expansion_targets(lr,conflicts,selected):
+    # Only the selected production's symbols are followed backwards. Keep
+    # state references local so they cannot retain a discarded grammar pass.
+    reverse={symbol:defaultdict(set) for symbol in selected.expansion}
+    for state in lr.lr0_itemsets:
+        for symbol in reverse:
+            goal=state.transitions.get(symbol)
+            if goal is not None:reverse[symbol][goal].add(state)
+    targets=defaultdict(set)
+    for r,token,state in conflicts:
+        if r!=selected:continue
+        back={state}
+        for symbol in reversed(r.expansion):
+            back={previous for goal in back for previous in reverse[symbol].get(goal,())}
+        for previous in back:
+            after=previous.transitions.get(r.origin)
+            if after is None or token not in after.transitions:continue
+            for item in previous.closure:
+                if not item.is_satisfied and item.next==r.origin:targets[item.rule].add(item.index)
+    return targets
 
 
 def compile_grammar(rules,metadata,starts,progress=lambda message:None):
@@ -224,6 +255,13 @@ def compile_grammar(rules,metadata,starts,progress=lambda message:None):
         lr.compute_includes_lookback()
         pass_progress('Propagating grammar lookaheads ('+format(len(lr.nonterminal_transitions),',')+' transitions)…')
         lr.compute_lookaheads()
+        # Lark's final strict table only needs transitions and lookaheads.
+        # Release the propagation graph before constructing the action table.
+        lr.lookback.clear()
+        lr.directly_reads.clear()
+        lr.reads.clear()
+        lr.includes.clear()
+        gc.collect()
         conflicts=[]
         for state in lr.lr0_itemsets:
             for token,reductions in state.lookaheads.items():
@@ -239,20 +277,9 @@ def compile_grammar(rules,metadata,starts,progress=lambda message:None):
         # rather than changing a parser's shift/reduce preference.
         selected=min((r for r,_,_ in conflicts),key=lambda r:(r.order,r.alias or ''))
         progress('Expanding grammar for the next pass ('+format(len(conflicts),',')+' conflicts to separate)…')
-        reverse=defaultdict(lambda:defaultdict(set))
-        for state in lr.lr0_itemsets:
-            for symbol,goal in state.transitions.items():reverse[symbol][goal].add(state)
-        targets=defaultdict(set)
-        for r,token,state in conflicts:
-            if r!=selected:continue
-            back={state}
-            for symbol in reversed(r.expansion):
-                back={previous for goal in back for previous in reverse[symbol].get(goal,())}
-            for previous in back:
-                after=previous.transitions.get(r.origin)
-                if after is None or token not in after.transitions:continue
-                for item in previous.closure:
-                    if not item.is_satisfied and item.next==r.origin:targets[item.rule].add(item.index)
+        targets=_expansion_targets(lr,conflicts,selected)
+        del lr,conflicts,state
+        gc.collect()
         if not targets:raise ValueError('Grammar needs an unambiguity certificate beyond the checked expansions')
         key=(selected.origin,selected.alias,tuple(selected.expansion))
         if key in partitions:

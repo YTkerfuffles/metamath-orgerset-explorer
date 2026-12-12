@@ -82,6 +82,17 @@ class PrivateImports(unittest.TestCase):
         report=local.run_audit()
         self.assertEqual(report['grammar_verification']['status'],'FAILED')
         self.assertFalse(report['certificate_verified'])
+    def test_grammar_memory_error_stops_before_certificate_search(self):
+        from unittest.mock import patch
+        local.load_database({'main.mm':self.good()},'main.mm')
+        with patch.object(local,'verify_grammar',side_effect=MemoryError), patch.object(local,'certify') as certify:
+            reply=json.loads(local.dispatch_json('{"action":"audit"}'))
+        self.assertFalse(reply['ok'])
+        self.assertIn('Stage 2/4',reply['error'])
+        self.assertIn('out of memory',reply['error'])
+        certify.assert_not_called()
+        self.assertIsNone(local._report)
+        self.assertTrue(local.run_audit()['certificate_verified'])
     def test_type_conversion_labels_are_not_special(self):
         local.load_database({'main.mm':self.good().replace('cv ','different-cast ')},'main.mm')
         self.assertGreater(local.verify_grammar(local._db),0)
