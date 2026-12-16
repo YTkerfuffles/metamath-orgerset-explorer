@@ -8,8 +8,8 @@ import subprocess
 import tempfile
 
 
-def publish_native_input(root, output, item, typesetting, db=None):
-    """Export content-addressed inputs, not the much larger collection of all proofs."""
+def publish_native_input(root, output, item, typesetting, db=None, *, statements=False, renderer=None):
+    """Export authenticated native pages or local on-demand rendering inputs."""
     from browser import Database
     from native_html import prepare
 
@@ -42,6 +42,10 @@ def publish_native_input(root, output, item, typesetting, db=None):
     }
     with tempfile.TemporaryDirectory() as directory:
         source = Path(prepare(db, directory, typesetting))
+        if statements:
+            from native_publish import publish_statements
+            publish_statements(root,source,item,result,db,packed,index,renderer)
+            return result
         result['source'] = {'size': source.stat().st_size, 'parts': []}
         with source.open('rb') as stream:
             for part in iter(lambda: stream.read(3 * 1024**2), b''):

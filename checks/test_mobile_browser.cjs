@@ -84,7 +84,7 @@ async function checkCountSorting(page){
 
 test('browse published Orgerset and audit in mobile '+engine,
   {skip:!process.argv[2]&&'Supply the base URL of the exported site.'},async()=>{
- const target=new URL(process.argv[2]);target.searchParams.set('db','orgerset.mm');
+ const target=new URL(process.argv[2]);
  assert.ok(['webkit','chromium'].includes(engine),'Choose webkit or chromium.');
  const type=require('playwright')[engine];
  const started=Date.now(), log=(...tokens)=>console.log(Math.round((Date.now()-started)/100)/10+'s',...tokens);
@@ -98,6 +98,18 @@ test('browse published Orgerset and audit in mobile '+engine,
   page.on('response',r=>{if(r.status()>=400&&!r.url().includes('favicon.ico'))errors.push([r.url(),r.status()]);});
   page.on('pageerror',error=>errors.push(error.message));
   page.on('console',msg=>{if(msg.type()==='error')log('browser console:',msg.text().slice(0,200))});
+  // A phone must never need to instantiate the proof parser to browse.
+  const blocked=/\.(?:wasm|whl|mm|json\.gz)(?:\?|$)|\/metamath-(?:html|browser)\.js/;
+  await page.context().route(blocked,route=>route.abort());
+  await page.addInitScript(()=>{
+    window.loadNotices=[];
+    new MutationObserver(()=>{
+      const status=document.getElementById('status'), timer=document.getElementById('audit-progress');
+      if(status && !status.hidden && !status.classList.contains('error') &&
+          !document.getElementById('explorer-controls')?.open)window.loadNotices.push(status.textContent);
+      if(timer && !timer.hidden)window.loadNotices.push(timer.textContent);
+    }).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+  });
   await page.goto(target.href);
   const native=page.frameLocator('#view iframe');
   const settled=async()=>{
@@ -108,6 +120,20 @@ test('browse published Orgerset and audit in mobile '+engine,
   await settled();
   await native.locator('a[data-native-href^="mmtheorems1.html"]').first().waitFor();
   assert.deepEqual(requests.filter(x=>/\.wasm|\.mm$|\.json\.gz|\.whl$/.test(new URL(x).pathname)),[]);
+  assert.equal(await page.locator('#database').inputValue(),'default:orgerset.mm');
+  assert.equal(await page.locator('#toggle-controls').getAttribute('aria-expanded'),'false');
+  assert.equal(await page.locator('#toggle-controls').textContent(),'Show controls');
+  assert.ok(await page.locator('#jump-label-toggle').isVisible()&&await page.locator('#jump-number-toggle').isVisible());
+  assert.ok(await page.locator('#status').isHidden());
+  assert.ok(await page.evaluate(()=>window.loadNotices.length>0),'No initial loading progress');
+  await page.evaluate(()=>{window.loadNotices=[]});
+  await page.locator('#toggle-controls').tap();
+  await page.locator('#reload-database').tap();
+  await page.waitForFunction(()=>!document.querySelector('#trace-premises').disabled);
+  await settled();
+  await page.locator('#toggle-controls').tap();
+  assert.deepEqual(await page.evaluate(()=>window.loadNotices),[]);
+  log('Initial progress only, including after Reload database');
   log('Contents, prepared audit and no large runtime requested',await page.locator('#status').textContent());
   await native.locator('a[data-native-href^="mmtheorems1.html"]').first().tap();
   await native.locator('a[data-native-href="syl.html"]').first().waitFor();
@@ -136,6 +162,10 @@ test('browse published Orgerset and audit in mobile '+engine,
   await native.locator('a[href="#'+earlier+'"]').first().tap();
   await native.locator('a[name="'+earlier+'"]').waitFor({state:'attached'});
   log('pascalbrlem36 final step, native cross-section link');
+  assert.deepEqual(requests.filter(url=>blocked.test(url)),[]);
+  assert.ok(await page.locator('#status').isHidden());
+  assert.deepEqual(await page.evaluate(()=>window.loadNotices),[]);
+  await page.locator('#toggle-controls').tap();
   await page.locator('#audit').tap();
   await page.locator('#view input[name="definition"]').waitFor();
   await settled();
@@ -168,10 +198,19 @@ test('browse published Orgerset and audit in mobile '+engine,
   await native.locator('a[data-native-href^="mmtheorems1.html"]').first().waitFor();
   await settled();
   log('Contents restored');
+  assert.deepEqual(requests.filter(url=>blocked.test(url)),[]);
+  assert.equal(navigations,1);
+  await page.reload();
+  await page.waitForFunction(()=>!document.querySelector('#trace-premises').disabled);
+  await settled();
+  assert.deepEqual(await page.evaluate(()=>window.loadNotices),[]);
+  log('No repeat loading progress on page refresh');
+  await page.context().unroute(blocked);
   if(process.argv.includes('--private')){
     const source='$c wff |- x $.\nwx $a wff x $.\nax-used $a |- x $.\n$( Private test result. $)\nth-one $p |- x $= ax-used $.\n';
     await page.setInputFiles('#files',{name:'test.mm',mimeType:'text/plain',buffer:Buffer.from(source)});
     await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Browsing test.mm.'));
+    await page.locator('#jump-label-toggle').tap();
     await page.locator('#jump-label').fill('th-one');
     await page.locator('#jump-label-form button').tap();
     await page.locator('#view nav').first().getByText('th-one · 3').waitFor();
@@ -184,7 +223,7 @@ test('browse published Orgerset and audit in mobile '+engine,
   }
   log(navigations,'navigation requests',errors);
   assert.deepEqual(errors,[]);
-  assert.equal(navigations,1);
+  assert.equal(navigations,2);
  }catch(error){
   log('Status',await page.locator('#status').textContent(),(await page.locator('#view').textContent()).slice(0,200));
   throw error;

@@ -4,6 +4,8 @@
 importScripts('./publication-hash.js?v=1','./published-views.js?v=1');
 let prepared;
 let publication, labels, positions, descriptions, renderer;
+let statementGroups, cachedGroup;
+const packedPath = /^databases\/([a-f0-9]{64})\.bin$/;
 let lastProgress = 0;
 function progress(message, force=false) {
   if (force || Date.now()-lastProgress > 250) {
@@ -13,7 +15,7 @@ function progress(message, force=false) {
 }
 
 async function unpack(path) {
-  const digest = /^databases\/([a-f0-9]{64})\.bin$/.exec(path)?.[1];
+  const digest = packedPath.exec(path)?.[1];
   if (!digest) throw new Error('Invalid native browser input.');
   for (let attempt=0; ; attempt++) {
     const controller = new AbortController();
@@ -43,11 +45,52 @@ async function requestNativeAsset(path) {
   return {bytes:await response.arrayBuffer()};
 }
 
+async function publishedStatement(position) {
+  if (!statementGroups) {
+    const data = JSON.parse(await readText(publication.native_input.statements));
+    if (data.bundle !== publication.bundle || data.labels !== publication.native_input.labels)
+      throw new Error('The statement index belongs to another database. Reload the database.');
+    const groups = data.groups;
+    if (!Array.isArray(groups) || groups.some((entry,i) =>
+        !Array.isArray(entry) || entry.length !== 2 || !Number.isInteger(entry[0]) ||
+        entry[0] <= (i ? groups[i-1][0] : 0) ||
+        typeof entry[1] !== 'string' || !packedPath.test(entry[1])) ||
+        groups.at(-1)?.[0] !== labels.length)
+      throw new Error('Invalid published statement index.');
+    statementGroups = groups;
+  }
+  // Boundaries are exclusive and block sizes vary with the size of the proofs.
+  let lo = 0, hi = statementGroups.length;
+  while (lo < hi) {
+    const mid = Math.floor((lo+hi)/2);
+    if (statementGroups[mid][0] <= position) lo = mid+1;
+    else hi = mid;
+  }
+  const [end, path] = statementGroups[lo], start = lo ? statementGroups[lo-1][0] : 0;
+  if (cachedGroup?.start === start) return cachedGroup.pages[position-start];
+  cachedGroup = null;
+  const block = await readText(path);
+  const pages = block.split('\0');
+  if (pages.length !== end-start || pages.some(page => !page))
+    throw new Error('Invalid published statement block.');
+  // Adjacent statements usually share a block. Release unusually large proofs.
+  if (block.length <= 2*1024*1024) cachedGroup = {start, pages};
+  return pages[position-start];
+}
+
 async function nativePage(filename) {
   const {source, pages} = publication.native_input;
   if (pages?.[filename]) {
     progress('Opening '+filename+'…', true);
     return readText(pages[filename]);
+  }
+  // Once the publisher supplies statements, a missing page is a publication
+  // error. Retrying with the in-browser renderer can exhaust a phone's stack.
+  if (Object.hasOwn(publication.native_input, 'statements')) {
+    const position = positions.get(filename.slice(0,-5));
+    if (position === undefined) throw new Error('Missing published page: '+filename);
+    progress('Opening '+filename+'…', true);
+    return publishedStatement(position);
   }
   if (!renderer) {
     if (!self.MetamathHTML) importScripts('./metamath-html.js?v=native-command-1');
@@ -74,6 +117,7 @@ async function plan(request) {
   if (request.action === 'load') {
     publication = request.publication;
     prepared = null;
+    statementGroups = cachedGroup = null;
     descriptions = renderer = null;
     progress('Opening statement labels…', true);
     labels = JSON.parse(await readText(publication.native_input.labels));
@@ -126,7 +170,7 @@ self.onmessage = ({data:{id,request}}) => {
       if (result.native_page) {
         result.native_html = await nativePage(result.native_page);
         result.fragment = request.fragment || '';
-        result.html_renderer = 'Metamath C /ALT_HTML (WebAssembly)';
+        result.html_renderer = renderer ? 'Metamath C /ALT_HTML (WebAssembly)' : 'Metamath C /ALT_HTML';
         result.published_native = true;
       }
       postMessage({id, ok:true, ...result});

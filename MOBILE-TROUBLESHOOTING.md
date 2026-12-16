@@ -8,6 +8,24 @@ Its `commits.mbox` contains the full 20-commit sequence, and `unfinished-audit.p
 contains the unpublished audit work. The archive lives in the repo outside the
 published site.
 
+## December 16, 2026
+
+A phone reported a stack error while opening `pascalbrlem36` after a
+successful read. The trace reached `parseProof` through `traceProofWork`
+in the WebAssembly renderer. Loading the contents alone did not test that path.
+
+The Pages build now typesets every published Orgerset statement with the
+pinned Metamath sources. It computes proof dependencies once, streams HTML
+into compressed groups and checks each title against the ordered labels.
+The phone downloads the group for the requested assertion. A missing or
+damaged group produces an error. Private imports continue to run locally.
+
+Run `node checks/test_mobile_browser.cjs http://127.0.0.1:8766/ webkit`
+against a full export, then repeat with `chromium`. The script blocks the
+proof engine and database downloads, jumps to `pascalbrlem36`, opens the
+last range and follows a link back into an earlier step. It also checks
+first-load progress, the prepared audit and premise navigation.
+
 ## Site failures and regressions
 
 | Symptom | Change and observed result |

@@ -5,6 +5,7 @@ from html import escape
 import gzip
 import hashlib
 import json
+import re
 import sys
 import zipfile
 import argparse
@@ -25,20 +26,63 @@ def native_block(path):
     assert path == 'databases/' + hashlib.sha256(data).hexdigest() + '.bin', path
     return gzip.decompress(data)
 
-def validate_native(native, bundle):
+def validate_statements(native, labels, bundle_path):
+    """Check all statement pages in source order without keeping the whole site open."""
+    index = json.loads(native_block(native['statements']))
+    assert bundle_path and index['bundle'] == bundle_path, 'Statement index belongs to another database'
+    assert index['labels'] == native['labels'], 'Statement index belongs to another label table'
+    assert isinstance(index['groups'], list) and index['groups'], 'Missing native statement groups'
+    # Metamath writes "<TITLE>label - Explorer title</TITLE>". The title
+    # suffix changes between the main database and individual mathboxes.
+    title = re.compile(rb'<TITLE>\s*([^\s<]+)\s+-\s+.*?</TITLE>', re.I | re.S)
+    document = re.compile(rb'\s*(?:<!DOCTYPE\s+HTML[^>]*>\s*)?<HTML\b[^>]*>\s*<HEAD>', re.I)
+    body = re.compile(rb'</HEAD>\s*<BODY\b[^>]*>', re.I)
+    closing = re.compile(rb'</BODY>\s*</HTML>\s*\Z', re.I)
+    start = 0
+    for end, path in index['groups']:
+        assert type(end) is int and start < end <= len(labels), f'Invalid statement range {start}..{end}'
+        block = native_block(path)
+        block.decode('utf-8')  # The worker decodes every block strictly.
+        # Locate separators rather than splitting and copying every HTML file.
+        offset = 0
+        for i in range(start, end):
+            label = labels[i][0]
+            stop = block.find(b'\0', offset)
+            if i + 1 == end:
+                assert stop == -1, f'Extra page or trailing separator after {label}'
+                stop = len(block)
+            else:
+                assert stop >= 0, f'Missing page after {label}'
+            assert document.match(block, offset, stop), f'Invalid document start for {label}'
+            match = title.search(block, offset, stop)
+            assert match and match[1] == label.encode(), f'Wrong statement at position {i+1}, expected {label}'
+            assert body.search(block, match.end(), stop), f'Missing body for {label}'
+            assert closing.search(block, max(offset, stop-128), stop), f'Incomplete native statement {label}'
+            offset = stop + 1
+        start = end
+    assert start == len(labels), f'Only {start} of {len(labels)} native statements published'
+
+def validate_native(native, bundle, *, bundle_path=None):
     for name, text in bundle['files'].items():
         assert (ROOT / native['original'][name]).read_bytes() == text.encode('utf-8')
     labels = json.loads(native_block(native['labels']))
     assert len({label for label, kind in labels if kind in ('$a', '$p')}) == len(labels)
     assert len(json.loads(native_block(native['descriptions']))) == len(labels)
-    source = native['source']
-    assert sum(len(native_block(path)) for path in source['parts']) == source['size']
+    if 'source' in native:
+        source = native['source']
+        assert sum(len(native_block(path)) for path in source['parts']) == source['size']
+    else:
+        assert 'statements' in native, 'Missing both statement pages and rendering source'
+    special = {'mmdefinitions.html', 'mmascii.html'}
+    if 'statements' in native:
+        assert special <= native.get('pages', {}).keys(), 'Missing native definition or symbol index'
+        validate_statements(native, labels, bundle_path)
     if 'pages' in native:
         pages = native['pages']
-        assert 'mmtheorems.html' in pages and 'mmtheorems1.html' in pages
-        assert len(pages) == (len(labels) + 99) // 100 + 1
+        expected = {'mmtheorems.html'} | {f'mmtheorems{i+1}.html' for i in range((len(labels)+99)//100)}
+        assert set(pages) - special == expected, 'Missing or unexpected theorem list pages'
         for filename, path in pages.items():
-            assert native_block(path).rstrip().lower().endswith(b'</html>'), filename
+            assert native_block(path)[-128:].rstrip().lower().endswith(b'</html>'), filename
     return labels
 
 def validate_views(item, report, labels):
@@ -106,7 +150,10 @@ def main():
     global ROOT
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--site',type=Path,default=ROOT)
-    ROOT=parser.parse_args().site.resolve()
+    parser.add_argument('--require-statements',action='store_true',
+                        help='Require pre-rendered native pages for every Orgerset assertion.')
+    args=parser.parse_args()
+    ROOT=args.site.resolve()
     assert (ROOT / 'index.html').is_file()
     assert (ROOT / '.nojekyll').is_file()
     for path in ROOT.rglob('*'):
@@ -114,9 +161,13 @@ def main():
             assert path.stat().st_size < 100 * 1024**2, f'GitHub file limit: {path}'
             assert '__pycache__' not in path.parts and path.suffix != '.pyc', path
     manifest = json.loads((ROOT / 'databases.json').read_text(encoding='utf-8'))
+    if args.require_statements:
+        assert any(item['name'] == 'orgerset.mm' for item in manifest['databases']), 'Missing Orgerset database'
     for item in manifest['databases']:
         if item['name'] == 'orgerset.mm':
             assert 'audit' in item, 'Orgerset requires its matching prepared audit.'
+            if args.require_statements:
+                assert 'statements' in item.get('native_input', {}), 'Missing pre-rendered Orgerset statements'
         bundle_bytes = raw(item, 'bundle')
         digest = hashlib.sha256(bundle_bytes).hexdigest()
         suffix = '.json.gz' if item.get('encoding') == 'gzip' else '.json'
@@ -124,7 +175,7 @@ def main():
         bundle = json.loads(bundle_bytes)
         assert bundle['main'] == item['name'] and bundle['main'] in bundle['files']
         if 'native_input' in item:
-            labels = validate_native(item['native_input'], bundle)
+            labels = validate_native(item['native_input'], bundle, bundle_path=item['bundle'])
         if 'audit' in item:
             audit = item['audit']
             report_bytes = raw(audit, 'url')

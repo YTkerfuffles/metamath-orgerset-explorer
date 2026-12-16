@@ -25,10 +25,22 @@ jobs:
           python-version: '3.12'
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Discover root databases and matching audits, then export
-        run: python build_static_site.py --output _site --compress
+      - name: Identify rendering inputs
+        id: data
+        run: |
+          python -c "from build_static_site import publication_key; print('key='+publication_key('.'))" >> "$GITHUB_OUTPUT"
+      - name: Reuse the native pages for unchanged inputs
+        uses: actions/cache@v4
+        with:
+          path: |
+            _site/databases
+            _site/audits
+            _site/databases.json
+          key: orgerset-static-v1-${{ steps.data.outputs.key }}
+      - name: Export the current UI, statements, and matching audits
+        run: python -u build_static_site.py --output _site --compress --statements --cache-key "${{ steps.data.outputs.key }}"
       - name: Validate database bundles, prepared audits and runtime files
-        run: python checks/validate_site.py
+        run: python checks/validate_site.py --require-statements
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
