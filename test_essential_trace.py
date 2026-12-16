@@ -86,6 +86,36 @@ df-u $a |- U $.
                 all(trace.db.statements[p['label']].order<=order for p in trace.trace(name)['premises'])
                 for name in ('inner','outer')))
 
+    def test_cumulative_by_uses_counts_only_complete_theorems_in_stable_order(self):
+        from essential_trace import count_by_uses
+        # Logical premises A, B, C, D are separated by a syntax declaration.
+        # B and C tie, with B earlier. One theorem has no prerequisites.
+        rows=[dict(logical=i!=1,uses=n) for i,n in enumerate([1,0,2,2,3])]
+        a,b,c,d=1,4,8,16
+        count_by_uses(rows,[a|d,b,b|d,c,c|d,0])
+        self.assertNotIn('count_descending',rows[1])
+        self.assertEqual([rows[i]['count_descending'] for i in (4,2,3,0)],[1,3,5,6])
+        self.assertEqual([rows[i]['count_ascending'] for i in (0,2,3,4)],[1,2,3,6])
+        empty=[dict(logical=True,uses=0)]
+        count_by_uses(empty,[])
+        self.assertEqual(empty[0]['count_ascending'],0)
+
+    def test_ranked_counts_match_individual_essential_traces(self):
+        self.db.path.write_text(self.db.path.read_text()+"""
+plain $p |- T $= df-t $.
+other $p |- G $= df-g df-t ax-mid $.
+formation $p wff G $= wg $.
+""")
+        trace=EssentialTrace(Database(self.db.path),self.report)
+        rows=trace.premise_counts()
+        traces=[{p['label'] for p in trace.trace(t)['premises']} for t in ('goal','plain','other')]
+        for direction in ('descending','ascending'):
+            prefix=set()
+            for row in sorted((r for r in rows if r['logical']),key=lambda r:r['uses'],
+                              reverse=direction=='descending'):
+                prefix.add(row['label'])
+                self.assertEqual(row['count_'+direction],sum(t<=prefix for t in traces))
+
     def test_count_dispatch_requires_a_verified_audit(self):
         from unittest.mock import patch
         import browser_runtime as local

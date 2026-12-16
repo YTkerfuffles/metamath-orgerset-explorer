@@ -1,4 +1,4 @@
-"""Recount published logical premises and check the descending use order.
+"""Recount published logical premises and check both use orders.
 
 Run from the repository root with python checks/check_premise_order.py _site.
 """
@@ -16,6 +16,26 @@ from checks import validate_site as site
 from essential_trace import EssentialTrace
 
 
+def cumulative_by_use(order, bits, masks):
+    """Recount by the maximum rank of each theorem's displayed premises."""
+    ranks = {bits[name].bit_length(): rank for rank, name in enumerate(order, 1)}
+    completed = Counter()
+    for mask, multiplicity in masks.items():
+        last = 0
+        while mask:
+            bit = mask.bit_length()
+            last = max(last, ranks[bit])
+            mask ^= 1 << (bit-1)
+        completed[last] += multiplicity
+    total = completed[0]  # Theorems with no premises count from the first row.
+    result = {}
+    for i, name in enumerate(order, 1):
+        total += completed[i]
+        result[name] = total
+    assert total == sum(masks.values())
+    return result
+
+
 def main():
     site.ROOT = Path(sys.argv[1] if len(sys.argv)>1 else '_site').resolve()
     manifest = json.loads((site.ROOT / 'databases.json').read_bytes())
@@ -29,6 +49,7 @@ def main():
     # Independently enumerate the bits actually shown in each trace.
     frequencies = Counter()
     last_essential = Counter()
+    masks = Counter()
     last_any = Counter(trace.proof_mask(s.label).bit_length() for s in db.assertions if s.kind=='$p')
     seen = set()
     count = with_support = 0
@@ -67,6 +88,7 @@ def main():
             assert label not in seen, label
             seen.add(label)
             last_essential[bits.bit_length()] += 1
+            masks[bits] += 1
             count += 1
             with_support += bool(row[5])
             assert not bits & ~trace.logical, label
@@ -78,22 +100,27 @@ def main():
     html = site.native_block(data['counts']).decode()
     entries = re.findall(r'<tr data-source="(\d+)" data-uses="(-?\d+)">(.*?)</tr>',html)
     assert len(entries)==len(trace.axioms)
-    logical = []
+    # Sort each direction from the original order so ties always stay in
+    # source order. Reversing the descending list would also reverse ties.
+    logical = [s.label for s in trace.axioms if s.expression[0]=='|-']
+    order = sorted(logical,key=lambda label:-frequencies[label])
+    descending = cumulative_by_use(order, trace.bits, masks)
+    ascending = cumulative_by_use(sorted(logical,key=frequencies.__getitem__), trace.bits, masks)
     cumulative, essential = last_any[0], last_essential[0]
-    for i,(s,(order,uses,cells)) in enumerate(zip(trace.axioms,entries),1):
-        assert int(order)==i and f'data-statement="{s.label}"' in cells
+    for i,(s,(source_order,uses,cells)) in enumerate(zip(trace.axioms,entries),1):
+        assert int(source_order)==i and f'data-statement="{s.label}"' in cells
         cumulative += last_any[i]
         essential += last_essential[i]
-        displayed = re.findall(r'<td>(.*?)</td>', cells)
-        assert displayed==[f'{i:,}',f'{int(uses):,}' if int(uses)>=0 else '—',
-                           f'{cumulative:,}',f'{essential:,}'],s.label
         if s.expression[0]=='|-':
-            logical.append(s.label)
             assert int(uses)==frequencies[s.label],s.label
+            desc, asc = descending[s.label], ascending[s.label]
+            ranked = f'<td data-descending="{desc:,}" data-ascending="{asc:,}">{desc:,}</td>'
         else:
             assert int(uses)==-1 and not frequencies[s.label]
-    # Python's stable sort implements the same source-order tie break as JS.
-    order = sorted(logical,key=lambda label:-frequencies[label])
+            ranked = '<td>—</td>'
+        displayed = re.findall(r'<td\b[^>]*>.*?</td>', cells)
+        assert displayed==[f'<td>{i:,}</td>',f'<td>{int(uses):,}</td>' if int(uses)>=0 else '<td>—</td>',
+                           ranked,f'<td>{cumulative:,}</td>',f'<td>{essential:,}</td>'],s.label
     ranks = {name:i for i,name in enumerate(order)}
     edges = {(d,label) for label in order for d in trace.statement_definitions(label) if d!=label}
     reversals = sorted((d,label) for d,label in edges if ranks[d]>ranks[label])

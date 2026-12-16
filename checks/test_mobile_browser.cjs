@@ -46,19 +46,44 @@ async function checkCountSorting(page){
   const source=table.locator('button[data-count-sort="source"]');
   const hide=page.getByRole('checkbox',{name:'Hide syntax declarations'});
   const syntax=table.locator('tbody tr[data-uses="-1"]').first();
-  const rows=()=>table.evaluate(t=>Array.from(t.tBodies[0].rows,r=>[
-    Number(r.dataset.source),Number(r.dataset.uses),r.textContent
-  ]));
+  const rows=()=>table.evaluate(t=>Array.from(t.tBodies[0].rows,r=>{
+    const [order,label,count,ranked,all,essential]=r.cells;
+    return {source:Number(r.dataset.source),uses:Number(r.dataset.uses),
+      order:order.textContent,label:label.textContent,count:count.textContent,
+      ranked:ranked.textContent,descending:ranked.dataset.descending,ascending:ranked.dataset.ascending,
+      all:all.textContent,essential:essential.textContent};
+  }));
   await uses.waitFor();
   const original=await rows();
   assert.ok(original.length>1);
-  assert.ok(original.every(([n,count],i)=>Number.isInteger(n)&&Number.isInteger(count)&&count>=-1&&
-    (!i||n>original[i-1][0])));
-  const byUses=sign=>original.filter(row=>row[1]>=0).sort((a,b)=>sign*(a[1]-b[1])||a[0]-b[0])
-    .concat(original.filter(row=>row[1]<0));
+  assert.ok(original.every(({source,uses},i)=>Number.isInteger(source)&&Number.isInteger(uses)&&uses>=-1&&
+    (!i||source>original[i-1].source)));
+  const declarations=original.filter(row=>row.uses<0);
+  for(const row of original){
+    assert.equal(row.ranked,row.uses<0?'—':row.descending,row.label);
+  }
+  // Only the ranking column follows the direction of the uses sort. Both
+  // rankings must end at the source-order total for logical theorems.
+  function byUses(direction){
+    const sign=direction==='descending'?-1:1;
+    const ranked=original.filter(row=>row.uses>=0)
+      .sort((a,b)=>sign*(a.uses-b.uses)||a.source-b.source)
+      .map(row=>({...row,ranked:row[direction]}));
+    let previous=0;
+    for(const row of ranked){
+      assert.match(row.ranked,/^(?:0|[1-9]\d{0,2}(?:,\d{3})*)$/,row.label);
+      const value=Number(row.ranked.replaceAll(',',''));
+      assert.ok(value>=previous,direction+' cumulative count decreased at '+row.label);
+      previous=value;
+    }
+    assert.equal(ranked.at(-1).ranked,original.at(-1).essential);
+    return ranked.concat(declarations);
+  }
+  const descending=byUses('descending'),ascending=byUses('ascending');
+  assert.ok(ascending.some(row=>row.ascending!==row.descending));
   await uses.tap();
   assert.equal(await uses.locator('..').getAttribute('aria-sort'),'descending');
-  assert.deepEqual(await rows(),byUses(-1));
+  assert.deepEqual(await rows(),descending);
   assert.ok(await syntax.isVisible());
   await hide.tap();
   assert.ok(await syntax.isHidden());
@@ -68,14 +93,18 @@ async function checkCountSorting(page){
   await page.goBack();
   await uses.waitFor();
   assert.equal(await uses.locator('..').getAttribute('aria-sort'),'descending');
-  assert.deepEqual(await rows(),byUses(-1));
+  assert.deepEqual(await rows(),descending);
   assert.ok(await hide.isChecked());
   assert.ok(await syntax.isHidden());
   await hide.tap();
   assert.ok(await syntax.isVisible());
   await uses.tap();
   assert.equal(await uses.locator('..').getAttribute('aria-sort'),'ascending');
-  assert.deepEqual(await rows(),byUses(1));
+  assert.deepEqual(await rows(),ascending);
+  await uses.tap();
+  assert.deepEqual(await rows(),descending);
+  await uses.tap();
+  assert.deepEqual(await rows(),ascending);
   await source.tap();
   assert.equal(await source.locator('..').getAttribute('aria-sort'),'ascending');
   assert.equal(await uses.locator('..').getAttribute('aria-sort'),'none');
