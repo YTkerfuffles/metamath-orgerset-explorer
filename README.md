@@ -5,8 +5,12 @@
 Browse Orgerset, search statements, inspect Metamath proof pages, and
 check definitions. You can also open your own files or folders; those files stay
 in your browser. No batch file or Python installation is needed to use the website.
-Published Orgerset opens with the native contents and a statement index.
-The first individual proof loads the native Metamath engine and source.
+The website opens Orgerset automatically with the other controls collapsed.
+The first load in each tab shows progress. **Show controls** opens search,
+database selection, the definition audit and premise counts. **Go by label**
+and **Go by number** are always available once the database is ready.
+The publisher prepares native Metamath pages for every Orgerset assertion.
+Opening a proof downloads just its index and a compressed group of pages.
 Large proofs and reference lists display in ranges on both desktop and mobile.
 Private files still use the local Python checker in the browser.
 
@@ -60,11 +64,14 @@ and [analysis, algebra, number theory and the Pearson limits](checks/theorem-rev
    does not have to match the database filename: source hashes determine the match.
 3. Commit and push to `main`.
 
-GitHub Actions builds and publishes the website automatically. When a visitor
+GitHub Actions builds and publishes the website automatically. The build
+reuses checked pages for interface changes. Editing the database, an included
+file, the audit or the renderer changes the cache key. Orgerset requires a
+matching prepared audit before a new database revision can go live. When a visitor
 opens a database, its matching prepared audit loads automatically after checking
 its source contents and checker/verifier versions. No audit computation is needed.
 Reports for a different source revision or incompatible checker are not advertised.
-If there is no matching report, visitors can generate an audit in their browser.
+For other databases without a matching report, visitors can generate an audit in their browser.
 
 To compress an audit on Windows, drag its JSON file onto **Compress Audit.bat**.
 The `.json.gz` file is created beside it, and the original is kept.
@@ -87,11 +94,13 @@ browser storage is unavailable, can be published through this workflow.
 On Windows, double-click **Start Browser.bat** with Python 3.10+ installed. See
 `README.txt` for the local explorer's features and audit documentation.
 
-To test the exact static website without publishing:
+To test the full publication locally, use Python 3.12 and a C compiler
+available as `cc` or selected with `CC`. For a quicker local export with
+on-demand proof rendering, omit `--statements` and `--require-statements`.
 
 ```powershell
-python build_static_site.py --output _site --compress
-python checks/validate_site.py
+python build_static_site.py --output _site --compress --statements
+python checks/validate_site.py --require-statements
 python checks/test_published_views.py --site _site
 python checks/check_premise_order.py _site
 python -m http.server 8766 --directory _site
