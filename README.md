@@ -37,8 +37,14 @@ when they are needed to interpret the theorem or a retained premise.
 even when it uses the premise through several paths. Select **Theorems using
 this essential premise** to sort most-used first, then again for least-used
 first. Equal counts follow source order. **Hide syntax declarations** leaves
-only logical premises. The two cumulative columns always use the database's
-original order. Select **Source order** to restore it.
+only logical premises.
+
+**Cumulative theorems by uses** counts each logical theorem once, at the
+last essential premise it needs in the ranking. If a theorem needs premises
+ranked 2, 4 and 9, it first counts at rank 9. The column starts with the most
+used first and follows the direction of the uses sort. **Source order**
+restores the original rows and the most-used-first ranking. The last two
+cumulative columns always use the database's original order.
 
 If a premise requires an earlier definition, every theorem counted for
 the premise also counts that definition. Sorting highest first with ties

@@ -22,7 +22,7 @@ iframe.metamath-native{display:block;width:100%;border:0;min-height:600px;backgr
   button,input,select{box-sizing:border-box;min-height:42px}
   #view,#status,#prepared-audit-status{overflow-wrap:anywhere}
   #view{max-width:100%;overflow:auto}
-  #premise-counts-table{table-layout:fixed;min-width:37rem;font-size:.9rem}
+  #premise-counts-table{table-layout:fixed;min-width:46rem;font-size:.9rem}
   #premise-counts-table th,#premise-counts-table td{padding:6px 4px}
   #premise-counts-table thead th:first-child{width:5rem}
   #premise-counts-table thead th:nth-child(2){width:6rem}

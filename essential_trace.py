@@ -1,4 +1,5 @@
 """Audit-gated logical premises, with certified auxiliary definitions hidden."""
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from html import escape
 from definition_audit import Audit, constructors
@@ -182,6 +183,7 @@ class EssentialTrace:
         # Bit-sliced counters add one to every selected premise at once.
         # A bit can occur through multiple routes but contributes once per $p.
         planes=[0]*total.bit_length()
+        selections=[]
         for statement in self.db.assertions:
             if statement.kind!='$p':continue
             used=self.proof_mask(statement.label)
@@ -196,6 +198,7 @@ class EssentialTrace:
             retained,protected,support,helpers=self.select(used,needed)
             selected=retained|protected
             essential_counts[selected.bit_length()]+=1
+            selections.append(selected)
             carry=selected
             for level,plane in enumerate(planes):
                 if not carry:break
@@ -211,8 +214,30 @@ class EssentialTrace:
             uses=sum(1<<level for level,plane in enumerate(planes) if plane & bit)
             rows.append(dict(label=s.label,all_count=full,essential_count=essential,uses=uses,
                              logical=bool(bit & self.logical)))
+        count_by_uses(rows,selections)
         self.count_rows=rows
         return rows
+
+
+def count_by_uses(rows,selections):
+    """Count each logical theorem at its last required premise in either ranking."""
+    logical=[i for i,row in enumerate(rows) if row['logical']]
+    for direction in ('descending','ascending'):
+        # Both sorts are stable, so equal uses always keep the earlier $a first.
+        order=sorted(logical,key=lambda i:rows[i]['uses'],reverse=direction=='descending')
+        prefixes=[0]
+        for i in order:
+            prefixes.append(prefixes[-1] | (1<<i))
+        # The first prefix containing the entire selection is monotone. Find it
+        # in logarithmic time without revisiting any proof or expanding its bits.
+        completed=[0]*len(prefixes)
+        for mask in selections:
+            rank=bisect_left(prefixes,True,key=lambda prefix:prefix & mask == mask)
+            completed[rank]+=1
+        cumulative=completed[0]
+        for rank,i in enumerate(order,1):
+            cumulative+=completed[rank]
+            rows[i]['count_'+direction]=cumulative
 
 
 class StatementDefinitionRank:
@@ -295,20 +320,25 @@ def counts_page(rows):
     out=['<h1>Theorem premise counts</h1>',
          '<p>Each retained logical premise counts once per theorem, including premises of conservativity proofs. '
          'Syntax declarations have no essential uses. Select a heading to sort. Ties follow source order.</p>',
-         '<p>The two cumulative columns follow the original source order through each $a statement. '
-         'All proofs includes formation proofs. Essential counts cover logical theorems only.</p>',
+         '<p>The uses-order column counts a theorem once all its essential premises have appeared in the ranking. '
+         'The default ranking starts with the most-used premises. Select the uses heading twice for least used first.</p>'
+         '<p>The last two columns follow source order. All proofs includes formation proofs. '
+         'Essential counts cover logical theorems only.</p>',
          '<div class="counts-scroll"><table id="premise-counts-table"><thead><tr>',
          '<th scope="col" aria-sort="ascending"><button type="button" data-count-sort="source">Source order</button></th>',
          '<th scope="col">$a statement</th>',
          '<th scope="col" aria-sort="none"><button type="button" data-count-sort="uses">Theorems using this essential premise</button></th>',
+         '<th scope="col">Cumulative theorems by uses <span data-uses-order>(most used first)</span></th>',
          '<th scope="col">Theorems by all proof premises (cumulative)</th>',
          '<th scope="col">Theorems by essential premises (cumulative)</th></tr></thead><tbody>']
     for index,row in enumerate(rows,1):
         label=escape(row['label'],quote=True)
         uses=f'{row["uses"]:,}' if row['logical'] else '—'
+        ranked=(f'<td data-descending="{row["count_descending"]:,}" data-ascending="{row["count_ascending"]:,}">'
+                f'{row["count_descending"]:,}</td>' if row['logical'] else '<td>—</td>')
         out.append(f'<tr data-source="{index}" data-uses="{row["uses"] if row["logical"] else -1}"><td>{index:,}</td>'
                    f'<th scope="row"><a href="{label}.html" data-statement="{label}">{label}</a></th>'
-                   f'<td>{uses}</td><td>{row["all_count"]:,}</td><td>{row["essential_count"]:,}</td></tr>')
+                   f'<td>{uses}</td>{ranked}<td>{row["all_count"]:,}</td><td>{row["essential_count"]:,}</td></tr>')
     out.append('</tbody></table></div>')
     return ''.join(out)
 

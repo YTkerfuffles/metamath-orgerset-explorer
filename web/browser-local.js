@@ -130,8 +130,17 @@ function enableCountSorting(table,result){
   hide.addEventListener('change',filterRows);filterRows();
   filter.append(hide,'Hide syntax declarations');
   (table.closest('.counts-scroll')||table).before(filter);
+  const ranking=table.querySelector('[data-uses-order]');
+  let displayedOrder='descending';
   function sort({column,direction}){
-    // Reorder complete rows. Cumulative totals always refer to source order.
+    // The original cumulative columns stay in source order. Only the new
+    // count depends on the direction of the uses ranking.
+    const order=column==='uses'?direction:'descending';
+    if(ranking && order!==displayedOrder){
+      ranking.textContent=order==='descending'?'(most used first)':'(least used first)';
+      for(const cell of body.querySelectorAll('td[data-descending]'))cell.textContent=cell.dataset[order];
+      displayedOrder=order;
+    }
     const rows=Array.from(body.rows,row=>({row,source:Number(row.dataset.source),uses:Number(row.dataset.uses)}));
     const sign=direction==='descending'?-1:1;
     rows.sort((a,b)=>{
