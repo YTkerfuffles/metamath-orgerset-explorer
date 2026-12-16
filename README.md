@@ -5,24 +5,57 @@
 Browse Orgerset, search statements, inspect Metamath proof pages, and
 check definitions. You can also open your own files or folders; those files stay
 in your browser. No batch file or Python installation is needed to use the website.
-The first full database load can take a minute or two.
+Published Orgerset opens with the native contents and a statement index.
+The first individual proof loads the native Metamath engine and source.
+Large proofs and reference lists display in ranges on both desktop and mobile.
+Private files still use the local Python checker in the browser.
 
 The Windows launcher opens the file-selection UI by default. Orgerset is the only
 bundled database. On a statement page, Previous and Next follow the global
 statement numbers across all theorem-list pages. The first has no Previous link;
 the last has no Next link.
 
-After generating or loading a verified audit, enter a theorem label under
-**Essential premises for theorem**. The result lists logical axioms used by its
-proof, definitions needed by its statement and essential hypotheses (recursively),
-and proof-used audit exceptions. Syntax declarations and certified definitions
-that are only auxiliary to the proof are omitted. Each premise links to its page.
+## Essential premises and counts
+
+Open the verified report or wait for the prepared audit to become ready.
+Choose **Show essential premises** for a theorem. The table includes logical
+axioms and audit exceptions used in its proof, the definitions needed to
+read the theorem and the retained premises (including hypotheses), and the
+logical premises of the conservativity proofs for omitted definitions.
+The tracer works backwards, eliminating proof-only definitions even in the
+supporting proofs. Expand the lists of supporting theorems and eliminated
+definitions to inspect the steps. Syntax rules are implicit. The result
+gives sufficient logical premises under the elimination argument. It need
+not be minimal. It can include definitions the stored proof never cites
+when they are needed to interpret the theorem or a retained premise.
+
+**Generate premise counts** counts each theorem once per logical premise,
+even when it uses the premise through several paths. Select **Theorems using
+this essential premise** to sort most-used first, then again for least-used
+first. Equal counts follow source order. **Hide syntax declarations** leaves
+only logical premises. The two cumulative columns always use the database's
+original order. Select **Source order** to restore it.
+
+If a premise requires an earlier definition, every theorem counted for
+the premise also counts that definition. Sorting highest first with ties
+in source order therefore preserves these dependencies. The mutually
+referring foundations `df-cleq` and `df-clel` have identical counts.
+Replaying certificates would impose additional requirements. For example,
+the comparison for `df-xp` goes through `df-fal`, but a theorem retaining
+`df-xp` need not use the comparison.
+
+See the statement reviews for [measure theory, probability and geometry](checks/theorem-review-measure-geometry.md)
+and [analysis, algebra, number theory and the Pearson limits](checks/theorem-review-analysis.md).
 
 ## Updating the website
 
 1. Add or replace a complete `.mm` database in the repository root. Keep any
    included files in their relative subfolders.
-2. Generate an audit using the local explorer or the live website, and put the
+2. For Orgerset run `python checks/generate_audit.py` to regenerate the compressed
+   report with the bundled browser verifier and strict grammar. This also records
+   the parsed constructors for faster publication. To verify the concrete comparison
+   proofs with the bundled Windows executable run `python checks/verify_definition_proofs.py`.
+   Alternatively, generate an audit using the local explorer or the live website and put the
    saved audit JSON in the repository root beside the database. The JSON filename
    does not have to match the database filename: source hashes determine the match.
 3. Commit and push to `main`.
@@ -59,10 +92,17 @@ To test the exact static website without publishing:
 ```powershell
 python build_static_site.py --output _site --compress
 python checks/validate_site.py
+python checks/test_published_views.py --site _site
+python checks/check_premise_order.py _site
 python -m http.server 8766 --directory _site
 ```
 
 Open `http://localhost:8766/`. Opening HTML directly as a file does not work.
+With Node available the export includes native theorem lists. The export
+also includes checksum-verified blocks for the audit summary, certificates
+and premise tables. Browsing them does not download or parse the full JSON.
+Run `python -m unittest discover` and `node --test checks/*.cjs` for regression
+tests. For optional end-to-end browser checks see `checks/test_mobile_browser.cjs`.
 Generated `_site` files, caches, and local runtime state are excluded from Git.
 The website runs its Python checker through Pyodide and Metamath's actual HTML
 generator through WebAssembly. Production uses the same bundled engines.

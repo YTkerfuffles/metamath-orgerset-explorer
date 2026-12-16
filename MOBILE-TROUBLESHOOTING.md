@@ -46,3 +46,35 @@ published site.
 
 The rollback passed 127 Python tests, six JavaScript checks and the static export
 validator. Physical iPhone results above apply to the cited experimental builds.
+
+## December 16 follow-up
+
+The published Orgerset now uses the same browsing path on phones and desktops.
+The exporter runs the native Metamath WebAssembly renderer under Node to make
+the contents and the numbered lists. The browser initially fetches the assertion
+labels and the contents. In the December 16 test these two compressed downloads
+totalled about 287 KiB. Search descriptions load on the first text search. The
+first statement opens the native renderer and downloads the prepared source in
+independently checked, retryable parts. This still requires enough memory for
+Metamath to read the full database. Python-only local exports generate the
+lists on demand. Visitor-supplied databases still use the local Python checker.
+
+The renderer uses the direct commands, bibliography staging, deferred usage
+lookup and 512 KiB stack from the archived December 9 build. It releases each
+displayed page from its virtual filesystem. Very large native tables are
+divided into ranges before they reach the DOM. The range controls preserve
+the original formulas, links and step numbers. Following a hypothesis link
+opens the corresponding range. Published audit views load separately, so
+opening a certificate does not require a full report import.
+
+Touch-browser tests in Chromium and WebKit at 390 × 844 opened the contents,
+followed the link to the first native list, displayed `syl` and advanced through
+its references. For `pascalbrlem36` the renderer produced 8.7 MB of HTML. Both
+engines displayed the last of 1,208 steps and followed a link back to step 691.
+These tests used mobile emulation. A physical iPhone retest is still needed
+to establish the memory limit on that device.
+
+To repeat the test with Playwright installed, serve the exported site locally,
+then run `node checks/test_mobile_browser.cjs http://127.0.0.1:8766/ webkit`.
+Change `webkit` to `chromium` for the second engine. Add `--private` to test
+an in-memory sample file, including following a proof link and going Back.

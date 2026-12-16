@@ -19,11 +19,11 @@ goal $p |- K $= df-g df-t ax-mid ax-drop $.
         self.report=dict(certificate_verified=True,proof_verification=dict(status='passed'),grammar_verification=dict(status='passed'),
             definitions=[dict(label='df-'+name,constructor='w'+name,status='exception' if name=='t' else 'certified') for name in ('k','g','t')])
 
-    def test_auxiliary_certified_definitions_hidden_exceptions_and_statement_definitions_kept(self):
+    def test_definition_in_retained_axiom_hypotheses_is_protected(self):
         result=EssentialTrace(self.db,self.report).trace('goal')
         names={row['label'] for row in result['premises']}
-        self.assertEqual(names,{'df-k','df-t','ax-mid','ax-drop'})
-        self.assertEqual(result['excluded_auxiliary_definitions'],['df-g'])
+        self.assertEqual(names,{'df-k','df-g','df-t','ax-mid','ax-drop'})
+        self.assertEqual(result['excluded_auxiliary_definitions'],[])
         self.assertTrue(all(self.db.statements[name].expression[0]=='|-' for name in names))
 
     def test_missing_or_failed_audit_and_non_theorems_rejected(self):
@@ -75,9 +75,12 @@ df-u $a |- U $.
         self.assertEqual(counts['df-t'],(0,0))
         self.assertEqual(counts['ax-start'],(1,0))
         self.assertEqual(counts['ax-unused'],(1,0))
-        self.assertEqual(counts['ax-end'],(2,1))
+        self.assertEqual(counts['ax-end'],(2,0))
         self.assertEqual(counts['df-u'],(2,2))
         for row in rows:
+            self.assertEqual(row['uses'],sum(
+                any(p['label']==row['label'] for p in trace.trace(name)['premises'])
+                for name in ('inner','outer')))
             order=trace.db.statements[row['label']].order
             self.assertEqual(row['essential_count'],sum(
                 all(trace.db.statements[p['label']].order<=order for p in trace.trace(name)['premises'])
@@ -114,3 +117,60 @@ goal $p |- ( F K -> K ) $= df-f ax-expand $.
         rank=StatementDefinitionRank(trace,positions)
         self.assertEqual(rank.expression(trace.db.statements['goal']),positions['df-f'])
         self.assertEqual(trace.premise_counts()[-2]['essential_count'],1)
+
+    def test_auxiliary_elimination_keeps_actual_support_recursively(self):
+        self.db.path.write_text("""$c wff |- K G T $. $v ph $. wph $f wff ph $.
+wk $a wff K $. wg $a wff G $. wt $a wff T $.
+ax-old $a |- T $. ax-ignored $a |- T $.
+support $p |- T $= ( ax-old ax-ignored ) A $.
+df-t $a |- T $. df-g $a |- G $.
+${ h $e |- ph $. ax-drop $a |- K $. $}
+goal $p |- K $= wg df-g ax-drop $.
+""")
+        self.report['definitions']=[
+            dict(label='df-t',constructor='wt',status='certified',elimination_support=['support']),
+            dict(label='df-g',constructor='wg',status='certified',elimination_support=['df-t'])]
+        trace=EssentialTrace(Database(self.db.path),self.report)
+        result=trace.trace('goal')
+        self.assertEqual([p['label'] for p in result['premises']],['ax-old','df-t','ax-drop'])
+        self.assertEqual(result['excluded_auxiliary_definitions'],['df-g'])
+        self.assertIn('conservativity',result['premises'][0]['reasons'][0])
+        self.assertEqual(result['conservativity_theorems'],['support'])
+        counts={row['label']:row['uses'] for row in trace.premise_counts()}
+        self.assertEqual(counts,{'wk':0,'wg':0,'wt':0,'ax-old':2,'ax-ignored':0,'df-t':2,'df-g':0,'ax-drop':1})
+        self.assertEqual(trace.premise_counts()[-1]['essential_count'],2)
+
+    def test_formation_proof_has_no_logical_premises_or_usage_count(self):
+        self.db.path.write_text(self.db.path.read_text()+' form $p wff G $= wg $.')
+        trace=EssentialTrace(Database(self.db.path),self.report)
+        rows=trace.premise_counts()
+        self.assertEqual(rows[-1]['all_count'],2)
+        self.assertEqual(rows[-1]['essential_count'],1)
+        actual={p['label'] for p in trace.trace('goal')['premises']}
+        for row in rows:
+            self.assertEqual(row['uses'],int(row['label'] in actual))
+
+    def test_reverse_elimination_also_simplifies_the_comparison_proof(self):
+        self.db.path.write_text("""$c wff |- K G T $. $v ph $. wph $f wff ph $.
+wk $a wff K $. wg $a wff G $. wt $a wff T $.
+ax-old $a |- K $. ax-unrelated $a |- K $.
+irrelevant $p |- K $= ax-unrelated $.
+df-t $a |- T $.
+${ h $e |- ph $. ax-drop $a |- K $. $}
+helper $p |- K $= wt df-t ax-drop $.
+df-g $a |- G $.
+goal $p |- K $= wg df-g ax-drop $.
+""")
+        self.report['definitions']=[
+            dict(label='df-t',constructor='wt',status='certified',elimination_support=['ax-old']),
+            dict(label='df-g',constructor='wg',status='certified',elimination_support=['helper'],
+                 support_theorems=['helper','irrelevant'])]
+        trace=EssentialTrace(Database(self.db.path),self.report)
+        result=trace.trace('goal')
+        self.assertEqual([p['label'] for p in result['premises']],['ax-old','ax-drop'])
+        self.assertEqual(result['excluded_auxiliary_definitions'],['df-g'])
+        self.assertEqual(result['excluded_conservativity_definitions'],['df-t'])
+        self.assertEqual(result['conservativity_theorems'],['helper'])
+        counts={row['label']:row['uses'] for row in trace.premise_counts()}
+        self.assertEqual((counts['ax-old'],counts['df-t'],counts['df-g']),(2,0,0))
+        self.assertEqual(counts['ax-unrelated'],1)

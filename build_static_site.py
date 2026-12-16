@@ -32,7 +32,7 @@ def export(root,output,compress=False):
     def write_json(path,raw):
         if compress:
             path=path.with_suffix(path.suffix+'.gz')
-            path.write_bytes(gzip.compress(raw,mtime=0))
+            path.write_bytes(gzip.compress(raw,compresslevel=5,mtime=0))
         else:path.write_bytes(raw)
         return path
     for path in sorted(p for p in root.iterdir() if p.is_file() and p.suffix.lower()=='.mm'):
@@ -43,16 +43,28 @@ def export(root,output,compress=False):
         manifest.append(dict(name=path.name,bundle='databases/'+quote(target.name,safe='')))
         if compress:manifest[-1]['encoding']='gzip'
     from published_audits import published_audits,report_bytes
+    from native_html import folder_catalog
+    typesetting=folder_catalog(root)
     saved=published_audits(root,[item['name'] for item in manifest])
     for item in manifest:
         if item['name'] in saved:
             audit=saved[item['name']];(output/'audits').mkdir(exist_ok=True)
             exported='audit-'+audit['sha256']+'.json'
-            target=write_json(output/'audits'/exported,report_bytes(root/audit['file']))
+            raw=report_bytes(root/audit['file'])
+            target=write_json(output/'audits'/exported,raw)
             item['audit']={**{key:value for key,value in audit.items() if key!='encoding'},'url':'audits/'+target.name}
             if compress:item['audit']['encoding']='gzip'
-    from native_html import folder_catalog
-    (output/'databases.json').write_text(json.dumps(dict(databases=manifest,typesetting=folder_catalog(root)),indent=2),encoding='utf-8')
+            if (item['name']=='orgerset.mm' and (root/'web/mobile-worker.js').is_file()
+                    and audit['backend']=='browser'):
+                from mobile import publish_native_input
+                from browser import Database
+                from published_views import publish_views
+                db=Database(root/item['name'],root)
+                item['native_input']=publish_native_input(root,output,item,typesetting,db)
+                item['audit']['views']=publish_views(root,output,item,db,raw)
+                item['audit']['download_sha256']=hashlib.sha256(target.read_bytes()).hexdigest()
+                del db
+    (output/'databases.json').write_text(json.dumps(dict(databases=manifest,typesetting=typesetting),indent=2),encoding='utf-8')
     (output/'.nojekyll').touch()
     return manifest
 

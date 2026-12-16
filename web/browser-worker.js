@@ -44,16 +44,19 @@ async function initialize() {
   const py = await loadPyodide({indexURL:new URL('./vendor/pyodide/',self.location.href).href});
   py.FS.mkdirTree('/app');
   const modules=['browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py','audit_compatibility.py'];
-  // Avoid exhausting a small local HTTP server's connection backlog.
-  for (const name of modules) {
-    progress('Loading browser runtime | Checker module '+(modules.indexOf(name)+1)+'/'+modules.length+': '+name,true);
+  // Overlap independent downloads while keeping the connection count low
+  // for the bundled local HTTP server.
+  let completed=0;
+  async function loadModule(name) {
     let response=await nativeFetch('./python/'+name,{cache:'no-store'});
     if(!response.ok&&name==='audit_compatibility.py'){
       response=await nativeFetch('./vendor/audit_compatibility.py');compatibilityFallback=true;
     }
     if (!response.ok) throw new Error('Cannot load checker module '+name);
-    py.FS.writeFile('/app/'+name,await response.text(),{encoding:'utf8'});
+    py.FS.writeFile('/app/'+name,new Uint8Array(await response.arrayBuffer()));
+    progress('Loading browser runtime | Checker module '+(++completed)+'/'+modules.length+': '+name,true);
   }
+  for(let i=0;i<modules.length;i+=3)await Promise.all(modules.slice(i,i+3).map(loadModule));
   for (const [url,path] of [['./vendor/mmverify.py','/app/mmverify.py'],['./vendor/lark.whl','/app/lark.whl']]) {
     const response=await trackedFetch(url);
     if (!response.ok) throw new Error('Cannot load '+url);
@@ -95,8 +98,10 @@ onmessage = event => {
       if(request.action==='load'){
         result.legacy_server=compatibilityFallback;
         progress('Loading Metamath’s HTML generator…');
-        if(!self.MetamathHTML)importScripts('./metamath-html.js?v=statement-rendering-1');
-        htmlRenderer=await MetamathHTML.create(py.FS.readFile(result.render_source_path),result.render_source_name);
+        if(!self.MetamathHTML)importScripts('./metamath-html.js?v=native-command-1');
+        const source=py.FS.readFile(result.render_source_path);
+        py.FS.unlink(result.render_source_path);
+        htmlRenderer=await MetamathHTML.create(source,result.render_source_name);
         delete result.render_source_path;delete result.render_source_name;
         result.native_page='mmtheorems.html';
       }

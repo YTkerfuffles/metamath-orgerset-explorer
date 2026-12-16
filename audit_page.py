@@ -3,7 +3,7 @@ from html import escape
 from urllib.parse import quote
 
 
-def page(report,name,definition_label=None,private_url='/private/',symbols=None):
+def page(report,name,definition_label=None,private_url='/private/',symbols=None,*,emit_certificate=None):
     from browser import SafeMath
     symbols=symbols or {}
     typography={}
@@ -34,7 +34,7 @@ def page(report,name,definition_label=None,private_url='/private/',symbols=None)
     used_certified=sum(used(r) and r['status']=='certified' for r in rows)
     def result_label(r,good):
         result='Condition satisfied' if good else ('Verification pending' if r['status']=='certified' else 'Exception')
-        if not used(r):result='Unused in proofs'+('<br>Condition satisfied' if good else '')
+        if not used(r):result='Unused in proofs<br>'+result
         return result
     by_label={r['label']:r for r in rows}
     def describe_rule(rule):
@@ -140,7 +140,14 @@ def page(report,name,definition_label=None,private_url='/private/',symbols=None)
         if not good and r.get('rejected_justifications'):own+='; '+ '; '.join(r['rejected_justifications'])
         return '<tr id="def-'+quote(r['label'],safe='._-')+'"><td>'+link(r['label'])+'</td><td>'+math(r.get('syntax',''))+'</td><td>'+result+'</td><td>'+text(own)+'<br><b>'+certificate_link(r['label']).replace('>'+text(r['label'])+'</a>','>Open complete certificate</a>')+'</b></td></tr>'
     def table(items):return '<table><tr><th>Definition</th><th>Syntax</th><th>Result</th><th>Evidence</th></tr>'+''.join(definition(r) for r in items)+'</table>'
-    out='''<style>body{font:16px/1.5 system-ui,sans-serif;max-width:1400px;margin:24px auto;padding:0 24px;color:#202820}a{color:#006633}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #ddd;padding:9px}th{background:#edf4ef}code{white-space:pre-wrap;overflow-wrap:anywhere}td:last-child{min-width:420px}.notice{padding:12px;background:#fff0d5}.ok{padding:12px;background:#edf4ef}summary{cursor:pointer}@font-face{font-family:XITSMath-Regular;src:url(native-assets/xits-math.woff)}.math{font-family:XITSMath-Regular,serif;font-size:18px;white-space:normal;overflow-wrap:anywhere}.wff{color:blue}.setvar{color:red}.class{color:#c3c}.certificate-proof-scroll{overflow-x:auto}.certificate-proof caption{font-weight:bold;text-align:center;margin-bottom:8px}.certificate-proof th{text-align:center}.certificate-proof .proof-step,.certificate-proof .proof-hyp{width:1%;white-space:nowrap;text-align:center}.certificate-proof .proof-ref{width:1%;white-space:nowrap}.certificate-proof td.proof-expression{min-width:20em}.certificate-proof .proof-dv{margin-top:6px;font-size:14px}.certificate-proof details{margin-top:6px;font-size:14px}.certificate-proof tr:target{background:#fff0d5}h1,h2{color:#064e2b}</style>'''
+    def certificate(definition_label):
+        selected=by_label.get(definition_label)
+        if selected is None:raise ValueError('Definition not found: '+definition_label)
+        return '<h2 id="certificate">Complete certificate: '+text(definition_label)+'</h2><table><tr><th>Definition</th><th>Syntax</th><th>Result</th><th>Evidence</th></tr>'+definition_details(selected)+'</table>'
+
+    if emit_certificate is not None:
+        for label in by_label:emit_certificate(label,certificate(label))
+    out='''<style>#view{overflow-x:auto}#view table{overflow-wrap:anywhere}@media(max-width:640px){#view td:last-child{min-width:16em}#view pre{white-space:pre-wrap;overflow-wrap:anywhere}}body{font:16px/1.5 system-ui,sans-serif;max-width:1400px;margin:24px auto;padding:0 24px;color:#202820}a{color:#006633}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #ddd;padding:9px}th{background:#edf4ef}code{white-space:pre-wrap;overflow-wrap:anywhere}td:last-child{min-width:420px}.notice{padding:12px;background:#fff0d5}.ok{padding:12px;background:#edf4ef}summary{cursor:pointer}@font-face{font-family:XITSMath-Regular;src:url(native-assets/xits-math.woff)}.math{font-family:XITSMath-Regular,serif;font-size:18px;white-space:normal;overflow-wrap:anywhere}.wff{color:blue}.setvar{color:red}.class{color:#c3c}.certificate-proof-scroll{overflow-x:auto}.certificate-proof caption{font-weight:bold;text-align:center;margin-bottom:8px}.certificate-proof th{text-align:center}.certificate-proof .proof-step,.certificate-proof .proof-hyp{width:1%;white-space:nowrap;text-align:center}.certificate-proof .proof-ref{width:1%;white-space:nowrap}.certificate-proof td.proof-expression{min-width:20em}.certificate-proof .proof-dv{margin-top:6px;font-size:14px}.certificate-proof details{margin-top:6px;font-size:14px}.certificate-proof tr:target{background:#fff0d5}h1,h2{color:#064e2b}</style>'''
     out+='<h1>Definition conservativity audit</h1><p><a href="mmtheorems.html">Theorems</a> · <a href="definition-audit.json">JSON evidence</a> · <a href="#bindings">Binding checks</a> · <a href="#rules">Supporting rules</a></p>'
     out+='<p><a href="'+text(private_url)+'">Open your own files in this browser</a></p>'
     reload_hint='Choose the files again after editing the database or its includes.' if report.get('execution')=='visitor browser only' else 'Refresh after editing the database or its includes.'
@@ -150,7 +157,7 @@ def page(report,name,definition_label=None,private_url='/private/',symbols=None)
     for key,title in [('proof_verification','Native proofs'),('grammar_verification','Typed grammar')]:
         v=report.get(key,{})
         title=v.get('title',title)
-        out+='<p>'+title+': <b>'+text(v.get('status','not run'))+'</b>. '+text(v.get('detail',''))+'</p>'
+        out+='<p>'+text(title)+': <b>'+text(v.get('status','not run'))+'</b>. '+text(v.get('detail',''))+'</p>'
     issues=report.get('verification_obligations',report.get('global_issues',[]))
     if issues:out+='<ul>'+''.join('<li>'+text(x)+'</li>' for x in issues)+'</ul>'
     out+='<h2>Exceptions</h2>'+table(exceptions)
@@ -163,10 +170,7 @@ def page(report,name,definition_label=None,private_url='/private/',symbols=None)
     foundations=[r['label'] for r in rows if r.get('certificate_kind')=='elementary foundation requiring separate review']
     out+='<p><b>Using earlier definitions:</b> A completed check establishes that its RHS-only dummy choices give provably identical results with its displayed parameters fixed. Later certificates link to that completed check instead of repeating its theorems. Separately reviewed foundations: '+links(foundations)+'. A needed congruence or bound-renaming rule is still checked against an actual theorem or derived proof.</p>'
     out+='<form action="definition-audit.html#certificate" method="get"><label>Definition label: <input name="definition" value="'+text(definition_label or '')+'" placeholder="df-eu" required></label> <button type="submit">Open certificate</button></form>'
-    if definition_label:
-        selected=by_label.get(definition_label)
-        if selected is None:raise ValueError('Definition not found: '+definition_label)
-        out+='<h2 id="certificate">Complete certificate: '+text(definition_label)+'</h2><table><tr><th>Definition</th><th>Syntax</th><th>Result</th><th>Evidence</th></tr>'+definition_details(selected)+'</table>'
+    if definition_label:out+=certificate(definition_label)
 
     out+='<details><summary>Checked criterion</summary><p>The constructor must be fresh, flat and linear in distinct parameters. The defining equation has no parameter-pair DV restriction; each RHS dummy is DV from every other variable. Dummy independence requires an old proof, with no essential hypotheses and no parameter-pair DV restriction. Every DV pair has a setvar endpoint. Structural renaming must use verified contracts; an unfamiliar constructor receives no implicit congruence assumption. Helpers must have acyclic, already certified definition dependencies and use axioms older than the definition being checked. Conditional earlier definitions require an actual unconditional defining theorem before that equation can be inherited.</p></details>'
     out+='<h2>Every definition</h2><p>Choose <b>Open complete certificate</b> for the replacement, its own justification theorems and links to earlier checked definitions. For example, df-eu has no RHS dummies and needs no definition-specific theorem. It links to df-mo; mojust appears on df-mo’s certificate, where it proves independence from the dummy y.</p>'+table(rows)

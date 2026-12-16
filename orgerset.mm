@@ -1018891,8 +1018891,9 @@ $( The class of the measures on a sigma-algebra $)
 
   ${
     $d m s $.  $d m x $.  $d m y $.  $d s x $.  $d s y $.  $d x y $.
-    $( Define a measure as a nonnegative countably additive function over a
-       sigma-algebra onto ` ( 0 [,] +oo ) ` .  (Contributed by Thierry
+    $( A measure on a sigma-algebra is a countably additive function into
+       ` ( 0 [,] +oo ) ` that assigns zero to the empty set.
+       (Contributed by Thierry
        Arnoux, 10-Sep-2016.) $)
     df-meas $a |- measures = ( s e. U. ran sigAlgebra |-> { m | ( m : s --> ( 0
   [,] +oo ) /\ ( m ` (/) ) = 0 /\ A. x e. ~P s ( ( x ~<_ _om /\ Disj_ y e. x y
@@ -1072763,8 +1072764,8 @@ $( The class of probability measures $)
   $}
 
   ${
-    $( Define the class of probability measures as the set of measures with
-       total measure 1.  (Contributed by Thierry Arnoux, 14-Sep-2016.) $)
+    $( A probability measure is a measure with total measure 1.
+       (Contributed by Thierry Arnoux, 14-Sep-2016.) $)
     df-prob $a |- Prob = { p e. U. ran measures | ( p ` U. dom p ) = 1 } $.
   $}
 
@@ -1075724,11 +1075725,9 @@ $( The class of real-valued random variables $)
   $}
 
   ${
-    $( In its generic definition, a random variable is a measurable
-       function from a probability space to a Borel set.  Here, we
-       specifically target real-valued random variables, i.e. measurable
-       function from a probability space to the Borel sigma-algebra on the
-       set of real numbers.  (Contributed by Thierry Arnoux, 20-Sep-2016.)
+    $( A real random variable is a measurable function from the sample
+       space to the real numbers equipped with the Borel sigma-algebra.
+       (Contributed by Thierry Arnoux, 20-Sep-2016.)
        (Revised by Thierry Arnoux, 25-Jan-2017.) $)
     df-rrv $a |- rRndVar = ( p e. Prob |-> ( dom p MblFnM BrSiga ) ) $.
   $}
@@ -1236364,7 +1236363,9 @@ $)
     vertices in cyclic order 1, 3, 5, 2, 6, 4. The three intersections of
     opposite sides, represented by X, Y, Z, are collinear. Each intersection is
     represented by the cross product of the corresponding line normals, as in ~
-    crossmeetincd . Nonzero such products include points at infinity.  Prepared
+    crossmeetincd . Nonzero products can represent points at infinity. The
+    algebraic identity also holds when a product vanishes. In that case
+    the zero vector does not represent a projective point.  Prepared
     with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
     11-Dec-2026.) $)
     pascalhex $p |- ( Y ( tripp ` X ) Z ) = 0 $=
@@ -1307928,7 +1307929,9 @@ $)
     $d t x $.
     xsspecval.s1 $e |- V = ( Base ` W ) $.
     xsspecval.s2 $e |- .PointSpec = HPointSpec ( V , .OpSub , .OpScale ) $.
-    $( The value of the spectrum of an operator. (Contributed by NM,
+    $( Expand the injectivity test in ~ df-hpointspec . For a linear
+       operator with the usual subtraction and scalar multiplication, this
+       gives its point spectrum. (Contributed by NM,
        11-Apr-2006.) (Revised by Mario Carneiro, 16-Nov-2013.) Prepared with AI
        assistance from OpenAI Codex.  (Revised by Owen Orger, 12-Dec-2026.) $)
     xsspecval $p |- ( T : V --> V -> ( .PointSpec ` T ) = { x e. CC | -. ( T
@@ -1307946,8 +1307949,9 @@ $)
     $d V x $.
     xsspeccl.s1 $e |- V = ( Base ` W ) $.
     xsspeccl.s2 $e |- .PointSpec = HPointSpec ( V , .OpSub , .OpScale ) $.
-    $( The spectrum of an operator is a set of complex numbers. (Contributed by
-       NM, 11-Apr-2006.) Prepared with AI assistance from OpenAI Codex.
+    $( The set in ~ df-hpointspec is a subset of the complex numbers.
+       (Contributed by NM, 11-Apr-2006.) Prepared with AI assistance from
+       OpenAI Codex.
        (Revised by Owen Orger, 12-Dec-2026.) $)
     xsspeccl $p |- ( T : V --> V -> ( .PointSpec ` T ) C_ CC ) $=
     ( wf cfv vx.wal cv cid cres co wf1 wn cc crab xsspecval ssrab2 eqsstrdi )
@@ -1308433,7 +1308437,7 @@ $)
     xsunopnorm.s9 $e |- CC = ( Base ` F ) $.
     xsunopnorm.s10 $e |- ., = ( .i ` W ) $.
     xsunopnorm.s11 $e |- N = ( norm ` W ) $.
-    $( A unitary operator is idempotent in the norm. (Contributed by NM,
+    $( A unitary operator preserves the norm. (Contributed by NM,
        25-Feb-2006.) Prepared with AI assistance from OpenAI Codex.  (Revised
        by Owen Orger, 12-Dec-2026.) $)
     xsunopnorm $p |- ( ( T e. .Unitary /\ A e. V ) -> ( N ` ( T ` A ) ) = ( N `
@@ -1311655,8 +1311659,8 @@ $)
     xslnopunii.1 $e |- T e. .LinOp $.
     xslnopunii.2 $e |- T : V -onto-> V $.
     xslnopunii.3 $e |- A. x e. V ( N ` ( T ` x ) ) = ( N ` x ) $.
-    $( If a linear operator (whose range is ` V ` ) is idempotent in the norm,
-       the operator is unitary. Similar to theorem in [AkhiezerGlazman] p. 73.
+    $( A surjective linear operator preserving the norm is unitary.
+       Similar to the theorem in [AkhiezerGlazman] p. 73.
        (Contributed by NM, 23-Jan-2006.) Prepared with AI assistance from
        OpenAI Codex.  (Revised by Owen Orger, 12-Dec-2026.) $)
     xslnopunii $p |- T e. .Unitary $=
@@ -1311693,8 +1311697,8 @@ $)
     xselunop2.s10 $e |- ., = ( .i ` W ) $.
     xselunop2.s11 $e |- .LinOp = HLinOp ( V , .x. , .+ ) $.
     xselunop2.s12 $e |- N = ( norm ` W ) $.
-    $( An operator is unitary iff it is linear, onto, and idempotent in the
-       norm. Similar to theorem in [AkhiezerGlazman] p. 73, and its converse.
+    $( An operator is unitary iff it is linear, onto, and norm-preserving.
+       Similar to the theorem in [AkhiezerGlazman] p. 73 and its converse.
        (Contributed by NM, 24-Feb-2006.) Prepared with AI assistance from
        OpenAI Codex.  (Revised by Owen Orger, 12-Dec-2026.) $)
     xselunop2 $p |- ( T e. .Unitary <-> ( T e. .LinOp /\ T : V -onto-> V /\ A.

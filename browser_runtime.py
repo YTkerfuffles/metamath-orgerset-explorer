@@ -41,7 +41,7 @@ def load_database(files,main,available_typesetting=(),typesetting_sources=None,p
         progress('Opening database | Copying source file '+str(index)+'/'+str(len(files))+' · '+name)
         name=safe_name(name)
         target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-        target.write_text(content,encoding='utf-8')
+        target.write_text(content,encoding='utf-8',newline='')
     if main not in files:raise ValueError('Choose the main .mm file.')
     # Resolve and confine every include before constructing a database.
     from verification import inventory
@@ -99,14 +99,35 @@ def native_plan(action,query='',offset=0,label=None,filename=None):
 
 def verify_proofs(db,progress=lambda message:None):
     import mmverify
+    import re
     mmverify.verbosity=0;mmverify.logfile=io.StringIO()
-    # A flattened immutable source also gives the verifier exactly the includes
-    # the report sees; the verifier cannot follow arbitrary browser-host paths.
-    source,sources=snapshot(db.path,db.root,db.root)
     total=sum(s.kind=='$p' for s in db.statements.values())
+    # mmverify groups all floating hypotheses before all essential ones. A
+    # different mandatory order changes both stack inputs and compressed codes.
+    for statement in db.assertions:
+        seen_essential=False
+        for h in statement.hypotheses:
+            if db.statements[h].kind=='$e':seen_essential=True
+            elif seen_essential:
+                raise ValueError('Unsupported interleaved mandatory hypotheses: '+statement.label)
+    invalid_code=re.compile(r'[^A-Z]|[U-Y](?:Z|\Z)|^Z|ZZ')
     class ReportingVerifier(mmverify.MM):
         completed=0
         last_update=0
+        def treat_compressed_proof(self,f_hyps,e_hyps,proof):
+            # The bundled verifier checks hypothesis scope for normal proofs
+            # only. Its compressed decoder also accepts non-digits as prefixes.
+            end=proof.index(')')
+            for name in proof[1:end]:
+                if name not in self.labels:
+                    raise ValueError('Unknown compressed proof label: '+name)
+                kind,body=self.labels[name]
+                if ((kind=='$f' and self.fs.lookup_f(body[1])!=name)
+                        or (kind=='$e' and not any(frame.e_labels.get(tuple(body))==name for frame in self.fs))):
+                    raise ValueError('Inactive compressed proof hypothesis: '+name)
+            if invalid_code.search(''.join(proof[end+1:])):
+                raise ValueError('Malformed compressed proof instructions')
+            return super().treat_compressed_proof(f_hyps,e_hyps,proof)
         def verify(self,*args,**kwargs):
             result=super().verify(*args,**kwargs)
             self.completed+=1;now=time.monotonic()
@@ -115,11 +136,15 @@ def verify_proofs(db,progress=lambda message:None):
                 progress('Proofs verified: '+format(self.completed,',')+'/'+format(total,','))
             return result
     verifier=ReportingVerifier(None,None)
-    with source.open(encoding='utf-8') as file:verifier.read(mmverify.Toks(file))
+    # The snapshot filename itself can be a selected source or include.
+    with tempfile.TemporaryDirectory(prefix='verify-mm-') as directory:
+        source,sources=snapshot(db.path,db.root,directory)
+        with source.open(encoding='utf-8') as file:verifier.read(mmverify.Toks(file))
+    if verifier.completed!=total:raise ValueError('Proof verification count does not match the database')
     return sources
 
 
-def verify_grammar(db,progress=lambda message:None):
+def verify_grammar(db,progress=lambda message:None,*,record_constructors=None):
     from itertools import product
     from lark.grammar import Rule,Terminal,NonTerminal
     from lark.common import ParserConf
@@ -180,7 +205,7 @@ def verify_grammar(db,progress=lambda message:None):
             if action is Reduce and id(arg) not in reductions:
                 labels,nonlinear=metadata[arg.alias] if arg.alias else ((),False)
                 reductions[id(arg)]=(len(arg.expansion),arg.origin.name,
-                                     max((db.statements[label].order for label in labels),default=-1),nonlinear)
+                                     max((db.statements[label].order for label in labels),default=-1),nonlinear,labels)
     total=len(db.statements);last_update=0
     for index,statement in enumerate(db.statements.values(),1):
         typ=statement.expression[0]
@@ -189,29 +214,33 @@ def verify_grammar(db,progress=lambda message:None):
         tokens=statement.expression[1:]
         types=dict(statement.expression_types)
         if statement.kind=='$f':types[tokens[0]]=typ
-        start=starts[typ];states=[table.start_states[start]];spans=[];position=0;needs_constraint_parse=False
+        start=starts[typ];states=[table.start_states[start]];position=0;needs_constraint_parse=False
+        # Every reduction contributes to the single final tree. Track the
+        # latest declaration directly instead of allocating a span per node.
+        latest=-1
+        if record_constructors is not None:used=set()
         while True:
             terminal='$END' if position==len(tokens) else ('VAR_'+types[tokens[position]].upper() if tokens[position] in types else terminals[tokens[position]].name)
             while True:
                 action,arg=table.states[states[-1]][terminal]
                 if action is Shift:
-                    states.append(arg);spans.append((position,position+1,-1));position+=1
+                    states.append(arg);position+=1
                     break
                 if action is not Reduce:raise ValueError('Unknown LALR action')
-                count,origin,rule_order,nonlinear=reductions[id(arg)]
-                children=spans[-count:] if count else []
-                if count:del states[-count:];del spans[-count:]
-                oldest=max(rule_order,max((x[2] for x in children),default=-1))
+                count,origin,rule_order,nonlinear,labels=reductions[id(arg)]
+                if count:del states[-count:]
+                if rule_order>latest:latest=rule_order
                 needs_constraint_parse|=nonlinear
-                spans.append((children[0][0] if children else position,children[-1][1] if children else position,oldest))
+                if record_constructors is not None:used.update(labels)
                 action,new=table.states[states[-1]][origin]
                 if action is not Shift:raise ValueError('Invalid LALR goto')
                 states.append(new)
                 if terminal=='$END' and states[-1]==table.end_states[start]:break
             if terminal=='$END':break
         own_syntax=statement.kind=='$a' and statement.expression[0] in TYPES
-        if spans[-1][2]>=statement.order+(1 if own_syntax else 0):raise ValueError('Syntax used before its declaration: '+statement.label)
+        if latest>=statement.order+(1 if own_syntax else 0):raise ValueError('Syntax used before its declaration: '+statement.label)
         if needs_constraint_parse:grammar.parse(statement.expression,statement.order+(1 if own_syntax else 0),types)
+        if record_constructors is not None:record_constructors(statement,used)
         now=time.monotonic()
         if now-last_update>=.25 or index==total:
             last_update=now
@@ -219,9 +248,10 @@ def verify_grammar(db,progress=lambda message:None):
     return len(table.states)
 
 
-def run_audit(progress=lambda message:None):
+def run_audit(progress=lambda message:None,*,record_constructors=None):
     global _report,_restored
     _report=None;_restored=False;started=time.monotonic()
+    version=implementation_info()
     proof_progress=lambda message:progress('Stage 1/4: Proof verification | '+message)
     grammar_progress=lambda message:progress('Stage 2/4: Grammar | '+message)
     proof_progress('Reading and verifying proofs…')
@@ -232,7 +262,7 @@ def run_audit(progress=lambda message:None):
     except Exception as error:proof['detail']=str(error)
     grammar_progress('Preparing typed grammar rules…')
     try:
-        states=verify_grammar(_db,grammar_progress)
+        states=verify_grammar(_db,grammar_progress,record_constructors=record_constructors)
         grammar=dict(status='passed',detail='Strict conflict-free LALR grammar ('+str(states)+' states); every typed statement parsed in source order.')
     except MemoryError as error:
         # Continuing cannot produce a verified report and may exhaust the
@@ -255,7 +285,8 @@ def run_audit(progress=lambda message:None):
                   source_revision=hashlib.sha256(json.dumps(sources,sort_keys=True).encode()).hexdigest()[:24],
                   execution='visitor browser only',elapsed_seconds=round(time.monotonic()-started,2),
                   resume_format=1,source_main=_db.path.relative_to(_db.root).as_posix())
-    report.update(implementation_info())
+    if implementation_info()!=version:raise ValueError('Checker changed during the audit. Reload and run again.')
+    report.update(version)
     _report=gate(report)
     return _report
 

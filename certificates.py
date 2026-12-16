@@ -100,6 +100,7 @@ class Kernel:
         self.support = {}
         self.history = {}
         self.dependency_cache = {}
+        self.admitted_at = {}
         self.axiom_syntax = {}
         self.index = defaultdict(list)
         self.generation = 0
@@ -108,7 +109,6 @@ class Kernel:
         for s in self.db.assertions:
             if s.kind=='$p' and s.expression[0]=='|-':
                 ts=audit.types(s)
-                hs=[self.db.statements[h].expression for h in s.hypotheses if self.db.statements[h].kind=='$e']
                 key=audit.normal(s.expression,ts)
                 self.index[key].append(s)
 
@@ -128,7 +128,7 @@ class Kernel:
                 if self.db.statements[dep].order>=s.order:
                     raise Missing('Forward proof reference: '+name+' -> '+dep)
                 pending.append(dep)
-            if name in self.all_definitions and self.all_definitions[name] not in self.audit.foundation_labels:defs.add(self.all_definitions[name])
+            defs.update(self.all_definitions.get(name,()))
             if s.kind=='$a' and s.expression[0]!='|-':axioms.add(name)
             if s.kind=='$a' and s.expression[0]=='|-':
                 axioms.add(name)
@@ -141,7 +141,7 @@ class Kernel:
                         try: used.update(constructors(self.audit.g.parse(expr,s.order+1,self.audit.types(s))))
                         except ValueError: raise Missing('Cannot parse supporting axiom '+name)
                     self.axiom_syntax[name]=used
-                defs.update(self.all_definitions[c] for c in self.axiom_syntax[name] if c in self.all_definitions and self.all_definitions[c] not in self.audit.foundation_labels)
+                for c in self.axiom_syntax[name]:defs.update(self.all_definitions.get(c,()))
         result=(frozenset(defs),frozenset(axioms))
         self.dependency_cache[label]=result
         return result
@@ -153,14 +153,21 @@ class Kernel:
 
     def admissible(self,label):
         defs,axioms=self.dependencies(label)
+        # A support closure is immutable. Once checked against a cutoff it
+        # still precedes any later cutoff. Recheck admission of its definitions
+        # even when reusing that order check, especially after concrete replay.
+        if (self.context is not None and label in self.admitted_at
+                and self.admitted_at[label]<=self.context.order and defs<=self.ready.keys()):
+            return defs,axioms
         # A syntax axiom can precede the definition of its constructor.
         # Include inferred interfaces and directly used foundation definitions.
         definitions=defs | (axioms & self.audit.definition_labels)
         self.require_earlier(definitions,'Supporting proof depends on a non-earlier definition')
         self.require_earlier(axioms,'Supporting axiom must precede the definition')
         self.require_earlier((label,), 'Supporting statement must precede the definition')
-        missing=defs-set(self.ready)-self.audit.foundation_labels
+        missing={name for name in defs if name not in self.ready}
         if missing:raise Missing('Supporting proof depends on uncertified definitions: '+', '.join(sorted(missing)),tuple(sorted(missing)))
+        if self.context is not None:self.admitted_at[label]=self.context.order
         return defs,axioms
 
     def contract(self,key,conclusion,hypotheses,types,allowed_dv=()):
@@ -339,7 +346,12 @@ def certify(audit,report):
             'Every definition DV pair has a setvar endpoint']
     all_definitions={}
     for name,t in audit.trees.items():
-        if t.args:all_definitions.setdefault(t.args[0][1].label,name)
+        if t.args:all_definitions.setdefault(t.args[0][1].label,(name,))
+    # Conflicting definitions fail before their syntax trees are recorded.
+    # Keep them visible to both RHS checks and support-axiom dependencies,
+    # otherwise their constructor is mistaken for a primitive.
+    for constructor,names in report.get('definition_conflicts',{}).items():
+        all_definitions[constructor]=tuple(n for n in names if n not in audit.foundation_labels)
     kernel=Kernel(audit,macros)
     kernel.all_definitions=all_definitions
     for name in audit.foundation_labels:
@@ -352,13 +364,14 @@ def certify(audit,report):
             if s.label in kernel.ready:continue
             kernel.context=s
             if getattr(audit,'progress',None):audit.progress(s.label)
-            dependencies={all_definitions[c] for c in constructors(macro['rhs']) if c in all_definitions and all_definitions[c] not in audit.foundation_labels}
+            dependencies={name for c in constructors(macro['rhs']) for name in all_definitions.get(c,())}
             row['definition_dependencies']=sorted(dependencies)
             row['rhs_definition_dependencies']=sorted(dependencies)
             try:
                 kernel.require_earlier(dependencies,'Replacement depends on a non-earlier definition')
-                if dependencies-set(kernel.ready):
-                    row['obligations']=sorted(dependencies-set(kernel.ready));continue
+                missing=dependencies-kernel.ready.keys()
+                if missing:
+                    row['obligations']=sorted(missing);continue
                 typ=macro['rhs'].typ;used=set();witness=row.get('justification')
                 row['dummy_derivations']=[]
                 if not macro['dummies']:
@@ -390,10 +403,18 @@ def certify(audit,report):
                     method='literal macro substitution; checked structural renaming derivation'
                     row['local_check']='A checked renaming derivation removes each RHS dummy choice; symmetry and transitivity combine the comparisons.'
                 # The written criterion requires all three DV-free identity rules.
+                # Distinguish checking the three contracts from actually
+                # invoking them in an expanded defining step. Without dummies
+                # that step uses only reflexivity. With dummies the concrete
+                # comparisons below are joined by symmetry and transitivity.
+                elimination=set()
                 for identity in ('refl','sym','trans'):
-                    used.update(kernel.basic(identity,typ))
+                    rule=kernel.basic(identity,typ)
+                    used.update(rule)
+                    if macro['dummies'] or identity=='refl':elimination.update(rule)
                 for label in used:
                     deps,_=kernel.admissible(label);dependencies.update(deps)
+                row['elimination_support']=sorted(elimination,key=lambda x:audit.db.statements[x].order)
                 supports={x for x in used if audit.db.statements[x].kind=='$p'}
                 row['local_support_theorems']=sorted(supports,key=lambda x:audit.db.statements[x].order)
                 for dep in dependencies:
@@ -423,6 +444,7 @@ def certify(audit,report):
     kernel.context=SimpleNamespace(order=max(s.order for s in audit.db.assertions)+1,label='binding-report')
     proposals={(b['constructor'],b['binder'],b['argument']):b for b in report.get('bindings',[])}
     report['binding_checks']=[]
+    binding_dependencies=[]
     for _,_,label in audit.g.rules:
         syntax=audit.db.statements[label];params=audit.types(syntax)
         bodies=[v for v,t in params.items() if t!='setvar']
@@ -443,11 +465,14 @@ def certify(audit,report):
                         rule=kernel.binder(label,(binder,),(body,));used=set(rule)
                         uses_body=index in rule.premises
                     if uses_body:
+                        required=set()
                         for name in tuple(used):
+                            defs,_=kernel.admissible(name)
+                            required.update(defs)
                             if audit.db.statements[name].kind=='$p':
-                                defs,_=kernel.dependencies(name)
                                 for d in defs:
                                     if d in kernel.ready:used.update(kernel.ready[d]['support_theorems'])
+                        binding_dependencies.append((binding,required))
                         binding['certificate_status']='Proved renaming with the listed freshness conditions'
                         binding['freshness_conditions']=['The old and new binder names are distinct and DV.', 'The new binder name is DV from every old argument value.', 'The old binder name is DV from every new argument value.', 'Unchanged setvar arguments are DV from both binder names.']
                         binding['support_theorems']=sorted((x for x in used if audit.db.statements[x].kind=='$p'),key=lambda x:audit.db.statements[x].order)
@@ -466,6 +491,11 @@ def certify(audit,report):
             trace_defs=set()
             for proof in row['backwards_proofs']:
                 for step in proof['steps']:trace_defs.update(kernel.dependencies(step['theorem'])[0])
+            # Use the steps replayed for this equation. Inherited certificates
+            # are needed only if those definitions actually get eliminated.
+            labels=set(row['elimination_support'])
+            labels.update(step['theorem'] for proof in row['backwards_proofs'] for step in proof['steps'])
+            row['elimination_support']=sorted(labels,key=lambda x:audit.db.statements[x].order)
             row['trace_definition_dependencies']=sorted(trace_defs)
             row['definition_dependencies']=sorted(set(row['definition_dependencies'])|trace_defs)
             row['backwards_verified']=True
@@ -484,6 +514,10 @@ def certify(audit,report):
         row=kernel.ready.pop(label);row['status']='blocked'
         row['certificate_reason']=report['explanation_failures'].get(label,'An earlier concrete certificate is unresolved')
         row['obligations']=[row['certificate_reason']]
+    for binding,required in binding_dependencies:
+        if blocked.intersection(required):
+            binding['certificate_status']='Verification blocked'
+            binding['unresolved_obligations']=sorted(blocked.intersection(required))
     # Explain each inherited label by an explicit shortest certificate path.
     for row in kernel.ready.values():
         row['evidence_paths']=evidence_paths(kernel.ready,row)
