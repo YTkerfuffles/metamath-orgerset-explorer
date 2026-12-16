@@ -1,0 +1,192 @@
+// Optional end-to-end test. Install Playwright and its WebKit or Chromium browser.
+// node checks/test_mobile_browser.cjs http://127.0.0.1:8766/ webkit
+// node checks/test_mobile_browser.cjs http://127.0.0.1:8766/ chromium
+// CHROME_PATH can point at a local Chrome executable.
+// Append --private to exercise the separate Pyodide path for visitor files.
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const engine=process.argv[3]||'webkit';
+
+test('published trace separates eliminated definitions, supporting theorems and retained premises',async()=>{
+  const context={atob};
+  require('node:vm').runInNewContext(require('node:fs').readFileSync(
+    require('node:path').join(__dirname,'../web/published-views.js'),'utf8'),context);
+  const bits=value=>Buffer.from([value]).toString('base64');
+  const data={
+    index:{labels:'labels',group_size:256,groups:{0:'group'},axioms:'axioms',helpers:'helpers'},
+    helpers:['support'],
+    axioms:['ax','df-needed','df-hidden','df-keep','df-other'].map((label,i)=>({
+      label,number:i+1,definition:i!==0,essential_hypotheses:[],disjoint:[],expression:'|- ph'
+    })),
+    group:{number:0,rows:{
+      // All five occur in the certificate. Two are retained, one protected.
+      example:[bits(1),bits(2),bits(9),bits(2),7,bits(31),bits(1)],
+      plain:[bits(1),'',bits(1),'',0,bits(1),'']
+    }}
+  };
+  const views=context.PublishedViews({audit:{views:'index'},native_input:{labels:'labels'}},
+    new Map([['example',0],['plain',1],['support',2]]),async key=>JSON.stringify(data[key]));
+  const trace=async label=>(await views({action:'essential_trace',label})).html;
+  const html=await trace('example');
+  const links=part=>[...part.matchAll(/data-statement="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(links(html.match(/<tbody>(.*?)<\/tbody>/s)[1]),['ax','df-needed','df-keep']);
+  const groups=[...html.matchAll(/<details><summary>(.*?)<\/summary>(.*?)<\/details>/gs)];
+  assert.deepEqual(groups.map(m=>[m[1],links(m[2])]),[
+    ['Supporting theorems used in conservativity proofs (1)',['support']],
+    ['Auxiliary definitions eliminated from conservativity proofs (2)',['df-hidden','df-other']]
+  ]);
+  assert.match(html,/7 auxiliary definitions omitted from the original proof\./);
+  assert.doesNotMatch(await trace('plain'),/<details>/);
+});
+
+async function checkCountSorting(page){
+  await page.locator('#premise-counts').tap();
+  const table=page.locator('#premise-counts-table');
+  const uses=table.locator('button[data-count-sort="uses"]');
+  const source=table.locator('button[data-count-sort="source"]');
+  const hide=page.getByRole('checkbox',{name:'Hide syntax declarations'});
+  const syntax=table.locator('tbody tr[data-uses="-1"]').first();
+  const rows=()=>table.evaluate(t=>Array.from(t.tBodies[0].rows,r=>[
+    Number(r.dataset.source),Number(r.dataset.uses),r.textContent
+  ]));
+  await uses.waitFor();
+  const original=await rows();
+  assert.ok(original.length>1);
+  assert.ok(original.every(([n,count],i)=>Number.isInteger(n)&&Number.isInteger(count)&&count>=-1&&
+    (!i||n>original[i-1][0])));
+  const byUses=sign=>original.filter(row=>row[1]>=0).sort((a,b)=>sign*(a[1]-b[1])||a[0]-b[0])
+    .concat(original.filter(row=>row[1]<0));
+  await uses.tap();
+  assert.equal(await uses.locator('..').getAttribute('aria-sort'),'descending');
+  assert.deepEqual(await rows(),byUses(-1));
+  assert.ok(await syntax.isVisible());
+  await hide.tap();
+  assert.ok(await syntax.isHidden());
+  await table.locator('tbody a[data-statement]').first().tap();
+  await page.locator('#view nav[aria-label="Statement navigation"]').waitFor();
+  await page.waitForFunction(()=>document.querySelector('#cancel').disabled);
+  await page.goBack();
+  await uses.waitFor();
+  assert.equal(await uses.locator('..').getAttribute('aria-sort'),'descending');
+  assert.deepEqual(await rows(),byUses(-1));
+  assert.ok(await hide.isChecked());
+  assert.ok(await syntax.isHidden());
+  await hide.tap();
+  assert.ok(await syntax.isVisible());
+  await uses.tap();
+  assert.equal(await uses.locator('..').getAttribute('aria-sort'),'ascending');
+  assert.deepEqual(await rows(),byUses(1));
+  await source.tap();
+  assert.equal(await source.locator('..').getAttribute('aria-sort'),'ascending');
+  assert.equal(await uses.locator('..').getAttribute('aria-sort'),'none');
+  assert.deepEqual(await rows(),original);
+}
+
+test('browse published Orgerset and audit in mobile '+engine,
+  {skip:!process.argv[2]&&'Supply the base URL of the exported site.'},async()=>{
+ const target=new URL(process.argv[2]);target.searchParams.set('db','orgerset.mm');
+ assert.ok(['webkit','chromium'].includes(engine),'Choose webkit or chromium.');
+ const type=require('playwright')[engine];
+ const started=Date.now(), log=(...tokens)=>console.log(Math.round((Date.now()-started)/100)/10+'s',...tokens);
+ const browser=await type.launch({headless:true,executablePath:engine==='chromium'?process.env.CHROME_PATH:undefined});
+ const page=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},deviceScaleFactor:2});
+ try{
+  let navigations=0,errors=[],requests=[];
+  page.setDefaultTimeout(180000);
+  page.on('request',request=>{if(request.isNavigationRequest()&&request.frame()===page.mainFrame())navigations++});
+  page.context().on('request',r=>requests.push(r.url()));
+  page.on('response',r=>{if(r.status()>=400&&!r.url().includes('favicon.ico'))errors.push([r.url(),r.status()]);});
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('console',msg=>{if(msg.type()==='error')log('browser console:',msg.text().slice(0,200))});
+  await page.goto(target.href);
+  const native=page.frameLocator('#view iframe');
+  const settled=async()=>{
+   await page.waitForFunction(()=>document.querySelector('#cancel').disabled);
+   assert.equal(await page.locator('#status').evaluate(n=>n.classList.contains('error')),false);
+  };
+  await page.waitForFunction(()=>!document.querySelector('#trace-premises').disabled||document.querySelector('#status.error'));
+  await settled();
+  await native.locator('a[data-native-href^="mmtheorems1.html"]').first().waitFor();
+  assert.deepEqual(requests.filter(x=>/\.wasm|\.mm$|\.json\.gz|\.whl$/.test(new URL(x).pathname)),[]);
+  log('Contents, prepared audit and no large runtime requested',await page.locator('#status').textContent());
+  await native.locator('a[data-native-href^="mmtheorems1.html"]').first().tap();
+  await native.locator('a[data-native-href="syl.html"]').first().waitFor();
+  log('Native theorem list 1');
+  await native.locator('a[data-native-href="syl.html"]').first().tap();
+  await page.locator('#view nav[aria-label="Statement navigation"]').getByText('syl · 18').waitFor();
+  await native.locator('a[data-native-href="mmset.html#WhiteheadRussell"]').first().waitFor({state:'attached'});
+  await settled();
+  log('syl proof, native bibliography link');
+  await page.getByRole('button',{name:'Next references'}).tap();
+  await page.waitForFunction(()=>document.querySelector('#view select')?.selectedIndex===1);
+  log('Next references');
+  await page.locator('#jump-label-toggle').tap();
+  await page.locator('#jump-label').fill('pascalbrlem36');
+  await page.locator('#jump-label-form button').tap();
+  await page.locator('#view select[aria-label="Steps to display"]').waitFor();
+  const select=page.locator('#view select');
+  const last=await select.locator('option').last().textContent();
+  const [,first,final]=last.match(/^Steps (\d+)–\d+ of (\d+)$/);
+  await select.selectOption({label:last});
+  await native.locator('a[name="'+final+'"]').waitFor({state:'attached'});
+  const earlier=await page.locator('#view iframe').evaluate((frame,lower)=>
+    Array.from(frame.contentDocument.querySelectorAll('a[href^="#"]'),a=>a.getAttribute('href').slice(1))
+      .find(s=>Number(s)>0&&Number(s)<Number(lower)),first);
+  assert.ok(earlier,'Expected a reference into an earlier range');
+  await native.locator('a[href="#'+earlier+'"]').first().tap();
+  await native.locator('a[name="'+earlier+'"]').waitFor({state:'attached'});
+  log('pascalbrlem36 final step, native cross-section link');
+  await page.locator('#audit').tap();
+  await page.locator('#view input[name="definition"]').waitFor();
+  await settled();
+  log('Audit',await page.locator('#view p.ok').first().textContent());
+  await page.locator('#view input[name="definition"]').fill('df-eu');
+  await page.locator('#view form button').tap();
+  await page.locator('#certificate').waitFor();
+  assert.match(await page.locator('#certificate').textContent(),/df-eu/);
+  await page.locator('#view a[href="#bindings"]').first().tap();
+  await page.locator('#bindings[open] table').first().waitFor();
+  await page.locator('#bindings > summary').tap();
+  await page.locator('#every-definition > summary').tap();
+  await page.locator('#every-definition table a[data-statement]').first().waitFor();
+  await page.locator('#every-definition > summary').tap();
+  log('Certificate, binding checks and definition list');
+  await page.fill('#trace-theorem','syl');
+  await page.locator('#trace-premises').tap();
+  const premiseLinks=page.locator('#view tbody a[data-statement]');
+  const axiom=page.locator('#view tbody a[data-statement="ax-1"]').first();
+  await axiom.waitFor();
+  log('Premises',await premiseLinks.allTextContents());
+  await axiom.tap();
+  await page.locator('#view nav[aria-label="Statement navigation"]').getByText('ax-1 · 6').waitFor();
+  await page.locator('#back-to-premises').tap();
+  await axiom.waitFor();
+  log('Premise link and return');
+  await checkCountSorting(page);
+  log('Premise counts, sorting, link and Back');
+  await page.locator('#contents').tap();
+  await native.locator('a[data-native-href^="mmtheorems1.html"]').first().waitFor();
+  await settled();
+  log('Contents restored');
+  if(process.argv.includes('--private')){
+    const source='$c wff |- x $.\nwx $a wff x $.\nax-used $a |- x $.\n$( Private test result. $)\nth-one $p |- x $= ax-used $.\n';
+    await page.setInputFiles('#files',{name:'test.mm',mimeType:'text/plain',buffer:Buffer.from(source)});
+    await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Browsing test.mm.'));
+    await page.locator('#jump-label').fill('th-one');
+    await page.locator('#jump-label-form button').tap();
+    await page.locator('#view nav').first().getByText('th-one · 3').waitFor();
+    assert.equal(await page.locator('#view iframe').getAttribute('sandbox'),'allow-same-origin');
+    await native.locator('a[data-native-href="ax-used.html"]').first().tap();
+    await page.locator('#view nav').first().getByText('ax-used · 2').waitFor();
+    await page.goBack();
+    await page.locator('#view nav').first().getByText('th-one · 3').waitFor();
+    log('Private statement, proof link and Back');
+  }
+  log(navigations,'navigation requests',errors);
+  assert.deepEqual(errors,[]);
+  assert.equal(navigations,1);
+ }catch(error){
+  log('Status',await page.locator('#status').textContent(),(await page.locator('#view').textContent()).slice(0,200));
+  throw error;
+ }finally{await browser.close()}
+});

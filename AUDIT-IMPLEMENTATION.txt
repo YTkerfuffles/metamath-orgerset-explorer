@@ -1,3 +1,33 @@
+CHECKER UPDATE (16 December 2026)
+The browser verifier checks every explicit compressed label against the
+current scope. The bundled mmverify checks hypothesis activity in normal
+proofs, but its compressed decoder can consume a closed hypothesis. A witness
+obtained that way could make an arbitrary dummy look independent. The wrapper
+also rejects malformed compressed codes and interleaved mandatory hypothesis
+frames that this verifier cannot process in source order. It writes its
+flattened snapshot in a separate temporary directory, so a visitor's source
+or include named definition-audit-source.mm is preserved.
+
+Freshness checks index every previous axiom conclusion and essential premise
+by token. They parse the candidates containing every constructor literal and
+fall back to the full index when there are no literals. Source order and
+typed constructor identity remain decisive. Conflicting definitions remain
+dependencies of constructors in later replacements and supporting axioms.
+If replay fails, dependent binding results lose their proved status too.
+
+The elimination_support field records the rules used for each definition,
+including identity rules and direct defining axioms. Essential tracing closes
+over these rules and concrete comparison steps when hiding an auxiliary
+definition. It processes equations in decreasing declaration order. Proof-only
+equations reached inside a comparison proof undergo the same treatment.
+A dummy-free replacement needs only reflexivity. The checker still tests the
+other two identity contracts. The trace protects all retained assumptions,
+including symbols appearing only in their essential hypotheses. Syntax rules
+remain implicit. A passing audit can still contain explicit exceptions.
+
+These acceptance changes require fresh reports. Do not add pre-fix checker
+hashes to a new compatibility list.
+
 CURRENT WEBSITE UPDATE (30 November 2026)
 The website now bundles only orgerset.mm and its matching compressed audit.
 set.mm and the conservativity examples/documents mentioned in these historical

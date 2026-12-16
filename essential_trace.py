@@ -13,8 +13,20 @@ class EssentialTrace:
             raise ValueError('Generate or import a working, verified audit before tracing essential premises.')
         self.db=db;self.report=report;self.audit=Audit(db);self.parsed={};self.references={}
         self.count_rows=None
+        self.axioms=[s for s in db.assertions if s.kind=='$a']
+        self.bits={s.label:1<<i for i,s in enumerate(self.axioms)}
+        self.proofs={}
+        self.support={}
+        self.helpers={}
+        self.retained={}
+        self.hidden=0
+        self.logical=0
         self.rows={row['label']:row for row in report['definitions']}
         self.definitions={}
+        for s in self.axioms:
+            if s.expression[0]=='|-':
+                self.logical |= self.bits[s.label]
+                if not self.kept_in_proof(s.label):self.hidden |= self.bits[s.label]
         for name,row in self.rows.items():
             constructor=row.get('constructor') or self.audit.foundation_constructors.get(name)
             if constructor:self.definitions.setdefault(constructor,set()).add(name)
@@ -46,82 +58,165 @@ class EssentialTrace:
     def kept_in_proof(self,name):
         return name not in self.rows or self.rows[name]['status']!='certified'
 
+    def proof_mask(self,label):
+        """Source ordered $a bitsets share transitive work across proofs."""
+        if label in self.bits:return self.bits[label]
+        if label in self.proofs:return self.proofs[label]
+        pending=[label]
+        while pending:
+            name=pending[-1]
+            if name in self.proofs:
+                pending.pop()
+                continue
+            if name not in self.references:
+                statement=self.db.statements[name]
+                self.references[name]=references(statement,self.db.statements.keys())
+            mask=0
+            for ref in self.references[name]:
+                if ref in self.bits:mask|=self.bits[ref]
+                elif ref in self.proofs:mask|=self.proofs[ref]
+                elif self.db.statements[ref].kind=='$p':
+                    pending.append(ref)
+                    break
+            else:
+                self.proofs[name]=mask
+                del self.references[name]
+                pending.pop()
+        return self.proofs[label]
+
+    def definition_mask(self,name):
+        return sum(self.bits[d] for d in self.statement_definitions(name))
+
+    def elimination(self,index):
+        # Inline the witnesses actually used in this replacement. Inherited
+        # certificate helpers describe how other definitions could be removed.
+        # Their proofs belong here only when we reach those definitions.
+        if index not in self.support:
+            name=self.axioms[index].label
+            row=self.rows[name]
+            labels=set(row.get('elimination_support',row.get('support_theorems',())))
+            labels.update(step['theorem'] for proof in row.get('backwards_proofs',()) for step in proof['steps'])
+            mask=helpers=0
+            for label in sorted(labels):
+                s=self.db.statements[label]
+                if s.order>=self.db.statements[name].order:
+                    raise ValueError('Non-earlier elimination support for '+name)
+                if s.kind=='$p' and s.expression[0]=='|-':
+                    helpers|=1<<self.helpers.setdefault(label,len(self.helpers))
+                mask|=self.proof_mask(label)
+            self.support[index]=mask & self.logical,helpers
+        return self.support[index]
+
+    def frame_definitions(self,mask):
+        result=0
+        while mask:
+            i=mask.bit_length()-1
+            if i not in self.retained:
+                self.retained[i]=self.definition_mask(self.axioms[i].label)
+            result|=self.retained[i]
+            mask^=1<<i
+        return result
+
+    def select(self,used,needed):
+        # Keep every definition needed to read a fixed statement. Inline the
+        # others in reverse source order, including those inside the proofs
+        # we introduce. A witness uses only earlier axioms. By freshness no
+        # such axiom can mention a certified constructor already eliminated.
+        retained=used & self.logical & ~self.hidden
+        protected=needed | self.frame_definitions(retained)
+        pending=used & self.hidden & ~protected
+        support=helpers=0
+        while pending:
+            i=pending.bit_length()-1
+            assumptions,rules=self.elimination(i)
+            support|=assumptions
+            helpers|=rules
+            added=assumptions & ~self.hidden & ~retained
+            if added:
+                retained|=added
+                protected|=self.frame_definitions(added)
+            pending=((pending ^ (1<<i)) | (assumptions & self.hidden)) & ~protected
+        return retained,protected,support,helpers
+
+    def premise(self,statement):
+        return dict(label=statement.label,number=statement.number,expression=' '.join(statement.expression),
+            disjoint=statement.disjoint,
+            essential_hypotheses=[' '.join(self.db.statements[h].expression) for h in statement.hypotheses if self.db.statements[h].kind=='$e'])
+
     def trace(self,label):
         theorem=self.db.statements.get(label)
         if theorem is None or theorem.kind!='$p' or theorem.expression[0]!='|-':
             raise ValueError('Choose a proved logical theorem label.')
-        pending=[label];seen=set();used=set()
-        while pending:
-            name=pending.pop()
-            if name in seen:continue
-            seen.add(name);statement=self.db.statements[name]
-            if statement.kind=='$a' and statement.expression[0]=='|-':used.add(name)
-            if statement.kind=='$p':
-                if name not in self.references:
-                    self.references[name]=references(statement,self.db.statements.keys())
-                pending.extend(self.references[name])
-        needed=self.statement_definitions(label)
-        exceptions={name for name in used if name in self.rows and self.kept_in_proof(name)}
-        axioms=used-self.rows.keys()
-        selected=axioms|needed|exceptions
-        result=[]
-        for name in sorted(selected,key=lambda n:self.db.statements[n].number):
-            statement=self.db.statements[name]
-            assert statement.kind=='$a' and statement.expression[0]=='|-'
-            reasons=[]
-            if name in axioms:reasons.append('Axiom used in the proof')
-            if name in needed:reasons.append('Definition needed by the statement or its definitions')
-            if name in exceptions:reasons.append('Uncertified audit exception used in the proof')
-            result.append(dict(label=name,number=statement.number,expression=' '.join(statement.expression),reasons=reasons,
-                essential_hypotheses=[' '.join(self.db.statements[h].expression) for h in statement.hypotheses if self.db.statements[h].kind=='$e']))
-        return dict(theorem=label,premises=result,excluded_auxiliary_definitions=
-                    sorted((used & self.rows.keys())-selected,key=lambda n:self.db.statements[n].number))
-
-    def premise_counts(self,progress=lambda message:None):
-        """Count proofs by the latest $a they need, then accumulate in source order."""
-        if self.count_rows is not None:return self.count_rows
-        axioms=[s for s in self.db.assertions if s.kind=='$a']
-        positions={s.label:index for index,s in enumerate(axioms,1)}
-        progress('Counting theorem premises | Indexing definitions…')
-        statement_rank=StatementDefinitionRank(self,positions)
-        dependencies={}
-        all_counts=[0]*(len(axioms)+1)
-        essential_counts=[0]*(len(axioms)+1)
-        candidates={s.label for s in self.db.assertions}
-        total=len(candidates)-len(axioms)
-        complete=0
-        for statement in self.db.assertions:
-            name=statement.label
-            if statement.kind=='$a':
-                index=positions[name]
-                keep=statement.expression[0]=='|-' and self.kept_in_proof(name)
-                dependencies[name]=(index,index if keep else 0)
+        used=self.proof_mask(label) & self.logical
+        needed=self.definition_mask(label)
+        retained,protected,support,helpers=self.select(used,needed)
+        result=[];excluded=[];eliminated_support=[]
+        for statement in self.axioms:
+            name=statement.label;bit=self.bits[name]
+            if not bit & (retained|protected):
+                if bit & used:excluded.append(name)
+                if bit & support:eliminated_support.append(name)
                 continue
-            latest=latest_essential=0
-            for reference in references(statement,candidates):
-                proof,essential=dependencies[reference]
-                latest=max(latest,proof)
-                latest_essential=max(latest_essential,essential)
-            # Statement-side definitions of an intermediate lemma are not
-            # inherited by its users. Only its proof dependencies are.
-            dependencies[name]=(latest,latest_essential)
-            all_counts[latest]+=1
-            essential_counts[statement_rank.theorem(statement,latest_essential)]+=1
+            reasons=[]
+            if bit & retained & used:
+                reasons.append('Uncertified audit exception used in the proof' if name in self.rows else 'Axiom used in the proof')
+            if bit & support:reasons.append('Used in a conservativity proof')
+            if bit & needed:reasons.append('Definition needed by the statement or its definitions')
+            elif bit & protected and not bit & support:reasons.append('Definition needed by a retained premise')
+            result.append(dict(**self.premise(statement),reasons=reasons))
+        rules=sorted((name for name,i in self.helpers.items() if helpers & (1<<i)),
+                     key=lambda name:self.db.statements[name].order)
+        return dict(theorem=label,premises=result,excluded_auxiliary_definitions=excluded,
+                    excluded_conservativity_definitions=eliminated_support,conservativity_theorems=rules)
+
+    def premise_counts(self,progress=lambda message:None,*,emit=None,statement_masks=None):
+        """Count proofs and optionally export the very same selections."""
+        if self.count_rows is not None and emit is None:return self.count_rows
+        progress('Counting theorem premises | Indexing definitions…')
+        if statement_masks is None:
+            rank=StatementDefinitionRank(self,{s.label:i for i,s in enumerate(self.axioms,1)})
+        all_counts=[0]*(len(self.axioms)+1)
+        essential_counts=[0]*(len(self.axioms)+1)
+        total=len(self.db.assertions)-len(self.axioms)
+        complete=0
+        # Bit-sliced counters add one to every selected premise at once.
+        # A bit can occur through multiple routes but contributes once per $p.
+        planes=[0]*total.bit_length()
+        for statement in self.db.assertions:
+            if statement.kind!='$p':continue
+            used=self.proof_mask(statement.label)
+            all_counts[used.bit_length()]+=1
             complete+=1
             if complete%256==0 or complete==total:
                 progress(f'Counting theorem premises: {complete:,}/{total:,}')
+            # Formation proofs (e.g. weq) have no logical theorem trace.
+            # They still contribute to the original all-proof column.
+            if statement.expression[0]!='|-':continue
+            needed=rank.mask(statement) if statement_masks is None else statement_masks[statement.label]
+            retained,protected,support,helpers=self.select(used,needed)
+            selected=retained|protected
+            essential_counts[selected.bit_length()]+=1
+            carry=selected
+            for level,plane in enumerate(planes):
+                if not carry:break
+                planes[level]=plane^carry
+                carry&=plane
+            if emit:emit(statement,used & self.logical,needed,retained,protected,support,helpers)
         rows=[]
         full,essential=all_counts[0],essential_counts[0]
-        for s,all_count,essential_count in zip(axioms,all_counts[1:],essential_counts[1:]):
+        for s,all_count,essential_count in zip(self.axioms,all_counts[1:],essential_counts[1:]):
             full+=all_count
             essential+=essential_count
-            rows.append(dict(label=s.label,all_count=full,essential_count=essential))
+            bit=self.bits[s.label]
+            uses=sum(1<<level for level,plane in enumerate(planes) if plane & bit)
+            rows.append(dict(label=s.label,all_count=full,essential_count=essential,uses=uses,
+                             logical=bool(bit & self.logical)))
         self.count_rows=rows
         return rows
 
 
 class StatementDefinitionRank:
-    """Find the latest statement-side definition without building a grammar table."""
+    """Find statement-side definitions without building a grammar table."""
 
     def __init__(self,trace,positions):
         self.db=trace.db
@@ -131,7 +226,7 @@ class StatementDefinitionRank:
             closure=set(names)
             for name in names:
                 closure.update(trace.statement_definitions(name))
-            self.ranks[constructor]=max(positions[name] for name in closure)
+            self.ranks[constructor]=sum(trace.bits[name] for name in closure)
 
         literal_users=Counter(token for _,_,literals,_ in self.grammar.rule_filters for token in literals)
         producers=defaultdict(list)
@@ -153,7 +248,8 @@ class StatementDefinitionRank:
         self.producers={token:entries for token,entries in producers.items()
                         if len(entries)<=16 and any(entry[-1] for entry in entries)}
 
-    def expression(self,statement,minimum=0):
+    def expression_mask(self,statement):
+        minimum=0
         types=dict(statement.expression_types)
         body=statement.expression[1:]
         tokens=set(body)-types.keys()
@@ -167,51 +263,73 @@ class StatementDefinitionRank:
         # A literal with only one possible producer forces that constructor.
         for token in tokens:
             entries=self.producers.get(token,())
-            if not any(entry[-1]>minimum for entry in entries):continue
+            if not any(entry[-1] & ~minimum for entry in entries):continue
             matches=(entry for entry in entries if possible(entry))
             first=next(matches,None)
-            if first is not None and next(matches,None) is None:minimum=max(minimum,first[-1])
+            if first is not None and next(matches,None) is None:minimum|=first[-1]
 
         def can_raise(entries):
-            return any(entry[-1]>minimum and possible(entry) for entry in entries)
+            return any(entry[-1] & ~minimum and possible(entry) for entry in entries)
 
-        # Parse only when a still-possible constructor can change this row's rank.
+        # Parse only when a possible constructor could add a definition.
         if can_raise(self.without_literals) or any(can_raise(self.by_anchor[token]) for token in tokens if token in self.by_anchor):
             tree=self.grammar.parse_uncached(statement.expression,before,types)
-            minimum=max(minimum,max((self.ranks.get(label,0) for label in constructors(tree)),default=0))
+            for label in constructors(tree):minimum|=self.ranks.get(label,0)
         return minimum
 
-    def theorem(self,statement,minimum):
+    def expression(self,statement,minimum=0):
+        return max(minimum,self.expression_mask(statement).bit_length())
+
+    def mask(self,statement):
+        minimum=0
         for name in statement.hypotheses:
             hypothesis=self.db.statements[name]
             if hypothesis.kind!='$e':continue
             if name not in self.hypothesis_ranks:
-                self.hypothesis_ranks[name]=self.expression(hypothesis)
-            minimum=max(minimum,self.hypothesis_ranks[name])
-        return self.expression(statement,minimum)
+                self.hypothesis_ranks[name]=self.expression_mask(hypothesis)
+            minimum|=self.hypothesis_ranks[name]
+        return minimum | self.expression_mask(statement)
 
 
 def counts_page(rows):
     out=['<h1>Theorem premise counts</h1>',
-         '<p>Each row counts theorems whose premises are all among the $a statements listed up to that row.</p>',
-         '<p>Essential premises include proof axioms, definitions needed by the statement, and audit exceptions used by the proof.</p>',
-         '<table><thead><tr><th scope="col">$a statement</th><th scope="col">Theorems by all proof premises</th>',
-         '<th scope="col">Theorems by essential premises</th></tr></thead><tbody>']
-    for row in rows:
+         '<p>Each retained logical premise counts once per theorem, including premises of conservativity proofs. '
+         'Syntax declarations have no essential uses. Select a heading to sort. Ties follow source order.</p>',
+         '<p>The two cumulative columns follow the original source order through each $a statement. '
+         'All proofs includes formation proofs. Essential counts cover logical theorems only.</p>',
+         '<div class="counts-scroll"><table id="premise-counts-table"><thead><tr>',
+         '<th scope="col" aria-sort="ascending"><button type="button" data-count-sort="source">Source order</button></th>',
+         '<th scope="col">$a statement</th>',
+         '<th scope="col" aria-sort="none"><button type="button" data-count-sort="uses">Theorems using this essential premise</button></th>',
+         '<th scope="col">Theorems by all proof premises (cumulative)</th>',
+         '<th scope="col">Theorems by essential premises (cumulative)</th></tr></thead><tbody>']
+    for index,row in enumerate(rows,1):
         label=escape(row['label'],quote=True)
-        out.append(f'<tr><th scope="row"><a href="{label}.html" data-statement="{label}">{label}</a></th>'
-                   f'<td>{row["all_count"]:,}</td><td>{row["essential_count"]:,}</td></tr>')
-    out.append('</tbody></table>')
+        uses=f'{row["uses"]:,}' if row['logical'] else '—'
+        out.append(f'<tr data-source="{index}" data-uses="{row["uses"] if row["logical"] else -1}"><td>{index:,}</td>'
+                   f'<th scope="row"><a href="{label}.html" data-statement="{label}">{label}</a></th>'
+                   f'<td>{uses}</td><td>{row["all_count"]:,}</td><td>{row["essential_count"]:,}</td></tr>')
+    out.append('</tbody></table></div>')
     return ''.join(out)
 
 
 def page(result):
     text=escape
     out='<h1>Essential premises for '+text(result['theorem'])+'</h1>'
-    out+='<p>Verified audit required. Syntax declarations are omitted. Certified auxiliary definitions used only inside the proof are omitted; audit exceptions used by the proof are retained.</p>'
+    out+='<p>Syntax declarations are omitted. The list includes audit exceptions and the logical premises of the conservativity proofs.</p>'
+    helpers=result.get('conservativity_theorems',())
+    if helpers:
+        out+='<details><summary>Supporting theorems used in conservativity proofs ('+str(len(helpers))+')</summary>'
+        out+=', '.join('<a data-statement="'+text(h)+'" href="'+text(h)+'.html">'+text(h)+'</a>' for h in helpers)+'</details>'
+    removed=result.get('excluded_conservativity_definitions',())
+    if removed:
+        out+='<details><summary>Auxiliary definitions eliminated from conservativity proofs ('+str(len(removed))+')</summary>'
+        out+=', '.join('<a data-statement="'+text(h)+'" href="'+text(h)+'.html">'+text(h)+'</a>' for h in removed)+'</details>'
     out+='<table><thead><tr><th>Number</th><th>Premise</th><th>Statement</th><th>Reason</th></tr></thead><tbody>'
     for row in result['premises']:
         name=text(row['label'],quote=True)
         hypotheses=''.join('<div>Hypothesis: <code>'+text(h)+'</code></div>' for h in row['essential_hypotheses'])
+        if row.get('disjoint'):
+            hypotheses+='<div>Distinct variables: <code>'+text(', '.join(a+' '+b for a,b in row['disjoint']))+'</code></div>'
         out+='<tr><td>'+str(row['number'])+'</td><td><a href="'+name+'.html" data-statement="'+name+'">'+name+'</a></td><td>'+hypotheses+'<code>'+text(row['expression'])+'</code></td><td>'+text('; '.join(row['reasons']))+'</td></tr>'
-    return out+'</tbody></table><p>'+str(len(result['excluded_auxiliary_definitions']))+' certified auxiliary definitions omitted.</p>'
+    return out+'</tbody></table><p>'+str(len(result['excluded_auxiliary_definitions']))+' auxiliary definitions omitted from the original proof.</p>'

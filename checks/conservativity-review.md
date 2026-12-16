@@ -96,3 +96,38 @@ theory. A database report records which definitions meet the criterion and
 which require separate review. Native verification of the concrete J
 theorems checks the database instances. The general argument above is a
 mathematical proof by induction.
+
+
+## From conservativity to the premises of an individual theorem
+
+A prefix result alone gives no guarantee about a particular list of axioms.
+For example, with a new equation F = K, a rule deriving B = B from A = B
+proves K = K in one application. Removing the equation leaves no starting
+line if the list contains only that inference rule. The expanded first line
+K = K needs reflexivity. The tracer includes the logical assumptions of the
+checked identity rules and comparison proofs, even where these themselves
+use definitions, and identifies their supporting theorems separately.
+
+First expand theorem references using the executed proof instructions.
+Keep the target and its hypotheses fixed, along with every independent
+logical axiom and exception used. Close the vocabulary of all these
+statements, including essential hypotheses, under their defining equations.
+Process the latest unprotected defining equation used in the proof.
+Without dummies the replacement requires only reflexivity. Otherwise
+inline the checked comparison steps and identity rules of that replacement.
+Keep the newly reached logical axioms and exceptions, and close their
+vocabulary too. The conclusions of inlined helper theorems can change
+during later expansions. Their original statements need not be preserved.
+
+Repeat with the latest remaining unprotected equation, including any
+earlier equations used by the new proof steps. Never expand a constructor
+in a retained premise. In particular a rule from F = K to Q cannot silently
+become a rule from K = K to Q. A later decision cannot force us to undo an
+expansion, since its witnesses precede the equation and freshness excludes
+an earlier axiom mentioning a later certified constructor. The procedure
+terminates by strict decrease in declaration order. Each surviving axiom
+and the final assertion have their original forms, so the prefix argument
+above applies with the recorded logical assumptions.
+Normal syntax rules and fresh local variables are understood throughout.
+This procedure supplies an upper bound on premises needed by a derivation.
+It does not seek a shortest proof or a minimal axiom set.

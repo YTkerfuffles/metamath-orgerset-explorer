@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 TOKEN = re.compile(r"\$\([\s\S]*?\$\)|[^\s]+")
 
 
-@dataclass
+@dataclass(slots=True)
 class Statement:
     label: str
     kind: str
@@ -133,6 +133,9 @@ class Database:
     def _parse(self):
         tokens = iter(self._tokens(self.path))
         floats, essentials, disjoint, variables, scopes = [], [], [], set(), []
+        # Intern only declarations. The many repeated labels and mathematical
+        # tokens share storage without keeping unique compressed proof blocks.
+        declared = {}
         pending = ""
         label = None
         for value, source, line in tokens:
@@ -165,11 +168,12 @@ class Database:
                 if token == "$=":
                     destination = proof
                 else:
-                    destination.append(token)
+                    destination.append(declared.get(token,token))
             else:
                 raise ValueError(f"Unterminated {kind} statement in {source}:{line}")
-            if kind == "$v":
-                variables.update(body)
+            if kind in {"$v", "$c"}:
+                declared.update((t,t) for t in body)
+                if kind == "$v": variables.update(body)
             elif kind == "$d":
                 disjoint.extend(combinations(body, 2))
             elif kind in {"$f", "$e", "$a", "$p"}:
@@ -182,6 +186,7 @@ class Database:
                 statement.expression_types=tuple((self.statements[h].expression[1],self.statements[h].expression[0])
                                                  for h in floats if self.statements[h].expression[1] in present)
                 self.statements[label] = statement
+                declared[label] = label
                 if kind == "$f":
                     floats.append(label)
                 elif kind == "$e":

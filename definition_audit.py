@@ -132,21 +132,25 @@ class Audit:
             allowed=TYPES if statement.kind=='$f' else TYPES|{'|-'}
             if statement.expression[0] not in allowed:
                 self.global_issues.append('Unsupported typecode outside the three-sort criterion: '+statement.label+' ('+statement.expression[0]+')')
+            elif any(v==statement.expression[0] for v,_ in statement.expression_types):
+                self.global_issues.append('Typecode must be a constant: '+statement.label)
         self.trees = {}
         self.definition_labels = {s.label for s in db.assertions if s.kind=='$a' and s.expression[0]=='|-' and not s.label.startswith('ax-')}
         self.nonset_dv_axioms = {}
-        valid_primitives = set()
         expected_types = {'ph':'wff','ps':'wff','x':'setvar','A':'class','B':'class'}
         self.roles = {}
         self.role_labels = {}
+        primitive_candidates=defaultdict(list)
+        for s in db.assertions:
+            if s.kind=='$a' and s.expression[0] in TYPES and not s.disjoint and not self.essential(s):
+                primitive_candidates[self.normal(s.expression,self.types(s))].append(s)
         for role,expr in PRIMITIVE_SYNTAX.items():
-            candidates=[s for s in db.assertions if s.kind=='$a' and not s.disjoint and not self.essential(s)
-                        and self.normal(s.expression,self.types(s))==self.normal(tuple(expr.split()),expected_types)]
+            candidates=primitive_candidates[self.normal(tuple(expr.split()),expected_types)]
             if len(candidates)>1:
                 self.global_issues.append('Ambiguous syntax constructor for '+role)
             elif candidates:
                 label=candidates[0].label
-                valid_primitives.add(label);self.roles[label]=role;self.role_labels[role]=label
+                self.roles[label]=role;self.role_labels[role]=label
         ftypes=dict(expected_types,y='setvar')
         forms={self.normal(tuple(expr.split()),ftypes):role for expr,role in zip(FOUNDATION_FORMS,FOUNDATION_ROLES)}
         self.foundation_constructors={s.label:self.role_labels.get(forms[form]) for s in db.assertions
@@ -176,6 +180,7 @@ class Audit:
                 body = next(v for v,t in ts.items() if t == 'wff')
                 self.signatures[label] = [(body, frozenset({binder}))]
         for s in db.assertions:
+            if s.kind!='$a' and s.expression[0]!='setvar':continue
             ts = self.types(s)
             if s.kind=='$a' and s.expression[0] in TYPES and (s.disjoint or self.essential(s)):
                 self.global_issues.append('Syntax formation rule has essential hypotheses or DV requirements: '+s.label)
@@ -291,8 +296,36 @@ class Audit:
                 equations[constructor][name]=self.normal(statement.expression,types)
         return {constructor:tuple(rows) for constructor,rows in equations.items() if len(set(rows.values()))>1}
 
+    def index_axioms(self):
+        """Index previous conclusions and essential hypotheses in source order."""
+        self.axiom_expressions=[]
+        self.axioms_by_token=defaultdict(list)
+        for s in self.db.assertions:
+            if s.kind!='$a':continue
+            for item in (s,*(self.db.statements[h] for h in s.hypotheses)):
+                if item.kind=='$f' or item.expression[0] not in TYPES|{'|-'}:continue
+                tokens=frozenset(item.expression)
+                entry=(s,item.expression,tokens)
+                self.axiom_expressions.append(entry)
+                for token in tokens:self.axioms_by_token[token].append(entry)
+
+    def check_freshness(self,syntax,before):
+        # Every occurrence contains every literal of the constructor. Starting
+        # with the rarest one skips unrelated axioms without skipping shared
+        # notation. A conversion with no literals needs the full index.
+        literals=set(syntax.expression[1:])-self.types(syntax).keys()
+        candidates=min((self.axioms_by_token[t] for t in literals),key=len,default=self.axiom_expressions)
+        for old,expr,tokens in candidates:
+            if old.order>=before:break
+            if old.label==syntax.label or not literals<=tokens:continue
+            try:oldtree=self.g.parse(expr,old.order+1,self.types(old))
+            except ValueError:raise ValueError('Cannot establish freshness in '+old.label)
+            if syntax.label in constructors(oldtree):
+                raise ValueError('Earlier axiom uses constructor: '+old.label)
+
     def run(self):
         logical_axioms = [s for s in self.db.assertions if s.kind == '$a' and s.expression[0] == '|-']
+        self.index_axioms()
         conflicts=self.conflicting_definitions()
         conflict_for={name:(constructor,names) for constructor,names in conflicts.items() for name in names}
         for s in logical_axioms:
@@ -335,18 +368,7 @@ class Audit:
                     for v in set(ts) - {d}:
                         if frozenset({d,v}) not in dv: raise ValueError('Missing dummy separation: $d ' + d + ' ' + v)
                 if lhs.label in constructors(rhs): raise ValueError('Recursive definiens')
-                # Inspect all earlier axioms, including essential hypotheses.
-                for old in self.db.assertions:
-                    if old.order >= s.order: break
-                    if old.kind != '$a' or old.label == lhs.label: continue
-                    expressions = [old.expression] + [self.db.statements[h].expression for h in old.hypotheses if self.db.statements[h].kind == '$e']
-                    # Parsing only statements that share every literal of the constructor
-                    literals = set(syntax.expression[1:]) - set(self.types(syntax))
-                    for expr in expressions:
-                        if literals <= set(expr) and expr[0] in TYPES | {'|-'}:
-                            try: oldtree = self.g.parse(expr, old.order + 1,self.types(old))
-                            except ValueError: raise ValueError('Cannot establish freshness in ' + old.label)
-                            if lhs.label in constructors(oldtree): raise ValueError('Earlier axiom uses constructor: ' + old.label)
+                self.check_freshness(syntax,s.order)
                 # Recover the literal RHS from the expression using the syntax tree.
                 rhs_tokens = self.render(rhs)
                 self.witness_evidence = set()

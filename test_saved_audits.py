@@ -34,21 +34,18 @@ class SavedAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):local.import_report('[]')
         self.assertIs(local._report,old)
 
-    def test_recognized_earlier_private_save_remains_importable(self):
-        from audit_compatibility import compatible_versions
-        current=local.implementation_info()
-        from audit_compatibility import PREVIOUS_BROWSERS
-        previous=PREVIOUS_BROWSERS[0]
-        report=copy.deepcopy(self.report);report.update(previous)
-        with patch('audit_compatibility.CURRENT_BROWSER',current):
-            restored=local.import_report(json.dumps(report))
-        self.assertEqual(restored['resume_compatibility'],current)
+    def test_pre_scope_check_reports_require_reverification(self):
+        report=copy.deepcopy(self.report)
+        report['audit_implementation']='d8cf7c4de7dd84127906b9a66df7b91da4dcd1f00d760eecd59bd7fe8ffc2de3'
+        with self.assertRaisesRegex(ValueError,'different checker'):
+            local.import_report(json.dumps(report))
+        self.assertIsNone(local._report)
 
     def test_published_discovery_and_export(self):
         from build_static_site import export,MODULES,SUPPORT_MODULES
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)/'project';root.mkdir();(root/'web').mkdir();(root/'web/index.html').write_text('site')
-            for name,content in self.files.items():(root/name).write_text(content,encoding='utf-8')
+            for name,content in self.files.items():(root/name).write_text(content,encoding='utf-8',newline='')
             for name in MODULES+SUPPORT_MODULES:(root/name).write_text('module')
             (root/'my-saved-report.json').write_text(json.dumps({'format':'metamath-browser-saved-audit-v1','report_json':json.dumps(self.report)}))
             with patch('published_audits.browser_version',return_value=local.implementation_info()),patch('published_audits.native_version',return_value=None):
