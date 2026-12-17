@@ -89,6 +89,15 @@ globalThis.PublishedViews = function(publication, positions, readText) {
   return async request => {
     await open();
     switch (request.action) {
+      case 'audit_proof': {
+        const i=request.proof;
+        if(!Number.isSafeInteger(i) || i<0 || !index.proofs?.[i])
+          throw new Error('This theorem proof is unavailable. Reload the database.');
+        const html=await readText(index.proofs[i]);
+        if(!html.includes('data-proof-label="'+escape(request.label)+'"'))
+          throw new Error('The proof does not match the theorem. Reload the database.');
+        return {html};
+      }
       case 'published_audit':
       case 'audit':
         return request.preload ? {verified:true} : {verified:true, html:await certificate(request.definition)};

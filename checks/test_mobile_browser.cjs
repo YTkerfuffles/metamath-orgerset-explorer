@@ -207,27 +207,50 @@ test('browse published Orgerset and audit in mobile '+engine,
   assert.match(await page.locator('#certificate').textContent(),/df-eu/);
   await page.locator('#view input[name="definition"]').fill('df-xp');
   await page.locator('#view form button').tap();
-  await page.locator('#certificate').filter({hasText:'Complete certificate: df-xp'}).waitFor();
+  await page.locator('#certificate').filter({hasText:'df-xp'}).waitFor();
   await settled();
   const actual=await page.locator('.certificate-premises a').allTextContents();
   for(const name of ['df-fal','df-tru','df-if','df-rab','df-ss','df-dif','df-nul'])
     assert.ok(!actual.includes(name),name+' leaked into df-xp');
   for(const name of ['df-opab','df-op','ax-mp'])assert.ok(actual.includes(name));
+  const lines=page.locator('.certificate-proof .proof-line');
+  const checkLayout=async()=>{
+    assert.ok(await page.locator('#view').evaluate(v=>v.scrollWidth<=v.clientWidth));
+    assert.doesNotMatch(await page.locator('.audit-reader').textContent(),/restricted proof|restricted_lemmas|audit_local_/i);
+  };
+  assert.equal(await lines.count(),9);
+  assert.deepEqual(await lines.last().locator('.proof-hyp a').allTextContents(),['4','8']);
+  await checkLayout();
   for(const name of ['cbvopab1v','cbvopab2v']){
-    const ref=page.locator('.certificate-proof a[href^="#lemma-"]').filter({hasText:name}).first();
+    const ref=page.locator('a[data-audit-proof]').filter({hasText:name}).first();
     await ref.tap();
-    const target=page.locator(await ref.getAttribute('href'));
-    await target.locator('pre').waitFor();
-    assert.ok(await target.evaluate(el=>el.open));
+    await page.getByRole('heading',{name:'Proof of '+name,exact:true}).waitFor();
+    await checkLayout();
+    assert.equal(await lines.count(),10);
+    assert.equal(await lines.last().locator('.proof-expression .math').first().textContent(),
+                 await page.locator('.proof-goal .math').textContent());
+    if(name==='cbvopab1v'){
+      await page.locator('a[data-label="opeq1"]').first().tap();
+      await page.getByRole('heading',{name:'Proof of opeq1',exact:true}).waitFor();
+      const steps=page.getByLabel('Proof steps to display');
+      await steps.selectOption({index:await steps.locator('option').count()-1});
+      await lines.first().locator('.proof-hyp a').first().tap();
+      await page.locator('.return-step').tap();
+      assert.equal(await lines.last().locator('.proof-expression .math').first().textContent(),
+                   await page.locator('.proof-goal .math').textContent());
+      await page.locator('[data-proof-back]').first().tap();
+      await page.getByRole('heading',{name:'Proof of '+name,exact:true}).waitFor();
+    }
+    await page.locator('[data-proof-back]').first().tap();
+    await page.locator('#certificate').filter({hasText:'df-xp'}).waitFor();
   }
-  log('Both restricted ordered-pair renaming proofs and df-xp premise scope');
-  await page.locator('#view a[href="#bindings"]').first().tap();
-  await page.locator('#bindings[open] table').first().waitFor();
-  await page.locator('#bindings > summary').tap();
+  log('Both ordered-pair renamings, nested proof navigation and df-xp premises');
+  assert.equal(await page.locator('#bindings, #shared-rules, #rules').count(),0);
+  assert.doesNotMatch(await page.locator('#view').textContent(),/binding checks|closing step|rhs token/i);
   await page.locator('#every-definition > summary').tap();
-  await page.locator('#every-definition table a[data-statement]').first().waitFor();
+  await page.locator('#every-definition table a[href*="definition="]').first().waitFor();
   await page.locator('#every-definition > summary').tap();
-  log('Certificate, binding checks and definition list');
+  log('Proof and definition list');
   const premises=async label=>{
     await page.fill('#trace-theorem',label);
     await page.locator('#trace-premises').tap();
@@ -242,7 +265,7 @@ test('browse published Orgerset and audit in mobile '+engine,
   assert.ok(retained.includes('df-opab') && !retained.includes('df-fal'));
   await page.locator('.replacement-certificates > summary').tap();
   await page.locator('.replacement-certificates').getByRole('link',{name:'df-if',exact:true}).tap();
-  await page.locator('#certificate').filter({hasText:'Complete certificate: df-if'}).waitFor();
+  await page.locator('#certificate').filter({hasText:'df-if'}).waitFor();
   await settled();
   log('Renaming helper premises and certificate of an eliminated equation');
   await premises('syl');

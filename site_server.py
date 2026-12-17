@@ -276,7 +276,7 @@ def serve(root=ROOT, port=8765, launch=True, start_page=''):
                         self.send(shell('Preparing ' + filename, '<h2>Preparing this page from ' + escape(name) + '</h2><p>Metamath is rendering the current database. This page refreshes automatically.</p><p>The first table of contents for a full set.mm can take about two minutes. Later visits use the current database index.</p><pre>' + escape(progress) + '</pre>', True))
                         return
                     # A small footer is the only addition to native Proof Explorer HTML.
-                    footer = ('<hr noshade size="1"><div style="font:small sans-serif">Local database: ' + escape(name) + ' &nbsp; | &nbsp; <a href="local-databases.html">Choose database</a> &nbsp; | &nbsp; <a href="/private/">Open your own files</a> &nbsp; | &nbsp; <a href="definition-audit.html">Definition audit and variable binding</a> &nbsp; | &nbsp; Edits appear on refresh.</div>')
+                    footer = ('<hr noshade size="1"><div style="font:small sans-serif">Local database: ' + escape(name) + ' &nbsp; | &nbsp; <a href="local-databases.html">Choose database</a> &nbsp; | &nbsp; <a href="/private/">Open your own files</a> &nbsp; | &nbsp; <a href="definition-audit.html">Definition audit</a> &nbsp; | &nbsp; Edits appear on refresh.</div>')
                     text = data.decode('utf-8', errors='replace')
                     text = local_links(text, name, filename)
                     text = re.sub(r'charset=iso-8859-1', 'charset=utf-8', text, flags=re.I)

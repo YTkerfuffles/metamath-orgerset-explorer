@@ -137,8 +137,20 @@ def validate_views(item, report, labels):
     assert report['source_revision'] in native_block(index['summary']).decode()
     definitions = {row['label']: row for row in report['definitions']}
     assert set(index['certificates']) == definitions.keys()
+    lemmas = report['restricted_lemmas']
+    assert len(index['proofs']) == len(lemmas)
+    def check_links(html):
+        for i, name in re.findall(r'data-audit-proof="(\d+)" data-label="([^"]+)"', html):
+            assert escape(lemmas[int(i)]['theorem']) == name, (i, name)
     for label, path in index['certificates'].items():
-        assert ('Complete certificate: ' + escape(label) + '</h2>').encode() in native_block(path), label
+        html = native_block(path).decode()
+        assert '<h2 id="certificate">' + escape(label) + '</h2>' in html, label
+        check_links(html)
+    for lemma, path in zip(lemmas,index['proofs']):
+        html = native_block(path).decode()
+        assert 'data-proof-label="' + escape(lemma['theorem']) + '"' in html
+        assert 'class="proof-line"' in html
+        check_links(html)
 
     positions = {label: i for i, (label, kind) in enumerate(labels) if kind == '$p'}
     axioms = [(i+1, label) for i, (label, kind) in enumerate(labels) if kind == '$a']

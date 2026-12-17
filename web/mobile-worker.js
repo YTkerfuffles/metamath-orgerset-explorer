@@ -1,7 +1,7 @@
 'use strict';
 // Published browsing can start from one native list and the assertion labels.
 // The Python checker, full report and original sources are not needed to browse.
-importScripts('./publication-hash.js?v=1','./published-views.js?v=2');
+importScripts('./publication-hash.js?v=1','./published-views.js?v=3');
 let prepared;
 let publication, labels, positions, descriptions, renderer;
 let statementGroups, cachedGroup;
@@ -125,7 +125,7 @@ async function plan(request) {
     labels.forEach(([label], index) => positions.set(label, index));
     return {native_page:'mmtheorems.html', assertion_labels:[...positions.keys()]};
   }
-  if (['published_audit','audit','essential_trace','premise_counts'].includes(request.action)) {
+  if (['published_audit','audit','audit_proof','essential_trace','premise_counts'].includes(request.action)) {
     prepared ??= PublishedViews(publication, positions, readText);
     return prepared(request);
   }

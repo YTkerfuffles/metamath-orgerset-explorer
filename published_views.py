@@ -6,6 +6,7 @@ import json
 import sys
 
 from audit_page import page
+from audit_proofs import proof_page, typography
 from browser_runtime import validate_report, verify_grammar
 from essential_trace import EssentialTrace, counts_page
 from published_audits import browser_version
@@ -41,15 +42,19 @@ def publish_views(root, output, item, db, raw):
         (output / path).write_bytes(compressed)
         return path
 
+    # Many definitions share the same derivation. Store it once and load
+    # just that theorem when the reader follows a reference in the proof.
+    symbols = typography(db.symbols)
+    lemmas = report['restricted_lemmas']
+    proofs = [packed(proof_page(db.statements,lemmas,i,symbols)) for i in range(len(lemmas))]
     certificates = {}
     def save(label, html):
         certificates[label] = packed(html)
-    summary = page(report, item['name'], private_url='#database', symbols=db.symbols, emit_certificate=save)
+    summary = page(report, item['name'], private_url='#database', symbols=db.symbols, emit_certificate=save, source_note='Published audit loaded.')
     # Store one copy of the shared report. A certificate is inserted after its
     # lookup form, exactly as in the interactive Python renderer.
-    summary = '<p><b>Published audit loaded.</b> Database contents and checker/verifier versions match the saved run.</p>' + summary
     index = dict(report=audit['sha256'], bundle=item['bundle'], checker=audit['compatibility'],
-                 labels=item['native_input']['labels'], summary=packed(summary), certificates=certificates)
+                 labels=item['native_input']['labels'], summary=packed(summary), certificates=certificates, proofs=proofs)
 
     # Use the reversible reductions of the same strict grammar to extract all
     # constructors in one pass, including unit conversions and expanded rules.

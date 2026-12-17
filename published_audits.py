@@ -22,7 +22,7 @@ def native_implementation(root):
     names=('definition_audit.py','browser.py','site_server.py','audit_page.py',
            'published_audits.py','browser_runtime.py','build_static_site.py',
            'certificates.py','derivations.py','explanation.py','definition_usage.py',
-           'verification.py','restricted.py','tools/metamath.exe','tools/mmj2.jar')
+           'verification.py','restricted.py','audit_proofs.py','tools/metamath.exe','tools/mmj2.jar')
     return hashlib.sha256(b''.join((root/name).read_bytes() for name in names)).hexdigest()
 
 def native_version(root):

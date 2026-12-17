@@ -293,7 +293,7 @@ def run_audit(progress=lambda message:None,*,record_constructors=None):
 
 def implementation_info():
     app=Path(__file__).parent
-    modules=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py','restricted.py')
+    modules=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py','restricted.py','audit_proofs.py')
     import mmverify
     result=dict(audit_implementation=hashlib.sha256(b''.join((app/name).read_bytes() for name in modules)).hexdigest(),
                 verifier_hashes={'mmverify.py':hashlib.sha256(Path(mmverify.__file__).read_bytes()).hexdigest()})
@@ -330,7 +330,7 @@ def validate_report(report,db=None):
     if 'definition_conflicts' not in report:
         raise ValueError('This saved audit predates conflict checks. Run a new audit.')
     if type(report.get('restricted_proof_version')) is not int or report['restricted_proof_version']!=1:
-        raise ValueError('This saved audit lacks current restricted proof evidence. Run a new audit.')
+        raise ValueError('This saved audit is missing proof data. Run a new audit.')
     sources=report.get('sources')
     if not isinstance(sources,dict) or not sources:
         raise ValueError('Missing source manifest in the saved audit.')
@@ -453,8 +453,8 @@ def import_report(serialized,progress=lambda message:None,published=None):
 
 def report_page(definition=None):
     from audit_page import page
-    prefix='<p><b>'+('Published audit loaded.' if _restored=='published' else 'Saved audit restored.')+'</b> Database contents and checker/verifier versions match the saved run.</p>' if _restored else ''
-    return prefix+page(_report,_db.path.name,definition,private_url='#database',symbols=_db.symbols)
+    saved='Published audit loaded.' if _restored=='published' else 'Saved audit restored.' if _restored else ''
+    return page(_report,_db.path.name,definition,private_url='#database',symbols=_db.symbols,source_note=saved)
 
 
 def dispatch(request,progress=lambda message:None):
@@ -474,6 +474,12 @@ def dispatch(request,progress=lambda message:None):
     if action=='index':return native_plan('index',request.get('query',''),request.get('offset',0))
     if action=='statement':return native_plan('statement',label=request['label'])
     if action=='native_page':return native_plan('native_page',filename=request['filename'])
+    if action=='audit_proof':
+        if not _report or not _report.get('certificate_verified'):
+            raise ValueError('Open a verified audit first.')
+        from audit_proofs import proof_page, typography
+        return dict(html=proof_page(_db.statements,_report['restricted_lemmas'],request['proof'],
+                                    typography(_db.symbols)))
     if action=='audit':
         if _report is None:run_audit(progress)
         return dict(html=report_page(request.get('definition')),verified=_report['certificate_verified'])
