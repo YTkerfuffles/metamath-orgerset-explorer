@@ -45,6 +45,19 @@ globalThis.PublishedViews = function(publication, positions, readText) {
     const has = (which,i) => masks[which].charCodeAt(i>>3) & (1<<(i&7));
     let html = '<h1>Essential premises for '+escape(label)+'</h1>'+
       '<p>Syntax declarations are omitted. The list includes audit exceptions and the logical premises of the conservativity proofs.</p>';
+    if (group.omitted) {
+      const omitted = atob(group.omitted[label]);
+      const links = [];
+      axioms.forEach((s,i)=>{
+        if ((omitted.charCodeAt(i>>3) & (1<<(i&7))) || (has(4,i) && !has(2,i) && !has(3,i))) {
+          links.push('<a href="definition-audit.html?definition='+encodeURIComponent(s.label)+
+            '#certificate">'+escape(s.label)+'</a>');
+        }
+      });
+      if (links.length) html += '<details class="replacement-certificates"><summary>Certificates for eliminated definitions ('+
+        links.length+')</summary><p>Open a certificate to see the proof used for that replacement. '+
+        'The supporting theorem links below show the original database statements.</p>'+links.join(', ')+'</details>';
+    }
     if (row[6]) {
       helpers ??= JSON.parse(await readText(index.helpers));
       const rules = helpers.filter((_,i)=>has(5,i)).sort((a,b)=>positions.get(a)-positions.get(b));

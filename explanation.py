@@ -46,7 +46,10 @@ class Recorder:
             if typ=='setvar' and (len(tokens)!=1 or self.types.get(tokens[0])!='setvar'):
                 raise Missing('Invalid concrete setvar substitution: '+label)
             if key not in self.type_cache:
-                self.k.audit.g.parse((typ,)+tokens,self.statement.order,self.types)
+                tree=self.k.audit.g.parse((typ,)+tokens,self.statement.order,self.types)
+                from definition_audit import constructors
+                current=self.k.audit.trees[self.statement.label].args[0][1].label
+                if current in constructors(tree):raise Missing('Comparison uses its own constructor: '+current)
                 self.type_cache.add(key)
         inst=lambda expression:tuple(t for v in expression for t in substitution.get(v,(v,)))
         essential=[self.k.db.statements[h].expression for h in s.hypotheses if self.k.db.statements[h].kind=='$e']
@@ -294,6 +297,7 @@ def replay(kernel,row,proof):
         last=step['id'];s=kernel.db.statements[step['theorem']]
         essential=[h for h in s.hypotheses if kernel.db.statements[h].kind=='$e']
         use=Use(s.label,range(len(essential)),{'checked_schema':{'matching_variables':{v:v for v in kernel.audit.types(s)}}})
+        if len(step['premises'])!=len(essential):raise Missing('Wrong number of concrete premises')
         children={i:remap[child] for i,child in enumerate(step['premises'])}
         remap[step['id']]=check.apply(use,step['substitution'],children,step['conclusion'])
         actual=check.steps[-1]

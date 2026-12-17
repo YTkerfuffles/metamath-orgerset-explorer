@@ -57,7 +57,8 @@ def main():
     shorter = grew = grew_with_language = 0
     examples = {}
     for path in data['groups'].values():
-        for label,row in json.loads(site.native_block(path))['rows'].items():
+        group = json.loads(site.native_block(path))
+        for label,row in group['rows'].items():
             bits = int.from_bytes(b64decode(row[2]),'little') | int.from_bytes(b64decode(row[3]),'little')
             # Independent fixed-point check. Every omitted equation, including
             # a witness's own intermediate equations, must be accounted for.
@@ -67,6 +68,7 @@ def main():
             base = (used | support) & ~trace.hidden
             assert bits == base | needed | trace.frame_definitions(base), label
             assert (used & ~bits).bit_count() == row[4], label
+            assert int.from_bytes(b64decode(group['omitted'][label]), 'little') == used & ~bits, label
             omitted = (used | support) & ~bits
             required = 0
             while omitted:

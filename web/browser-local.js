@@ -240,7 +240,7 @@ function discardWorker(){
   viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
-  worker=new Worker(current?.publication?'mobile-worker.js?v=published-proofs-1':'browser-worker.js?v=native-command-1');
+  worker=new Worker(current?.publication?'mobile-worker.js?v=restricted-1':'browser-worker.js?v=restricted-1');
   const instance=worker;
   worker.onmessage=event=>{
     if(worker!==instance)return;

@@ -7,6 +7,7 @@ from itertools import combinations
 import json
 import argparse
 from browser import Database
+from definition_usage import references
 
 TYPES = {'setvar', 'class', 'wff'}
 FOUNDATION = {'df-bi', 'df-clab', 'df-cleq', 'df-clel'}
@@ -126,6 +127,7 @@ class Audit:
         self.definition_evidence = {}
         self.witness_evidence = set()
         self.justification_matches = {}
+        self._executed_dependencies = {}
         self.global_issues = []
         for statement in db.statements.values():
             if statement.kind not in {'$f','$e','$a','$p'}:continue
@@ -224,6 +226,19 @@ class Audit:
             out.extend(self.signature(args[arg], frozenset(names)))
         return list(dict.fromkeys(out))
 
+    def executed_dependencies(self, statement):
+        """Executed assertion references, including any illegal forward use.
+
+        Statement.dependencies lists the whole compressed header and excludes
+        assertions declared later. Both decisions would change a scope check.
+        """
+        if statement.kind!='$p':return ()
+        if statement.label not in self._executed_dependencies:
+            names=references(statement,self.db.statements.keys())
+            self._executed_dependencies[statement.label]=tuple(sorted(
+                name for name in names if self.db.statements[name].kind in {'$a','$p'}))
+        return self._executed_dependencies[statement.label]
+
     def justification(self, s, rhs, dummies, ts, relation):
         occupied=set(rhs)|set(ts);renaming={}
         for v in sorted(dummies):
@@ -260,7 +275,10 @@ class Audit:
                     safe = False; break
                 if rule.kind == '$a' and rule.expression[0] in TYPES and rule.label == self.current_constructor:
                     safe = False; break
-                pending.extend(rule.dependencies)
+                dependencies=self.executed_dependencies(rule)
+                if any(self.db.statements[dep].order>=rule.order for dep in dependencies):
+                    safe=False;break
+                pending.extend(dependencies)
             if safe:
                 if not hasattr(self,'justification_matches'):self.justification_matches={}
                 roles={}
@@ -274,6 +292,28 @@ class Audit:
                 self.witness_evidence = set().union(*(self.definition_evidence.get(lab,set()) for lab in seen))
                 return candidate.label
         return None
+
+    @staticmethod
+    def flat_parameters(lhs):
+        if not lhs.label:raise ValueError('Left side is not a syntax constructor')
+        parameters=[arg.variable for _,arg in lhs.args]
+        if '' in parameters:raise ValueError('Left side is not a flat constructor application')
+        if len(set(parameters))!=len(parameters):raise ValueError('Repeated parameter on left side')
+        return parameters
+
+    def ax_equations(self):
+        """Find definition-shaped base axioms without changing their status."""
+        equations={}
+        for s in self.db.assertions:
+            if s.kind!='$a' or s.expression[0]!='|-' or not s.label.startswith('ax-'):continue
+            try:
+                tree=self.g.parse(s.expression,s.order,self.types(s))
+                if self.roles.get(tree.label) not in {'wb','wceq'}:continue
+                lhs,rhs=(child for _,child in tree.args)
+                self.flat_parameters(lhs)
+            except ValueError:continue
+            if lhs.label not in constructors(rhs):equations[s.label]=lhs.label
+        return equations
 
     def conflicting_definitions(self):
         """Group different defining equations for the same syntax constructor."""
@@ -289,8 +329,8 @@ class Audit:
                 except ValueError:continue  # The ordinary audit reports this parse failure.
                 if self.roles.get(tree.label) not in {'wb','wceq'}:continue
                 lhs,rhs=(child for _,child in tree.args)
-                parameters=[arg.variable for _,arg in lhs.args]
-                if not lhs.label or '' in parameters or len(set(parameters))!=len(parameters):continue
+                try:self.flat_parameters(lhs)
+                except ValueError:continue
                 constructor=lhs.label
             if constructor:
                 equations[constructor][name]=self.normal(statement.expression,types)
@@ -343,21 +383,20 @@ class Audit:
                 if s.label in self.foundation_labels: raise ValueError('Elementary foundation; requires separate justification')
                 tree = self.g.parse(s.expression, s.order, self.types(s))
                 if self.roles.get(tree.label) not in {'wb','wceq'}: raise ValueError('Definition root is not biconditional or equality')
-                self.trees[s.label] = tree
-                children = list(dict(tree.args).values())
-                lhs, rhs = children
                 # child ordering follows grammar token order, not $f order.
-                row['constructor'] = lhs.label
-                self.current_constructor = lhs.label
+                lhs,rhs=(child for _,child in tree.args)
+                params=self.flat_parameters(lhs)
                 syntax = self.db.statements.get(lhs.label)
                 if syntax is None or syntax.kind != '$a': raise ValueError('Left side is not a syntax constructor')
                 if syntax.disjoint or self.essential(syntax): raise ValueError('Syntax constructor has hypotheses or DV restrictions')
                 if any(syntax.expression[1:].count(v) != 1 for v in self.types(syntax)):
                     raise ValueError('Syntax constructor is not linear in its parameters')
-                if not all(t.variable for _,t in lhs.args): raise ValueError('Left side is not a flat constructor application')
-                params = [t.variable for _,t in lhs.args]
-                if len(params) != len(set(params)): raise ValueError('Repeated parameter on left side')
-                # A constructor without arguments is valid too.
+                # An equation about a particular instance is still an assumption
+                # when cited, but cannot define every application of its head.
+                self.trees[s.label] = tree
+                row['constructor'] = lhs.label
+                self.current_constructor = lhs.label
+                if lhs.label==tree.label:raise ValueError('Defining relation is the new constructor')
                 ts = {v:t for v,t in self.types(s).items() if v in leaves(tree)}
                 dummies = leaves(rhs) - set(params)
                 dv = {frozenset(p) for p in s.disjoint}

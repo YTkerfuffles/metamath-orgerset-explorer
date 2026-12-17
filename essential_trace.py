@@ -20,6 +20,9 @@ class EssentialTrace:
         self.support={}
         self.helpers={}
         self.retained={}
+        self.restricted=report.get('restricted_proof_version')==1
+        if not self.restricted and ('audit_implementation' in report or 'sources' in report):
+            raise ValueError('This audit predates restricted comparison proofs. Run a new audit.')
         self.hidden=0
         self.logical=0
         self.rows={row['label']:row for row in report['definitions']}
@@ -95,6 +98,23 @@ class EssentialTrace:
         if index not in self.support:
             name=self.axioms[index].label
             row=self.rows[name]
+            if self.restricted:
+                # The source theorem label specifies a frame. Following its
+                # original proof here would reintroduce forbidden definitions.
+                spec=row['restricted_proof']
+                mask=helpers=0
+                for label in spec['premises']:
+                    s=self.db.statements[label]
+                    if (s.kind!='$a' or s.expression[0]!='|-' or s.order>=self.db.statements[name].order
+                            or (label in self.rows and label not in self.audit.foundation_labels
+                                and label not in spec['allowed'])):
+                        raise ValueError('Invalid restricted premise for '+name+': '+label)
+                    mask|=self.bits[label]
+                for label in spec['roots']:
+                    if self.db.statements[label].kind=='$p':
+                        helpers|=1<<self.helpers.setdefault(label,len(self.helpers))
+                self.support[index]=mask,helpers
+                return mask,helpers
             labels=set(row.get('elimination_support',row.get('support_theorems',())))
             labels.update(step['theorem'] for proof in row.get('backwards_proofs',()) for step in proof['steps'])
             mask=helpers=0

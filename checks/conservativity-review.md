@@ -105,8 +105,46 @@ For example, with a new equation F = K, a rule deriving B = B from A = B
 proves K = K in one application. Removing the equation leaves no starting
 line if the list contains only that inference rule. The expanded first line
 K = K needs reflexivity. The tracer includes the logical assumptions of the
-checked identity rules and comparison proofs, even where these themselves
-use definitions, and identifies their supporting theorems separately.
+checked identity rules and comparison proofs. The following restriction
+makes the definitions available for a comparison independent of how its
+helper theorems happened to be proved.
+
+### Restriction on the mathematical witnesses
+
+For each defining equation first close its right side under earlier
+defining equations. Include the forms of encountered earlier foundations
+in this expansion. Fix this scope before following any proof references.
+Allow only these ordinary defining equations, earlier foundations and
+earlier independent axioms. Check the entire frame of each remaining
+axiom, including its hypotheses, for ordinary defined symbols outside the
+scope. Syntax declarations are implicit.
+
+A proof of a helper statement in a larger theory does not by itself supply
+this witness. Open the proof and replace the auxiliary definitions, using
+their already established comparisons where necessary. This may introduce
+earlier auxiliary equations. Eliminate these too. Each replacement uses
+earlier equations, and the finite proof can be shared as a directed acyclic
+graph. The final helper must have the required conclusion under its original
+hypotheses with no additional public distinct-variable requirements. If
+such a proof cannot be exhibited, the restricted certificate fails.
+
+### Implementation and inspection
+
+The compiler builds replacement proofs. A replay checks the applications,
+types, substitutions, hypothesis indices, distinct variables, source order
+and actual logical leaves. Original labels identify the statement proved.
+A restricted lemma reference selects the new derivation of that statement.
+For example both ordered-pair renaming lemmas in the certificate for
+`df-xp` have replacement proofs that omit `df-fal`. The removed list is
+diagnostic. It supplies no premises. The native export also checks these
+instances as ordinary Metamath proofs against the matching database.
+
+These checks assume the verified source proofs, declared typed syntax and
+the availability of arbitrarily many fresh local variables. They leave the
+logical axioms and the four designated foundational equations for separate
+justification. They do not formalize the general induction.
+
+### Applying the argument to a theorem
 
 First expand theorem references using the executed proof instructions.
 Keep the target and its hypotheses fixed, along with every independent

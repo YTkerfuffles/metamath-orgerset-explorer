@@ -263,7 +263,8 @@ class Certificates(unittest.TestCase):
         self.assertEqual(row['definition_specific_support_theorems'],[])
         self.assertIn('df-old',row['earlier_definition_interfaces'])
         selected=html.split('<h2 id="certificate">',1)[1].split('<details><summary>Checked criterion',1)[0]
-        self.assertNotIn('rename.html',selected);self.assertNotIn('refl.html',selected)
+        self.assertNotIn('href="rename.html"',selected);self.assertNotIn('href="refl.html"',selected)
+        self.assertIn('href="ax-refl.html"',selected)
         self.assertNotIn('Inherited',html);self.assertIn('This definition',html)
         self.assertIn('RHS-only dummies',html);self.assertIn('definition=df-old#certificate',html)
 

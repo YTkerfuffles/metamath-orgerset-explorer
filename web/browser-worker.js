@@ -43,7 +43,7 @@ async function initialize() {
   progress('Loading browser runtime | Starting Python/WebAssembly downloads…',true);
   const py = await loadPyodide({indexURL:new URL('./vendor/pyodide/',self.location.href).href});
   py.FS.mkdirTree('/app');
-  const modules=['browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py','audit_compatibility.py'];
+  const modules=['browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py','restricted.py','audit_compatibility.py'];
   // Overlap independent downloads while keeping the connection count low
   // for the bundled local HTTP server.
   let completed=0;

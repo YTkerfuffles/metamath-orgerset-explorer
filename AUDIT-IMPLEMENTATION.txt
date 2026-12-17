@@ -554,3 +554,13 @@ lemma. All eight rendered pages were inspected; no overflow or unresolved
 references remain. Standard theorem forms, binding rules, worked df-mo/df-eu
 checks, earlier-definition links and Save/Import instructions are retained.
 The mathematical checker and set.mm prepared audit have not changed.
+
+Restricted comparison proofs, 17 December 2026
+The report stores a checked proof graph for replacement lemmas and the
+exact logical leaves of each comparison. Scope is determined by recursive
+expansion of the defining expression and the earlier foundations. A helper
+with an inadmissible proof must be reproved under this restriction. Source
+labels in the comparison identify statements. Follow the restricted lemma
+links to inspect their replacement proofs. See the README for native replay.
+The premise tracer eliminates in reverse order using the replayed leaves.
+Earlier saved reports must be regenerated with this checker.

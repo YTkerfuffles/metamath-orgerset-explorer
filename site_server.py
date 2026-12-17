@@ -71,8 +71,8 @@ class LocalSite:
         self.loaded_implementation = self.audit_implementation()
 
     def audit_implementation(self):
-        return hashlib.sha256(b''.join((Path(__file__).parent / name).read_bytes()
-                              for name in ('definition_audit.py','browser.py','site_server.py','audit_page.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','tools/metamath.exe','tools/mmj2.jar'))).hexdigest()
+        from published_audits import native_implementation
+        return native_implementation(Path(__file__).parent)
 
     def files(self):
         return sorted(p.name for p in self.root.iterdir() if p.is_file() and p.suffix.lower()=='.mm')
