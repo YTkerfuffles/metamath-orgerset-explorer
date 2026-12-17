@@ -50,9 +50,33 @@ If a premise requires an earlier definition, every theorem counted for
 the premise also counts that definition. Sorting highest first with ties
 in source order therefore preserves these dependencies. The mutually
 referring foundations `df-cleq` and `df-clel` have identical counts.
-Replaying certificates would impose additional requirements. For example,
-the comparison for `df-xp` goes through `df-fal`, but a theorem retaining
-`df-xp` need not use the comparison.
+Treat that pair as a single foundation when interpreting the ranking.
+The ranking describes essential logical premises. To check an elimination
+step, use the certificate for the equation being removed.
+
+## Restricted comparison proofs
+
+Each certificate fixes its ordinary definition scope by recursively
+expanding the right side of the defining equation. Only earlier definitions
+in that expansion, earlier logical axioms and the applicable foundations
+(`df-bi`, `df-clab`, `df-cleq`, `df-clel`) may supply logical proof leaves.
+A helper's original proof cannot add to this scope. When necessary the
+checker constructs a new proof of the same helper statement, checks its
+hypotheses and distinct-variable conditions and replays all the steps.
+
+For example, open `df-xp` and follow the restricted proof links for
+`cbvopab1v` and `cbvopab2v`. Neither proof needs `df-fal`. The source
+theorem pages still display the original database proofs. The certificate
+distinguishes removed definitions from actual premises. The published
+premise view links to each certificate used during elimination.
+
+Run `python checks/verify_definition_proofs.py --appendix comparisons.mm`
+to check the generated proofs with native Metamath and save the verified
+appendix. Choose a new filename. To replay it separately, append it to a
+copy of the matching database and run `verify proof *` after reading the
+combined file. The verifier checks these particular derivations. The general
+elimination argument and its assumptions are in
+[the conservativity review](checks/conservativity-review.md).
 
 See the statement reviews for [measure theory, probability and geometry](checks/theorem-review-measure-geometry.md)
 and [analysis, algebra, number theory and the Pearson limits](checks/theorem-review-analysis.md).
@@ -63,7 +87,7 @@ and [analysis, algebra, number theory and the Pearson limits](checks/theorem-rev
    included files in their relative subfolders.
 2. For Orgerset run `python checks/generate_audit.py` to regenerate the compressed
    report with the bundled browser verifier and strict grammar. This also records
-   the parsed constructors for faster publication. To verify the concrete comparison
+   the parsed constructors for a cross-check during publication. To verify the concrete comparison
    proofs with the bundled Windows executable run `python checks/verify_definition_proofs.py`.
    Alternatively, generate an audit using the local explorer or the live website and put the
    saved audit JSON in the repository root beside the database. The JSON filename

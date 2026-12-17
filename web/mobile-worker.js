@@ -1,7 +1,7 @@
 'use strict';
 // Published browsing can start from one native list and the assertion labels.
 // The Python checker, full report and original sources are not needed to browse.
-importScripts('./publication-hash.js?v=1','./published-views.js?v=1');
+importScripts('./publication-hash.js?v=1','./published-views.js?v=2');
 let prepared;
 let publication, labels, positions, descriptions, renderer;
 let statementGroups, cachedGroup;

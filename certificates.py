@@ -124,7 +124,7 @@ class Kernel:
             s=self.db.statements.get(name)
             if s is None or '?' in s.proof:
                 raise Missing('Incomplete or unknown proof dependency: '+name)
-            for dep in s.dependencies:
+            for dep in self.audit.executed_dependencies(s):
                 if self.db.statements[dep].order>=s.order:
                     raise Missing('Forward proof reference: '+name+' -> '+dep)
                 pending.append(dep)
@@ -152,6 +152,9 @@ class Kernel:
             if late:raise Missing(reason+': '+', '.join(late),late)
 
     def admissible(self,label):
+        st=self.db.statements.get(label)
+        if st is None or st.kind not in ('$a','$p') or st.expression[0]!='|-':
+            raise Missing('Only logical assertions can be certificate rules: '+label)
         defs,axioms=self.dependencies(label)
         # A support closure is immutable. Once checked against a cutoff it
         # still precedes any later cutoff. Recheck admission of its definitions
@@ -392,6 +395,11 @@ def certify(audit,report):
                     for h in s.hypotheses:
                         hypothesis=audit.db.statements[h]
                         if hypothesis.kind=='$e' and audit.normal(hypothesis.expression,audit.types(s))==audit.normal(w.expression,audit.types(w)):
+                            # A shape match alone cannot supply missing DVs.
+                            mapping={v:a for v,a in zip(w.expression,hypothesis.expression) if v in audit.types(w)}
+                            declared={frozenset(pair) for pair in s.disjoint}
+                            if any(frozenset((mapping[x],mapping[y])) not in declared for x,y in w.disjoint):
+                                continue
                             row['hypothesis_discharges'].append(dict(hypothesis=h,statement=' '.join(hypothesis.expression),theorem=witness,match='Same typed statement'))
                 else:
                     if any(t!='setvar' for t in macro['dummies'].values()):
@@ -408,9 +416,12 @@ def certify(audit,report):
                 # that step uses only reflexivity. With dummies the concrete
                 # comparisons below are joined by symmetry and transitivity.
                 elimination=set()
+                row['identity_rules']={}
                 for identity in ('refl','sym','trans'):
                     rule=kernel.basic(identity,typ)
                     used.update(rule)
+                    row['identity_rules'][identity]=dict(theorem=next(iter(rule)),premises=list(rule.premises),
+                        variables=rule.record['checked_schema']['matching_variables'])
                     if macro['dummies'] or identity=='refl':elimination.update(rule)
                 for label in used:
                     deps,_=kernel.admissible(label);dependencies.update(deps)
@@ -482,26 +493,37 @@ def certify(audit,report):
                 report['binding_checks'].append(binding)
     report['bindings']=list(proposals.values())
     from explanation import explain,replay
+    from restricted import Restrictions
+    compiler=Restrictions(audit,report)
+    report['restricted_proof_version']=1
+    report['restricted_lemmas']=compiler.lemmas
     report['explanation_failures']={}
-    for row in list(kernel.ready.values()):
+    # Final proof construction follows source order even when the initial
+    # contract search took several passes. Never reuse a failed earlier row.
+    for row in report['definitions']:
+        if row['label'] not in kernel.ready:continue
         if getattr(audit,'progress',None):audit.progress('concrete '+row['label'])
         try:
             row['backwards_proofs']=explain(kernel,row) if row.get('dummies') else []
             for proof in row['backwards_proofs']:replay(kernel,row,proof)
-            trace_defs=set()
-            for proof in row['backwards_proofs']:
-                for step in proof['steps']:trace_defs.update(kernel.dependencies(step['theorem'])[0])
-            # Use the steps replayed for this equation. Inherited certificates
-            # are needed only if those definitions actually get eliminated.
             labels=set(row['elimination_support'])
             labels.update(step['theorem'] for proof in row['backwards_proofs'] for step in proof['steps'])
-            row['elimination_support']=sorted(labels,key=lambda x:audit.db.statements[x].order)
-            row['trace_definition_dependencies']=sorted(trace_defs)
-            row['definition_dependencies']=sorted(set(row['definition_dependencies'])|trace_defs)
+            row['elimination_support']=compiler.ordered(labels)
+            restricted=compiler.restrictions(row['label'])
+            row['restricted_proof']=restricted
+            # Only actual leaves of the new derivations supply assumptions.
+            # The helper names identify their statement and hypothesis frame.
+            trace_defs=set(restricted['premises']) & set(restricted['allowed'])
+            row['trace_definition_dependencies']=compiler.ordered(trace_defs)
+            deps=set(row['rhs_definition_dependencies'])|trace_defs
+            row['definition_dependencies']=compiler.ordered(deps)
+            local={n for n in labels if audit.db.statements[n].kind=='$p'}
+            row['local_support_theorems']=compiler.ordered(local)
+            row['support_theorems']=compiler.ordered(local.union(*(rows[d]['support_theorems'] for d in deps)))
             row['backwards_verified']=True
-        except (Missing,ValueError,KeyError) as error:
+        except (Missing,ValueError,KeyError,IndexError,StopIteration,RecursionError) as error:
             row['backwards_verified']=False
-            report['explanation_failures'][row['label']]=str(error)
+            report['explanation_failures'][row['label']]=str(error) or type(error).__name__
     # No successful result may rely on an unreadable, unreplayed recipe.
     blocked=set(report['explanation_failures'])
     changed=True
@@ -550,3 +572,57 @@ def certify(audit,report):
     report['scope']='Conservative elimination relative to the explicitly listed independent axioms and elementary foundations; no primitive congruence is assumed without a checked contract.'
     from definition_usage import annotate
     return annotate(organize_evidence(report),audit.db)
+
+
+def verify_restrictions(db,report):
+    """Replay a saved audit against its authenticated source, including private lemmas."""
+    from definition_audit import Audit
+    from restricted import Restrictions,require
+    from explanation import replay
+    audit=Audit(db)
+    structural=audit.run()
+    expected={r['label']:r for r in structural['definitions']}
+    rows=report['definitions']
+    require(report.get('restricted_proof_version')==1,'Missing restricted proofs')
+    require(not structural['global_issues'] and not report.get('global_issues'),'Global check failed')
+    require([r['label'] for r in rows]==list(expected),'Wrong definition inventory or order')
+    require(structural['base_axioms']==report['base_axioms'] and
+            structural['foundational_exceptions']==report['foundational_exceptions'] and
+            {k:list(v) for k,v in structural['definition_conflicts'].items()}==
+            {k:list(v) for k,v in report['definition_conflicts'].items()},'Changed axiom or exception inventory')
+    checker=Restrictions(audit,report)
+    for proof in report['restricted_lemmas']:
+        checker.check_lemma(proof)
+    kernel=Kernel(audit,{})
+    kernel.all_definitions={k:tuple(n for n in v if n not in audit.foundation_labels)
+                            for k,v in checker.by_constructor.items()}
+    for row in rows:
+        name=row['label']
+        original=expected[name]
+        require(row['constructor']==original['constructor'] and row['expression']==original['expression'],
+                'Changed defining form: '+name)
+        if row['status']!='certified':
+            continue
+        require(original['status'] in ('satisfied','justified') or
+                original['reason'].startswith(('Dummy independence','Unknown binding behavior')),
+                'Invalid structural certificate: '+name)
+        lhs,rhs=(child for _,child in audit.trees[name].args)
+        parameters=[dict(name=t.variable,type=t.typ) for _,t in lhs.args]
+        dummies=sorted(leaves(rhs)-{p['name'] for p in parameters})
+        types=checker.floats(name)
+        require(row['parameters']==parameters and row['replacement']==' '.join(audit.render(rhs)) and
+                row['dummies']==[dict(name=v,type=types[v]) for v in dummies],
+                'Changed replacement or variable frame: '+name)
+        kernel.context=db.statements[name]
+        require(set(row['identity_rules'])=={'refl','sym','trans'},'Incomplete identity checks')
+        for identity,record in row['identity_rules'].items():
+            rule=kernel.basic(identity,rhs.typ)
+            require(record==dict(theorem=next(iter(rule)),premises=list(rule.premises),
+                                 variables=rule.record['checked_schema']['matching_variables']),
+                    'Incorrect identity contract: '+name)
+        for proof in row['backwards_proofs']:
+            replay(kernel,row,proof)
+        checker.restrictions(name,row['restricted_proof'])
+        kernel.ready[name]=row
+        kernel.generation+=1
+    return True

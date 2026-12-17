@@ -14,6 +14,9 @@ from urllib.parse import unquote
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT))
 from build_static_site import MODULES
+from browser_runtime import report_main, validate_report
+from essential_trace import count_by_uses, counts_page
+from published_audits import native_version
 
 ROOT = PROJECT / '_site'
 
@@ -85,23 +88,53 @@ def validate_native(native, bundle, *, bundle_path=None):
             assert native_block(path)[-128:].rstrip().lower().endswith(b'</html>'), filename
     return labels
 
+def shipped_version():
+    return {
+        'audit_implementation': hashlib.sha256(b''.join((ROOT / 'python' / m).read_bytes() for m in MODULES)).hexdigest(),
+        'verifier_hashes': {name: hashlib.sha256((ROOT / 'vendor' / name).read_bytes()).hexdigest()
+                            for name in ('mmverify.py', 'lark.whl')},
+    }
+
+
+def validate_counts(html, axioms, table, selections, total):
+    """Recount the essential columns from the traces, even on a cache hit."""
+    all_counts = re.findall(r'<td>([\d,]+)</td><td>[\d,]+</td></tr>', html)
+    assert len(all_counts) == len(axioms)
+    # The original proof column includes formation theorems, whose proofs are
+    # not in the logical traces. Check source ordering and the final total.
+    all_counts = [int(n.replace(',', '')) for n in all_counts]
+    assert all_counts == sorted(all_counts) and (not all_counts or all_counts[-1] == total)
+    uses = [0] * len(axioms)
+    last = [0] * (len(axioms)+1)
+    for mask in selections:
+        last[mask.bit_length()] += 1
+        while mask:
+            i = mask.bit_length()-1
+            uses[i] += 1
+            mask ^= 1 << i
+    cumulative = last[0]
+    rows = []
+    for i, (_, name) in enumerate(axioms):
+        cumulative += last[i+1]
+        rows.append(dict(label=name, logical=table[i] is not None, uses=uses[i],
+                         all_count=all_counts[i], essential_count=cumulative))
+    count_by_uses(rows, selections)
+    assert counts_page(rows) == html, 'Premise counts disagree with the published theorem traces'
+
+
 def validate_views(item, report, labels):
     """Follow every content-addressed report link, including all theorem groups."""
+    validate_report(report)
     audit = item['audit']
     assert hashlib.sha256((ROOT / audit['url']).read_bytes()).hexdigest() == audit['download_sha256']
     index = json.loads(native_block(audit['views']))
     assert index['report'] == audit['sha256'] and index['bundle'] == item['bundle']
     assert index['labels'] == item['native_input']['labels']
-    shipped = {
-        'audit_implementation': hashlib.sha256(b''.join((ROOT / 'python' / m).read_bytes() for m in MODULES)).hexdigest(),
-        'verifier_hashes': {name: hashlib.sha256((ROOT / 'vendor' / name).read_bytes()).hexdigest()
-                            for name in ('mmverify.py', 'lark.whl')},
-    }
+    shipped = shipped_version()
     assert index['checker'] == audit['compatibility'] == shipped
     assert all(report[k] == audit[k] == v for k, v in shipped.items())
     assert report['source_main'] == item['name'] and not report.get('verification_obligations')
     assert report['source_revision'] in native_block(index['summary']).decode()
-    assert b'Theorem premise counts' in native_block(index['counts'])
     definitions = {row['label']: row for row in report['definitions']}
     assert set(index['certificates']) == definitions.keys()
     for label, path in index['certificates'].items():
@@ -121,6 +154,7 @@ def validate_views(item, report, labels):
         assert row['definition'] == (label in definitions)
         logical |= 1 << i
         if label in definitions:
+            assert row['expression'] == definitions[label]['expression'], label
             defined |= 1 << i
             if definitions[label]['status'] == 'certified':
                 certified |= 1 << i
@@ -128,12 +162,28 @@ def validate_views(item, report, labels):
 
     helpers = json.loads(native_block(index['helpers']))
     assert len(helpers) == len(set(helpers)) and set(helpers) <= positions.keys()
+    # Reconstruct both displayed sets from the certificates for precisely
+    # the omitted equations, including replacements inside other proofs.
+    bits = {name: 1 << i for i, (_, name) in enumerate(axioms)}
+    helper_bits = {name: 1 << i for i, name in enumerate(helpers)}
+    replacements = {}
+    for name, definition in definitions.items():
+        if definition['status'] == 'certified':
+            spec = definition['restricted_proof']
+            replacements[bits[name]] = (
+                sum(bits[n] for n in set(spec['premises'])),
+                sum(helper_bits.get(n, 1 << len(helpers)) for n in spec['roots'] if n in positions))
+    seen = set()
     size = index['group_size']
     assert isinstance(size, int) and size > 0
+    selections = []
     for key, path in index['groups'].items():
         group = json.loads(native_block(path))
         assert key == str(group['number']) and group['rows']
+        assert group['omitted'].keys() == group['rows'].keys()
         for label, row in group['rows'].items():
+            assert label not in seen, label
+            seen.add(label)
             assert positions[label] // size == group['number'], label
             assert len(row) == 7 and isinstance(row[4], int) and 0 <= row[4] <= certified.bit_count(), label
             used, needed, retained, protected = (
@@ -142,9 +192,22 @@ def validate_views(item, report, labels):
             # A certificate may itself use auxiliary definitions. Only
             # certified equations can disappear during reverse elimination.
             assert not support & ~(protected | retained | certified), label
+            omitted = int.from_bytes(b64decode(group['omitted'][label], validate=True), 'little')
+            assert not omitted & (~certified | protected) and omitted.bit_count() == row[4], label
+            pending = omitted | (support & ~(protected | retained))
+            expected = rules = 0
+            while pending:
+                bit = pending & -pending
+                extra, roots = replacements[bit]
+                expected |= extra
+                rules |= roots
+                pending ^= bit
             assert witnesses.bit_length() <= len(helpers), label
+            assert (support, witnesses) == (expected, rules), label
             assert not used & ~retained and not needed & ~protected, label
             assert not retained & (~logical | certified) and not protected & ~defined, label
+            selections.append(retained | protected)
+    validate_counts(native_block(index['counts']).decode(), axioms, table, selections, len(positions))
 
 def main():
     global ROOT
@@ -180,17 +243,37 @@ def main():
             audit = item['audit']
             report_bytes = raw(audit, 'url')
             assert hashlib.sha256(report_bytes).hexdigest() == audit['sha256']
+            if args.require_statements:
+                # A restored Pages manifest must still point to the exact
+                # report in this release, even when its source hashes match.
+                saved = (PROJECT / audit['file']).resolve()
+                assert saved.parent == PROJECT
+                digest = hashlib.sha256()
+                opener = gzip.open if saved.name.lower().endswith('.gz') else open
+                with opener(saved, 'rb') as stream:
+                    for chunk in iter(lambda: stream.read(1024**2), b''):
+                        digest.update(chunk)
+                assert digest.hexdigest() == audit['sha256'], 'Cached audit differs from the saved report'
             report = json.loads(report_bytes)
             if report.get('format') == 'metamath-browser-saved-audit-v1':
                 report = json.loads(report['report_json'])
+            assert audit['backend'] in ('browser','native')
+            assert report_main(report, audit['backend']) == audit['source_main'] == item['name']
+            assert audit['compatibility'] == shipped_version()
+            producer = audit['compatibility'] if audit['backend']=='browser' else native_version(PROJECT)
+            assert producer and all(report[k] == audit[k] == v for k,v in producer.items())
             expected = {name: hashlib.sha256(source.encode('utf-8')).hexdigest()
                 for name, source in bundle['files'].items()}
             assert {name.replace('\\', '/'): value for name, value in report['sources'].items()} == expected
-            assert report['certificate_verified'] is True
-            assert report['proof_verification']['status'] == 'passed'
-            assert report['grammar_verification']['status'] == 'passed'
+            if args.require_statements:
+                for name, digest in expected.items():
+                    source = (PROJECT / name).resolve()
+                    assert source.is_relative_to(PROJECT)
+                    assert hashlib.sha256(source.read_bytes()).hexdigest() == digest, name
             if 'native_input' in item:
                 validate_views(item, report, labels)
+            else:
+                validate_report(report)
         print('Validated:', item['name'], '(prepared audit)' if 'audit' in item else '')
     provenance = json.loads((ROOT / 'vendor/metamath/build-provenance.json').read_text())
     for name, digest in provenance['artifacts'].items():

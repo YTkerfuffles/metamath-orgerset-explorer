@@ -1,6 +1,7 @@
 """Find publisher-provided reports matching current sources and checker files."""
 from pathlib import Path
 import gzip,hashlib,json
+from browser_runtime import report_main,validate_report
 from verification import inventory
 
 _metadata={}
@@ -16,9 +17,16 @@ def browser_version(root):
     return dict(audit_implementation=hashlib.sha256(b''.join((root/name).read_bytes() for name in MODULES)).hexdigest(),
                 verifier_hashes={name:hashlib.sha256((root/'web/vendor'/name).read_bytes()).hexdigest() for name in ('mmverify.py','lark.whl')})
 
+def native_implementation(root):
+    """Keep the launcher's server identity and native producer checks in sync."""
+    names=('definition_audit.py','browser.py','site_server.py','audit_page.py',
+           'published_audits.py','browser_runtime.py','build_static_site.py',
+           'certificates.py','derivations.py','explanation.py','definition_usage.py',
+           'verification.py','restricted.py','tools/metamath.exe','tools/mmj2.jar')
+    return hashlib.sha256(b''.join((root/name).read_bytes() for name in names)).hexdigest()
+
 def native_version(root):
-    names=('definition_audit.py','browser.py','site_server.py','audit_page.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','tools/metamath.exe','tools/mmj2.jar')
-    try:return dict(audit_implementation=hashlib.sha256(b''.join((root/name).read_bytes() for name in names)).hexdigest(),
+    try:return dict(audit_implementation=native_implementation(root),
                     verifier_hashes={name:hashlib.sha256((root/'tools'/name).read_bytes()).hexdigest() for name in ('metamath.exe','mmj2.jar')})
     except OSError:return None
 
@@ -27,10 +35,10 @@ def metadata(raw):
     if digest not in _metadata:
         report=json.loads(raw)
         if isinstance(report,dict) and report.get('format')=='metamath-browser-saved-audit-v1':report=json.loads(report['report_json'])
-        if (not isinstance(report,dict) or report.get('certificate_verified') is not True
-                or report.get('proof_verification',{}).get('status')!='passed'
-                or report.get('grammar_verification',{}).get('status')!='passed'
-                or not isinstance(report.get('definitions'),list)):return None
+        # A file in the publisher's directory uses the publisher's trust
+        # boundary, including when it was exported in a private-save envelope.
+        try:validate_report(report)
+        except ValueError:return None
         result={key:report.get(key) for key in ('audit_implementation','verifier_hashes','sources','source_main')}
         if len(_metadata)>=8:_metadata.clear()
         _metadata[digest]=result
@@ -60,7 +68,7 @@ def published_audits(root,names):
             claimed=report['sources']
             if not isinstance(claimed,dict):continue
             normalized={key.replace('\\','/'):value for key,value in claimed.items() if isinstance(key,str)}
-            if len(normalized)!=len(claimed) or normalized!=sources or report['source_main'] not in (None,name):continue
+            if len(normalized)!=len(claimed) or normalized!=sources or report_main(report,backend)!=name:continue
             result[name]=dict(file=file,sha256=digest,source_main=name,backend=backend,
                               compatibility=browser,audit_implementation=report['audit_implementation'],verifier_hashes=report['verifier_hashes'])
             if file.lower().endswith('.json.gz'):result[name]['encoding']='gzip'

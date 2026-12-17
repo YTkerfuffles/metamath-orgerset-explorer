@@ -6,7 +6,7 @@ import json
 import sys
 
 from audit_page import page
-from browser_runtime import verify_grammar
+from browser_runtime import validate_report, verify_grammar
 from essential_trace import EssentialTrace, counts_page
 from published_audits import browser_version
 
@@ -23,14 +23,15 @@ def publish_views(root, output, item, db, raw):
         report = json.loads(report['report_json'])
     sources = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                for p in db.files}
-    if (db.changed() or report.get('sources') != sources or report.get('source_main') != item['name']
+    validate_report(report, db)
+    claimed = {name.replace('\\', '/'): digest for name, digest in report['sources'].items()}
+    if (db.changed() or claimed != sources or report.get('source_main') != item['name']
             or report['audit_implementation'] != audit['compatibility']['audit_implementation']
-            or report['verifier_hashes'] != audit['compatibility']['verifier_hashes']
-            or report.get('verification_obligations') or report.get('global_issues')):
+            or report['verifier_hashes'] != audit['compatibility']['verifier_hashes']):
         raise ValueError('Prepared views require a current verified browser report')
+    from certificates import verify_restrictions
+    verify_restrictions(db, report)
     trace = EssentialTrace(db, report)
-    if any('elimination_support' not in row for row in report['definitions'] if row['status']=='certified'):
-        raise ValueError('Report lacks elimination evidence')
 
     def packed(value):
         if not isinstance(value, str):
@@ -60,9 +61,15 @@ def publish_views(root, output, item, db, raw):
             mask |= trace.bits[name] | trace.definition_mask(name)
         closures[constructor] = mask
 
+    hints = report.get('statement_constructors')
+    if hints is not None and not isinstance(hints, dict):
+        raise ValueError('Invalid saved statement constructor index')
+
     def collect(statement, symbols):
         if statement.kind not in ('$p', '$e'):
             return
+        if hints is not None and hints.get(statement.label) != sorted(symbols):
+            raise ValueError('Saved statement constructors do not match '+statement.label)
         mask = 0
         for constructor in symbols:
             mask |= closures.get(constructor, 0)
@@ -71,18 +78,16 @@ def publish_views(root, output, item, db, raw):
                 mask |= masks[name]
         masks[statement.label] = mask
 
-    if 'statement_constructors' in report:
-        for statement in db.statements.values():
-            if statement.kind in ('$p', '$e'):
-                collect(statement, report['statement_constructors'][statement.label])
-    else:
-        # Reports saved in the browser omit the optional publication index.
-        wheel = str(root / 'web/vendor/lark.whl')
-        sys.path.insert(0, wheel)
-        try:
-            verify_grammar(db, record_constructors=collect)
-        finally:
-            sys.path.remove(wheel)
+    # Derive the masks from the database. A stale or incomplete saved index
+    # must never remove a statement's own definitions from its premises.
+    wheel = str(root / 'web/vendor/lark.whl')
+    sys.path.insert(0, wheel)
+    try:
+        verify_grammar(db, record_constructors=collect)
+    finally:
+        sys.path.remove(wheel)
+    if hints is not None and len(hints) != len(masks):
+        raise ValueError('Unexpected entries in the saved statement constructor index')
 
     # Encode sets in $a source order. The browser requests just one group
     # plus the common logical axiom table when a visitor asks for premises.
@@ -104,6 +109,7 @@ def publish_views(root, output, item, db, raw):
         if group and group['number'] != number:
             flush()
         group['number'] = number
+        group.setdefault('omitted', {})[statement.label] = encode(used & ~(retained | protected))
         group.setdefault('rows', {})[statement.label] = [
             encode(used & retained), encode(needed), encode(retained), encode(protected),
             (used & ~(retained | protected)).bit_count(), encode(support), encode(helpers)]

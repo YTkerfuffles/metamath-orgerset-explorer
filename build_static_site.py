@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,gzip,hashlib,json,shutil
 from verification import inventory
 
-MODULES=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py')
+MODULES=('browser.py','definition_audit.py','certificates.py','derivations.py','explanation.py','definition_usage.py','verification.py','audit_page.py','browser_runtime.py','native_html.py','browser_lalr.py','essential_trace.py','restricted.py')
 SUPPORT_MODULES=('audit_compatibility.py',)
 
 

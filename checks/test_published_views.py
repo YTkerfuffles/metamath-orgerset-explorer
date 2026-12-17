@@ -4,10 +4,12 @@ Run python checks/test_published_views.py for small fixtures.
 Add --site _site to check a sample of the current Orgerset export as well.
 """
 from base64 import b64decode
+from ast import literal_eval
 import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -21,6 +23,8 @@ import browser_runtime as runtime
 from checks import validate_site as site
 from essential_trace import EssentialTrace
 from published_views import publish_views
+from published_audits import browser_version, native_version
+from build_static_site import MODULES, SUPPORT_MODULES
 import test_certificates
 
 
@@ -53,8 +57,23 @@ def compare_premises(item, report, db, samples=None):
             assert support & ~(retained | protected) == sum(
                 trace.bits[label] for label in expected['excluded_conservativity_definitions'])
             assert row[4] == len(expected['excluded_auxiliary_definitions']), name
+            assert int.from_bytes(b64decode(group['omitted'][name]), 'little') == sum(
+                trace.bits[n] for n in expected['excluded_auxiliary_definitions']), name
     assert seen == set(logical), seen.symmetric_difference(logical)
     return len(sample)
+
+
+class PublicationVersions(unittest.TestCase):
+    def test_checker_fingerprints_and_worker_modules_match(self):
+        worker = (PROJECT / 'web/browser-worker.js').read_text(encoding='utf-8')
+        modules = literal_eval(re.search(r'const modules=(\[.*?\]);', worker)[1])
+        self.assertIn('restricted.py', MODULES)
+        self.assertEqual(tuple(modules), MODULES + SUPPORT_MODULES)
+        self.assertEqual(browser_version(PROJECT), runtime.implementation_info())
+        from site_server import LocalSite
+        site = LocalSite(PROJECT)
+        self.addCleanup(site.close)
+        self.assertEqual(native_version(PROJECT)['audit_implementation'], site.loaded_implementation)
 
 
 class PreparedViews(unittest.TestCase):
@@ -105,6 +124,49 @@ class PreparedViews(unittest.TestCase):
     def test_premises_match_interactive_parser(self):
         site.validate_views(self.item, self.report, self.labels)
         compare_premises(self.item, self.report, self.db)
+
+    def publish_changed(self):
+        raw = json.dumps(self.report).encode()
+        self.item['audit']['sha256'] = hashlib.sha256(raw).hexdigest()
+        publish_views(self.db.root, site.ROOT, self.item, self.db, raw)
+
+    def test_supplied_constructor_hints_must_match_checked_grammar(self):
+        hints = {}
+        def record(s, labels):
+            if s.kind in ('$e', '$p'):
+                hints[s.label] = sorted(labels)
+        runtime.verify_grammar(self.db, record_constructors=record)
+        self.report['statement_constructors'] = hints
+        self.publish_changed()
+        hints['direct'].remove('cf')
+        with self.assertRaisesRegex(ValueError, 'constructors do not match direct'):
+            self.publish_changed()
+
+    def test_missing_base_axiom_blocks_publication(self):
+        self.report['base_axioms'].pop()
+        with self.assertRaisesRegex(ValueError, 'logical axioms'):
+            self.publish_changed()
+
+    def test_omitted_comparison_premises_block_publication(self):
+        proof = self.report['definitions'][0]['restricted_proof']
+        self.assertTrue(proof['premises'])
+        proof['premises'] = []
+        with self.assertRaisesRegex(ValueError, 'restricted comparison'):
+            self.publish_changed()
+
+    def test_counts_must_agree_with_traces_even_with_valid_checksums(self):
+        def write(raw):
+            data = gzip.compress(raw)
+            path = 'databases/' + hashlib.sha256(data).hexdigest() + '.bin'
+            (site.ROOT / path).write_bytes(data)
+            return path
+        audit = self.item['audit']
+        index = json.loads(site.native_block(audit['views']))
+        html = site.native_block(index['counts'])
+        index['counts'] = write(html.replace(b'data-descending="', b'data-descending="42', 1))
+        audit['views'] = write(json.dumps(index).encode())
+        with self.assertRaisesRegex(AssertionError, 'Premise counts'):
+            site.validate_views(self.item, self.report, self.labels)
 
     def test_reject_changed_certificate_bytes(self):
         index = json.loads(site.native_block(self.item['audit']['views']))

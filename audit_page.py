@@ -54,8 +54,37 @@ def page(report,name,definition_label=None,private_url='/private/',symbols=None,
         info=report.get('support_theorems',{}).get(label,{})
         if not info:return ''
         return '<details><summary>Statement, hypotheses and DV pairs</summary>'+math(info['statement'])+'<p>Essential hypotheses: '+('; '.join(math(h) for h in info['essential_hypotheses']) or 'None')+'<br>DV pairs: '+text(', '.join('('+', '.join(p)+')' for p in info['dv']) or 'None')+'</p></details>'
+    def proof_reference(r,label):
+        proof=r.get('restricted_proof',{}).get('roots',{}).get(label)
+        if type(proof) is int:
+            return '<a href="#lemma-'+str(proof)+'">'+text(label)+' (restricted proof '+str(proof)+')</a>'
+        return link(label)
+    def restriction_details(r):
+        spec=r.get('restricted_proof')
+        if not spec:return ''
+        rewritten=[(n,i) for n,i in spec['roots'].items() if type(i) is int]
+        out='<h3>Logical premises of this certificate</h3>'
+        out+='<p>These are the axioms and definitions reached by the executed proof steps, including identity rules. Syntax declarations are implicit.</p>'
+        out+='<p class="certificate-premises">'+links(spec['premises'])+'</p>'
+        if rewritten:
+            out+='<p>Each restricted proof below proves the same statement with the same hypotheses and distinct-variable conditions. The certificate uses the newly checked derivation. The original statement link is provided for comparison.</p>'
+            out+='<details><summary>Definitions removed from the original proofs</summary>'+links(spec['removed'])+'</details>'
+            for name,index in rewritten:
+                lemma=report['restricted_lemmas'][index]
+                lines=[]
+                for i,(rule,*inputs) in enumerate(lemma['steps']):
+                    ref=(str(rule) if type(rule) is str else
+                         'proof '+str(rule) if rule>=0 else 'local '+str(-rule-1))
+                    lines.append(str(i)+'  '+ref+'  '+' '.join(map(str,inputs)))
+                out+='<details id="lemma-'+str(index)+'"><summary>Restricted proof '+str(index)+' for '+text(name)+'</summary>'
+                out+='<p>Original statement of '+link(name)+'</p>'+theorem_details(name)
+                out+='<p>Each line gives its step number, rule and earlier inputs in mandatory hypothesis order. Numbered proofs are entries of <code>restricted_lemmas</code> in the audit JSON. Numbering starts at zero. The last step proves the statement.</p>'
+                if lemma['locals']:
+                    out+='<p>Private variables in order</p><code>'+text(', '.join(lemma['locals']))+'</code>'
+                out+='<pre>'+text('\n'.join(lines))+'</pre></details>'
+        return out
     def forward_proofs(r):
-        out='<h3>Every dummy occurrence</h3><p>RHS token positions count from 1, including punctuation. Each printed occurrence has its own row. The proof below builds from earlier premises to the final result. Each step is a checked application of the linked old theorem.</p>'
+        out='<h3>Every dummy occurrence</h3><p>RHS token positions count from 1, including punctuation. Each printed occurrence has its own row. The proof below builds from earlier premises to the final result. A restricted proof link opens the derivation used for that step.</p>'
         for proof in r.get('backwards_proofs',[]):
             prefix='trace-'+r['label']+'-'+proof['dummy']+'-'
             anchor=lambda n:'<a href="#'+text(prefix+str(n))+'">Step '+str(n)+'</a>'
@@ -77,11 +106,11 @@ def page(report,name,definition_label=None,private_url='/private/',symbols=None,
                 context=step.get('context') or {}
                 label=describe_rule(contract['rule']) if step['kind']=='shared' and contract else step['kind'].capitalize()+': '+step['theorem']
                 dv_pairs=', '.join('<span title="'+text(d['source'])+'">('+formula([d['pair'][0]])+', '+formula([d['pair'][1]])+')</span>' for d in step['dv']) or 'None'
-                out+='<tr id="'+text(prefix+str(step['id']))+'"><td class="proof-step">'+str(step['id'])+'</td><td class="proof-hyp">'+', '.join('<a href="#'+text(prefix+str(n))+'">'+str(n)+'</a>' for n in step['premises'])+'</td><td class="proof-ref">'+link(step['theorem'])+'</td><td class="proof-expression">'+formula(step['conclusion'])+'<div class="proof-dv"><b>Distinct variables:</b> '+dv_pairs+'</div><details><summary>Step details: '+text(label)+'</summary>'
+                out+='<tr id="'+text(prefix+str(step['id']))+'"><td class="proof-step">'+str(step['id'])+'</td><td class="proof-hyp">'+', '.join('<a href="#'+text(prefix+str(n))+'">'+str(n)+'</a>' for n in step['premises'])+'</td><td class="proof-ref">'+proof_reference(r,step['theorem'])+'</td><td class="proof-expression">'+formula(step['conclusion'])+'<div class="proof-dv"><b>Distinct variables:</b> '+dv_pairs+'</div><details><summary>Step details: '+text(label)+'</summary>'
                 if context.get('constructor'):out+='<p><b>Actual constructor:</b> '+link(context['constructor'])+('<br>Expanded using '+link(context['definition']) if context.get('definition') else '')+'</p>'
                 out+='<p><b>Premises:</b> '+(', '.join(anchor(n) for n in step['premises']) or 'None')+'</p>'
                 for n,premise in zip(step['premises'],step['instantiated_premises']):out+='<p>'+anchor(n)+' supplies '+formula(premise)+'</p>'
-                out+='<details><summary>Exact theorem instance, substitution and DV checks</summary><p>Theorem: '+link(step['theorem'])+'</p>'+theorem_details(step['theorem'])+'<table><tr><th>Theorem variable</th><th>Substitution value</th></tr>'+''.join('<tr><td>'+formula([v])+'</td><td>'+formula(value)+'</td></tr>' for v,value in step['substitution'].items())+'</table>'
+                out+='<details><summary>Exact theorem instance, substitution and DV checks</summary><p>Theorem: '+proof_reference(r,step['theorem'])+'</p>'+theorem_details(step['theorem'])+'<table><tr><th>Theorem variable</th><th>Substitution value</th></tr>'+''.join('<tr><td>'+formula([v])+'</td><td>'+formula(value)+'</td></tr>' for v,value in step['substitution'].items())+'</table>'
                 out+='<p><b>Instantiated DV pairs:</b> '+('None' if not step['dv'] else '')+'</p><ul>'+''.join('<li><code>'+text(', '.join(d['pair']))+'</code>: '+text(d['source'])+'</li>' for d in step['dv'])+'</ul>'
                 if contract:
                     schema=contract['checked_schema']
@@ -105,10 +134,11 @@ def page(report,name,definition_label=None,private_url='/private/',symbols=None,
             if r.get('essential_hypotheses'):
                 content+='<p><b>Defining-axiom hypotheses:</b><br>'+''.join(math(h)+'<br>' for h in r['essential_hypotheses'])+'The conservativity check above verifies the stronger unconditional defining equation.</p>'
             if r.get('hypothesis_discharges'):
-                content+='<p><b>Matched hypothesis discharge:</b><br>'+''.join(link(x['theorem'])+' proves <code>'+text(x['hypothesis'])+'</code>'+' — '+text(x['match'])+'<br>' for x in r['hypothesis_discharges'])+'</p>'
+                content+='<p><b>Matched hypothesis discharge:</b><br>'+''.join(proof_reference(r,x['theorem'])+' proves <code>'+text(x['hypothesis'])+'</code>'+' — '+text(x['match'])+'<br>' for x in r['hypothesis_discharges'])+'</p>'
             match=r.get('justification_match',{})
             if match:
                 content+='<details><summary>Why '+text(r['justification'])+' is the direct justification</summary><ul>'+''.join('<li>'+text(c)+'</li>' for c in match['checked_conditions'])+'</ul><p>Matched theorem variables: '+text('; '.join(v+' = '+x['role']+' of '+x['definition_variable']+' ('+x['type']+')' for v,x in match['variable_roles'].items()))+'</p>'+theorem_details(r['justification'])+'</details>'
+            content+=restriction_details(r)
             if r.get('dummies'):content+=forward_proofs(r)
             if not r.get('dummies'):
                 content+='<p>No dummy-independence theorem is needed: the replacement makes both sides literally the same expression.</p>'
@@ -118,12 +148,12 @@ def page(report,name,definition_label=None,private_url='/private/',symbols=None,
             if r.get('earlier_definition_interfaces'):
                 content+='<p>Each linked earlier definition has already passed its own check. Its extra dummy choices therefore do not affect its result. Use that established property here; its justification theorems stay on its own certificate.</p>'
             content+='<p><a href="#shared-rules">Shared identity rules</a> supply reflexivity, symmetry and transitivity. They are checked and linked once above.</p>'
-            specific=[]
+            specific=r.get('definition_specific_support_theorems',[])
             if specific:
                 content+='<details><summary>Why each justification theorem is needed ('+str(len(specific))+')</summary><table><tr><th>Theorem</th><th>Use in this definition’s own check</th></tr>'
                 for label in specific:
                     role='Direct dummy-independence theorem: compares the two RHS dummy choices with parameters fixed' if r.get('justification')==label else '; '.join(sorted(roles.get(label,{'Rule used in this definition’s renaming derivation'})))
-                    content+='<tr><td>'+link(label)+theorem_details(label)+'</td><td>'+text(role)+'</td></tr>'
+                    content+='<tr><td>'+proof_reference(r,label)+theorem_details(label)+'</td><td>'+text(role)+'</td></tr>'
                 content+='</table></details>'
             content+='<details><summary>Structural checks and defining DV pairs</summary><ul>'+''.join('<li>'+text(c)+'</li>' for c in r.get('structural_checks',[]))+'</ul><p>Defining DV pairs: '+text(', '.join('('+', '.join(p)+')' for p in r.get('definition_dv',[])) or 'None')+'</p></details>'
         else:
@@ -183,7 +213,7 @@ def page(report,name,definition_label=None,private_url='/private/',symbols=None,
         out+='<tr><td>'+link(check['constructor'])+'</td><td>'+text(check['binder'])+'</td><td>'+text(check['argument'])+'</td><td>'+text(check['certificate_status'])+'</td><td>'+links(check.get('specific_support_theorems',[]))+('<br>'+text(', '.join(check.get('unresolved_obligations',[]))) if check.get('unresolved_obligations') else '')+'</td></tr>'
     out+='</table></details><h2 id="rules">Supporting rule contracts</h2>'
     for r in report.get('definition_rule_contracts',[]):
-        out+='<details><summary>'+link(r['theorem'])+' — '+text(r['rule'])+'</summary><p>'+math(r['conclusion'])+'</p><p>Essential hypotheses: '+('; '.join(math(h) for h in r['hypotheses']) or 'None')+'<br>DV pairs: '+text(r['dv'])+'<br>Definition dependencies: '+links(r['definition_dependencies'])+'<br>Axiom dependencies: '+links(r['axiom_dependencies'])+'</p></details>'
+        out+='<details><summary>'+link(r['theorem'])+' — '+text(r['rule'])+'</summary><p>'+math(r['conclusion'])+'</p><p>Essential hypotheses: '+('; '.join(math(h) for h in r['hypotheses']) or 'None')+'<br>DV pairs: '+text(r['dv'])+'<br>Original database definition dependencies before proof restriction: '+links(r['definition_dependencies'])+'<br>Original database axiom dependencies: '+links(r['axiom_dependencies'])+'</p></details>'
     out+='<details><summary>Independent logical axioms ('+text(len(report['base_axioms']))+')</summary><p>'+links(report['base_axioms'])+'</p></details>'
     out+='<details><summary>Source hashes</summary><pre>'+text('\n'.join(k+'  '+v for k,v in report.get('sources',{}).items()))+'</pre></details>'
     return out

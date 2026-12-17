@@ -18,9 +18,9 @@ test('published trace separates eliminated definitions, supporting theorems and 
     axioms:['ax','df-needed','df-hidden','df-keep','df-other'].map((label,i)=>({
       label,number:i+1,definition:i!==0,essential_hypotheses:[],disjoint:[],expression:'|- ph'
     })),
-    group:{number:0,rows:{
+    group:{number:0,omitted:{example:bits(4),plain:""},rows:{
       // All five occur in the certificate. Two are retained, one protected.
-      example:[bits(1),bits(2),bits(9),bits(2),7,bits(31),bits(1)],
+      example:[bits(1),bits(2),bits(9),bits(2),1,bits(31),bits(1)],
       plain:[bits(1),'',bits(1),'',0,bits(1),'']
     }}
   };
@@ -35,7 +35,9 @@ test('published trace separates eliminated definitions, supporting theorems and 
     ['Supporting theorems used in conservativity proofs (1)',['support']],
     ['Auxiliary definitions eliminated from conservativity proofs (2)',['df-hidden','df-other']]
   ]);
-  assert.match(html,/7 auxiliary definitions omitted from the original proof\./);
+  assert.deepEqual([...html.matchAll(/href="definition-audit\.html\?definition=([^"#]+)#certificate"/g)]
+    .map(m=>m[1]),['df-hidden','df-other']);
+  assert.match(html,/1 auxiliary definitions omitted from the original proof\./);
   assert.doesNotMatch(await trace('plain'),/<details>/);
 });
 
@@ -203,6 +205,22 @@ test('browse published Orgerset and audit in mobile '+engine,
   await page.locator('#view form button').tap();
   await page.locator('#certificate').waitFor();
   assert.match(await page.locator('#certificate').textContent(),/df-eu/);
+  await page.locator('#view input[name="definition"]').fill('df-xp');
+  await page.locator('#view form button').tap();
+  await page.locator('#certificate').filter({hasText:'Complete certificate: df-xp'}).waitFor();
+  await settled();
+  const actual=await page.locator('.certificate-premises a').allTextContents();
+  for(const name of ['df-fal','df-tru','df-if','df-rab','df-ss','df-dif','df-nul'])
+    assert.ok(!actual.includes(name),name+' leaked into df-xp');
+  for(const name of ['df-opab','df-op','ax-mp'])assert.ok(actual.includes(name));
+  for(const name of ['cbvopab1v','cbvopab2v']){
+    const ref=page.locator('.certificate-proof a[href^="#lemma-"]').filter({hasText:name}).first();
+    await ref.tap();
+    const target=page.locator(await ref.getAttribute('href'));
+    await target.locator('pre').waitFor();
+    assert.ok(await target.evaluate(el=>el.open));
+  }
+  log('Both restricted ordered-pair renaming proofs and df-xp premise scope');
   await page.locator('#view a[href="#bindings"]').first().tap();
   await page.locator('#bindings[open] table').first().waitFor();
   await page.locator('#bindings > summary').tap();

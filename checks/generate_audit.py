@@ -28,8 +28,8 @@ def main():
     version = browser_version(ROOT)
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     runtime._db = Database(source)
-    # Keep the strict parser's reductions for publication. No second LALR
-    # construction or per-theorem search is needed during the Pages build.
+    # Keep the strict parser's reductions so the publisher can cross-check
+    # the statement index against the grammar before building the views.
     syntax = {}
     def collect(statement, constructors):
         if statement.kind in ('$e', '$p'):
