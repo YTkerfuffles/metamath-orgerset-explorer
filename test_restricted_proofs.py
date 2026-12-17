@@ -77,6 +77,22 @@ class RestrictedProofs(unittest.TestCase):
         self.assertEqual(result['excluded_auxiliary_definitions'],['df-new'])
         self.assertEqual(result['excluded_conservativity_definitions'],[])
 
+    def test_unused_foundation_hypothesis_does_not_expand_scope(self):
+        report=self.check(K+"""
+            $c e. $. wcel $a wff A e. B $. wal $a wff A. x ph $.
+            ${ hidden $e |- K A = A $.
+               df-cleq $a |- ( A = B <-> A. x ( x e. A <-> x e. B ) ) $. $}
+            cg $a class G x ph $. cf $a class F A $.
+            ${ h $e |- B = C $. ax-g $a |- G x A = A = G y A = A $. $}
+            outer $p |- G x A = A = G y A = A $= vx vy cA cA ck cA cA df-k ax-g $.
+            ${ $d x A $. df-new $a |- F A = G x A = A $. $}
+        """)
+        spec=self.spec(report)
+        self.assertEqual(spec['allowed'],[])
+        self.assertEqual(spec['removed'],['df-k'])
+        self.assertNotIn('df-k',spec['premises'])
+        self.assertNotIn('df-cleq',spec['premises'])
+
     def test_recursive_rhs_expansion_can_retain_the_original_helper(self):
         report=self.check(K+SYNTAX+'df-g $a |- G x = K x $.\n'+HELPERS+DEFINITION)
         spec=self.spec(report)

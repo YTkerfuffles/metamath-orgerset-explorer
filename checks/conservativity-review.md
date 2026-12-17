@@ -113,7 +113,9 @@ helper theorems happened to be proved.
 
 For each defining equation first close its right side under earlier
 defining equations. Include the forms of encountered earlier foundations
-in this expansion. Fix this scope before following any proof references.
+in this expansion. A hypothesis attached to a foundation cannot enlarge
+the expansion. Check it with the rest of the frame if that foundation is
+actually used. Fix this scope before following any proof references.
 Allow only these ordinary defining equations, earlier foundations and
 earlier independent axioms. Check the entire frame of each remaining
 axiom, including its hypotheses, for ordinary defined symbols outside the

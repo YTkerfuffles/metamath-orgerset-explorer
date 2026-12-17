@@ -76,8 +76,13 @@ def main():
                 required |= trace.elimination(i)[0]
                 omitted ^= 1<<i
             assert required == support, label
+            # Orgerset regression: adding the comparison witnesses must not
+            # protect any extra ordinary definition. The original statement,
+            # hypotheses, retained axioms and exceptions fix the vocabulary.
+            original = needed | trace.frame_definitions(used & ~trace.hidden)
+            assert not bits & trace.hidden & ~original, label
             before = used.bit_count()
-            baseline = (used | needed | trace.frame_definitions(used & ~trace.hidden)).bit_count()
+            baseline = (used | original).bit_count()
             after = bits.bit_count()
             raw_total += before
             baseline_total += baseline
@@ -85,7 +90,7 @@ def main():
             shorter += after < before
             grew += after > before
             grew_with_language += after > baseline
-            if label in ('syl','elxp','pick','rvclt','rmfinal','wgftbinomial'):
+            if label in ('syl','cbvopab1v','cbvopab2v','elxp','pick','rvclt','rmfinal','wgftbinomial'):
                 examples[label] = (before,baseline,after)
             assert label not in seen, label
             seen.add(label)

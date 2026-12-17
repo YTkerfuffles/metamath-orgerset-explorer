@@ -157,7 +157,12 @@ class Restrictions:
             for d in self.by_constructor.get(ctor,()):
                 if d in self.exceptions:
                     if self.st[d].order < limit:
-                        pending.extend(self.frame(d))
+                        # An attached premise is not part of the expansion.
+                        # If the proof uses this exception, restrictions()
+                        # separately checks its entire frame, including $e.
+                        st = self.st[d]
+                        pending.extend(constructors(self.audit.g.parse(
+                            st.expression, st.order, self.floats(d))))
                     continue
                 require(d in self.finished and self.st[d].order < limit,
                         'Unverified or non-earlier expansion: '+d)

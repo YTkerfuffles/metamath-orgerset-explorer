@@ -228,9 +228,24 @@ test('browse published Orgerset and audit in mobile '+engine,
   await page.locator('#every-definition table a[data-statement]').first().waitFor();
   await page.locator('#every-definition > summary').tap();
   log('Certificate, binding checks and definition list');
-  await page.fill('#trace-theorem','syl');
-  await page.locator('#trace-premises').tap();
+  const premises=async label=>{
+    await page.fill('#trace-theorem',label);
+    await page.locator('#trace-premises').tap();
+    // The previous certificate also contains links to ax-1. Wait for
+    // the requested trace before reading or following a premise link.
+    await page.getByRole('heading',{name:'Essential premises for '+label,exact:true}).waitFor();
+    await settled();
+  };
   const premiseLinks=page.locator('#view tbody a[data-statement]');
+  await premises('cbvopab1v');
+  const retained=await premiseLinks.allTextContents();
+  assert.ok(retained.includes('df-opab') && !retained.includes('df-fal'));
+  await page.locator('.replacement-certificates > summary').tap();
+  await page.locator('.replacement-certificates').getByRole('link',{name:'df-if',exact:true}).tap();
+  await page.locator('#certificate').filter({hasText:'Complete certificate: df-if'}).waitFor();
+  await settled();
+  log('Renaming helper premises and certificate of an eliminated equation');
+  await premises('syl');
   const axiom=page.locator('#view tbody a[data-statement="ax-1"]').first();
   await axiom.waitFor();
   log('Premises',await premiseLinks.allTextContents());
