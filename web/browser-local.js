@@ -78,42 +78,11 @@ async function displayResult(result){
   else{
     MetamathView.reset();
     const view=$('view');
-    view.innerHTML=result.html;
-    if(view.querySelector('input[name="definition"]'))deferAuditTables(view,result);
+    if(result.html.includes('class="audit-home"') || result.html.includes('class="audit-reader ')){
+      AuditReader.render(view,result);
+    }else view.innerHTML=result.html;
     const table=$('premise-counts-table');
     if(table)enableCountSorting(table,result);
-  }
-}
-// With tens of thousands of links after the input, focusing the certificate
-// form can freeze a touch browser for over a minute. Keep the large sections
-// outside the live document until opened. Anchor links still open them.
-function deferAuditTables(view,result){
-  const binding=view.querySelector(':scope > #bindings');
-  if(!binding||view.getElementsByTagName('tr').length<500)return;
-  const sections=Array.from(view.querySelectorAll(':scope > h2'));
-  const first=sections.indexOf(binding)-1;
-  if(first<0||sections[first].textContent!=='Every definition')return;
-  for(const heading of sections.slice(first)){
-    const group=document.createElement('details'),title=document.createElement('summary');
-    const body=document.createElement('div');
-    group.id=heading.id||'every-definition';
-    group.className='audit-section';
-    title.textContent=heading.textContent;
-    group.append(title);
-    heading.replaceWith(group);
-    while(group.nextSibling && group.nextSibling.nodeName!=='H2'){
-      // Source hashes and independent axioms have their own disclosures.
-      if(group.id==='rules'&&group.nextSibling.matches?.('details')&&
-          !group.nextSibling.querySelector('summary a'))break;
-      body.append(group.nextSibling);
-    }
-    const sync=()=>{
-      (result.auditSections??={})[group.id]=group.open;
-      if(group.open)group.append(body);
-      else body.remove();
-    };
-    if(result.auditSections?.[group.id]){group.open=true;sync();}
-    group.addEventListener('toggle',sync);
   }
 }
 function enableCountSorting(table,result){
@@ -237,10 +206,10 @@ function setBusy(value){premisesBack.disabled=value;for(const mode of ['label','
 function discardWorker(){
   if(downloadURL)URL.revokeObjectURL(downloadURL);
   downloadURL=null;downloadLink.hidden=true;downloadLink.removeAttribute('href');
-  viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
+  viewHistory.reset();displayedResult=null;premisesSnapshot=null;premisesVisible=false;premisesBack.hidden=true;finishAudit('Stopped');if(publicFetch)publicFetch.abort();publicFetch=null;if(worker)worker.terminate();worker=null;needsReload=Boolean(current);if(current)current.preparedReady=false;preparedNotice.hidden=true;$('audit').textContent='Definition audit';MetamathView.reset();for(const item of pending.values())item.reject(new Error('Stopped.'));pending.clear();epoch++;hasReport=false;}
 function getWorker(){
   if(worker)return worker;
-  worker=new Worker(current?.publication?'mobile-worker.js?v=restricted-1':'browser-worker.js?v=restricted-1');
+  worker=new Worker(current?.publication?'mobile-worker.js?v=proof-reader-1':'browser-worker.js?v=proof-reader-1');
   const instance=worker;
   worker.onmessage=event=>{
     if(worker!==instance)return;
@@ -281,6 +250,10 @@ async function run(request,ticket=viewHistory.begin()){
       if(result.native_html!==undefined||result.html!==undefined)current.statementsPage=result;
     }
     if(result.assertion_labels){current.assertionOrder=result.assertion_labels;current.assertionLabels=new Set(result.assertion_labels);}
+    if(request.action==='audit_proof'){
+      result.parentLabel=request.parentLabel;
+      if(!result.html.includes('data-proof-label="'))throw new Error('This proof could not be opened.');
+    }
     if(result.legacy_server){preparedNotice.hidden=false;preparedNotice.textContent='The browser loaded through a compatibility fallback because this server is still running older routes. Restart the server to enable prepared-audit detection for the updated code.';}
     const rendered=(result.native_html!==undefined||result.html!==undefined)&&!request.preload;
     if(rendered&&viewHistory.valid(ticket))await displayResult(result);
@@ -341,7 +314,7 @@ async function readImported(entry){
 }
 async function selectDatabase(value,full=false){
   discardWorker();$('view').replaceChildren();current=null;for(const mode of ['label','number'])$('jump-'+mode+'-message').textContent='';setBusy(true);const generation=epoch;
-  preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';
+  preparedNotice.hidden=true;$('audit').textContent='Definition audit';
   if(value==='default:orgerset.mm'){
     orgersetLoad=generation;
     showFirstLoad=!seenOrgerset;
@@ -417,7 +390,7 @@ $('clear').addEventListener('click',()=>{discardWorker();imports.clear();$('impo
 $('cancel').addEventListener('click',()=>{
   discardWorker();if(current)current.preparedReady=false;
   if(current&&!current.loadRequest)current.loadRequest={action:'load',main:current.main,files:current.files,available_typesetting:folderTypesetting};
-  $('view').replaceChildren();preparedNotice.hidden=true;$('audit').textContent='Definition audit and binding';
+  $('view').replaceChildren();preparedNotice.hidden=true;$('audit').textContent='Definition audit';
   setBusy(false);status(current?'Stopped. The database remains selected. Browse, restart the audit, or import a saved report.':'Stopped. Choose a database to continue.');
 });
 async function showStatements(){
@@ -457,7 +430,7 @@ async function openAudit(definition=null,preload=false){
       if(!result)throw new Error($('status').textContent);
       if(definition&&viewHistory.valid(ticket))await run({action:'audit',definition});
       return result;
-    }catch(error){if(generation===epoch){current.publicAudit=null;preparedNotice.textContent='The prepared audit could not be loaded. No new audit has been generated.';status(error.message+' Click Definition audit and binding again to compute a fresh audit.',true);}}
+    }catch(error){if(generation===epoch){current.publicAudit=null;preparedNotice.textContent='The prepared audit could not be loaded. No new audit has been generated.';status(error.message+' Click Definition audit again to compute a fresh audit.',true);}}
     finally{if(publicFetch===controller)publicFetch=null;if(generation===epoch)setBusy(false);}
     return;
   }
@@ -541,9 +514,17 @@ async function handleViewClick(event){
   const a=event.target.closest('a');if(!a)return;const href=a.dataset.nativeHref||a.getAttribute('href');if(!href)return;
   event.preventDefault();
   if(active&&!href.startsWith('#'))return;
+  if(a.hasAttribute('data-audit-proof')){
+    if(active)return;
+    const parentLabel=a.closest('[data-proof-label]').dataset.proofLabel;
+    const result=await run({action:'audit_proof',proof:Number(a.dataset.auditProof),label:a.dataset.label,parentLabel});
+    if(result && displayedResult===result)$('view').querySelector('.theorem-proof')?.scrollIntoView();
+    return;
+  }
   if(a.hasAttribute('data-statement')){run({action:'statement',label:a.getAttribute('data-statement')});return;}
   if(href.startsWith('#')){
     const doc=a.ownerDocument;let fragment=href.slice(1);try{fragment=decodeURIComponent(fragment);}catch{}
+    if(doc===document && AuditReader.follow($('view'),fragment,a))return;
     const target=doc.getElementById(fragment)||doc.getElementsByName(fragment)[0];
     if(target){for(let node=target;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;target.scrollIntoView();}
     return;

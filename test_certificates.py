@@ -157,8 +157,10 @@ class Certificates(unittest.TestCase):
         self.assertTrue(replay(k,row,p))
         from audit_page import page
         report['certificate_verified']=True;html=page(report,'test.mm','df-new')
-        self.assertIn('RHS token 2',html);self.assertIn('RHS token 5',html);self.assertIn('RHS token 6',html)
-        self.assertIn('binder argument',html);self.assertIn('body occurrence',html)
+        self.assertIn('Proof of independence',html)
+        self.assertEqual(html.count('class="proof-line"'),len(p['steps']))
+        for detail in ('RHS token','binder argument','body occurrence','Closing step','Binding checks'):
+            self.assertNotIn(detail,html)
 
     def test_concrete_replay_rejects_tampered_proof_and_occurrence_links(self):
         a,report,row,k=self.occurrence_fixture();original=row['backwards_proofs'][0]
@@ -262,11 +264,11 @@ class Certificates(unittest.TestCase):
         r['certificate_verified']=True;html=page(r,'test.mm','df-new')
         self.assertEqual(row['definition_specific_support_theorems'],[])
         self.assertIn('df-old',row['earlier_definition_interfaces'])
-        selected=html.split('<h2 id="certificate">',1)[1].split('<details><summary>Checked criterion',1)[0]
+        selected=html.split('<h2 id="certificate">',1)[1].split('</article>',1)[0]
         self.assertNotIn('href="rename.html"',selected);self.assertNotIn('href="refl.html"',selected)
         self.assertIn('href="ax-refl.html"',selected)
         self.assertNotIn('Inherited',html);self.assertIn('This definition',html)
-        self.assertIn('RHS-only dummies',html);self.assertIn('definition=df-old#certificate',html)
+        self.assertIn('no dummy variables',selected);self.assertIn('definition=df-old#certificate',html)
 
     def test_shared_rules_are_discovered_by_contract_not_theorem_name(self):
         from audit_page import page
@@ -278,8 +280,9 @@ class Certificates(unittest.TestCase):
         self.assertNotIn('renamed-birefl',row['definition_specific_support_theorems'])
         self.assertNotIn('renamed-trans',row['definition_specific_support_theorems'])
         html=page(r,'test.mm','df-new')
-        shared_panel=html.split('<h2 id="shared-rules">',1)[1].split('<form',1)[0]
-        self.assertIn('renamed-trans.html',shared_panel)
+        self.assertNotIn('Shared identity rules',html)
+        self.assertNotIn('href="renamed-trans.html"',html)
+        self.assertIn('href="ax-renamed-trans.html"',html)
 
     def test_simplification_keeps_actual_local_congruence_and_renaming(self):
         self.wrap(True);r=self.check();row=self.row(r)

@@ -54,7 +54,7 @@ Treat that pair as a single foundation when interpreting the ranking.
 The ranking describes essential logical premises. To check an elimination
 step, use the certificate for the equation being removed.
 
-## Restricted comparison proofs
+## Reading a proof of independence
 
 Each certificate fixes its ordinary definition scope by recursively
 expanding the right side of the defining equation. Only earlier definitions
@@ -64,11 +64,17 @@ A helper's original proof cannot add to this scope. When necessary the
 checker constructs a new proof of the same helper statement, checks its
 hypotheses and distinct-variable conditions and replays all the steps.
 
-For example, open `df-xp` and follow the restricted proof links for
-`cbvopab1v` and `cbvopab2v`. Neither proof needs `df-fal`. The source
-theorem pages still display the original database proofs. The certificate
-distinguishes removed definitions from actual premises. The published
-premise view links to each certificate used during elimination.
+For example, open `df-xp`. Steps 1 to 4 rename the first variable and
+steps 5 to 8 rename the second. Step 9 combines the equalities. Select
+`cbvopab1v` in step 4 to see its proof. Following `opeq1` there opens
+the proof of equality of ordered pairs used for this comparison. Neither
+proof needs `df-fal`.
+
+Select a number under **Hyp** to see the earlier step it uses. Open a
+formula for substitutions and distinct variable pairs. Long proofs show
+30 steps at a time. **Back** returns to the proof you were reading.
+**Premises used in the proof** lists the logical assumptions. The ordinary
+statement browser still shows the original database proofs.
 
 Run `python checks/verify_definition_proofs.py --appendix comparisons.mm`
 to check the generated proofs with native Metamath and save the verified

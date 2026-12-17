@@ -120,12 +120,14 @@ df-part $a |- Part x A B = ( A u. { x | x e. B } ) $.
         self.assertIn('parameter pairs',report['definitions'][0]['reason'])
         self.assertTrue(report['global_issues'])
 
-    def test_report_lists_all_binding_certificates(self):
+    def test_binding_diagnostics_stay_out_of_the_reader(self):
         result = self.audit(CORE + r'''cw $a class Wrap x ph $. df-wrap $a |- Wrap x ph = { x | ph } $.''')
         result['bindings'][0]['justifications'] = ['first-cert','second-cert']
         html = page(result,'test.mm')
-        self.assertIn('first-cert.html',html)
-        self.assertIn('second-cert.html',html)
+        self.assertNotIn('first-cert.html',html)
+        self.assertNotIn('second-cert.html',html)
+        self.assertNotIn('Binding checks',html)
+        self.assertIn('df-wrap',html)
 
     def test_nonset_dummy_does_not_allow_nonset_dv_in_justification(self):
         src = CORE + r'''

@@ -77,6 +77,60 @@ class RestrictedProofs(unittest.TestCase):
         self.assertEqual(result['excluded_auxiliary_definitions'],['df-new'])
         self.assertEqual(result['excluded_conservativity_definitions'],[])
 
+    def test_proof_reader_follows_the_actual_derivation_and_only_shows_logical_lines(self):
+        report=self.check(K+SYNTAX+HELPERS+DEFINITION)
+        outer=self.spec(report)['roots']['outer']
+        inner=report['restricted_lemmas'][outer]['steps'][-1][0]
+        self.assertEqual(inner,0)  # Zero is a valid link, not a missing reference.
+        html=runtime.dispatch(dict(action='audit',definition='df-new'))['html']
+        self.assertIn('data-audit-proof="'+str(outer)+'" data-label="outer"',html)
+        self.assertNotIn('href="outer.html"',html.split('</article>')[0])
+        top=runtime.dispatch(dict(action='audit_proof',proof=outer))['html']
+        self.assertIn('data-audit-proof="0" data-label="inner"',top)
+        self.assertNotIn('href="inner.html"',top)
+        nested=runtime.dispatch(dict(action='audit_proof',proof=inner))['html']
+        self.assertIn('href="ax-g.html"',nested)
+        for proof in (top,nested):
+            self.assertEqual(proof.count('class="proof-line"'),2)
+            self.assertIn('href="#step-1">1</a>',proof)
+            self.assertIn('class="proof-goal"',proof)
+            self.assertNotIn('df-k',proof)
+            self.assertNotIn('restricted',proof.lower())
+            self.assertNotIn('audit_local_',proof)
+            self.assertNotIn('<pre>',proof)
+        for i in (-1, True, len(report['restricted_lemmas'])):
+            with self.assertRaises(ValueError):
+                runtime.dispatch(dict(action='audit_proof',proof=i))
+
+    def test_displayed_proof_renames_both_variables_and_combines_the_results(self):
+        from audit_proofs import Formulas,comparison
+        report=self.check('''
+           $v t z $. vt $f setvar t $. vz $f setvar z $.
+           cg $a class G x y $. cf $a class F $.
+           ax-proof $a |- G x y = G t z $.
+           helper $p |- G x y = G t z $= vx vy vt vz ax-proof $.
+           ${ $d x y $. df-new $a |- F = G x y $. $}
+        ''')
+        row=self.fixture.row(report)
+        math=Formulas({},dict(x='setvar',y='setvar'))
+        steps,groups,fresh,is_class=comparison(row,math)
+        self.assertTrue(is_class)
+        self.assertEqual(len(groups),3)
+        self.assertEqual(steps[-1]['label'],'trans')
+        x,y=fresh['x'],fresh['y']
+        self.assertNotEqual(x,y)
+        self.assertEqual(steps[-1]['conclusion'],('|-','G','x','y','=','G',x,y))
+        self.assertEqual(steps[-1]['subst']['B'],('G',x,'y'))
+        for i,step in enumerate(steps):
+            self.assertTrue(all(1<=p<=i for p in step['premises']))
+            def apply(label):
+                return tuple(t for v in runtime._db.statements[label].expression
+                             for t in step['subst'].get(v,(v,)))
+            rule=runtime._db.statements[step['label']]
+            self.assertEqual(apply(rule.label),step['conclusion'])
+            self.assertEqual([apply(h) for h in rule.hypotheses if runtime._db.statements[h].kind=='$e'],
+                             [steps[n-1]['conclusion'] for n in step['premises']])
+
     def test_unused_foundation_hypothesis_does_not_expand_scope(self):
         report=self.check(K+"""
             $c e. $. wcel $a wff A e. B $. wal $a wff A. x ph $.
