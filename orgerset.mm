@@ -713790,6 +713790,50 @@ $)
   $}
 
   ${
+    $d n ph $. $d n F $. $d n E $. $d n H $. $d n L $. $d n T $. $d j ph $.
+    $d j F $. $d j E $. $d j H $. $d j L $. $d j T $. $d j n $. $d i ph $.
+    $d i F $. $d i E $. $d i H $. $d i L $. $d i T $. $d i n $. $d i j $.
+    $d m ph $. $d m F $. $d m E $. $d m H $. $d m L $. $d m T $. $d m n $.
+    $d m j $. $d m i $.
+    climnnwidthbound.1 $e |- ( ph -> F : RR --> RR ) $.
+    climnnwidthbound.2 $e |- ( ph -> T e. RR ) $.
+    climnnwidthbound.3 $e |- ( ph -> F e. ( ( ( topGen ` ran (,) ) CnP (
+      topGen ` ran (,) ) ) ` T ) ) $.
+    climnnwidthbound.4 $e |- ( ph -> E : NN --> RR ) $.
+    climnnwidthbound.5 $e |- ( ph -> E ~~> 0 ) $.
+    climnnwidthbound.6 $e |- ( ph -> L : NN --> RR ) $.
+    climnnwidthbound.7 $e |- ( ph -> L ~~> 0 ) $.
+    climnnwidthbound.8 $e |- ( ph -> H : NN --> RR ) $.
+    climnnwidthbound.9 $e |- ( ( ph /\ n e. NN ) -> ( abs ` ( ( H ` n ) -
+      ( F ` T ) ) ) <_ ( ( ( F ` ( T + ( E ` n ) ) ) - ( F ` ( T - ( E ` n
+      ) ) ) ) + ( L ` n ) ) ) $.
+    $( A sequence converges to the value of a function continuous at ` T ` if
+      its absolute error is bounded by the increment across a shrinking
+      interval about ` T ` plus an error tending to zero.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      19-Dec-2026.) $)
+    climnnwidthbound $p |- ( ph -> H ~~> ( F ` T ) ) $=
+      ( cfv cn co cr vj vm vi cv caddc cmin cmpt ffvelcdmd wf cc0 cli wbr wa
+      wcel adantr readdcld resubcld fmpttd climnncnpwidth0 eqid climnnmptadd
+      ffvelcdmda simpld simprd cc 0cn a1i addridd breqtrd cle cabs wral wceq
+      wi c1 breq1 imbi1d ralbidv 1nn eqidd fveq2 oveq12d adantl simpr fvmptd
+      oveq2d fveq2d oveq1d eqtrd breqtrrd ralrimiva rspcedvdw climnnevbound
+      a1d ) ABEQZUACUBRUBUDZUCRBUCUDZDQZUESZEQZBWRUFSZEQZUFSZUGZQZWPGQZUESZU
+      GZFOATTBEHIUHARTXHUIZXHUJUJUESZUKULZAUJUJUBXDGXHAUCRXCTAWQRUNZUMZWTXBX
+      MTTWSEATTEUIZXLHUOZXMBWRABTUNZXLIUOZARTWQDKVBZUPUHXMTTXAEXOXMBWRXQXRUQ
+      UHUQURZMAUCBDEHKIJLUSNXHUTVAZVCAXHXJUJUKAXIXKXTVDAUJUJVEUNAVFVGVHVIAUA
+      UDZCUDZVJULZYBFQWOUFSVKQZYBXHQZVJULZVNZCRVLVOYBVJULZYFVNZCRVLUAVORYAVO
+      VMZYGYICRYJYCYHYFYAVOYBVJVPVQVRVORUNAVSVGAYICRAYBRUNZUMZYFYHYLYDBYBDQZ
+      UESZEQZBYMUFSZEQZUFSZYBGQZUESZYEVJPYLYEYBXDQZYSUESZYTYLUBYBXGUUBRXHTYL
+      XHVTWPYBVMZXGUUBVMYLUUCXEUUAXFYSUEWPYBXDWAWPYBGWAWBWCAYKWDZYLUUAYSARTY
+      BXDXSVBARTYBGMVBUPWEYLUUAYRYSUEYLUCYBXCYRRXDTYLXDVTWQYBVMZXCYRVMYLUUEW
+      TYOXBYQUFUUEWSYNEUUEWRYMBUEWQYBDWAZWFWGUUEXAYPEUUEWRYMBUFUUFWFWGWBWCUU
+      DYLYOYQYLTTYNEAXNYKHUOZYLBYMAXPYKIUOZARTYBDKVBZUPUHYLTTYPEUUGYLBYMUUHU
+      UIUQUHUQWEWHWIWJWNWKWLWM $.
+  $}
+
+
+  ${
     $d A e j k $.
     $d F e j k $.
     $d ph e j k $.
@@ -1102804,6 +1102848,45 @@ $)
   $}
 
   ${
+    $d b ph $. $d b P $. $d b Q $. $d b T $. $d b X $. $d q ph $. $d q P $.
+    $d q Q $. $d q T $. $d q X $. $d q b $.
+    dstcdfsample.1 $e |- ( ph -> Q e. { q e. Prob | dom q = BrSiga } ) $.
+    dstcdfsample.2 $e |- ( ph -> A. b e. BrSiga ( ( `' X " b ) e. dom P /\
+      ( P ` ( `' X " b ) ) = ( Q ` b ) ) ) $.
+    dstcdfsample.3 $e |- ( ph -> T e. RR ) $.
+    $( For a statistic with law ` Q ` the lower ray event is measurable and
+      its probability equals the distribution function at ` T `.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      19-Dec-2026.) $)
+    dstcdfsample $p |- ( ph -> ( ( `' X " ( -oo (,] T ) ) e. dom P /\ ( P
+      ` ( `' X " ( -oo (,] T ) ) ) = ( ( distCDF ` Q ) ` T ) ) ) $=
+      ( cima cdm wcel cfv wceq cv wa cbrsiga simpld cprb ccnv cmnf cioc wral
+      co cdstcdf iocmnfbrsiga wb imaeq2 eleq1d fveq2d eqeq12d anbi12d adantl
+      fveq2 rspcdv mpd simprd crab dmeq eqeq1d elrab sylib dstcdfval eqtr4d
+      jca ) AEUAZUBDUCUEZKZBLZMZVIBNZDCUFNNZOAVKVLVHCNZOZAVGGPZKZVJMZVQBNZVP
+      CNZOZQZGRUDVKVOQZIAWBWCGVHRADJUGVPVHOZWBWCUHAWDVRVKWAVOWDVQVIVJVPVHVGU
+      IZUJWDVSVLVTVNWDVQVIBWEUKVPVHCUOULUMUNUPUQZSAVLVNVMAVKVOWFURADCACTMZCL
+      ZROZACFPZLZROZFTUSMWGWIQHWLWIFCTWJCOWKWHRWJCUTVAVBVCZSAWGWIWMURJVDVEVF
+      $.
+  $}
+
+  ${
+    dstcdfsamplecut.1 $e |- ( ph -> X : U. dom P --> RR ) $.
+    dstcdfsamplecut.2 $e |- ( ph -> T e. RR ) $.
+    dstcdfsamplecut.3 $e |- ( ph -> Y e. U. dom P ) $.
+    $( Pointwise description of a lower ray event for a real statistic.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 19-Dec-2026.) $)
+    dstcdfsamplecut $p |- ( ph -> ( Y e. ( `' X " ( -oo (,] T ) ) <-> ( X
+      ` Y ) <_ T ) ) $=
+      ( ccnv cmnf cioc co cima wcel cfv cr wa syl biantrurd bitr4d cle wb wf
+      wbr cdm cuni wfn ffn elpreima eliocmnfre bitrd ffvelcdmd ) AEDIJCKLZMN
+      ZEDOZPNZUOCUAUDZQZUQAUNUOUMNZURAUNEBUEUFZNZUSQZUSADUTUGZUNVBUBAUTPDUCV
+      CFUTPDUHRUTEUMDUIRAVAUSHSTACUOGUJUKAUPUQAUTPEDFHULST $.
+  $}
+
+
+  ${
     $d P b x $.
     $d H b x $.
     $d ph b x $.
@@ -1122735,6 +1122818,580 @@ $)
   $}
 
 
+
+
+  ${
+    $d k ph $. $d k N $. $d k U $. $d k G $. $d k Y $. $d k T $. $d w ph $.
+    $d w N $. $d w U $. $d w G $. $d w Y $. $d w T $. $d w k $.
+    chisqprecut.1 $e |- ( ph -> G : U --> ( RR ^m ( 1 ... N ) ) ) $.
+    chisqprecut.2 $e |- ( ph -> Y e. U ) $.
+    chisqprecut.3 $e |- ( ph -> T e. RR ) $.
+    $( Membership in the inverse image of a squared norm cut. The vector may
+      be any function of the sample point.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 19-Dec-2026.) $)
+    chisqprecut $p |- ( ph -> ( sum_ k e. ( 1 ... N ) ( ( ( G ` Y ) ` k )
+      ^ 2 ) e. RR /\ ( Y e. ( `' G " { w e. ( RR ^m ( 1 ... N ) ) | sum_ k
+      e. ( 1 ... N ) ( ( w ` k ) ^ 2 ) e. ( -oo (,] T ) } ) <-> sum_ k e.
+      ( 1 ... N ) ( ( ( G ` Y ) ` k ) ^ 2 ) <_ T ) ) ) $=
+      ( co cfv c2 cexp cr wcel wa biantrurd bitr4d c1 cfz csu ccnv cmnf cioc
+      cv cmap crab cima cle wbr wb cfn fzfi a1i eqid ffvelcdmd adantr mapfvd
+      simpr resqcld fsumrecl wfn ffn syl elpreima wceq fveq1 oveq1d sumeq2dv
+      wf eleq1d elrab bitrdi eliocmnfre bitrd jca ) AUAGUBLZEUGZHFMZMZNOLZEU
+      CZPQZHFUDVSVTBUGZMZNOLZEUCZUECUFLZQZBPVSUHLZUIZUJQZWDCUKULZUMAVSWCEVSU
+      NQAUAGUOUPAVTVSQZRZWBWQPVSWAWLVTWLUQAWAWLQZWPADWLHFIJURZUSAWPVAUTVBVCZ
+      AWNWEWORZWOAWNWDWJQZXAAWNWRXBRZXBAWNWAWMQZXCAWNHDQZXDRZXDAFDVDZWNXFUMA
+      DWLFVLXGIDWLFVEVFDHWMFVGVFAXEXDJSTWKXBBWAWLWFWAVHZWIWDWJXHVSWHWCEXHWHW
+      CVHWPXHWGWBNOVTWFWAVIVJUSVKVMVNVOAWRXBWSSTACWDKVPVQAWEWOWTSTVR $.
+  $}
+
+  ${
+    $d w ph $. $d w N $.
+    chisqprecutss.1 $e |- ( ph -> A e. RR ) $.
+    chisqprecutss.2 $e |- ( ph -> B e. RR ) $.
+    chisqprecutss.3 $e |- ( ph -> A <_ B ) $.
+    $( Inverse images of squared norm cuts are nested as the threshold
+      increases.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 19-Dec-2026.) $)
+    chisqprecutss $p |- ( ph -> ( `' G " { w e. ( RR ^m ( 1 ... N ) ) |
+      sum_ k e. ( 1 ... N ) ( ( w ` k ) ^ 2 ) e. ( -oo (,] A ) } ) C_ ( `'
+      G " { w e. ( RR ^m ( 1 ... N ) ) | sum_ k e. ( 1 ... N ) ( ( w ` k )
+      ^ 2 ) e. ( -oo (,] B ) } ) ) $=
+      ( c1 cfz co cv cfv c2 cmnf cioc wcel crab cexp cr cmap ccnv iocmnfssle
+      csu wi sseld adantr ss2rabdv imass2d ) AKGLMZENDNZOPUAMEUFZQBRMZSZDUBU
+      LUCMZTUNQCRMZSZDUQTFUDAUPUSDUQAUPUSUGUMUQSAUOURUNABCHIJUEUHUIUJUK $.
+  $}
+
+  ${
+    $d k N $. $d k T $. $d k ph $. $d k P $. $d k G $. $d k H $. $d w N $.
+    $d w T $. $d w ph $. $d w P $. $d w G $. $d w H $. $d w k $. $d a N $.
+    $d a T $. $d a ph $. $d a P $. $d a G $. $d a H $. $d a k $. $d a w $.
+    $d y N $. $d y T $. $d y ph $. $d y P $. $d y G $. $d y H $. $d y k $.
+    $d y w $. $d y a $. $d u N $. $d u T $. $d u ph $. $d u P $. $d u G $.
+    $d u H $. $d u k $. $d u w $. $d u a $. $d u y $.
+    chisqprecutprob.1 $e |- ( ph -> N e. NN ) $.
+    chisqprecutprob.2 $e |- ( ph -> T e. RR ) $.
+    chisqprecutprob.3 $e |- ( ph -> A. u e. dom ( voln ` ( 1 ... N ) ) ( (
+      `' G " u ) e. dom P /\ ( P ` ( `' G " u ) ) = ( H ` u ) ) ) $.
+    chisqprecutprob.4 $e |- H = ( a e. dom ( voln ` ( 1 ... N ) ) |-> ( (
+      ( voln ` ( 1 ... N ) ) itg2m ( y e. ( RR ^m ( 1 ... N ) ) |-> if ( y
+      e. a , ( exp ` ( -u ( 1 / 2 ) x. sum_ k e. ( 1 ... N ) ( ( y ` k ) ^
+      2 ) ) ) , 0 ) ) ) / ( ( sqrt ` ( 2 x. _pi ) ) ^ ( # ` ( 1 ... N ) )
+      ) ) ) $.
+    $( For a standard Gaussian vector ` G ` on a probability space with
+      measure ` P `, the probability of a squared norm cut is the
+      corresponding chi-squared distribution function. The law hypothesis
+      specifies the Gaussian density on all Lebesgue measurable sets.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 19-Dec-2026.) $)
+    chisqprecutprob $p |- ( ph -> ( ( `' G " { w e. ( RR ^m ( 1 ... N ) )
+      | sum_ k e. ( 1 ... N ) ( ( w ` k ) ^ 2 ) e. ( -oo (,] T ) } ) e.
+      dom P /\ ( P ` ( `' G " { w e. ( RR ^m ( 1 ... N ) ) | sum_ k e. ( 1
+      ... N ) ( ( w ` k ) ^ 2 ) e. ( -oo (,] T ) } ) ) = ( ( distCDF ` (
+      chiSqDist ` N ) ) ` T ) ) ) $=
+      ( co cv cfv wcel wceq ccnv c1 cfz c2 cexp csu cmnf cioc cmap crab cima
+      cr cdm cchisqdist cdstcdf wa cvoln wral iocmnfbrsiga chisqgaussprobval
+      simpld wb imaeq2 eleq1d fveq2d fveq2 eqeq12d anbi12d adantl rspcdv mpd
+      simprd eqtrd cprb cbrsiga chisqdistprob dstcdfval eqtr4d jca ) AHUAZUB
+      JUCPZGQCQRUDUEPGUFUGFUHPZSCULWAUIPUJZUKZEUMZSZWDERZFJUNRZUORRZTAWFWGWC
+      IRZTZAVTDQZUKZWESZWMERZWLIRZTZUPZDWAUQRUMZURWFWKUPZNAWRWTDWCWSAWCWSSZW
+      JWBWHRZTZABCWBIGJKLAFMUSOUTZVAWLWCTZWRWTVBAXEWNWFWQWKXEWMWDWEWLWCVTVCZ
+      VDXEWOWGWPWJXEWMWDEXFVEWLWCIVFVGVHVIVJVKZVAAWGXBWIAWGWJXBAWFWKXGVLAXAX
+      CXDVLVMAFWHAWHVNSZWHUMVOTZAJLVPZVAAXHXIXJVLMVQVRVS $.
+  $}
+
+  ${
+    $d q ph $. $d q N $. $d q F $. $d q E $. $d q L $. $d n ph $. $d n N $.
+    $d n F $. $d n E $. $d n L $. $d n q $. $d t ph $. $d t N $. $d t F $.
+    $d t E $. $d t L $. $d t q $. $d t n $. $d z ph $. $d z N $. $d z F $.
+    $d z E $. $d z L $. $d z q $. $d z n $. $d z t $.
+    chisqdistwindow.1 $e |- ( ph -> N e. NN ) $.
+    chisqdistwindow.2 $e |- ( ph -> F : NN --> { q e. Prob | dom q =
+      BrSiga } ) $.
+    chisqdistwindow.3 $e |- ( ph -> E : NN --> RR ) $.
+    chisqdistwindow.4 $e |- ( ph -> E ~~> 0 ) $.
+    chisqdistwindow.5 $e |- ( ph -> L : NN --> RR ) $.
+    chisqdistwindow.6 $e |- ( ph -> L ~~> 0 ) $.
+    chisqdistwindow.7 $e |- ( ( ( ph /\ n e. NN ) /\ t e. RR ) -> ( abs `
+      ( ( ( distCDF ` ( F ` n ) ) ` t ) - ( ( distCDF ` ( chiSqDist ` N )
+      ) ` t ) ) ) <_ ( ( ( ( distCDF ` ( chiSqDist ` N ) ) ` ( t + ( E ` n
+      ) ) ) - ( ( distCDF ` ( chiSqDist ` N ) ) ` ( t - ( E ` n ) ) ) ) +
+      ( L ` n ) ) ) $.
+    $( Convergence to a chi-squared law from a distribution function error
+      bound. The width of the comparison interval and the additional
+      probability error both tend to zero. Continuity at every real threshold
+      follows from ~ chisqdistcdfcn .  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 19-Dec-2026.) $)
+    chisqdistwindow $p |- ( ph -> F ~~>d ( chiSqDist ` N ) ) $=
+      ( cfv cr cn co adantr vz cchisqdist cv cdm cbrsiga wceq cprb dmeq wcel
+      eqeq1d chisqdistprob simpld simprd elrabd wa cdstcdf wf cc0 c1 dstcdff
+      cmpt cicc wss unitssre a1i fssd simpr chisqdistcdfcn cli dstcdfcolumnf
+      wbr crab cmin cabs caddc cle cvv eqid fveq2 fveq2d fveq1d fvexd oveq1d
+      fvmptd3 an32s eqbrtrd climnnwidthbound dstcvgallcdf ) ABGUBPZUAEHJAHUC
+      ZUDZUEUFZWIUDZUEUFZHWIUGWJWIUFWKWMUEWJWIUHUJAWIUGUIZWNAGIUKZULZAWOWNWP
+      UMZUNABUCZQUIZUOZWSCDWIUPPZUARWSUAUCZEPZUPPZPZVAZFAQQXBUQWTAQURUSVBSZQ
+      XBAWIWQWRUTXHQVCZAVDVEZVFTAWTVGZXAWSGAGRUIWTITXKVHARQDUQWTKTADURVIVKWT
+      LTARQFUQWTMTAFURVIVKWTNTXARXHQXGXAWSUAEHARWLHUGVLEUQWTJTXKVJAXIWTXJTVF
+      XACUCZRUIZUOZXLXGPZWSXBPZVMSZVNPWSXLEPZUPPZPZXPVMSZVNPZWSXLDPZVOSXBPWS
+      YCVMSXBPVMSXLFPVOSZVPXNXQYAVNXNXOXTXPVMXNUAXLXFXTRXGVQXGVRXCXLUFZWSXEX
+      SYEXDXRUPXCXLEVSVTWAXAXMVGXNWSXSWBWDWCVTAXMWTYBYDVPVKOWEWFWGWH $.
+  $}
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Profile likelihood ratios and Wilks' theorem
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  ${
+    wilksprofile.1 $e |- ( ph -> A e. RR+ ) $.
+    wilksprofile.2 $e |- ( ph -> B e. RR+ ) $.
+    wilksprofile.3 $e |- ( ph -> C e. RR+ ) $.
+    wilksprofile.4 $e |- ( ph -> Z e. RR ) $.
+    wilksprofile.5 $e |- ( ph -> E e. RR ) $.
+    wilksprofile.6 $e |- ( ph -> D e. RR ) $.
+    wilksprofile.7 $e |- ( ph -> 0 <_ D ) $.
+    wilksprofile.8 $e |- ( ph -> C <_ A ) $.
+    wilksprofile.9 $e |- ( ph -> ( Z - E ) <_ ( 2 x. ( log ` ( C / B ) ) )
+      ) $.
+    wilksprofile.10 $e |- ( ph -> ( ( 2 x. ( log ` ( A / B ) ) ) + D ) <_
+      ( Z + E ) ) $.
+    $( Profile likelihood comparison for Wilks' theorem. Let ` A ` and ` B `
+      be the full and null maximum likelihoods and ` C ` the likelihood at a
+      feasible candidate. In a completed square expansion ` Z ` is the
+      squared length of the coupled Gaussian vector and ` D ` is the
+      nonnegative quadratic loss at the maximizer. Only a lower estimate at
+      the candidate and an upper estimate at the maximizer are needed.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 19-Dec-2026.) $)
+    wilksprofile $p |- ( ph -> ( ( Z - E ) <_ ( 2 x. ( log ` ( A / B ) ) )
+      /\ ( 2 x. ( log ` ( A / B ) ) ) <_ ( Z + E ) ) ) $=
+      ( co c2 cle cmin cdiv clog cfv cmul wbr caddc resubcld cr wcel 2re a1i
+      rpdivcld relogcld remulcld rpred lediv1d mpbid logled crp 2rp readdcld
+      lemul2d letrd cc0 recnd addridd 0re leadd2dd eqbrtrrd jca ) AGFUARZSBC
+      UBRZUCUDZUERZTUFVOGFUGRZTUFAVLSDCUBRZUCUDZUERZVOAGFKLUHASVRSUIUJAUKULZ
+      AVQADCJIUMZUNZUOASVNVTAVMABCHIUMZUNZUOZPAVRVNTUFZVSVOTUFAVQVMTUFZWFADB
+      TUFWGOADBCADJUPABHUPIUQURAVQVMWAWCUSURAVRVNSWBWDSUTUJAVAULVCURVDAVOVOE
+      UGRZVPWEAVOEWEMVBAGFKLVBAVOVEUGRVOWHTAVOAVOWEVFVGAVEEVOVEUIUJAVHULMWEN
+      VIVJQVDVK $.
+  $}
+
+  ${
+    wilkscut.1 $e |- ( ph -> A e. RR+ ) $.
+    wilkscut.2 $e |- ( ph -> B e. RR+ ) $.
+    wilkscut.3 $e |- ( ph -> C e. RR+ ) $.
+    wilkscut.4 $e |- ( ph -> Z e. RR ) $.
+    wilkscut.5 $e |- ( ph -> E e. RR ) $.
+    wilkscut.6 $e |- ( ph -> D e. RR ) $.
+    wilkscut.7 $e |- ( ph -> 0 <_ D ) $.
+    wilkscut.8 $e |- ( ph -> C <_ A ) $.
+    wilkscut.9 $e |- ( ph -> ( Z - E ) <_ ( 2 x. ( log ` ( C / B ) ) ) ) $.
+    wilkscut.10 $e |- ( ph -> ( ( 2 x. ( log ` ( A / B ) ) ) + D ) <_ ( Z
+      + E ) ) $.
+    wilkscut.11 $e |- ( ph -> T e. RR ) $.
+    $( Sandwich a likelihood ratio event at threshold ` T ` between two cuts
+      of the quadratic statistic ` Z ` under the profile estimates of ~
+      wilksprofile .  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 19-Dec-2026.) $)
+    wilkscut $p |- ( ph -> ( ( Z <_ ( T - E ) -> ( 2 x. ( log ` ( A / B )
+      ) ) <_ T ) /\ ( ( 2 x. ( log ` ( A / B ) ) ) <_ T -> Z <_ ( T + E )
+      ) ) ) $=
+      ( adantr cmin co cle wbr c2 cdiv clog cfv cmul wi caddc wa cr wcel 2re
+      rpdivcld relogcld remulcld readdcld wilksprofile recnd addcomd breqtrd
+      a1i simprd simpr leaddsub2d mpbird letrd resubcld simpld lesubaddd jca
+      wb ex mpbid ) AHFGUAUBUCUDZUEBCUFUBZUGUHZUIUBZFUCUDZUJWAHFGUKUBUCUDZUJ
+      AVQWAAVQULZVTGHUKUBZFAVTUMUNZVQAUEVSUEUMUNAUOVDAVRABCIJUPUQURZTAWDUMUN
+      VQAGHMLUSTAFUMUNZVQSTAVTWDUCUDVQAVTHGUKUBZWDUCAHGUAUBZVTUCUDZVTWHUCUDZ
+      ABCDEGHIJKLMNOPQRUTZVEAHGAHLVAAGMVAVBVCTWCWDFUCUDZVQAVQVFAWMVQVNVQAGHF
+      MLSVGTVHVIVOAWAWBAWAULZWIFUCUDZWBWNWIVTFAWIUMUNWAAHGLMVJTAWEWAWFTAWGWA
+      STAWJWAAWJWKWLVKTAWAVFVIAWOWBVNWAAHGFLMSVLTVPVOVM $.
+  $}
+
+  ${
+    $d x ph $. $d x J $. $d x W $. $d x R $. $d x P $. $d x K $.
+    wilksbound.1 $e |- ( ph -> P e. Prob ) $.
+    wilksbound.2 $e |- ( ph -> J e. dom P ) $.
+    wilksbound.3 $e |- ( ph -> R e. dom P ) $.
+    wilksbound.4 $e |- ( ph -> K e. dom P ) $.
+    wilksbound.5 $e |- ( ph -> W e. dom P ) $.
+    wilksbound.6 $e |- ( ph -> Q e. dom P ) $.
+    wilksbound.7 $e |- ( ph -> J C_ Q ) $.
+    wilksbound.8 $e |- ( ph -> Q C_ K ) $.
+    wilksbound.9 $e |- ( ph -> T e. RR ) $.
+    wilksbound.10 $e |- ( ph -> E e. RR ) $.
+    wilksbound.11 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> A e. RR+ ) $.
+    wilksbound.12 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> B e. RR+ ) $.
+    wilksbound.13 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> C e. RR+ ) $.
+    wilksbound.14 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> Z e. RR ) $.
+    wilksbound.15 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> D e. RR ) $.
+    wilksbound.16 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> 0 <_ D ) $.
+    wilksbound.17 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> C <_ A ) $.
+    wilksbound.18 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> ( Z - E ) <_
+      ( 2 x. ( log ` ( C / B ) ) ) ) $.
+    wilksbound.19 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> ( ( 2 x. (
+      log ` ( A / B ) ) ) + D ) <_ ( Z + E ) ) $.
+    wilksbound.20 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> ( x e. J <->
+      Z <_ ( T - E ) ) ) $.
+    wilksbound.21 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> ( x e. W <->
+      ( 2 x. ( log ` ( A / B ) ) ) <_ T ) ) $.
+    wilksbound.22 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> ( x e. K <->
+      Z <_ ( T + E ) ) ) $.
+    $( Probability bound for the profile likelihood ratio. Outside the
+      exceptional event ` R `, the lower and upper cuts ` J ` and ` K ` of
+      the quadratic statistic bracket the likelihood ratio cut ` W ` by ~
+      wilkscut . The comparison event ` Q ` lies between the same cuts. The
+      cost of the exceptional event is paid only once.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      19-Dec-2026.) $)
+    wilksbound $p |- ( ph -> ( abs ` ( ( P ` W ) - ( P ` Q ) ) ) <_ ( ( (
+      P ` K ) - ( P ` J ) ) + ( P ` R ) ) ) $=
+      ( cdif cv wcel wa wss difss a1i sselda cdm cuni wi elssuni ssdifd cdiv
+      syl c2 co clog cfv cmul cle wbr caddc cr adantr wilkscut simpld sylbid
+      cmin sylibrd syldan mpd ex ssrdv cun simprd ssundif wceq uncom sseqtrd
+      sylibr probcutbounderror ) ALIMGHNPQRSTUAABLIURZNABUSZWTUTZXANUTZAXBVA
+      XALUTZXCAWTLXAWTLVBALIVCVDVEAXBXAGVFZVGZIURZUTZXDXCVHAWTXGXAALXFIALXEU
+      TLXFVBQLXEVIVLVJVEAXHVAZXDVMCDVKVNVOVPVQVNJVRVSZXCXIXDOJKWFVNVRVSZXJUO
+      XIXKXJVHZXJOJKVTVNVRVSZVHZXICDEFJKOUFUGUHUIAKWAUTXHUEWBUJUKULUMUNAJWAU
+      TXHUDWBWCZWDWEUPWGWHWIWJWKANIMWLZMIWLZANIURZMVBNXPVBABXRMAXAXRUTZXAMUT
+      ZAXSVAXCXTAXRNXAXRNVBANIVCVDVEAXSXHXCXTVHAXRXGXAANXFIANXEUTNXFVBTNXEVI
+      VLVJVEXIXCXMXTXIXCXJXMUPXIXLXNXOWMWEUQWGWHWIWJWKNIMWNWRXPXQWOAIMWPVDWQ
+      UBUCWS $.
+  $}
+
+  ${
+    $d k N $. $d k T $. $d k ph $. $d k P $. $d k G $. $d k H $. $d k R $.
+    $d k W $. $d k E $. $d k x $. $d w N $. $d w T $. $d w ph $. $d w P $.
+    $d w G $. $d w H $. $d w R $. $d w W $. $d w E $. $d w x $. $d w k $.
+    $d a N $. $d a T $. $d a ph $. $d a P $. $d a G $. $d a H $. $d a R $.
+    $d a W $. $d a E $. $d a x $. $d a k $. $d a w $. $d y N $. $d y T $.
+    $d y ph $. $d y P $. $d y G $. $d y H $. $d y R $. $d y W $. $d y E $.
+    $d y x $. $d y k $. $d y w $. $d y a $. $d u N $. $d u T $. $d u ph $.
+    $d u P $. $d u G $. $d u H $. $d u R $. $d u W $. $d u E $. $d u x $.
+    $d u k $. $d u w $. $d u a $. $d u y $. $d x ph $. $d x P $. $d x R $.
+    $d x W $. $d x G $. $d x N $. $d x E $. $d x T $.
+    wilksgauss.1 $e |- ( ph -> P e. Prob ) $.
+    wilksgauss.2 $e |- ( ph -> R e. dom P ) $.
+    wilksgauss.3 $e |- ( ph -> W e. dom P ) $.
+    wilksgauss.4 $e |- ( ph -> N e. NN ) $.
+    wilksgauss.5 $e |- ( ph -> T e. RR ) $.
+    wilksgauss.6 $e |- ( ph -> E e. RR ) $.
+    wilksgauss.7 $e |- ( ph -> 0 <_ E ) $.
+    wilksgauss.8 $e |- ( ph -> G : U. dom P --> ( RR ^m ( 1 ... N ) ) ) $.
+    wilksgauss.9 $e |- ( ph -> A. u e. dom ( voln ` ( 1 ... N ) ) ( ( `' G
+      " u ) e. dom P /\ ( P ` ( `' G " u ) ) = ( H ` u ) ) ) $.
+    wilksgauss.10 $e |- H = ( a e. dom ( voln ` ( 1 ... N ) ) |-> ( ( (
+      voln ` ( 1 ... N ) ) itg2m ( y e. ( RR ^m ( 1 ... N ) ) |-> if ( y
+      e. a , ( exp ` ( -u ( 1 / 2 ) x. sum_ k e. ( 1 ... N ) ( ( y ` k ) ^
+      2 ) ) ) , 0 ) ) ) / ( ( sqrt ` ( 2 x. _pi ) ) ^ ( # ` ( 1 ... N ) )
+      ) ) ) $.
+    wilksgauss.11 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> A e. RR+ ) $.
+    wilksgauss.12 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> B e. RR+ ) $.
+    wilksgauss.13 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> C e. RR+ ) $.
+    wilksgauss.14 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> D e. RR ) $.
+    wilksgauss.15 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> 0 <_ D ) $.
+    wilksgauss.16 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> C <_ A ) $.
+    wilksgauss.17 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> ( sum_ k e. (
+      1 ... N ) ( ( ( G ` x ) ` k ) ^ 2 ) - E ) <_ ( 2 x. ( log ` ( C / B
+      ) ) ) ) $.
+    wilksgauss.18 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> ( ( 2 x. (
+      log ` ( A / B ) ) ) + D ) <_ ( sum_ k e. ( 1 ... N ) ( ( ( G ` x ) `
+      k ) ^ 2 ) + E ) ) $.
+    wilksgauss.19 $e |- ( ( ph /\ x e. ( U. dom P \ R ) ) -> ( x e. W <->
+      ( 2 x. ( log ` ( A / B ) ) ) <_ T ) ) $.
+    $( Finite sample error in the Gaussian coupling form of Wilks' theorem.
+      The normal vector ` G ` may depend on the sample. Only the event ` R `
+      is discarded. The remaining error is bounded by the mass of an interval
+      under the chi-squared law.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 19-Dec-2026.) $)
+    wilksgauss $p |- ( ph -> ( abs ` ( ( P ` W ) - ( ( distCDF ` (
+      chiSqDist ` N ) ) ` T ) ) ) <_ ( ( ( ( distCDF ` ( chiSqDist ` N ) )
+      ` ( T + E ) ) - ( ( distCDF ` ( chiSqDist ` N ) ) ` ( T - E ) ) ) +
+      ( P ` R ) ) ) $=
+      ( vw cfv cchisqdist cdstcdf cmin co cabs ccnv c1 cfz cv cexp csu caddc
+      c2 cmnf cioc wcel cmap crab cima cle cdm chisqprecutprob simprd oveq2d
+      cr wceq fveq2d resubcld simpld readdcld cc0 wbr subge02d chisqprecutss
+      mpbid recnd addridd 0re a1i leadd2dd eqbrtrrd cuni wa wb adantr difssd
+      cdif wf sselda chisqprecut wilksbound oveq12d oveq1d breqtrd ) AQIUSZK
+      PUTUSVAUSZUSZVBVCZVDUSZNVEZVFPVGVCZLVHZURVHUSVLVIVCLVJZVMKMVKVCZVNVCVO
+      URWDXTVPVCZVQVRZIUSZXSYBVMKMVBVCZVNVCVOURYDVQVRZIUSZVBVCZJIUSZVKVCZYCX
+      OUSZYGXOUSZVBVCZYKVKVCVSAXNXSYBVMKVNVCVOURYDVQVRZIUSZVBVCZVDUSXRYLVSAY
+      RXQVDAYQXPXNVBAYPIVTZVOZYQXPWEZAEURFIKLNOPRUBUCUGUHWAZWBWCWFABCDGHIYPJ
+      KMYHYEQXTYABVHZNUSUSVLVIVCLVJZSAYHYSVOZYIYNWEZAEURFIYGLNOPRUBAKMUCUDWG
+      ZUGUHWAZWHTAYEYSVOZYFYMWEZAEURFIYCLNOPRUBAKMUCUDWIZUGUHWAZWHUAAYTUUAUU
+      BWHAYGKURLNPUUGUCAWJMVSWKYGKVSWKUEAKMUCUDWLWNWMAKYCURLNPUCUUKAKWJVKVCK
+      YCVSAKAKUCWOWPAWJMKWJWDVOAWQWRUDUCUEWSWTWMUCUDUIUJUKAUUCYSXAZJXFZVOZXB
+      ZUUDWDVOZUUCYHVOUUDYGVSWKXCZUUPURYGUUMLNPUUCAUUMYDNXGUUOUFXDZAUUNUUMUU
+      CAUUMJXEXHZAYGWDVOUUOUUGXDXIZWHULUMUNUOUPUUPUUQUURUVAWBUQUUPUUQUUCYEVO
+      UUDYCVSWKXCUUPURYCUUMLNPUUCUUSUUTAYCWDVOUUOUUKXDXIWBXJWTAYJYOYKVKAYFYM
+      YIYNVBAUUIUUJUULWBAUUEUUFUUHWBXKXLXM $.
+  $}
+
+  ${
+    $d k ph $. $d k N $. $d k P $. $d k R $. $d k X $. $d k G $. $d k H $.
+    $d k F $. $d k E $. $d k L $. $d k n $. $d k x $. $d a ph $. $d a N $.
+    $d a P $. $d a R $. $d a X $. $d a G $. $d a H $. $d a F $. $d a E $.
+    $d a L $. $d a n $. $d a x $. $d a k $. $d y ph $. $d y N $. $d y P $.
+    $d y R $. $d y X $. $d y G $. $d y H $. $d y F $. $d y E $. $d y L $.
+    $d y n $. $d y x $. $d y k $. $d y a $. $d u ph $. $d u N $. $d u P $.
+    $d u R $. $d u X $. $d u G $. $d u H $. $d u F $. $d u E $. $d u L $.
+    $d u n $. $d u x $. $d u k $. $d u a $. $d u y $. $d b ph $. $d b N $.
+    $d b P $. $d b R $. $d b X $. $d b G $. $d b H $. $d b F $. $d b E $.
+    $d b L $. $d b n $. $d b x $. $d b k $. $d b a $. $d b y $. $d b u $.
+    $d q ph $. $d q N $. $d q P $. $d q R $. $d q X $. $d q G $. $d q H $.
+    $d q F $. $d q E $. $d q L $. $d q n $. $d q x $. $d q k $. $d q a $.
+    $d q y $. $d q u $. $d q b $. $d t ph $. $d t N $. $d t P $. $d t R $.
+    $d t X $. $d t G $. $d t H $. $d t F $. $d t E $. $d t L $. $d t n $.
+    $d t x $. $d t k $. $d t a $. $d t y $. $d t u $. $d t b $. $d t q $.
+    $d x ph $. $d x P $. $d x R $. $d x X $. $d x G $. $d x N $. $d x E $.
+    $d x F $. $d x L $. $d x n $. $d x H $. $d n ph $. $d n N $. $d n F $.
+    $d n E $. $d n L $. $d n H $.
+    wilkscvg.1 $e |- ( ph -> N e. NN ) $.
+    wilkscvg.2 $e |- ( ph -> F : NN --> { q e. Prob | dom q = BrSiga } ) $.
+    wilkscvg.3 $e |- ( ph -> E : NN --> RR ) $.
+    wilkscvg.4 $e |- ( ph -> E ~~> 0 ) $.
+    wilkscvg.5 $e |- ( ph -> L : NN --> RR ) $.
+    wilkscvg.6 $e |- ( ph -> L ~~> 0 ) $.
+    wilkscvg.7 $e |- H = ( a e. dom ( voln ` ( 1 ... N ) ) |-> ( ( ( voln
+      ` ( 1 ... N ) ) itg2m ( y e. ( RR ^m ( 1 ... N ) ) |-> if ( y e. a ,
+      ( exp ` ( -u ( 1 / 2 ) x. sum_ k e. ( 1 ... N ) ( ( y ` k ) ^ 2 ) )
+      ) , 0 ) ) ) / ( ( sqrt ` ( 2 x. _pi ) ) ^ ( # ` ( 1 ... N ) ) ) ) ) $.
+    wilkscvg.8 $e |- ( ( ph /\ n e. NN ) -> P e. Prob ) $.
+    wilkscvg.9 $e |- ( ( ph /\ n e. NN ) -> R e. dom P ) $.
+    wilkscvg.10 $e |- ( ( ph /\ n e. NN ) -> ( P ` R ) = ( L ` n ) ) $.
+    wilkscvg.11 $e |- ( ( ph /\ n e. NN ) -> 0 <_ ( E ` n ) ) $.
+    wilkscvg.12 $e |- ( ( ph /\ n e. NN ) -> X : U. dom P --> RR ) $.
+    wilkscvg.13 $e |- ( ( ph /\ n e. NN ) -> A. b e. BrSiga ( ( `' X " b )
+      e. dom P /\ ( P ` ( `' X " b ) ) = ( ( F ` n ) ` b ) ) ) $.
+    wilkscvg.14 $e |- ( ( ph /\ n e. NN ) -> G : U. dom P --> ( RR ^m ( 1
+      ... N ) ) ) $.
+    wilkscvg.15 $e |- ( ( ph /\ n e. NN ) -> A. u e. dom ( voln ` ( 1 ...
+      N ) ) ( ( `' G " u ) e. dom P /\ ( P ` ( `' G " u ) ) = ( H ` u ) )
+      ) $.
+    wilkscvg.16 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) ->
+      A e. RR+ ) $.
+    wilkscvg.17 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) ->
+      B e. RR+ ) $.
+    wilkscvg.18 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) ->
+      C e. RR+ ) $.
+    wilkscvg.19 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) ->
+      D e. RR ) $.
+    wilkscvg.20 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) ->
+      0 <_ D ) $.
+    wilkscvg.21 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) ->
+      C <_ A ) $.
+    wilkscvg.22 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) ->
+      ( sum_ k e. ( 1 ... N ) ( ( ( G ` x ) ` k ) ^ 2 ) - ( E ` n ) ) <_ (
+      2 x. ( log ` ( C / B ) ) ) ) $.
+    wilkscvg.23 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) ->
+      ( ( 2 x. ( log ` ( A / B ) ) ) + D ) <_ ( sum_ k e. ( 1 ... N ) ( (
+      ( G ` x ) ` k ) ^ 2 ) + ( E ` n ) ) ) $.
+    wilkscvg.24 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) ->
+      ( X ` x ) = ( 2 x. ( log ` ( A / B ) ) ) ) $.
+    $( Convergence criterion for the likelihood ratio statistic using an
+      upper quadratic estimate at the maximizer and a lower estimate at a
+      feasible point. For each ` n `, ` P ` is the sampling probability, ` X
+      ` the statistic, and ` G ` a coupled standard normal vector. The values
+      ` A `, ` B `, ` C ` and ` D ` may depend on ` n ` and the sample point
+      ` x `. The approximation error ` E ` and the probabilities ` L ` of the
+      exceptional events ` R ` tend to zero.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 19-Dec-2026.) $)
+    wilkscvg $p |- ( ph -> F ~~>d ( chiSqDist ` N ) ) $=
+      ( vt cv cn wcel wa cr cfv cdstcdf cchisqdist cmin cabs caddc ccnv cmnf
+      co cle cioc cima wceq cbrsiga cprb crab ffvelcdmda adantr dstcdfsample
+      cdm wral simpr simprd oveq1d fveq2d simpld cc0 wbr cuni c1 cfz cmap wf
+      cvoln cdif crp an32s c2 cexp csu cdiv clog cmul difssd dstcdfsamplecut
+      sselda breq1d bitrd wilksgauss eqbrtrrd oveq2d breqtrd chisqdistwindow
+      ) AVGLMNQRTUCUDUEUFUGUHALVHZVIVJZVKZVGVHZVLVJZVKZYIYFNVMZVNVMVMZYIRVOV
+      MVNVMZVMZVPWAZVQVMZYIYFMVMZVRWAYNVMYIYRVPWAYNVMVPWAZJIVMZVRWAZYSYFQVMZ
+      VRWAWBYKSVSZVTYIWCWAWDZIVMZYOVPWAZVQVMYQUUAWBYKUUFYPVQYKUUEYMYOVPYKUUD
+      IWLZVJZUUEYMWEZYKIYLYISTUBYHYLTVHWLWFWETWGWHZVJYJAVIUUJYFNUDWIWJYHUUCU
+      BVHZWDZUUGVJUULIVMUUKYLVMWEVKUBWFWMYJUOWJYHYJWNZWKZWOWPWQYKBCDEFGHIJYI
+      KYROPRUUDUAYHIWGVJYJUJWJYHJUUGVJYJUKWJYKUUHUUIUUNWRYHRVIVJZYJAUUOYGUCW
+      JWJUUMYHYRVLVJYJAVIVLYFMUEWIWJYHWSYRWBWTYJUMWJYHUUGXAZVLXBRXCWAZXDWAOX
+      EYJUPWJYHOVSFVHZWDZUUGVJUUSIVMUURPVMWEVKFUUQXFVMWLWMYJUQWJUIYHBVHZUUPJ
+      XGZVJZYJCXHVJZYHUVBVKZUVCYJURWJXIYHUVBYJDXHVJZUVDUVEYJUSWJXIYHUVBYJGXH
+      VJZUVDUVFYJUTWJXIYHUVBYJHVLVJZUVDUVGYJVAWJXIYHUVBYJWSHWBWTZUVDUVHYJVBW
+      JXIYHUVBYJGCWBWTZUVDUVIYJVCWJXIYHUVBYJUUQKVHUUTOVMVMXJXKWAKXLZYRVPWAXJ
+      GDXMWAXNVMXOWAWBWTZUVDUVKYJVDWJXIYHUVBYJXJCDXMWAXNVMXOWAZHVRWAUVJYRVRW
+      AWBWTZUVDUVMYJVEWJXIYKUVBVKZUUTUUDVJUUTSVMZYIWBWTUVLYIWBWTUVNIYISUUTYK
+      UUPVLSXEZUVBYHUVPYJUNWJWJYKYJUVBUUMWJYHUVBYJUUTUUPVJZUVDUVQYJYHUVAUUPU
+      UTYHUUPJXPXRWJXIXQUVNUVOUVLYIWBYHUVBYJUVOUVLWEZUVDUVRYJVFWJXIXSXTYAYBY
+      KYTUUBYSVRYHYTUUBWEYJULWJYCYDYE $.
+  $}
+
+  ${
+    $d v ph $. $d v A $. $d v B $. $d v C $. $d v D $. $d v E $. $d v J $.
+    $d v M $. $d v O $. $d v U $. $d v V $. $d v W $. $d v Y $. $d v Z $.
+    wilksquad.1 $e |- ( ph -> D e. ( Met ` W ) ) $.
+    wilksquad.2 $e |- ( ph -> Y e. W ) $.
+    wilksquad.3 $e |- ( ph -> J : U --> W ) $.
+    wilksquad.4 $e |- ( ph -> O : V --> ( 0 [,) +oo ) ) $.
+    wilksquad.5 $e |- ( ph -> V C_ U ) $.
+    wilksquad.6 $e |- ( ph -> M : U --> RR+ ) $.
+    wilksquad.7 $e |- ( ph -> B e. RR+ ) $.
+    wilksquad.8 $e |- ( ph -> Z e. RR ) $.
+    wilksquad.9 $e |- ( ph -> E e. RR ) $.
+    wilksquad.10 $e |- ( ph -> A e. V ) $.
+    wilksquad.11 $e |- ( ph -> C e. V ) $.
+    wilksquad.12 $e |- ( ph -> ( J ` C ) = Y ) $.
+    wilksquad.13 $e |- ( ph -> ( O ` C ) = 0 ) $.
+    wilksquad.14 $e |- ( ph -> A. v e. V ( abs ` ( ( ( 2 x. ( log ` ( ( M
+      ` v ) / B ) ) ) + ( ( O ` v ) + ( ( ( J ` v ) D Y ) ^ 2 ) ) ) - Z )
+      ) <_ E ) $.
+    $( Local quadratic expansion for a likelihood ` M `. The loss is a
+      nonnegative nuisance term ` O ` plus the squared distance from the
+      tested coordinates ` J ` to the score ` Y `. Evaluate the expansion at
+      ` A ` and at a candidate ` C ` with zero loss to bound both sides of
+      the likelihood comparison.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 19-Dec-2026.) $)
+    wilksquad $p |- ( ph -> ( ( ( ( O ` A ) + ( ( ( J ` A ) D Y ) ^ 2 ) )
+      e. RR /\ 0 <_ ( ( O ` A ) + ( ( ( J ` A ) D Y ) ^ 2 ) ) ) /\ ( ( Z -
+      E ) <_ ( 2 x. ( log ` ( ( M ` C ) / B ) ) ) /\ ( ( 2 x. ( log ` ( (
+      M ` A ) / B ) ) ) + ( ( O ` A ) + ( ( ( J ` A ) D Y ) ^ 2 ) ) ) <_ (
+      Z + E ) ) ) ) $=
+      ( cfv co c2 cexp caddc cr wcel cc0 cle wbr wa cmin cdiv clog cmul cpnf
+      cico ffvelcdmd elrege0 sylib simpld cmet sseldd metcl syl3anc readdcld
+      resqcld simprd sqge0d addge0d cabs cv wral wceq wb fveq2 oveq1d fveq2d
+      jca oveq2d oveq12d breq1d adantl rspcdv mpd rpdivcld relogcld remulcld
+      2re a1i crp absdifled mpbid met0 syl2anc eqtrd sq0id 0cn addridd recnd
+      cc breqtrd ) ABKUJZBIUJZNFUKZULUMUKZUNUKZUOUPZUQXPURUSZUTOHVAUKZULEJUJ
+      ZCVBUKZVCUJZVDUKZURUSZULBJUJZCVBUKZVCUJZVDUKZXPUNUKZOHUNUKZURUSZUTAXQX
+      RAXLXOAXLUOUPZUQXLURUSZAXLUQVEVFUKZUPYLYMUTALYNBKSUEVGXLVHVIZVJZAXNAFM
+      VKUJUPZXMMUPNMUPZXNUOUPPAGMBIRALGBTUEVLZVGQXMNFMVMVNZVPZVOZAXLXOYPUUAA
+      YLYMYOVQAXNYTVRVSWHAYDYKAXSYCEKUJZEIUJZNFUKZULUMUKZUNUKZUNUKZYCURAXSUU
+      HURUSZUUHYJURUSZAUUHOVAUKZVTUJZHURUSZUUIUUJUTAULDWAZJUJZCVBUKZVCUJZVDU
+      KZUUNKUJZUUNIUJZNFUKZULUMUKZUNUKZUNUKZOVAUKZVTUJZHURUSZDLWBZUUMUIAUVGU
+      UMDELUFUUNEWCZUVGUUMWDAUVIUVFUULHURUVIUVEUUKVTUVIUVDUUHOVAUVIUURYCUVCU
+      UGUNUVIUUQYBULVDUVIUUPYAVCUVIUUOXTCVBUUNEJWEWFWGWIUVIUUSUUCUVBUUFUNUUN
+      EKWEUVIUVAUUEULUMUVIUUTUUDNFUUNEIWEWFWFWJWJWFWGWKWLWMWNAUUHOHAYCUUGAUL
+      YBULUOUPAWRWSZAYAAXTCAGWTEJUAALGETUFVLZVGUBWOWPWQZAUUCUUFAUUCUOUPZUQUU
+      CURUSZAUUCYNUPUVMUVNUTALYNEKSUFVGUUCVHVIVJAUUEAYQUUDMUPYRUUEUOUPPAGMEI
+      RUVKVGQUUDNFMVMVNVPVOVOUCUDXAXBVJAUUHYCUQUNUKYCAUUGUQYCUNAUUGUQUQUNUKU
+      QAUUCUQUUFUQUNUHAUUEAUUENNFUKZUQAUUDNNFUGWFAYQYRUVOUQWCPQNFMXCXDXEXFWJ
+      AUQUQXJUPAXGWSXHXEWIAYCAYCUVLXIXHXEXKAXSYIURUSZYKAYIOVAUKZVTUJZHURUSZU
+      VPYKUTAUVHUVSUIAUVGUVSDBLUEUUNBWCZUVGUVSWDAUVTUVFUVRHURUVTUVEUVQVTUVTU
+      VDYIOVAUVTUURYHUVCXPUNUVTUUQYGULVDUVTUUPYFVCUVTUUOYECVBUUNBJWEWFWGWIUV
+      TUUSXLUVBXOUNUUNBKWEUVTUVAXNULUMUVTUUTXMNFUUNBIWEWFWFWJWJWFWGWKWLWMWNA
+      YIOHAYHXPAULYGUVJAYFAYECAGWTBJUAYSVGUBWOWPWQUUBVOUCUDXAXBVQWHWH $.
+  $}
+
+  ${
+    $d k ph $. $d k N $. $d k P $. $d k R $. $d k X $. $d k G $. $d k H $.
+    $d k F $. $d k E $. $d k L $. $d k n $. $d k x $. $d a ph $. $d a N $.
+    $d a P $. $d a R $. $d a X $. $d a G $. $d a H $. $d a F $. $d a E $.
+    $d a L $. $d a n $. $d a x $. $d a k $. $d y ph $. $d y N $. $d y P $.
+    $d y R $. $d y X $. $d y G $. $d y H $. $d y F $. $d y E $. $d y L $.
+    $d y n $. $d y x $. $d y k $. $d y a $. $d u ph $. $d u N $. $d u P $.
+    $d u R $. $d u X $. $d u G $. $d u H $. $d u F $. $d u E $. $d u L $.
+    $d u n $. $d u x $. $d u k $. $d u a $. $d u y $. $d b ph $. $d b N $.
+    $d b P $. $d b R $. $d b X $. $d b G $. $d b H $. $d b F $. $d b E $.
+    $d b L $. $d b n $. $d b x $. $d b k $. $d b a $. $d b y $. $d b u $.
+    $d q ph $. $d q N $. $d q P $. $d q R $. $d q X $. $d q G $. $d q H $.
+    $d q F $. $d q E $. $d q L $. $d q n $. $d q x $. $d q k $. $d q a $.
+    $d q y $. $d q u $. $d q b $. $d x ph $. $d x P $. $d x R $. $d x X $.
+    $d x G $. $d x N $. $d x E $. $d x F $. $d x L $. $d x n $. $d x H $.
+    $d n ph $. $d n N $. $d n F $. $d n E $. $d n L $. $d n H $. $d v ph $.
+    $d v A $. $d v B $. $d v C $. $d v D $. $d v E $. $d v G $. $d v J $.
+    $d v M $. $d v N $. $d v O $. $d v P $. $d v R $. $d v U $. $d v V $.
+    $d v n $. $d v x $. $d v k $. $d v i $. $d i J $. $d i U $. $d i N $.
+    $d x J $. $d x S $. $d x U $. $d x D $. $d n U $. $d n S $. $d n D $.
+    wilks.1 $e |- ( ph -> N e. NN ) $.
+    wilks.2 $e |- ( ph -> F : NN --> { q e. Prob | dom q = BrSiga } ) $.
+    wilks.3 $e |- ( ph -> E : NN --> RR ) $.
+    wilks.4 $e |- ( ph -> E ~~> 0 ) $.
+    wilks.5 $e |- ( ph -> L : NN --> RR ) $.
+    wilks.6 $e |- ( ph -> L ~~> 0 ) $.
+    wilks.7 $e |- H = ( a e. dom ( voln ` ( 1 ... N ) ) |-> ( ( ( voln ` (
+      1 ... N ) ) itg2m ( y e. ( RR ^m ( 1 ... N ) ) |-> if ( y e. a , (
+      exp ` ( -u ( 1 / 2 ) x. sum_ k e. ( 1 ... N ) ( ( y ` k ) ^ 2 ) ) )
+      , 0 ) ) ) / ( ( sqrt ` ( 2 x. _pi ) ) ^ ( # ` ( 1 ... N ) ) ) ) ) $.
+    wilks.8 $e |- ( ( ph /\ n e. NN ) -> P e. Prob ) $.
+    wilks.9 $e |- ( ( ph /\ n e. NN ) -> R e. dom P ) $.
+    wilks.10 $e |- ( ( ph /\ n e. NN ) -> ( P ` R ) = ( L ` n ) ) $.
+    wilks.11 $e |- ( ( ph /\ n e. NN ) -> 0 <_ ( E ` n ) ) $.
+    wilks.12 $e |- ( ( ph /\ n e. NN ) -> X : U. dom P --> RR ) $.
+    wilks.13 $e |- ( ( ph /\ n e. NN ) -> A. b e. BrSiga ( ( `' X " b ) e.
+      dom P /\ ( P ` ( `' X " b ) ) = ( ( F ` n ) ` b ) ) ) $.
+    wilks.14 $e |- ( ( ph /\ n e. NN ) -> G : U. dom P --> ( RR ^m ( 1 ...
+      N ) ) ) $.
+    wilks.15 $e |- ( ( ph /\ n e. NN ) -> A. u e. dom ( voln ` ( 1 ... N )
+      ) ( ( `' G " u ) e. dom P /\ ( P ` ( `' G " u ) ) = ( H ` u ) ) ) $.
+    wilks.16 $e |- D = ( dist ` ( RR^ ` ( 1 ... N ) ) ) $.
+    wilks.17 $e |- ( ( ph /\ n e. NN ) -> J : U --> ( RR ^m ( 1 ... N ) )
+      ) $.
+    wilks.18 $e |- ( ( ph /\ n e. NN ) -> S = { v e. U | ( J ` v ) = ( i
+      e. ( 1 ... N ) |-> 0 ) } ) $.
+    wilks.19 $e |- ( ( ( ph /\ n e. NN ) /\ x e. U. dom P ) -> M : U -->
+      RR+ ) $.
+    wilks.20 $e |- ( ( ( ph /\ n e. NN ) /\ x e. U. dom P ) -> A e. U ) $.
+    wilks.21 $e |- ( ( ( ph /\ n e. NN ) /\ x e. U. dom P ) -> A. v e. U (
+      M ` v ) <_ ( M ` A ) ) $.
+    wilks.22 $e |- ( ( ( ph /\ n e. NN ) /\ x e. U. dom P ) -> B e. ( M "
+      S ) ) $.
+    wilks.23 $e |- ( ( ( ph /\ n e. NN ) /\ x e. U. dom P ) -> B = sup ( (
+      M " { v e. U | ( J ` v ) = ( i e. ( 1 ... N ) |-> 0 ) } ) , RR , < )
+      ) $.
+    wilks.24 $e |- ( ( ( ph /\ n e. NN ) /\ x e. U. dom P ) -> ( X ` x ) =
+      ( 2 x. ( log ` ( ( M ` A ) / sup ( ( M " S ) , RR , < ) ) ) ) ) $.
+    wilks.25 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) -> V
+      C_ U ) $.
+    wilks.26 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) -> A
+      e. V ) $.
+    wilks.27 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) -> C
+      e. V ) $.
+    wilks.28 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) -> O :
+      V --> ( 0 [,) +oo ) ) $.
+    wilks.29 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) -> ( J
+      ` C ) = ( G ` x ) ) $.
+    wilks.30 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) -> ( O
+      ` C ) = 0 ) $.
+    wilks.31 $e |- ( ( ( ph /\ n e. NN ) /\ x e. ( U. dom P \ R ) ) -> A.
+      v e. V ( abs ` ( ( ( 2 x. ( log ` ( ( M ` v ) / B ) ) ) + ( ( O ` v
+      ) + ( ( ( J ` v ) D ( G ` x ) ) ^ 2 ) ) ) - sum_ k e. ( 1 ... N ) (
+      ( ( G ` x ) ` k ) ^ 2 ) ) ) <_ ( E ` n ) ) $.
+    $( Wilks' theorem under a local quadratic expansion and Gaussian
+      coupling. In a nested model ` U ` the null set ` S ` is given by
+      setting the ` N ` tested coordinates ` J ` to zero. Under the null
+      sampling law ` P `, the positive likelihood ` M ` attains its full
+      maximum at ` A ` and its restricted maximum value ` B ` on ` S `. The
+      laws ` F ` of twice the logarithm of their ratio (full over restricted)
+      converge to the chi-squared law with ` N ` degrees of freedom. For
+      independent local constraints ` N ` is the difference of the full and
+      null parameter dimensions. For independent identically distributed data
+      use the joint likelihood and the null sampling law. Independence is
+      unnecessary once the following regularity conditions hold. For each
+      sample size ` n ` the experiment may be enlarged to couple the
+      standardized score to a standard Gaussian vector ` G `. Outside an
+      event ` R ` of vanishing probability, the fit belongs to a region ` V `
+      where the log likelihood has a uniform quadratic approximation with
+      error bounded by the vanishing sequence ` E `. The nonnegative nuisance
+      loss ` O ` vanishes at a feasible point ` C ` with tested coordinates
+      equal to the Gaussian vector. The proof uses ~ wilksquad and ~ wilkscvg
+      .  Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 19-Dec-2026.) $)
+    wilks $p |- ( ph -> F ~~>d ( chiSqDist ` N ) ) $=
+      ( cfv cv co c2 cexp caddc cn wcel wa cuni cdif difssd sselda ffvelcdmd
+      cdm crp syldan cima fimassd sseldd wf cr cc0 cle wbr cfz csu cmin cdiv
+      c1 clog cmul cmap cmet cfn fzfi rrxmetfi ax-mp adantr fzfid eqid simpr
+      a1i mapfvd resqcld fsumrecl ffvelcdmda wilksquad simpld simprd wral wb
+      wceq fveq2 breq1d adantl clt csup oveq2d mpd cmpt crab imaeq2d supeq1d
+      rspcdv eqtr4d fveq2d eqtrd wilkscvg ) ABCUCWBZDEGHUCWBZCUEWBCUAWBBWCZS
+      WBZIWDWEWFWDWGWDZJKOPQRSTUBUDUGUHUIUJUKULUMUNUOUPUQURUSUTVAVBVCVDVEAPW
+      CZWHWIWJZUUMJWPWKZKWLZWIZUUMUURWIZUUKWQWIUUQUUSUURUUMUUQUURKWMWNZUUQUV
+      AWJZMWQCUCVIVJWOWRUUQUUTUVADWQWIUVBUVCUCLWSZWQDUVCMWQUCLVIWTVLXAWRZUUQ
+      UUTWJZMWQHUCUUQUUTUVAMWQUCXBUVBVIWRZUVFUFMHVOVQXAZWOUVFUUOXCWIZXDUUOXE
+      XFZUVFUVIUVJWJZXKUDXGWDZOWCZUUNWBZWEWFWDZOXHZUUPQWBZXIWDWEUULDXJWDXLWB
+      XMWDXEXFZWEUUKDXJWDZXLWBZXMWDZUUOWGWDUVPUVQWGWDXEXFZWJZUVFCDFHIMUVQUAU
+      CUEUFXCUVLXNWDZUUNUVPIUWDXOWBWIZUVFUVLXPWIUWEXKUDXQIUVLVFXRXSYDUVFUURU
+      WDUUMSUUQUURUWDSXBUUTVDXTUVBWOZUUQMUWDUAXBUUTVGXTVRVOUVGUVEUVFUVLUVOOU
+      VFXKUDYAUVFUVMUVLWIZWJZUVNUWHXCUVLUUNUWDUVMUWDYBUVFUUNUWDWIUWGUWFXTUVF
+      UWGYCYEYFYGUUQUVQXCWIUUTAWHXCUUPQUMYHXTVPVQVSVTWAYIZYJZYJUVFUVIUVJUWJY
+      KUVFFWCZUCWBZUUKXEXFZFMYLZUULUUKXEXFZUUQUUTUVAUWNUVBVKWRUVFUWMUWOFHMUV
+      HUWKHYNZUWMUWOYMUVFUWPUWLUULUUKXEUWKHUCYOYPYQUUFUUAUVFUVRUWBUVFUVKUWCU
+      WIYKZYJUVFUVRUWBUWQYKUUQUUTUVAUUMUGWBZUWAYNUVBUVCUWRWEUUKUVDXCYRYSZXJW
+      DZXLWBZXMWDUWAVNUVCUXAUVTWEXMUVCUWTUVSXLUVCUWSDUUKXJUVCUWSUCUWKUAWBNUV
+      LXDUUBYNFMUUCZWSZXCYRYSDUVCXCUVDUXCYRUVCLUXBUCUUQLUXBYNUVAVHXTUUDUUEVM
+      UUGYTUUHYTUUIWRUUJ $.
+  $}
 
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
