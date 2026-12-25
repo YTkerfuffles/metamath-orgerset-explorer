@@ -84,6 +84,9 @@ async function displayResult(result){
     const table=$('premise-counts-table');
     if(table)enableCountSorting(table,result);
   }
+  if(result===current?.statementsPage && $('database').value==='default:orgerset.mm'){
+    $('view').prepend($('orgerset-theorems').content.cloneNode(true));
+  }
 }
 function enableCountSorting(table,result){
   const body=table.tBodies[0];
