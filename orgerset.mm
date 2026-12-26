@@ -66874,6 +66874,36 @@ $( Direct use of ~ df-sbc is allowed from here on. -NM $)
   $}
 
   ${
+    $d A u x $.  $d B u v x y $.  $d ph u v $.  $d ps x y $.
+    cbvrex2va.1 $e |- ( ( x = u /\ y = v ) -> ( ph <-> ps ) ) $.
+    $( Change bound variables of double restricted existential quantification,
+       using implicit substitution within a single hypothesis.  (Contributed by
+       AV, 6-Dec-2026.) $)
+    cbvrex2va $p |- ( E. x e. A E. y e. B ph <-> E. u e. A E. v e. B ps ) $=
+      ( wrex cv wsbc nfv nfsbc1v sbceq1a cbvrexw rexbii sbcrex vex sbc2ie
+      bitri 3bitri ) AFEJZCDJAFGKZLZGEJZCDJUFCHKZLZHDJBGEJZHDJUCUFCDAUEFEGAG
+      MAFUDNAFUDOPQUFUHCDHUFHMUFCUGNUFCUGOPUHUIHDUHUECUGLZGEJUIUECUGEGRUJBGE
+      ABCUGUDFHSGSITQUAQUB $.
+  $}
+
+  ${
+    $d A u x $.  $d B u v x y $.  $d C u v w x y z $.  $d ph u v w $.
+    $d ps x y z $.
+    cbvrex3va.1 $e |- ( ( x = u /\ y = v /\ z = w ) -> ( ph <-> ps ) ) $.
+    $( Change bound variables of triple restricted existential quantification,
+       using implicit substitution within a single hypothesis.  (Contributed by
+       AV, 6-Dec-2026.) $)
+    cbvrex3va $p |- ( E. x e. A E. y e. B E. z e. C ph
+                       <-> E. u e. A E. v e. B E. w e. C ps ) $=
+      ( wrex cv wsbc nfv nfsbc1v sbceq1a cbvrexw 2rexbii rexbii bitri sbcrex
+      2sbcrex vex sbc3ie 3bitri ) AGKMZFEMCDMAGHNZOZHKMZFEMZCDMZUKFINZOZIEMZ
+      CJNZOZJDMZBHKMIEMZJDMUHUKCDEFAUJGKHAHPAGUIQAGUIRSTUMUPCDMUSULUPCDUKUOF
+      EIUKIPUKFUNQUKFUNRSUAUPURCDJUPJPUPCUQQUPCUQRSUBURUTJDURUOCUQOZIEMUJFUN
+      OCUQOZHKMZIEMUTUOCUQEIUCVAVCIEUJUQUNKCFHUDUAVBBIEKHABCUQUNFGUIJUEIUEHU
+      ELUFTUGUAUG $.
+  $}
+
+  ${
     $d A b $.  $d A c $.  $d B a $.  $d C a $.  $d a b $.  $d a c $.
     $( Exchange a substitution with two existentials.  (Contributed by
        Stefan O'Rear, 11-Oct-2014.)  (Revised by NM, 24-Aug-2018.) $)
@@ -89460,6 +89490,59 @@ $)
   $}
 
   ${
+    $d A v w x y $.  $d A u v w y $.
+    $( Lemma for ~ elpssmo and ~ elpssmow .  (Contributed by Adrian Ducourtial,
+       20-Dec-2026.) $)
+    elpssmolem $p |- ( E* x x e. A -> E* y y C. A ) $=
+      ( cv wcel wmo wpss vu weq wi wal wex c0 wceq cvv 0ex a1i wa vv wn
+      pssss sseld alrimiv vw eleq1w cbvmovw dfmo wb equequ1 imbi12d spvv
+      equcomiv syl6com equequ2 imbi2d albidv syl6 ibd com12 exlimiv sylbi
+      elequ1 notbid biimprcd imim2d alimdv syl9 impcomd exlimdv pssnel impel
+      alsyl syl2an2 pm2.01 sylg eq0 sylibr ex eqeq2 spcedv ) ADBEZAFZCDZBGZC
+      HIZJZCKZHLWDCFWBWGWDWCMNZJZCKHOMMOEWBPQWBWICWBWDWHWBWDRZSDZWCEZTZSKWHW
+      JWLWMJZWMSWDWLWKBEZJZSKWBWOWMJZSKZWNSKWDWPSWDWCBWKWCBUAUBUCWBUDDZBEZWS
+      WCEZTZRZUDLWRWDWBXCWRUDWBXBWTWRWBWTWOSUDIZJZSKZXBWRWBWOSFZWTXFJZWAWOAS
+      ABSUEUFXGWOSHIZJZSKZHLXHWOSHUGXKXHHWTXKXFWTXKXFWTXKHUDIZXKXFUHXKWTUDHI
+      ZXLXJWTXMJSUDXDWOWTXIXMSBUDUESUDHUIUJUKUDHULUMXLXJXESXLXIXDWOHUDSUNUOU
+      PUQURUSUTVAVAXBXEWQSXBXDWMWOXDWMXBXDWLXASUDCVBVCVDVEVFVGVHVIUDWCBVJVKW
+      LWOWMSVLVMWLVNVOSWCVPVQVRUCHDZMNZWFWICXOWEWHWDXNMWCVSUOUPVTWDCHUGVQ $.
+  $}
+
+  ${
+    $d A u y $.  $d V u x $.  $d A v x y $.
+    $( Weaker version of ~ elpssmo with sethood antecedent.  Unlike the latter,
+       this theorem does not depend on ~ axpr for its proof.  (Contributed by
+       Adrian Ducourtial, 20-Dec-2026.) $)
+    elpssmow $p |- ( A e. V -> ( E* x x e. A <-> E* y y C. A ) ) $=
+      ( wcel cv wmo wpss elpssmolem wa vu weq wi wal w3a csn c0 wceq vsnid
+      n0ii wn simp1 velsn notbii wss ssnelpss snssi syl11 sylan2br ex com23
+      3imp21 noel 0ss ax-mp mpan2 ancli vv psseq1 mo4 cvv ssexg ancoms
+      sylan2 anbi1d eqeq1 imbi12d albidv spcgv syl biimtrid 0ex anbi2d eqeq2
+      spcv syl6 imp an4s an31s syl2anc impd 3expia 3impia mt3i 3comr equcomd
+      3expib alrimivv eleq1w sylibr impbid2 ) BDEZAFZBEZAGZCFZBHZCGZABCIWLWR
+      WOWLWRJZWNKFZBEZJZAKLZMZKNANWOWSXDAKWSWNXAXCWSWNXAOKAWNXAWSKALZWNXAWSO
+      XEWMPZQRZWMXFASTWNXAWSXEUAZXGMXBXHWSXGWNXAXHWSXGMWNXAXHOZWLWRXGXIWNXFB
+      HZWLWRXGMZMWNXAXHUBXAWNXHXJXAXHWNXJXAXHWNXJMZXHXAWTXFEZUAZXLXMXEKWMUCU
+      DXFBUEZXAXNJXJWNXFBWTUFWMBUGZUHUIUJUKULWNXJJWLXKWLXJWNXKWNWLXJJWNQBHZJ
+      XKWNXQWNWMQEUAZXQWMUMQBUEWNXRJXQMBUNQBWMUFUOUPUQWLWNXJXQXKWLWNJZXJXQJZ
+      XKXSWRXTXGXSWRXJURFZBHZJZXFYARZMZURNZXTXGMZWRWQYBJZCURLZMZURNZCNZXSYFW
+      QYBCURWPYABUSUTXSXFVAEZYLYFMWNWLXOYMXPXOWLYMXFBDVBVCVDYKYFCXFVAWPXFRZY
+      JYEURYNYHYCYIYDYNWQXJYBWPXFBUSVEWPXFYAVFVGVHVIVJVKYEYGURQVLYAQRZYCXTYD
+      XGYOYBXQXJYAQBUSVMYAQXFVNVGVOVPUKVQVRVDVSUJVTWAWBUKWCWDWEWFWGWHWNXAAKA
+      BKWIUTWJUJWK $.
+  $}
+
+  ${
+    $d V x $.  $d A x y $.
+    $( Weaker version of ~ elpsseu with sethood antecedent.  (Contributed by
+       Adrian Ducourtial, 20-Dec-2026.) $)
+    elpsseuw $p |- ( A e. V -> ( E! x x e. A <-> E! y y C. A ) ) $=
+      ( wcel cv wex wmo wa wpss weu wb elpssex a1i elpssmow anbi12d df-eu
+      3bitr4g ) BDEZAFBEZAGZTAHZICFBJZCGZUCCHZITAKUCCKSUAUDUBUEUAUDLSABCMNAB
+      CDOPTAQUCCQR $.
+  $}
+
+  ${
     $d A a $.  $d A b $.  $d A p $.  $d B a $.  $d B b $.  $d B p $.
     $d a b $.  $d a p $.  $d b p $.
     $( An unordered pair is an element of all unordered pairs.  At least
@@ -95901,13 +95984,29 @@ https://en.wikipedia.org/wiki/Cartesian_product#n-ary_Cartesian_power .
   $}
 
   ${
+    $d y z A $.  $d y z F $.  $d y z $.  $d x y z $.
+    $( Move class substitution in and out of the converse of a relation.
+       (Contributed by Thierry Arnoux, 8-Feb-2017.)  (Revised by NM,
+       23-Aug-2018.)  Remove dependency on ~ axsep and ~ axpr .  (Revised by
+       Eric Schmidt, 4-Jun-2026.)  Commute to match similar theorems.  (Revised
+       by Eric Schmidt, 16-Dec-2026.) $)
+    csbcnv $p |- [_ A / x ]_ `' F = `' [_ A / x ]_ F $=
+      ( cvv wcel ccnv csb wceq vz cv vy.tru wbr copab wsbc csbopabw df-cnv
+      csbeq2i sbcbr opabbii eqtr4i 3eqtr4g wn c0 cnv0 eqcomi csbprc cnveqd
+      3eqtr4a pm2.61i ) BDEZABCFZGZABCGZFZHUJABIJZKJZCLZKIMZGUQABNZKIMZULUNU
+      QABKIDOABUKURKCIPQUNUOUPUMLZKIMUTKUMIPUSVAKIABUOUPCRSTUAUJUBZUCUCFZULU
+      NVCUCUDUEABUKUFVBUMUCABCUFUGUHUI $.
+  $}
+
+  ${
     $d A y $.  $d A z $.  $d F y $.  $d F z $.  $d x y $.  $d x z $.
     $d y z $.
     $( Move class substitution in and out of the converse of a relation.
        (Contributed by Thierry Arnoux, 8-Feb-2017.)  (Revised by NM,
        23-Aug-2018.)  Remove dependency on ~ axsep and ~ axpr .  (Revised
-       by Eric Schmidt, 4-Jun-2026.) $)
-    csbcnv $p |- `' [_ A / x ]_ F = [_ A / x ]_ `' F $=
+       by Eric Schmidt, 4-Jun-2026.)
+       (Proof modification is discouraged.)  (New usage is discouraged.) $)
+    csbcnvOLD $p |- `' [_ A / x ]_ F = [_ A / x ]_ `' F $=
     ( vz vy.tru cvv wcel csb ccnv wceq wbr copab wsbc df-cnv opabbii eqtr4i
     cv sbcbr c0 csbprc csbopabw eqtr4id csbeq2i eqtr4di cnv0 cnveqd 3eqtr4a
     wn pm2.61i ) BFGZABCHZIZABCIZHZJUJULABDQZEQZCKZEDLZHZUNUJULUQABMZEDLZUS
@@ -95919,10 +96018,10 @@ https://en.wikipedia.org/wiki/Cartesian_product#n-ary_Cartesian_power .
     $d A y $.  $d A z $.  $d F y $.  $d F z $.  $d x y $.  $d x z $.
     $d y z $.
 
-    $( Obsolete version of ~ csbcnv as of 4-Jun-2026.  (Contributed by
+    $( Obsolete version of ~ csbcnvOLD as of 4-Jun-2026.  (Contributed by
        Thierry Arnoux, 8-Feb-2017.)  (Revised by NM, 23-Aug-2018.)
        (Proof modification is discouraged.)  (New usage is discouraged.) $)
-    csbcnvOLD $p |- `' [_ A / x ]_ F = [_ A / x ]_ `' F $=
+    csbcnvOLDOLD $p |- `' [_ A / x ]_ F = [_ A / x ]_ `' F $=
     ( vz vy.tru csb ccnv cv wbr copab sbcbr opabbii csbopab df-cnv 3eqtr4ri
     wsbc csbeq2i eqtr4i ) ABCFZGZABDHZEHZCIZEDJZFZABCGZFUCABPZEDJUAUBSIZEDJ
     UETUGUHEDABUAUBCKLUCABEDMESDNOABUFUDECDNQR $.
@@ -95931,7 +96030,7 @@ https://en.wikipedia.org/wiki/Cartesian_product#n-ary_Cartesian_power .
   ${
     $d A y $.  $d A z $.  $d F y $.  $d F z $.  $d V y $.  $d V z $.
     $d x y $.  $d x z $.  $d y z $.
-    $( Obsolete version of ~ csbcnv as of 4-Jun-2026.  (Contributed by
+    $( Obsolete version of ~ csbcnvOLD as of 4-Jun-2026.  (Contributed by
        Thierry Arnoux, 8-Feb-2017.)  (New usage is discouraged.)
        (Proof modification is discouraged.) $)
     csbcnvgALTOLD $p |- ( A e. V -> `' [_ A / x ]_ F = [_ A / x ]_ `' F ) $=
@@ -104567,7 +104666,7 @@ $)
        relation.  (Contributed by ML, 25-Oct-2020.) $)
     csbpredg $p |- ( A e. V -> [_ A / x ]_ Pred ( R , D , X ) = Pred ( [_ A / x
   ]_ R , [_ A / x ]_ D , [_ A / x ]_ X ) ) $=
-    ( wcel ccnv csn cima cin csb cpred csbin csbima12 csbcnv imaeq1i csbsng
+    ( wcel ccnv csn cima cin csb cpred csbin csbima12 csbcnvOLD imaeq1i csbsng
     eqtrid df-pred imaeq2d eqtr3id ineq2d csbeq2i 3eqtr4g ) BEGZABCDHZFIZJZ
     KZLZABCLZABDLZHZABFLZIZJZKZABCDFMZLULUMUOMUFUKULABUILZKURABCUINUFUTUQUL
     UFUTABUGLZABUHLZJZUQABUHUGOUFVCUNVBJUQUNVAVBABDPQUFVBUPUNABFERUAUBSUCSA
@@ -108061,7 +108160,7 @@ $( Isomorphism $)
        proof and remove dependency on ~ axsep and ~ axpr .  (Revised by
        Eric Schmidt, 12-Sep-2026.) $)
     sbcfung $p |- ( A e. V -> ( [. A / x ]. Fun F <-> Fun [_ A / x ]_ F ) ) $=
-    ( wcel wrel ccnv ccom cid wss wsbc csb wfun sbcrel sbcssg csbcog csbcnv
+    ( wcel wrel ccnv ccom cid wss wsbc csb wfun sbcrel sbcssg csbcog csbcnvOLD
     wa sbcan df-fun coeq2i eqtr4di csbconstg sseq12d anbi12d bitrid 3bitr4g
     bitrd sbcbii ) BDEZCFZCCGZHZIJZRZABKZABCLZFZUQUQGZHZIJZRZCMZABKUQMUPUKA
     BKZUNABKZRUJVBUKUNABSUJVDURVEVAABCDNUJVEABUMLZABILZJVAABUMIDOUJVFUTVGIU
@@ -111337,9 +111436,29 @@ $( Isomorphism $)
   $}
 
   ${
+  $( A subset of a single-rooted class is single-rooted.  (Contributed by AV,
+     20-Nov-2020.)  Remove requirement that ` A ` be a function.  (Revised by
+     Eric Schmidt, 23-Dec-2026.) $)
+  funcnvss $p |- ( ( Fun `' A /\ B C_ A ) -> Fun `' B ) $=
+      ( wss ccnv wfun wi cnvss funss syl impcom ) BACZADZEZBDZEZKNLCMOFBAGNL
+      HIJ $.
+
+  $( A subset of an injective function is injective.  (Contributed by AV,
+     20-Nov-2020.)  (Revised by AV, 24-Dec-2026.) $)
+  f1ssf1 $p |- ( ( F : A -1-1-> B /\ G C_ F ) -> G : dom G -1-1-> B ) $=
+      ( wf1 wss wa cdm wf ccnv wfun f1fun funss mpan9 crn fdmrn rnss df-f1
+      frn adantr sylbi sylan9ssr anim1ci ffrnb sylibr ex biimtrid mpd
+      simprbi funcnvss sylan sylanbrc ) ABCEZDCFZGZDHZBDIZDJKZUPBDEUODKZUQUM
+      CKUNUSABCLDCMNUSUPDOZDIZUOUQDPUOVAUQUOVAGVAUTBFZGUQUOVBVAUNUMUTCOZBDCQ
+      UMABCIZCJKZGVCBFZABCRZVDVFVEABCSTUAUBUCUPBDUDUEUFUGUHUMVEUNURUMVDVEVGU
+      ICDUJUKUPBDRUL $.
+  $}
+
+  ${
     $( A subset of an injective function is injective.  (Contributed by AV,
-       20-Nov-2020.) $)
-    f1ssf1 $p |- ( ( Fun F /\ Fun `' F /\ G C_ F ) -> Fun `' G ) $=
+       20-Nov-2020.)
+       (Proof modification is discouraged.)  (New usage is discouraged.) $)
+    f1ssf1OLD $p |- ( ( Fun F /\ Fun `' F /\ G C_ F ) -> Fun `' G ) $=
     ( wfun ccnv wss wi wa cdm cres funssres funres11 cnveq funeqd imbitrrid
     wceq eqcoms syl ex com23 3imp ) ACZADCZBAEZBDZCZUAUCUBUEUAUCUBUEFZUAUCG
     ABHZIZBOUFABJUFBUHUBUEBUHOZUHDZCUGAKUIUDUJBUHLMNPQRST $.
@@ -257610,6 +257729,16 @@ $)
   $}
 
   ${
+  $( Three quarters are less than one.  (Contributed by Beckett Kaplinski,
+     22-Nov-2026.)  Extracted from proof for ~ eznormlt1 .  (Revised by AV,
+     10-Dec-2026.) $)
+  3qult1 $p |- ( 3 / 4 ) < 1 $=
+      ( c3 c4 cdiv co c1 clt wbr 3lt4 3re 4re 4pos ltdiv1ii mpbi 4cn 4ne0
+      dividi breqtri ) ABCDZBBCDZEFABFGRSFGHABBIJJKLMBNOPQ
+       $.
+  $}
+
+  ${
     $( Two halves make a whole.  (Contributed by NM, 11-Apr-2005.) $)
     2halves $p |- ( A e. CC -> ( ( A / 2 ) + ( A / 2 ) ) = A ) $=
     ( cc wcel c2 cmul co cdiv caddc 2times oveq1d cc0 wne wceq 2ne0 divcan3
@@ -264338,13 +264467,14 @@ $( Induction step. $)
     $d ph y $.
     $d ps x $.
     $d x y $.
-    nnnodesc.h1 $e |- ( x = y -> ( ph <-> ps ) ) $.
-    nnnodesc.h2 $e |- ( x e. NN -> ( ph -> E. y e. NN ( ps /\ y < x ) ) ) $.
+    nnnodescOLD.h1 $e |- ( x = y -> ( ph <-> ps ) ) $.
+    nnnodescOLD.h2 $e |- ( x e. NN -> ( ph -> E. y e. NN ( ps /\ y < x ) ) ) $.
     $( Lemma for ~ flt3wodesc . If every positive integer satisfying a
     predicate has a smaller positive integer satisfying it, the predicate has
     no witnesses. Proof prepared with AI assistance from OpenAI Codex.
-    (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
-    nnnodesc $p |- -. E. x e. NN ph $=
+    (Contributed by Beckett Kaplinski, 22-Nov-2026.)
+       (Proof modification is discouraged.)  (New usage is discouraged.) $)
+    nnnodescOLD $p |- -. E. x e. NN ph $=
       ( wfal wn cn wrex fal cv cle wbr wi wral wa nnwos wcel clt simprl simpl
       syl mpd nfcv nfcri nfv nfra1 nfan nffal simprr simpr adantr rsp nnred
       ltnled biimpd con2d syld pm2.21 ex rexlimd rexlimiv con3i ax-mp )
@@ -377437,6 +377567,18 @@ $)
   $}
 
   ${
+  $( The gcd of a multiple of an integer is the absolute value of the integer
+     itself.  (Contributed by AV, 14-Dec-2026.) $)
+  gcdmultiplez $p |- ( ( M e. ZZ /\ N e. ZZ )
+                       -> ( M gcd ( M x. N ) ) = ( abs ` M ) ) $=
+      ( cz wcel wa cc0 cgcd co cmul caddc cabs cfv wceq simpr simpl 0zd
+      gcdaddm syl3anc gcdid0 adantr zmulcl ancoms zcnd addlidd cc zcn adantl
+      mulcomd eqtrd oveq2d 3eqtr3rd ) ACDZBCDZEZAFGHZAFBAIHZJHZGHZAKLZAABIHZ
+      GHUNUMULFCDUOURMULUMNULUMOUNPBAFQRULUOUSMUMASTUNUQUTAGUNUQUPUTUNUPUNUP
+      UMULUPCDBAUAUBUCUDUNBAUMBUEDULBUFUGULAUEDUMAUFTUHUIUJUK $.
+  $}
+
+  ${
     gcdmultipled.h1 $e |- ( ph -> M e. NN0 ) $.
     gcdmultipled.h2 $e |- ( ph -> N e. ZZ ) $.
     $( The greatest common divisor of a nonnegative integer ` M ` and a
@@ -377452,8 +377594,10 @@ $)
   ${
     $( The gcd of a multiple of an integer is the integer itself.
        (Contributed by Scott Fenton, 18-Apr-2014.)  (Revised by Mario
-       Carneiro, 19-Apr-2014.)  (Proof shortened by AV, 12-Jan-2023.) $)
-    gcdmultiplez $p |- ( ( M e. NN /\ N e. ZZ ) -> ( M gcd ( M x. N ) ) = M )
+       Carneiro, 19-Apr-2014.)  (Proof shortened by AV, 12-Jan-2023.)
+       (Proof modification is discouraged.)  (New usage is discouraged.) $)
+    gcdmultiplezOLD $p |- ( ( M e. NN /\ N e. ZZ ) -> ( M gcd ( M x. N ) ) = M
+    )
       $=
     ( cn wcel cz wa cmul co cgcd cc nncn adantr adantl mulcomd oveq2d nnnn0
     zcn cn0 simpr gcdmultipled eqtrd ) ACDZBEDZFZAABGHZIHABAGHZIHAUDUEUFAIU
@@ -377464,9 +377608,11 @@ $)
     $( The gcd of a multiple of a positive integer is the positive integer
        itself.  (Contributed by Scott Fenton, 12-Apr-2014.)  (Revised by
        Mario Carneiro, 19-Apr-2014.)  (Proof shortened by AV,
-       12-Jan-2023.) $)
-    gcdmultiple $p |- ( ( M e. NN /\ N e. NN ) -> ( M gcd ( M x. N ) ) = M ) $=
-    ( cn wcel cz cmul co cgcd wceq nnz gcdmultiplez sylan2 ) BCDACDBEDAABFG
+       12-Jan-2023.)
+       (Proof modification is discouraged.)  (New usage is discouraged.) $)
+    gcdmultipleOLD $p |- ( ( M e. NN /\ N e. NN ) -> ( M gcd ( M x. N ) ) = M )
+    $=
+    ( cn wcel cz cmul co cgcd wceq nnz gcdmultiplezOLD sylan2 ) BCDACDBEDAABFG
     HGAIBJABKL $.
   $}
 
@@ -377534,7 +377680,7 @@ $)
     $( The GCD of a multiple of a positive integer is the positive integer
        itself.  (Contributed by metakunt, 25-Apr-2024.) $)
     gcdmultiplei $p |- ( M gcd ( M x. N ) ) = M $=
-    ( cn wcel cmul co cgcd wceq gcdmultiple mp2an ) AEFBEFAABGHIHAJCDABKL
+    ( cn wcel cmul co cgcd wceq gcdmultipleOLD mp2an ) AEFBEFAABGHIHAJCDABKL
     $.
   $}
 
@@ -378078,7 +378224,7 @@ $)
     rpmulgcd $p |- ( ( ( K e. NN /\ M e. ZZ /\ N e. NN0 ) /\ ( K gcd M ) = 1 )
       ->
   ( K gcd ( M x. N ) ) = ( K gcd N ) ) $=
-    ( cn wcel cz cn0 w3a cgcd co c1 wceq wa cmul nn0z gcdmultiplez 3ad2ant3
+    ( cn wcel cz cn0 w3a cgcd co c1 wceq wa cmul nn0z gcdmultiplezOLD 3ad2ant3
     zmulcld adantr eqtrd sylan2 3adant2 oveq1d 3ad2ant1 simp2 gcdass eqtr3d
     nnz syl3anc mulgcdr syl3an1 oveq1 sylan9eq cc nn0cn mullidd oveq2d ) AD
     EZBFEZCGEZHZABIJZKLZMZABCNJZIJZAACNJZVEIJZIJZACIJVAVFVILVCVAAVGIJZVEIJZ
@@ -378096,7 +378242,7 @@ $)
     rpmulgcdOLD $p |- ( ( ( K e. NN /\ M e. NN /\ N e. NN ) /\ ( K gcd M ) = 1
       )
   -> ( K gcd ( M x. N ) ) = ( K gcd N ) ) $=
-    ( cn wcel w3a cgcd co c1 wceq wa cmul gcdmultiple 3adant2 cz nnz zmulcl
+    ( cn wcel w3a cgcd co c1 wceq wa cmul gcdmultipleOLD 3adant2 cz nnz zmulcl
     syl2an adantr eqtrd oveq1d 3ad2ant1 3adant1 gcdass syl3anc eqtr3d nnnn0
     cn0 mulgcdr syl3an oveq1 sylan9eq cc nncn 3ad2ant3 mullidd oveq2d ) ADE
     ZBDEZCDEZFZABGHZIJZKZABCLHZGHZAACLHZVEGHZGHZACGHVAVFVIJVCVAAVGGHZVEGHZV
@@ -468466,6 +468612,30 @@ $)
   $}
 
   ${
+    qushasheqd.1 $e |- ( ph -> D = E ) $.
+    $( Replacing the subgroup by an equal set preserves the size of the
+      quotient.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 25-Dec-2026.) $)
+    qushasheqd $p |- ( ph -> ( # ` ( Base ` ( G /s ( G ~QG D ) ) ) ) = ( #
+      ` ( Base ` ( G /s ( G ~QG E ) ) ) ) ) $=
+      ( cqg co cqus cbs cfv chash oveq2d fveq2d ) ADDBFGZHGZIJDDCFGZHGZIJKAOQIA
+      NPDHABCDFELLMM $.
+  $}
+
+  ${
+    qushashfull.1 $e |- ( ph -> G e. Grp ) $.
+    qushashfull.2 $e |- ( ph -> D = ( Base ` G ) ) $.
+    $( The whole group has index one.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 25-Dec-2026.) $)
+    qushashfull $p |- ( ph -> ( # ` ( Base ` ( G /s ( G ~QG D ) ) ) ) = 1
+      ) $=
+      ( cqg co cqus cbs cfv chash csn c1 qushasheqd cgrp wcel wceq eqid qustriv
+      cvv syl fveq2d fvex hashsng ax-mp a1i 3eqtrd ) ACCBFGHGIJKJCCCIJZFGHGZIJZ
+      KJUHLZKJZMABUHCENAUJUKKACOPUJUKQDUHUICUHRUIRSUAUBULMQZAUHTPUMCIUCUHTUDUEU
+      FUG $.
+  $}
+
+  ${
     subgselfqfi.1 $e |- ( ph -> I e. ( SubGrp ` G ) ) $.
     $( A subgroup has finite index in itself.  Prepared with AI assistance
       from OpenAI Codex.  (Contributed by Owen Orger, 21-Dec-2026.) $)
@@ -479859,6 +480029,31 @@ $)
   $}
 
   ${
+    $d y ph $.
+    $d y F $.
+    $d y G $.
+    $d y H $.
+    $d y X $.
+    ghmf1od.1 $e |- ( ph -> F e. ( G GrpHom H ) ) $.
+    ghmf1od.2 $e |- ( ph -> F : ( Base ` G ) -1-1-> ( Base ` H ) ) $.
+    ghmf1od.3 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    $( An injective group homomorphism preserves element order, including
+      order zero for an element of infinite order.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    ghmf1od $p |- ( ph -> ( ( od ` H ) ` ( F ` X ) ) = ( ( od ` G ) ` X )
+      ) $=
+      ( vy.tru cfv cod wceq co c0g wb cn0 wcel adantr eqid syl cv cdvds wbr cmg
+      wral wa cghm cbs simpr nn0zd ghmoddvds wf1 cgrp ghmgrp1 mulgcld f1ghm0to0
+      syl3anc bitr3d ralrimiva wf f1f ffvelcdmd odcld odeq mpbird ) AEBJZDKJZJZ
+      ECKJZJLZVHIUAZUBUCZVKECUDJZMZCNJZLZOZIPUEZAVQIPAVKPQZUFZVNBJDNJZLZVLVPVTB
+      CDVKEABCDUGMQZVSFRZAECUHJZQZVSHRZVTVKAVSUIUJZUKVTWCWEDUHJZBULZVNWEQWBVPOW
+      DAWJVSGRVTWEVMCVKEWESZVMSZVTWCCUMQZWDCDBUNZTWHWGUOWEWICDBVOVNWAWKWISZVOSZ
+      WASUPUQURUSAWMWFVHPQVJVROAWCWMFWNTHAVFWIDVGWOVGSAWEWIEBAWJWEWIBUTGWEWIBVA
+      THVBVCEIVMCVHVIWEVOWKVISWLWPVDUQVE $.
+  $}
+
+  ${
     odmulgeq.h1 $e |- X = ( Base ` G ) $.
     odmulgeq.h2 $e |- O = ( od ` G ) $.
     odmulgeq.h3 $e |- .x. = ( .g ` G ) $.
@@ -488424,6 +488619,40 @@ $)
       VSVJSZVSVREUPMZNFSZUQZWAWBVRDMVSDMUCZUQZAEUBSFVJURZVTWEVBHAVPWHIVJFEVOUSU
       LVRVSVKFEWCVJVOWCQVQUTVAAWAWBWDTZTWAWBWFTZTWEWGAWAWIWJAWATZWBWDWFWKWBTWFW
       DKVCVDVDWAWBWDVEWAWBWFVEVFVGVHVI $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y G $.
+    $d x y I $.
+    $d x y N $.
+    $d x y F $.
+    $d x y A $.
+    ablqcountres.1 $e |- ( ph -> G e. Abel ) $.
+    ablqcountres.2 $e |- ( ph -> I e. ( SubGrp ` G ) ) $.
+    ablqcountres.3 $e |- ( ph -> N e. ( SubGrp ` G ) ) $.
+    ablqcountres.4 $e |- ( ph -> N C_ I ) $.
+    ablqcountres.5 $e |- ( ph -> F Fn A ) $.
+    ablqcountres.6 $e |- ( ph -> I C_ A ) $.
+    ablqcountres.7 $e |- ( ( ( ph /\ x e. I ) /\ y e. I ) -> ( ( F ` x ) =
+      ( F ` y ) <-> ( y ( -g ` G ) x ) e. N ) ) $.
+    $( Count cosets inside an intermediate subgroup by the image of a
+      function whose fibers there are the cosets of the smaller subgroup.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    ablqcountres $p |- ( ph -> ( # ` ( Base ` ( ( G |`s I ) /s ( ( G |`s I
+      ) ~QG N ) ) ) ) = ( # ` ( F " I ) ) ) $=
+      ( wcel cfv syl wceq adantr cres cress co cima cabl csubg eqid subgabl wss
+      syl2anc wa jca wb subsubg mpbird wfo cbs wfun cdm wfn fnfun fndm sseqtrrd
+      fores subgbas foeq2 mpbid cv csg simpr eleqtrrd fvresd eqeq12d wi subgsub
+      ex mpd syl3anc eleq1d 3bitrd ablqcount ) ABDEGUAZFGUBUCZHEGUDZAFUEPGFUFQZ
+      PZWCUEPIJGFWCWCUGZUHUJAHWCUFQPZHWEPZHGUIZUKZAWIWJKLULAWFWHWKUMJHGFWCWGUNR
+      UOAGWDWBUPZWCUQQZWDWBUPZAEURZGEUSZUIWLAECUTZWOMCEVARAGCWPNAWQWPCSMCEVBRVC
+      GEVDUJAGWMSZWLWNUMAWFWRJGFWCWGVERZGWMWDWBVFRVGABVHZWMPZUKZDVHZWMPZUKZWTWB
+      QZXCWBQZSWTEQZXCEQZSZXCWTFVIQZUCZHPZXCWTWCVIQZUCZHPXEXFXHXGXIXEWTGEXEWTWM
+      GXBXAXDAXAVJTXBWRXDAWRXAWSTTZVKZVLXEXCGEXEXCWMGXBXDVJXPVKZVLVMXEXCGPZXJXM
+      UMZXRXEWTGPZXSXTVNZXQXBYAYBVNZXDAYCXAAYAYBAYAUKXSXTOVPVPTTVQVQXEXLXOHXEWF
+      XSYAXLXOSXBWFXDAWFXAJTTXRXQGFWCXKXNXCWTXKUGWGXNUGVOVRVSVTWA $.
   $}
 
   ${
@@ -505470,6 +505699,58 @@ $)
   $}
 
   ${
+    ringprodsub.1 $e |- ( ph -> Q e. Ring ) $.
+    ringprodsub.2 $e |- ( ph -> A e. ( Base ` Q ) ) $.
+    ringprodsub.3 $e |- ( ph -> B e. ( Base ` Q ) ) $.
+    ringprodsub.4 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    ringprodsub.5 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    $( Split the difference of two products at the mixed product.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 25-Dec-2026.) $)
+    ringprodsub $p |- ( ph -> ( ( A ( .r ` Q ) X ) ( -g ` Q ) ( B ( .r ` Q
+      ) Y ) ) = ( ( ( A ( -g ` Q ) B ) ( .r ` Q ) X ) ( +g ` Q ) ( B ( .r
+      ` Q ) ( X ( -g ` Q ) Y ) ) ) ) $=
+      ( cmulr cfv co csg cplusg cgrp wcel eqid ringcld cbs w3a wceq crg ringgrp
+      syl 3jca grpnpncan syl2anc ringsubdir ringsubdi oveq12d eqcomd eqtr3d ) A
+      BEDLMZNZCEUONZDOMZNZUQCFUONZURNZDPMZNZUPUTURNZBCURNEUONZCEFURNUONZVBNZADQ
+      RZUPDUAMZRZUQVIRZUTVIRZUBVCVDUCADUDRVHGDUEUFAVJVKVLAVIDUOBEVISZUOSZGHJTAV
+      IDUOCEVMVNGIJTAVIDUOCFVMVNGIKTUGVIVBDURUPUQUTVMVBSURSZUHUIAVGVCAVEUSVFVAV
+      BAVIDUOURBCEVMVNVOGHIJUJAVIDUOURCEFVMVNVOGIJKUKULUMUN $.
+  $}
+
+  ${
+    ringprodsuberr.1 $e |- ( ph -> Q e. Ring ) $.
+    ringprodsuberr.2 $e |- ( ph -> A e. ( Base ` Q ) ) $.
+    ringprodsuberr.3 $e |- ( ph -> B e. ( Base ` Q ) ) $.
+    ringprodsuberr.4 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    ringprodsuberr.5 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    ringprodsuberr.6 $e |- ( ph -> C e. ( Base ` Q ) ) $.
+    $( Error in approximating the difference of two products by the sum of
+      an approximation C to the first difference and the second
+      difference.  The other two terms contain deviations from unity.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 25-Dec-2026.) $)
+    ringprodsuberr $p |- ( ph -> ( ( ( A ( .r ` Q ) X ) ( -g ` Q ) ( B (
+      .r ` Q ) Y ) ) ( -g ` Q ) ( C ( +g ` Q ) ( X ( -g ` Q ) Y ) ) ) = (
+      ( ( ( A ( -g ` Q ) B ) ( .r ` Q ) ( X ( -g ` Q ) ( 1r ` Q ) ) ) ( +g
+      ` Q ) ( ( A ( -g ` Q ) B ) ( -g ` Q ) C ) ) ( +g ` Q ) ( ( B ( -g `
+      Q ) ( 1r ` Q ) ) ( .r ` Q ) ( X ( -g ` Q ) Y ) ) ) ) $=
+      ( cfv co oveq1d wcel eqid eqcomd eqtrd cmulr csg cur ringprodsub cabl cbs
+      cplusg wa wceq crg ringabl syl cgrp ringgrp grpsubcld ringcld jca ablsub4
+      syl3anc grpnpncan syl2anc ringidcld ringsubdi ringridmd oveq2d ringsubdir
+      w3a 3jca ringlidmd oveq12d 3eqtrd ) ABFEUANZOCGVLOEUBNZOZDFGVMOZEUGNZOZVM
+      OBCVMOZFVLOZCVOVLOZVPOZVQVMOZVSDVMOZVTVOVMOZVPOZVRFEUCNZVMOVLOZVRDVMOZVPO
+      ZCWFVMOVOVLOZVPOAVNWAVQVMABCEFGHIJKLUDPAEUEQZVSEUFNZQZVTWLQZUHDWLQZVOWLQZ
+      UHWBWEUIAEUJQZWKHEUKULAWMWNAWLEVLVRFWLRZVLRZHAWLEVMBCWRVMRZAWQEUMQZHEUNUL
+      ZIJUOZKUPZAWLEVLCVOWRWSHJAWLEVMFGWRWTXBKLUOZUPUQAWOWPMXEUQWLVPEVMVOVSVTDW
+      RVPRZWTURUSAWCWIWDWJVPAWCVSVRVMOZWHVPOZWIAXHWCAXAWMVRWLQZWOVGXHWCUIXBAWMX
+      IWOXDXCMVHWLVPEVMVSVRDWRXFWTUTVASAXGWGWHVPAWGXGAWGVSVRWFVLOZVMOXGAWLEVLVM
+      VRFWFWRWSWTHXCKAWLEWFWRWFRZHVBZVCAXJVRVSVMAWLEVLWFVRWRWSXKHXCVDVETSPTAWJW
+      DAWJVTWFVOVLOZVMOWDAWLEVLVMCWFVOWRWSWTHJXLXEVFAXMVOVTVMAWLEVLWFVOWRWSXKHX
+      EVIVETSVJVK $.
+  $}
+
+  ${
     ringlinpair.1 $e |- ( ph -> Q e. Ring ) $.
     ringlinpair.2 $e |- ( ph -> X e. ( Base ` Q ) ) $.
     ringlinpair.3 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
@@ -506891,6 +507172,22 @@ $( Opposite ring $)
   $}
 
   ${
+    ringmulcast.1 $e |- ( ph -> Q e. Ring ) $.
+    ringmulcast.2 $e |- ( ph -> N e. ZZ ) $.
+    ringmulcast.3 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    $( Right multiplication by the integer multiple of unity is the
+      corresponding multiple in the additive group.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    ringmulcast $p |- ( ph -> ( X ( .r ` Q ) ( N ( .g ` Q ) ( 1r ` Q ) ) )
+      = ( N ( .g ` Q ) X ) ) $=
+      ( cur cfv cmg co cmulr crg wcel cz cbs w3a wceq eqid ringidcld 3jca eqtrd
+      mulgass3 syl2anc ringridmd oveq2d ) ADCBHIZBJIZKBLIZKZCDUGUIKZUHKZCDUHKAB
+      MNCONZDBPIZNZUGUNNZQUJULREAUMUOUPFGAUNBUGUNSZUGSZETUAUNBUHUICDUGUQUHSUISZ
+      UCUDAUKDCUHAUNBUIUGDUQUSUREGUEUFUB $.
+  $}
+
+  ${
     opprmndb.h1 $e |- O = ( oppR ` R ) $.
     $( A class is a monoid if and only if its opposite (ring) is a monoid.
        (Contributed by SN, 20-Jun-2025.) $)
@@ -507378,6 +507675,40 @@ $( Ring irreducibles $)
   $}
 
   ${
+    unitratcancel.1 $e |- ( ph -> Q e. Ring ) $.
+    unitratcancel.2 $e |- ( ph -> X e. ( Unit ` Q ) ) $.
+    unitratcancel.3 $e |- ( ph -> Y e. ( Unit ` Q ) ) $.
+    $( Subtraction in the group of units is right division.
+      Multiplication on the right by the denominator recovers the
+      numerator.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    unitratcancel $p |- ( ph -> ( ( X ( -g ` ( ( mulGrp ` Q ) |`s ( Unit `
+      Q ) ) ) Y ) ( .r ` Q ) Y ) = X ) $=
+      ( cmgp cfv cui cress co cgrp wcel csg cmulr wceq crg eqid cvv unitgrp syl
+      unitgrpbas cplusg fvex mgpplusg ressplusg ax-mp grpnpcan syl3anc ) ABHIZB
+      JIZKLZMNZCULNDULNCDUMOIZLDBPIZLCQABRNUNEBULUMULSZUMSZUAUBFGULUPUMUOCDBULU
+      MUQURUCULTNUPUMUDIQBJUEULUPUKUMTURBUPUKUKSUPSUFUGUHUOSUIUJ $.
+  $}
+
+  ${
+    unitratsub.1 $e |- ( ph -> Q e. Ring ) $.
+    unitratsub.2 $e |- ( ph -> X e. ( Unit ` Q ) ) $.
+    unitratsub.3 $e |- ( ph -> Y e. ( Unit ` Q ) ) $.
+    $( Clearing the right denominator in a quotient of units minus unity
+      gives the difference of the units.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    unitratsub $p |- ( ph -> ( ( ( X ( -g ` ( ( mulGrp ` Q ) |`s ( Unit `
+      Q ) ) ) Y ) ( -g ` Q ) ( 1r ` Q ) ) ( .r ` Q ) Y ) = ( X ( -g ` Q )
+      Y ) ) $=
+      ( cmgp cfv cui cress co csg cur cmulr cbs eqid wcel syl unitcl unitgrpbas
+      cgrp unitgrp grpsubcld ringidcld ringsubdir unitratcancel ringlidmd eqtrd
+      crg oveq12d ) ACDBHIBJIZKLZMIZLZBNIZBMIZLDBOIZLUODURLZUPDURLZUQLCDUQLABPI
+      ZBURUQUOUPDVAQZURQZUQQEAUOULRUOVARAULUMUNCDBULUMULQZUMQZUAUNQABUJRUMUBREB
+      ULUMVDVEUCSFGUDVABULUOVBVDTSAVABUPVBUPQZEUEADULRDVARGVABULDVBVDTSZUFAUSCU
+      TDUQABCDEFGUGAVABURUPDVBVCVFEVGUHUKUI $.
+  $}
+
+  ${
     unitsubm.h1 $e |- U = ( Unit ` R ) $.
     unitsubm.h2 $e |- M = ( mulGrp ` R ) $.
     $( The group of units is a submonoid of the multiplicative monoid of
@@ -507388,6 +507719,80 @@ $( Ring irreducibles $)
     mpbir3and ) AFGZBCHIGZBAJIZKZALIZBGZCBMNZOGZUOULUNABUNPZDQTABUPDUPPZRUL
     URABURDCASIBMEUAUBUCULCOGUMUOUQUSUDUEACEUFUNBURCUPUNACEUTUGAUPCEVAUHURP
     UIUJUK $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z Q $.
+    $d z N $.
+    unitpowghm.1 $e |- ( ph -> Q e. CRing ) $.
+    unitpowghm.2 $e |- ( ph -> N e. NN ) $.
+    $( Raising units of a commutative ring to a positive integer power is
+      an endomorphism of the group of units.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    unitpowghm $p |- ( ph -> ( z e. ( Unit ` Q ) |-> ( N ( .g ` ( mulGrp `
+      Q ) ) z ) ) e. ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) GrpHom ( (
+      mulGrp ` Q ) |`s ( Unit ` Q ) ) ) ) $=
+      ( cui cfv cv cmgp cmg co cmpt cress cghm wceq eqid wcel adantr syl a1i wa
+      csubmnd cn0 ccrg crngringd unitsubm cn nnnn0d submmulg syl3anc mpteq12dva
+      crg simpr cabl cz unitabl nnzd unitgrpbas mulgghm syl2anc eqeltrd ) ABCGH
+      ZDBIZCJHZKHZLZMBVCDVDVEVCNLZKHZLZMZVHVHOLZABVCVGVCVJVCVCPAVCQZUAAVDVCRZUB
+      ZVCVEUCHRZDUDRVNVGVJPVOCUMRVPVOCACUERZVNESUFCVCVEVMVEQUGTVODADUHRVNFSUIAV
+      NUNVCVFVIVEVHDVDVFQVHQZVIQZUJUKULAVHUORZDUPRVKVLRAVQVTECVCVHVMVRUQTADFURB
+      VCVIVHDCVCVHVMVRUSVSUTVAVB $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z Q $.
+    $d z N $.
+    $d z V $.
+    unitpowresghm.1 $e |- ( ph -> Q e. CRing ) $.
+    unitpowresghm.2 $e |- ( ph -> N e. NN ) $.
+    unitpowresghm.3 $e |- ( ph -> V e. ( SubGrp ` ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) ) ) $.
+    $( The positive power map on any subgroup of the units of a
+      commutative ring is an endomorphism, with powers computed in the
+      original multiplicative monoid.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    unitpowresghm $p |- ( ph -> ( z e. V |-> ( N ( .g ` ( mulGrp ` Q ) ) z
+      ) ) e. ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) GrpHom ( ( (
+      mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) ) ) $=
+      ( cfv cmg co cmpt cress wcel wceq eqid syl adantr syl3anc nnzd cv cui cbs
+      cmgp cghm csubg subgbas wa csubmnd cn0 crg ccrg crngringd unitsubm nnnn0d
+      cn unitgrpbas subgss simpr sseldd submmulg subgmulg eqtrd mpteq12dva cabl
+      wss cz unitabl subgabl syl2anc mulgghm eqeltrd ) ABEDBUAZCUDIZJIZKZLBVNCU
+      BIZMKZEMKZUCIZDVMVSJIZKZLZVSVSUEKZABEVPVTWBAEVRUFINZEVTOHEVRVSVSPZUGQAVME
+      NZUHZVPDVMVRJIZKZWBWHVQVNUIINZDUJNVMVQNVPWJOWHCUKNWKWHCACULNZWGFRUMCVQVNV
+      QPZVNPUNQWHDADUPNWGGRZUOWHEVQVMWHWEEVQVFAWEWGHRZVQEVRCVQVRWMVRPZUQURQAWGU
+      SZUTVQVOWIVNVRDVMVOPWPWIPZVASWHWEDVGNZWGWJWBOWOWHDWNTWQEWAWIVRVSDVMWRWFWA
+      PZVBSVCVDAVSVENZWSWCWDNAVRVENZWEXAAWLXBFCVQVRWMWPVHQHEVRVSWFVIVJADGTBVTWA
+      VSDVTPWTVKVJVL $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z Q $.
+    $d z N $.
+    $d z V $.
+    unitpowrestr.1 $e |- ( ph -> Q e. CRing ) $.
+    unitpowrestr.2 $e |- ( ph -> N e. NN ) $.
+    unitpowrestr.3 $e |- ( ph -> V e. ( SubGrp ` ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) ) ) $.
+    $( Restricting the group power map to a subgroup of the units gives
+      the power map there computed in the ring.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    unitpowrestr $p |- ( ph -> ( ( z e. ( Base ` ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) ) |-> ( N ( .g ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) )
+      z ) ) |` V ) = ( z e. V |-> ( N ( .g ` ( mulGrp ` Q ) ) z ) ) ) $=
+      ( cmgp cfv cui co cmg cmpt cres wceq eqid wcel adantr syl cress cbs cv wa
+      unitgrpbas a1i csubmnd cn0 crg ccrg crngringd unitsubm cn nnnn0d submmulg
+      simpr syl3anc mpteq12dva reseq1d eqcomd csubg wss subgss resmptd eqtrd )
+      ABCIJZCKJZUALZUBJZDBUCZVHMJZLZNZEOZBVGDVJVFMJZLZNZEOZBEVPNAVRVNAVQVMEABVG
+      VPVIVLVGVIPACVGVHVGQZVHQZUEZUFAVJVGRZUDZVGVFUGJRZDUHRWBVPVLPWCCUIRWDWCCAC
+      UJRWBFSUKCVGVFVSVFQULTWCDADUMRWBGSUNAWBUPVGVOVKVFVHDVJVOQVTVKQUOUQURUSUTA
+      BVGEVPAEVHVAJREVGVBHVGEVHWAVCTVDVE $.
   $}
 
   ${
@@ -512403,6 +512808,33 @@ $( Introduce new constant symbols. $)
     EABDREACFUAUBVDVHVLVADABOHIEAUCKIVHVCABDUDEAUEABCDEFUFSVDVGAPKZEUGHZVJQ
     HZVKVADVMVJQHIEVMUJKIVGVOIVCABDVMVJVMTZVJTZUHEAVMVPUIVMVJVNDEVNTUKSVDVN
     VIVJQVAAMIVCVNVIULABDUMEACVMMVBFVPUNUOUPUQUTCBVGVIVJVITVQURUS $.
+  $}
+
+  ${
+    rhmf1subod.1 $e |- ( ph -> F e. ( R RingHom S ) ) $.
+    rhmf1subod.2 $e |- ( ph -> F : ( Base ` R ) -1-1-> ( Base ` S ) ) $.
+    rhmf1subod.3 $e |- ( ph -> A e. ( SubRing ` R ) ) $.
+    rhmf1subod.4 $e |- ( ph -> X e. ( Unit ` ( R |`s A ) ) ) $.
+    rhmf1subod.5 $e |- ( ph -> ( ( od ` ( ( mulGrp ` ( R |`s A ) ) |`s (
+      Unit ` ( R |`s A ) ) ) ) ` X ) = N ) $.
+    $( An embedding of rings preserves the multiplicative order of a unit
+      of any subring.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    rhmf1subod $p |- ( ph -> ( ( F ` X ) e. ( Unit ` S ) /\ ( ( od ` ( (
+      mulGrp ` S ) |`s ( Unit ` S ) ) ) ` ( F ` X ) ) = N ) ) $=
+      ( cfv wcel co wceq syl cbs eqid a1i cui cmgp cress cod cres unitss sseldd
+      fvres wss csubrg subrgbas eleqtrrd eqtrd eqcomd cghm wf resrhm rhmunitghm
+      crh syl2anc unitgrpbas ghmf ffvelcdmd eqeltrd fveq2d subrgss feq2d mpbird
+      wf1 rhmf f1resf1 syl3anc f1eq123d mpbid eleqtrdi ghmf1od jca ) AGEMZDUAMZ
+      NVRDUBMVSUCOZUDMZMZFPAVRGEBUEZCBUCOZUAMZUEZMZVSAWGVRAWGGWCMZVRAGWENWGWHPK
+      GWEWCUHQAGBNWHVRPAGWDRMZBAWEWIGWEWIUIZAWIWDWEWISZWESZUFTZKUGABCUJMNZBWIPJ
+      BCWDWDSZUKQZULGBEUHQUMUNZAWEVSGWFAWFWDUBMWEUCOZVTUOONWEVSWFUPZAWDDWCAECDU
+      SONWNWCWDDUSONZHJCDWDEBWOUQUTZURZWRVTWFWEVSWDWEWRWLWRSVAZDVSVTVSSVTSVAZVB
+      QZKVCVDAWBGWRUDMMZFAWBWGWAMXFAVRWGWAWQVEAWFWRVTGXBAWEVSWFVIZWRRMZVTRMZWFV
+      IAWIDRMZWCVIZWJWSXGABXJWCVIZXKACRMZXJEVIBXMUIZBXJWCUPZXLIAWNXNJBXMCXMSVFQ
+      AXOWIXJWCUPZAWTXPXAWIXJWDDWCWKXJSZVJQABWIXJWCWPVGVHXMXJBXJEVKVLABWIXJXJWC
+      WCWCWCPAWCSTWPXJXJPAXQTVMVNWMXEWIXJWEVSWCVKVLAWEXHVSXIWFWFWFWFPAWFSTWEXHP
+      AXCTVSXIPAXDTVMVNAGWEXHKXCVOVPUMLUMVQ $.
   $}
 
   ${
@@ -518400,6 +518832,63 @@ $)
     drngmulrcan $p |- ( ph -> X = Y ) $=
     ( eldifsnd cdr wcel cdomn drngdomn syl domnrcan ) ABCDEFGHIJKMNAHBGOPRA
     CSTCUATLCUBUCQUD $.
+  $}
+
+  ${
+    drngcorrfix.1 $e |- ( ph -> Q e. DivRing ) $.
+    drngcorrfix.2 $e |- ( ph -> C e. ( Base ` Q ) ) $.
+    drngcorrfix.3 $e |- ( ph -> C =/= ( 0g ` Q ) ) $.
+    drngcorrfix.4 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    drngcorrfix.5 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    drngcorrfix.6 $e |- ( ph -> A e. ( Base ` Q ) ) $.
+    $( A correction by the residual times a nonzero inverse fixes the
+      input exactly when the residual vanishes.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    drngcorrfix $p |- ( ph -> ( ( X ( -g ` Q ) ( ( A ( -g ` Q ) Z ) ( .r `
+      Q ) ( ( invr ` Q ) ` C ) ) ) = X <-> A = Z ) ) $=
+      ( cfv co wceq wb wcel syl eqid grpsubcld csg cinvr cmulr c0g a1i cgrp cbs
+      eqcom crg drngringd ringgrp drnginvrcld ringcld grpsubeq0 syl3anc ringabl
+      cabl ablnncan eqeq1d bitr3d bitrd drnginvrn0d drngmuleq0 3bitrd ) AEBFDUA
+      MZNZCDUBMZMZDUCMZNZVENZEOZVJDUDMZOZVFVMOZBFOZAVLEVKOZVNVLVQPAVKEUHUEAEVKV
+      ENZVMOZVQVNADUFQZEDUGMZQVKWAQVSVQPADUIQZVTADGUJZDUKRZKAWADVEEVJWASZVESZWD
+      KAWADVIVFVHWEVISZWCAWADVEBFWEWFWDLJTZAWADVGCVMWEVMSZVGSZGHIULZUMZTWADVEEV
+      KVMWEWIWFUNUOAVRVJVMAWADVEEVJWEWFAWBDUQQWCDUPRKWLURUSUTVAAWADVIVFVHVMWEWI
+      WGGWHWKAWADVGCVMWEWIWJGHIVBVCAVTBWAQFWAQVOVPPWDLJWADVEBFVMWEWIWFUNUOVD $.
+  $}
+
+  ${
+    drngcorrsub.1 $e |- ( ph -> Q e. DivRing ) $.
+    drngcorrsub.2 $e |- ( ph -> C e. ( Base ` Q ) ) $.
+    drngcorrsub.3 $e |- ( ph -> C =/= ( 0g ` Q ) ) $.
+    drngcorrsub.4 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    drngcorrsub.5 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    drngcorrsub.6 $e |- ( ph -> A e. ( Base ` Q ) ) $.
+    drngcorrsub.7 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    drngcorrsub.8 $e |- ( ph -> B e. ( Base ` Q ) ) $.
+    $( The difference of two corrected inputs is independent of the common
+      target.  It is the difference between the linear prediction and the
+      actual change, multiplied on the right by the inverse slope.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 25-Dec-2026.) $)
+    drngcorrsub $p |- ( ph -> ( ( X ( -g ` Q ) ( ( A ( -g ` Q ) Z ) ( .r `
+      Q ) ( ( invr ` Q ) ` C ) ) ) ( -g ` Q ) ( Y ( -g ` Q ) ( ( B ( -g `
+      Q ) Z ) ( .r ` Q ) ( ( invr ` Q ) ` C ) ) ) ) = ( ( ( ( X ( -g ` Q )
+      Y ) ( .r ` Q ) C ) ( -g ` Q ) ( A ( -g ` Q ) B ) ) ( .r ` Q ) ( (
+      invr ` Q ) ` C ) ) ) $=
+      ( cfv co wcel eqid csg cinvr cmulr crg cabl drngringd ringabl syl ringgrp
+      cbs cgrp grpsubcld c0g drnginvrcld ringcld ablsubswap ringsubdir w3a wceq
+      eqcomd 3jca grpnnncan2 syl2anc oveq1d eqtrd oveq2d cur ringassd ringridmd
+      drnginvrrd 3eqtrd eqtr4d ) AFBHEUAQZRZDEUBQZQZEUCQZRZVMRGCHVMRZVPVQRZVMRV
+      MRZFGVMRZBCVMRZVPVQRZVMRZWBDVQRZWCVMRVPVQRZAWAWBVRVTVMRZVMRWEAEVTFVRGAEUD
+      SZEUESAEIUFZEUGUHMAEUJQZEVQVNVPWKTZVQTZWJAWKEVMBHWLVMTZAWIEUKSZWJEUIUHZNL
+      ULZAWKEVODEUMQZWLWRTZVOTZIJKUNZUOOAWKEVQVSVPWLWMWJAWKEVMCHWLWNWPPLULZXAUO
+      UPAWHWDWBVMAWHVNVSVMRZVPVQRZWDAXDWHAWKEVQVMVNVSVPWLWMWNWJWQXBXAUQUTAXCWCV
+      PVQAWOBWKSZCWKSZHWKSZURXCWCUSWPAXEXFXGNPLVAWKEVMBCHWLWNVBVCVDVEVFVEAWGWFV
+      PVQRZWDVMRWEAWKEVQVMWFWCVPWLWMWNWJAWKEVQWBDWLWMWJAWKEVMFGWLWNWPMOULZJUOAW
+      KEVMBCWLWNWPNPULXAUQAXHWBWDVMAXHWBDVPVQRZVQRWBEVGQZVQRWBAWKEVQWBDVPWLWMWJ
+      XIJXAVHAXJXKWBVQAWKEVQXKVODWRWLWSWMXKTZWTIJKVJVFAWKEVQXKWBWLWMXLWJXIVIVKV
+      DVEVL $.
   $}
 
   ${
@@ -539742,6 +540231,21 @@ $)
   $}
 
   ${
+    nsginnernn.1 $e |- ( ph -> N e. ( NrmSGrp ` G ) ) $.
+    nsginnernn.2 $e |- ( ph -> I e. ( SubGrp ` G ) ) $.
+    nsginnernn.3 $e |- ( ph -> N C_ I ) $.
+    nsginnernn.4 $e |- ( ph -> ( Base ` ( G /s ( G ~QG N ) ) ) e. Fin ) $.
+    $( An intermediate subgroup above a finite-index normal subgroup has
+      positive finite index over it.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 25-Dec-2026.) $)
+    nsginnernn $p |- ( ph -> ( # ` ( Base ` ( ( G |`s I ) /s ( ( G |`s I )
+      ~QG N ) ) ) ) e. NN ) $=
+      ( cress co cqg cqus cbs cfv cin cfn wss wceq wb oveq2d dfss mpbid eqeltrd
+      a1i fveq2d subgprojfi nsgintnn ) ABCDEFGABCIJZUHDKJZLJZMNUHUHDCOZKJZLJZMN
+      PAUJUMMAUIULUHLADUKUHKADCQZDUKRZGUNUOSADCUAUDUBTTUEABCDEFHUFUCUG $.
+  $}
+
+  ${
     $d t ph $.
     $d t G $.
     $d t I $.
@@ -540173,6 +540677,107 @@ $)
       PUUOVNSZWKWLAUUIVEPZCUUHVGNZUUTEUUHWMTNVDNQPZVEPZVHZUUIVIOZAUVBUUSAKCUUHE
       GAUUHXFOZUUHXROAXDUVEFCDBUUGUUGRWNSUUHCUPSWPWQAUUIWDOUVBWEOZUVCUVDWOAUUEU
       UHUUQUURWRAUVAVIOUVFJUVAWGSUUIUVBWDWHUFWIWSWT $.
+  $}
+
+  ${
+    ghmstableidx.1 $e |- ( ph -> G e. Abel ) $.
+    ghmstableidx.2 $e |- ( ph -> F e. ( G GrpHom G ) ) $.
+    ghmstableidx.3 $e |- ( ph -> N e. ( SubGrp ` G ) ) $.
+    ghmstableidx.4 $e |- ( ph -> ( F " N ) C_ N ) $.
+    ghmstableidx.5 $e |- ( ph -> ( Base ` ( G /s ( G ~QG N ) ) ) e. Fin ) $.
+    ghmstableidx.6 $e |- ( ph -> ( Base ` ( ( G |`s N ) /s ( ( G |`s N )
+      ~QG ( F " N ) ) ) ) e. Fin ) $.
+    $( Index of the image of an endomorphism preserving a finite-index
+      subgroup.  The index on the subgroup is multiplied by the index of
+      its intersection with the kernel in the kernel.  Compare ~
+      ghmidxfactor .  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 25-Dec-2026.) $)
+    ghmstableidx $p |- ( ph -> ( ( Base ` ( G /s ( G ~QG ran F ) ) ) e.
+      Fin /\ ( # ` ( Base ` ( G /s ( G ~QG ran F ) ) ) ) = ( ( # ` ( Base
+      ` ( ( G |`s ( `' F " { ( 0g ` G ) } ) ) /s ( ( G |`s ( `' F " { ( 0g
+      ` G ) } ) ) ~QG ( N i^i ( `' F " { ( 0g ` G ) } ) ) ) ) ) ) x. ( # `
+      ( Base ` ( ( G |`s N ) /s ( ( G |`s N ) ~QG ( F " N ) ) ) ) ) ) ) ) $=
+      ( cqg co cqus cbs cfv wcel chash cmul syl eqid crn cfn ccnv c0g csn cress
+      cima cin wceq csubg cnsg cghm ghmima syl2anc cabl ablnsg eleqtrrd imassrn
+      ghmrn wss subgprojmulfi nsgintup qusgrp hashfingrpnn nncnd ghmker nsgsubg
+      a1i cgrp subgprojnsg subgprojfi nsgintnn mulcld nsginnernn nnne0d mulcomd
+      subgprojmul eqtr3d ghmidxfactor oveq1d eqtrd mulassd 3eqtrd mulcanad jca
+      ) ACCBUAZKLMLZNOZUBPWHQOZCBUCCUDOZUEUGZUFLZWLDWKUHZKLMLZNOZQOZCDUFLZWQBDU
+      GZKLMLNOQOZRLZUIACWFWRAWRCUJOZCUKOZABCCULLPZDXAPWRXAPFGCCDBUMUNACUOPXBXAU
+      IECUPSZUQZAWFXAXBAXCWFXAPFCCBUSSZXDUQZWRWFUTABDURVHZACDWRXEADXAXBGXDUQZHI
+      JVAZVBZAWIWTCWFUFLZXLWRKLMLNOQOZAWIAWHWGWHTAWFXBPWGVIPXGWFCWGWGTVCSXKVDVE
+      ZAWPWSAWPAWOWNWOTAWMWLUKOPWNVIPACWKDXIAWKXBPZWKXAPAXCXOFCCBWJWJTVFSWKCVGS
+      ZVJWMWLWNWNTVCSACWKDXIXPIVKVDVEZAWSACDWRXEGHJVLVEZVMAXMACWFWRXEXFXHXJVNZV
+      EZAXMXSVOAXMWIRLWIXMRLZXMWPRLZWSRLZXMWTRLAXMWIXTXNVPAYACCDKLMLNOQOZWSRLZY
+      CACCWRKLMLNOQOYAYEACWFWRXEXGXHXJVQACDWRXEXIHXJVQVRAYDYBWSRABCCDXIIFXEVSVT
+      WAAXMWPWSXTXQXRWBWCWDWE $.
+  $}
+
+  ${
+    ghmstableker.1 $e |- ( ph -> G e. Abel ) $.
+    ghmstableker.2 $e |- ( ph -> F e. ( G GrpHom G ) ) $.
+    ghmstableker.3 $e |- ( ph -> N e. ( SubGrp ` G ) ) $.
+    ghmstableker.4 $e |- ( ph -> ( F " N ) C_ N ) $.
+    ghmstableker.5 $e |- ( ph -> ( Base ` ( G /s ( G ~QG N ) ) ) e. Fin ) $.
+    ghmstableker.6 $e |- ( ph -> ( Base ` ( ( G |`s N ) /s ( ( G |`s N )
+      ~QG ( F " N ) ) ) ) e. Fin ) $.
+    ghmstableker.7 $e |- ( ph -> ( `' F " { ( 0g ` G ) } ) e. Fin ) $.
+    ghmstableker.8 $e |- ( ph -> ( N i^i ( `' F " { ( 0g ` G ) } ) ) = { (
+      0g ` G ) } ) $.
+    $( If the stable subgroup meets the finite kernel only in the
+      identity, the index of the endomorphism on the whole group is its
+      index on the subgroup times the kernel size.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    ghmstableker $p |- ( ph -> ( ( Base ` ( G /s ( G ~QG ran F ) ) ) e.
+      Fin /\ ( # ` ( Base ` ( G /s ( G ~QG ran F ) ) ) ) = ( ( # ` ( `' F
+      " { ( 0g ` G ) } ) ) x. ( # ` ( Base ` ( ( G |`s N ) /s ( ( G |`s N
+      ) ~QG ( F " N ) ) ) ) ) ) ) ) $=
+      ( cqg co cfv wcel chash cmul syl c1 crn cqus cbs cfn ccnv cima cress wceq
+      c0g csn cin wa ghmstableidx simpl simpr cnsg csubg cghm ghmker subgpairin
+      eqid nsgsubg wss inss2 a1i nsgcaplag fveq2d cvv fvex hashsng eqtrd oveq2d
+      nsgcaplagfi nncnd mulridd 3eqtrd oveq1d eqtr4d jca ) ACCBUAMNUBNUCOZUDPZV
+      TQOZBUECUIOZUJZUFZQOZCDUGNZWGBDUFMNUBNUCOQOZRNZUHAWAWBCWEUGNZWJDWEUKZMNUB
+      NUCOQOZWHRNZUHZULZWAABCDEFGHIJUMZWAWNUNSAWBWMWIAWOWNWPWAWNUOSAWFWLWHRAWFW
+      LWKQOZRNWLTRNWLACWEWKEAWECUPOPZWECUQOPABCCURNPWRFCCBWCWCVAUSSWECVBSZACDWE
+      GWSUTZWKWEVCADWEVDVEZKVFAWQTWLRAWQWDQOZTAWKWDQLVGAWCVHPZXBTUHXCACUIVIVEWC
+      VHVJSVKVLAWLAWLACWEWKEWSWTXAKVMVNVOVPVQVRVS $.
+  $}
+
+  ${
+    ghmstablebij.1 $e |- ( ph -> G e. Abel ) $.
+    ghmstablebij.2 $e |- ( ph -> F e. ( G GrpHom G ) ) $.
+    ghmstablebij.3 $e |- ( ph -> N e. ( SubGrp ` G ) ) $.
+    ghmstablebij.4 $e |- ( ph -> B C_ N ) $.
+    ghmstablebij.5 $e |- ( ph -> ( Base ` ( G /s ( G ~QG N ) ) ) e. Fin ) $.
+    ghmstablebij.6 $e |- ( ph -> ( F |` N ) : N -1-1-onto-> B ) $.
+    ghmstablebij.7 $e |- ( ph -> ( `' F " { ( 0g ` G ) } ) e. Fin ) $.
+    ghmstablebij.8 $e |- ( ph -> ( # ` ( Base ` ( ( G |`s N ) /s ( ( G |`s
+      N ) ~QG B ) ) ) ) e. NN ) $.
+    $( If an endomorphism maps a finite-index subgroup bijectively onto a
+      subgroup of finite index in it, the index of the full image is the
+      size of the kernel times the index on the subgroup.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    ghmstablebij $p |- ( ph -> ( ( Base ` ( G /s ( G ~QG ran F ) ) ) e.
+      Fin /\ ( # ` ( Base ` ( G /s ( G ~QG ran F ) ) ) ) = ( ( # ` ( `' F
+      " { ( 0g ` G ) } ) ) x. ( # ` ( Base ` ( ( G |`s N ) /s ( ( G |`s N
+      ) ~QG B ) ) ) ) ) ) ) $=
+      ( co cbs cfv wcel chash wceq syl crn cqg cqus cfn ccnv c0g csn cima cress
+      cmul wa cres df-ima a1i wfo wf1o f1ofo forn eqsstrd oveq2d fveq2d cvv cn0
+      eqtrd wi fvex nnnn0d hashvnfin syl2anc mpd cin incom cnvresima eqcomd wf1
+      wss f1of1 csubg eqid subgss sstrd f1ss wb subgbas f1eq2 mpbid cghm resghm
+      kerf1ghm subg0 sneqd ghmstableker simpl simpr jca ) ADDCUAUBNUCNOPZUDQZWP
+      RPZCUEDUFPZUGZUHZRPZDEUINZXCBUBNZUCNZOPZRPZUJNZSAWQWRXBXCXCCEUHZUBNZUCNZO
+      PZRPZUJNZSZUKZWQACDEFGHAXIBEAXICEULZUAZBXIXRSACEUMUNAEBXQUOZXRBSAEBXQUPZX
+      SKEBXQUQTEBXQURTVDZIUSJAXMXGSZXLUDQZAXLXFRAXKXEOAXJXDXCUCAXIBXCUBYAUTUTVA
+      VAZAXLVBQZXGVCQYBYCVEYEAXKOVFUNAXGMVGXLXGVBVHVIVJLAEXAVKZXQUEWTUHZWTAYFXA
+      EVKZYGYFYHSAEXAVLUNAYGYHYGYHSAEWTCVMUNVNVDAYGXCUFPZUGZWTAXCOPZDOPZXQVOZYG
+      YJSZAEYLXQVOZYMAEBXQVOZBYLVPYOAXTYPKEBXQVQTABEYLIAEDVRPQZEYLVPHYLEDYLVSZV
+      TTWAEBYLXQWBVIAEYKSZYOYMWCAYQYSHEDXCXCVSZWDTEYKYLXQWETWFAXQXCDWGNQZYMYNWC
+      ACDDWGNQYQUUAGHDDXCCEYTWHVIYKYLXCDXQYIWSYKVSYRYIVSWSVSZWITWFAWTYJAWSYIAYQ
+      WSYISHEDXCWSYTUUBWJTWKVNVDVDWLZWQXOWMTAWRXNXHAXPXOUUCWQXOWNTAXMXGXBUJYDUT
+      VDWO $.
   $}
 
   ${
@@ -557768,6 +558373,115 @@ $( Integers mod n $)
   $}
 
   ${
+    $d v ph $.
+    $d v N $.
+    zringpoweq.1 $e |- ( ph -> N e. NN ) $.
+    $( The group power map on the additive group of integers is right
+      multiplication by its exponent.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    zringpoweq $p |- ( ph -> ( v e. ( Base ` ZZring ) |-> ( N ( .g `
+      ZZring ) v ) ) = ( v e. ( Base ` ZZring ) |-> ( v ( .r ` ZZring ) N
+      ) ) ) $=
+      ( czring cbs cfv cv cmg co cmulr wceq eqid a1i wcel wa cmul cz cn eqtrd
+      adantr nnzd simpr zringbas zringmulg syl2anc nncnd zcnd mulcomd zringmulr
+      eleqtrrd oveqi mpteq12dva ) ABEFGZCBHZEIGJZUNUOCEKGZJZUNUNLAUNMNAUOUNOZPZ
+      UPUOCQJZURUTUPCUOQJZVAUTCROUOROUPVBLUTCACSOUSDUAZUBUTUOUNRAUSUCRUNLUTUDNU
+      KZCUOUEUFUTCUOUTCVCUGUTUOVDUHUITVAURLUTQUQUOCUJULNTUM $.
+  $}
+
+  ${
+    $d v ph $.
+    $d v N $.
+    zringpowf1.1 $e |- ( ph -> N e. NN ) $.
+    $( Multiplication by a positive integer is injective on the additive
+      group of integers.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    zringpowf1 $p |- ( ph -> ( v e. ( Base ` ZZring ) |-> ( N ( .g `
+      ZZring ) v ) ) : ( Base ` ZZring ) -1-1-> ( Base ` ZZring ) ) $=
+      ( czring cbs cfv cv cmg co cmpt wf1 cmulr zringscalef1 wceq wb zringpoweq
+      f1eq1 syl mpbird ) AEFGZUABUACBHZEIGJKZLZUAUABUAUBCEMGJKZLZABCDNAUCUEOUDU
+      FPABCDQUAUAUCUERST $.
+  $}
+
+  ${
+    $d v ph $.
+    $d v N $.
+    zringpowidx.1 $e |- ( ph -> N e. NN ) $.
+    $( The index of the group power image in the additive group of
+      integers is the exponent.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    zringpowidx $p |- ( ph -> ( ( Base ` ( ZZring /s ( ZZring ~QG ran ( v
+      e. ( Base ` ZZring ) |-> ( N ( .g ` ZZring ) v ) ) ) ) ) e. Fin /\ (
+      # ` ( Base ` ( ZZring /s ( ZZring ~QG ran ( v e. ( Base ` ZZring )
+      |-> ( N ( .g ` ZZring ) v ) ) ) ) ) ) = N ) ) $=
+      ( czring cbs cfv cv cmg co cmpt crn cqg cqus cfn wcel wceq oveq12d fveq2d
+      chash cmulr a1i zringpoweq rneqd zringscalefi eqeltrd zringscaleidx eqtrd
+      eqid jca ) AEEBEFGZCBHZEIGJKZLZMJZNJZFGZOPUQTGZCQAUQEEBUKULCEUAGJKZLZMJZN
+      JZFGZOAUPVBFAEEUOVANEEQAEUIUBZAEEUNUTMVDAUMUSABCDUCUDRRSZABCDUEUFAURVCTGC
+      AUQVCTVESABCDUGUHUJ $.
+  $}
+
+  ${
+    $d v ph $.
+    $d v N $.
+    $d v G $.
+    $d v F $.
+    $d v V $.
+    ghmzpowker.1 $e |- ( ph -> G e. Abel ) $.
+    ghmzpowker.2 $e |- ( ph -> F e. ( G GrpHom ZZring ) ) $.
+    ghmzpowker.3 $e |- ( ph -> N e. NN ) $.
+    ghmzpowker.4 $e |- ( ph -> V = ( `' F " { ( 0g ` ZZring ) } ) ) $.
+    $( All elements killed by a positive integer lie in the kernel of
+      every homomorphism to the integers.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    ghmzpowker $p |- ( ph -> ( `' ( v e. ( Base ` G ) |-> ( N ( .g ` G ) v
+      ) ) " { ( 0g ` G ) } ) C_ V ) $=
+      ( cbs cfv cmg co cmpt ccnv cima czring wcel eqid c0g csn wss crn cin wceq
+      cv wa cabl cghm nnzd mulgghm syl2anc zringabl a1i zringpowf1 ghmidxjoinco
+      cz ghmaugpre simpl syl eqcomd sseqtrd ) ABDKLZEBUGZDMLZNOZPDUALUBQZCPRUAL
+      UBQZFAVHVIUCZVGUDVIUEVGVIQUFZUHVJABRKLZEVERMLZNOZDRVGCADUISEURSZVGDDUJNSG
+      AEIUKZBVDVFDEVDTVFTULUMHARUISZVOVNRRUJNSVQAUNUOZVPBVLVMREVLTVMTULUMABEIUP
+      ABCDREGVRHIUQUSVJVKUTVAAFVIJVBVC $.
+  $}
+
+  ${
+    $d v ph $.
+    $d v N $.
+    $d v G $.
+    $d v F $.
+    $d v V $.
+    ghmzpowidx.1 $e |- ( ph -> G e. Abel ) $.
+    ghmzpowidx.2 $e |- ( ph -> F e. ( G GrpHom ZZring ) ) $.
+    ghmzpowidx.3 $e |- ( ph -> N e. NN ) $.
+    ghmzpowidx.4 $e |- ( ph -> V = ( `' F " { ( 0g ` ZZring ) } ) ) $.
+    ghmzpowidx.5 $e |- ( ph -> ran F = ( Base ` ZZring ) ) $.
+    ghmzpowidx.6 $e |- ( ph -> ( Base ` ( ( G |`s V ) /s ( ( G |`s V ) ~QG
+      ( ( v e. ( Base ` G ) |-> ( N ( .g ` G ) v ) ) " V ) ) ) ) e. Fin ) $.
+    $( For an abelian group mapping onto the integers with kernel V, the
+      power index is the exponent times the index on V.  The power map on
+      V is computed in the ambient group.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    ghmzpowidx $p |- ( ph -> ( ( Base ` ( G /s ( G ~QG ran ( v e. ( Base `
+      G ) |-> ( N ( .g ` G ) v ) ) ) ) ) e. Fin /\ ( # ` ( Base ` ( G /s (
+      G ~QG ran ( v e. ( Base ` G ) |-> ( N ( .g ` G ) v ) ) ) ) ) ) = ( N
+      x. ( # ` ( Base ` ( ( G |`s V ) /s ( ( G |`s V ) ~QG ( ( v e. ( Base
+      ` G ) |-> ( N ( .g ` G ) v ) ) " V ) ) ) ) ) ) ) ) $=
+      ( cbs cfv co cqg cqus chash czring syl cv cmg cmpt crn cfn wcel cima cmul
+      cress wceq ccnv c0g csn wa cabl zringabl a1i zringpowf1 oveq2d eqid eqtrd
+      ressid imaeq2d wfn wf cghm cz nnzd mulgghm syl2anc ghmf ffn fnima oveq12d
+      fveq2d zringpowidx simpl eqeltrd eqcomd ghmidxjoinpow simpr jca ) ADDBDMN
+      EBUAZDUBNOUCZUDPOQOMNZUEUFZWERNZEDFUIOZWHWDFUGZPOZQOZMNZRNZUHOZUJAWFWGSCU
+      DZUIOZWPBSMNZEWCSUBNZOUCZWOUGZPOZQOZMNZRNZDCUKSULNUMUGZUIOZXFWDXEUGZPOZQO
+      ZMNZRNZUHOZUJZUNZWFABCDSEGSUOUFZAUPUQZHIABEIURAXCSSWSUDZPOZQOZMNZUEAXBXSM
+      AWPSXAXRQAWPSWQUIOZSAWOWQSUIKUSAXOYASUJXPWQSUOWQUTZVBTVAZAWPSWTXQPYCAWTWS
+      WQUGZXQAWOWQWSKVCAWSWQVDZYDXQUJAWQWQWSVEZYEAWSSSVFOUFZYFAXOEVGUFYGXPAEIVH
+      BWQWRSEYBWRUTVIVJSSWSWQWQYBYBVKTWQWQWSVLTWQWSVMTVAVNVNVOZAXTUEUFZXTRNZEUJ
+      ZUNZYIABEIVPZYIYKVQTVRAXJWLUEAXIWKMAXFWHXHWJQAXEFDUIAFXEJVSZUSZAXFWHXGWIP
+      YOAXEFWDYNVCVNVNVOZLVRVTZWFXMVQTAWGXLWNAXNXMYQWFXMWATAXDEXKWMUHAXDYJEAXCX
+      TRYHVOAYLYKYMYIYKWATVAAXJWLRYPVOVNVAWB $.
+  $}
+
+  ${
     $d x d j ph $.
     $d x d j I $.
     $d x d j N $.
@@ -565141,6 +565855,100 @@ $)
        6-Jan-2024.) $)
     bj-rrdrg $p |- RRfld e. DivRing $=
     ( cfield cdr crefld bj-fldssdrng refld sselii ) ABCDEF $.
+  $}
+
+  ${
+    rensgnf.1 $e |- F = ( t e. ( RR \ { 0 } ) |-> ( sgn ` t ) ) $.
+    $( The sign function on nonzero real numbers takes its values in the
+      two signs.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 25-Dec-2026.) $)
+    rensgnf $p |- F : ( RR \ { 0 } ) --> { -u 1 , 1 } $=
+      ( cr cc0 csn cdif c1 cneg cpr wf wtru cv csgn cfv wcel wa simpr eldifsnbd
+      eldifad sgnpm fmptd mptru ) DEFZGZHIHJZBKLAUEAMZNOUFBLUGUEPZQZUGUIUGDUDLU
+      HRZTUIUGDEUJSUACUBUC $.
+  $}
+
+  ${
+    $d x y t $.
+    $d x y F $.
+    rensgnghm.1 $e |- F = ( t e. ( RR \ { 0 } ) |-> ( sgn ` t ) ) $.
+    $( Sign is an endomorphism of the multiplicative group of nonzero real
+      numbers.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 25-Dec-2026.) $)
+    rensgnghm $p |- F e. ( ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 } ) )
+      GrpHom ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 } ) ) ) $=
+      ( crefld cfv cr cc0 co wcel wtru cmul cvv wceq wa simpr eldifad eldifsnbd
+      csgn sgnpm syl vx.wal vy.tru cmgp csn cdif cghm rebase re0g bj-rrdrg eqid
+      cress drngui unitgrpbas cplusg cbs fvex eqeltri remulr mgpplusg ressplusg
+      ax-mp cgrp cdr drngmgp a1i cv cneg cpr m1p1re m1p1ne0 eldifsnd fmptd cmpt
+      c1 fveq2d simpl remulcld recnd mulne0d fvmptd sgnmul syl2anc eqtrd eqtr4d
+      wne oveq12d isghmd mptru ) BDUCEZFGUDZUEZUKHZWLUFHIJUAUBKKWLWLBWKWKDWKWLF
+      DGUGUHUIULWLUJZUMZWNWKLIKWLUNEMWKWLUOELWNWLUOUPUQWKKWIWLLWMDKWIWIUJURUSUT
+      VAZWOWLVBIZJDVCIWPUIFDWLGUGUHWMVDVAVEZWQJAWKAVFZREZWKBJWRWKIZNZWSFGXAWSVN
+      VGVNVHZIZWSFIXAWRXAWRFWJJWTOZPXAWRFGXDQSZWSVITXAXCWSGWEXEWSVJTVKCVLJUAVFZ
+      WKIZUBVFZWKIZNZNZXFXHKHZBEZXFREZXHREZKHZXFBEZXHBEZKHXKXMXLREZXPXKAXLWSXSW
+      KBXBBAWKWSVMMXKCVEZXKWRXLMZNWRXLRXKYAOVOXKXLFGXKXFXHXKXFFWJXKXJXGJXJOZXGX
+      IVPTZPZXKXHFWJXKXJXIYBXGXIOTZPZVQXKXFXHXKXFYDVRXKXHYFVRXKXFFGYCQZXKXHFGYE
+      QZVSVKZXKXLXKXLFWJYIPXKXLFGYIQSVTXKXFFIXHFIXSXPMYDYFXFXHWAWBWCXKXQXNXRXOK
+      XKAXFWSXNWKBXBXTXKWRXFMZNWRXFRXKYJOVOYCXKXFYDYGSVTXKAXHWSXOWKBXBXTXKWRXHM
+      ZNWRXHRXKYKOVOYEXKXHYFYHSVTWFWDWGWH $.
+  $}
+
+  ${
+    rensgnrn.1 $e |- F = ( t e. ( RR \ { 0 } ) |-> ( sgn ` t ) ) $.
+    $( Both signs occur on the nonzero real numbers.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    rensgnrn $p |- ran F = { -u 1 , 1 } $=
+      ( c1 cneg wceq wtru cr cc0 a1i csgn cfv wcel eldifsnd simpr fveq2d adantr
+      wa eqtr2d elrnmptdv crn cpr csn cdif wf rensgnf cv neg1rr wne neg1ne0 1re
+      frnd sgnneg syl sgn1 negeqd eqtrd crp 1rp rpne0d prssd eqssd mptru ) BUAZ
+      DEZDUBZFGVDVFGHIUCUDZVFBVGVFBUEGABCUFJULGVEDVDGAVGAUGZKLZVEVEBHCGVEHIVEHM
+      GUHJZVEIUIGUJJNVJGVHVEFZRZVIVEKLZVEVLVHVEKGVKOPGVMVEFVKGVMDKLZEZVEGDHMZVM
+      VOFVPGUKJZDUMUNGVNDVNDFZGUOJZUPUQQSTGAVGVIDDBHCGDHIVQGDDURMGUSJUTNVQGVHDF
+      ZRZVIVNDWAVHDKGVTOPGVRVTVSQSTVAVBVC $.
+  $}
+
+  ${
+    $d x t $.
+    $d x F $.
+    rensgnker.1 $e |- F = ( t e. ( RR \ { 0 } ) |-> ( sgn ` t ) ) $.
+    $( The kernel of the sign homomorphism consists of the positive real
+      numbers.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 25-Dec-2026.) $)
+    rensgnker $p |- RR+ = ( `' F " { ( 0g ` ( ( mulGrp ` RRfld ) |`s ( RR
+      \ { 0 } ) ) ) } ) $=
+      ( vx.wal crp crefld cfv cr cc0 csn wceq wtru c1 wcel wa simpr a1i eldifad
+      csgn syl ccnv cmgp cdif cress co c0g cima rpred rpne0d eldifsnd cneg cmpt
+      cv cpr fveq2d eldifsnbd sgnpm fvmptd sgnrrp eqtrd jca wb wf rensgnf ax-mp
+      wfn ffn fniniseg mpbird ex ssrdv mpbid simpl clt wbr id eqtr3d cxr sgnpbi
+      rexrd elrpd eqssd cdr bj-rrdrg rebase re0g re1r eqid drngid sneqd imaeq2d
+      mptru ) EBUAZFUBGHIJZUCZUDUEZUFGZJZUGZKLEWMMJZUGZWSLEXALDEXALDUMZENZXBXAN
+      ZLXCOZXDXBWONZXBBGZMKZOZXEXFXHXEXBHIXEXBLXCPZUHXEXBXJUIUJZXEXGXBSGZMXEAXB
+      AUMZSGZXLWOBMUKMUNZBAWOXNULKZXECQXEXMXBKZOXMXBSXEXQPUOXKXEXBXEXBHWNXKRXEX
+      BHIXKUPUQURXEXCXLMKZXJXBUSTUTVAXEBWOVFZXDXIVBZXSXEWOXOBVCXSABCVDWOXOBVGVE
+      ZQWOMXBBVHZTVIVJVKLDXAELXDXCLXDOZXBYCXBHWNYCXIXFYCXDXILXDPYCXSXTXSYCYAQYB
+      TVLZXFXHVMTZRZYCXRIXBVNVOZYCXGXLMYCXFXGXLKYEXFAXBXNXLWOBXOXPXFCQXFXQOXMXB
+      SXFXQPUOXFVPZXFXBXFXBHWNYHRXFXBHIYHUPUQURTYCXIXHYDXFXHPTVQYCXBVRNXRYGVBYC
+      XBYFVTXBVSTVLWAVJVKWBLWTWRWMLMWQMWQKZLFWCNYIWDHFMWPIWEWFWGWPWHWIVEQWJWKUT
+      WL $.
+  $}
+
+  ${
+    $( The positive reals form a subgroup of index two in the
+      multiplicative group of nonzero reals.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 25-Dec-2026.) $)
+    rensgnidx $p |- ( # ` ( Base ` ( ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 }
+      ) ) /s ( ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 } ) ) ~QG RR+ ) ) ) ) =
+      2 $=
+      ( vt crefld cmgp cfv cr cc0 csn crp cqg cqus cbs chash wceq wtru a1i wcel
+      co c2 c1 wne cdif cress csgn cmpt ccnv c0g cima eqid rensgnker qushasheqd
+      cv crn cghm rensgnghm ghmhashrn cpr rensgnrn fveq2d cn 1nn nnneneg necomd
+      cneg syl wb neg1rr 1re hashprg syl2anc mpbid eqtrd 3eqtrd mptru ) BCDEFGU
+      AZUBQZVOHIQJQKDLDZRMNVPVOVOAVNAUKUCDUDZUEVOUFDGUGZIQJQKDLDVQULZLDZRNHVRVO
+      HVRMNAVQVQUHZUIOUJNVQVOVOVQVOVOUMQPNAVQWAUNOUONVTSVCZSUPZLDZRNVSWCLVSWCMN
+      AVQWAUQOURNWBSTZWDRMZNSWBNSUSPZSWBTWGNUTOSVAVDVBNWBEPZSEPZWEWFVEWHNVFOWIN
+      VGOWBSEEVHVIVJVKVLVM $.
   $}
 
   ${
@@ -713973,6 +714781,171 @@ $)
       KULUM $.
   $}
 
+  ${
+    abvsubsym.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvsubsym.2 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvsubsym.3 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    $( The absolute value of a difference is symmetric in the two
+      arguments.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 25-Dec-2026.) $)
+    abvsubsym $p |- ( ph -> ( W ` ( X ( -g ` Q ) Y ) ) = ( W ` ( Y ( -g `
+      Q ) X ) ) ) $=
+      ( csg cfv co cminusg cabv wcel cbs wceq eqid crg cgrp syl ringgrp syl2anc
+      abvrcl grpsubcld abvneg grpinvsub syl3anc fveq2d eqtr3d ) ADEBIJZKZBLJZJZ
+      CJZUKCJZEDUJKZCJACBMJZNZUKBOJZNUNUOPFAUSBUJDEUSQZUJQZABRNZBSNZAURVBFUQBCU
+      QQZUCTBUATZGHUDUQUSBCULUKVDUTULQZUEUBAUMUPCAVCDUSNEUSNUMUPPVEGHUSBUJULDEU
+      TVAVFUFUGUHUI $.
+  $}
+
+  ${
+    abvunitrat.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvunitrat.2 $e |- ( ph -> X e. ( Unit ` Q ) ) $.
+    abvunitrat.3 $e |- ( ph -> Y e. ( Unit ` Q ) ) $.
+    abvunitrat.4 $e |- ( ph -> ( W ` Y ) = 1 ) $.
+    $( For a denominator of absolute value one, the absolute value of the
+      quotient equals that of the numerator.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvunitrat $p |- ( ph -> ( W ` ( X ( -g ` ( ( mulGrp ` Q ) |`s ( Unit
+      ` Q ) ) ) Y ) ) = ( W ` X ) ) $=
+      ( cmgp cfv cui cress co cmul c1 wcel eqid syl unitcl csg cmulr unitgrpbas
+      cabv cbs wceq crg abvrcl unitgrp grpsubcld abvmul syl3anc oveq2d cr abvcl
+      cgrp syl2anc recnd mulridd 3eqtrd unitratcancel fveq2d eqtr3d ) ADEBJKBLK
+      ZMNZUAKZNZEBUBKZNZCKZVGCKZDCKAVJVKECKZONZVKPONVKACBUDKZQZVGBUEKZQZEVPQZVJ
+      VMUFFAVGVDQVQAVDVEVFDEBVDVEVDRZVERZUCVFRABUGQZVEUPQAVOWAFVNBCVNRZUHSZBVDV
+      EVSVTUISGHUJVPBVDVGVPRZVSTSZAEVDQVRHVPBVDEWDVSTSVNVPBVHCVGEWBWDVHRUKULAVL
+      PVKOIUMAVKAVKAVOVQVKUNQFWEVNVPBCVGWBWDUOUQURUSUTAVIDCABDEWCGHVAVBVC $.
+  $}
+
+  ${
+    abvunitdist.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvunitdist.2 $e |- ( ph -> X e. ( Unit ` Q ) ) $.
+    abvunitdist.3 $e |- ( ph -> Y e. ( Unit ` Q ) ) $.
+    abvunitdist.4 $e |- ( ph -> ( W ` Y ) = 1 ) $.
+    $( For a denominator of absolute value one, the distance of the
+      quotient from unity equals the distance between the units.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    abvunitdist $p |- ( ph -> ( W ` ( ( X ( -g ` ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) ) Y ) ( -g ` Q ) ( 1r ` Q ) ) ) = ( W ` ( X ( -g ` Q )
+      Y ) ) ) $=
+      ( cfv co csg cmul c1 wcel eqid cgrp syl grpsubcld unitcl cmgp cress cmulr
+      cui cur cabv cbs wceq abvrcl ringgrp unitgrpbas unitgrp ringidcld syl3anc
+      crg abvmul oveq2d cr abvcl syl2anc recnd mulridd 3eqtrd unitratsub fveq2d
+      eqtr3d ) ADEBUAJBUDJZUBKZLJZKZBUEJZBLJZKZEBUCJZKZCJZVMCJZDEVLKZCJAVPVQECJ
+      ZMKZVQNMKVQACBUFJZOZVMBUGJZOZEWCOZVPVTUHFAWCBVLVJVKWCPZVLPABUOOZBQOAWBWGF
+      WABCWAPZUIRZBUJRAVJVGOVJWCOAVGVHVIDEBVGVHVGPZVHPZUKVIPAWGVHQOWIBVGVHWJWKU
+      LRGHSWCBVGVJWFWJTRAWCBVKWFVKPWIUMSZAEVGOWEHWCBVGEWFWJTRWAWCBVNCVMEWHWFVNP
+      UPUNAVSNVQMIUQAVQAVQAWBWDVQUROFWLWAWCBCVMWHWFUSUTVAVBVCAVOVRCABDEWIGHVDVE
+      VF $.
+  $}
+
+  ${
+    $d b Q $.
+    $d b W $.
+    $d b X $.
+    abvunitb.1 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    $( Membership in the sphere of absolute value one.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    abvunitb $p |- ( X e. V <-> ( X e. ( Base ` Q ) /\ ( W ` X ) = 1 ) ) $=
+      ( cv cfv c1 wceq cbs id fveq2d eqeq1d elrab2 ) EGZCHZIJDCHZIJEDAKHBPDJZQR
+      ISPDCSLMNFO $.
+  $}
+
+  ${
+    $d b Q $.
+    $d b W $.
+    $d b X $.
+    abvunitel.1 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    abvunitel.2 $e |- ( ph -> Q e. DivRing ) $.
+    abvunitel.3 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvunitel.4 $e |- ( ph -> X e. V ) $.
+    $( Elements of absolute value one are units in a division ring.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    abvunitel $p |- ( ph -> X e. ( Unit ` Q ) ) $=
+      ( cfv wcel wne wa c1 wceq wb syl cc0 eqid cui cbs c0g a1i mpbid simpl crp
+      abvunitb simpr 1rp eqeltrd rpne0d cabv syl2anc necon3bid jca cdr drngunit
+      abveq0 mpbird ) AEBUAKZLZEBUBKZLZEBUCKZMZNZAVDVFAVDEDKZOPZNZVDAECLZVJJVKV
+      JQABCDEFGUHUDUEZVDVIUFRZAVHSMVFAVHAVHOUGAVJVIVLVDVIUIROUGLAUJUDUKULAVHSEV
+      EADBUMKZLVDVHSPEVEPQIVMVNVCBDEVEVNTVCTZVETZUSUNUOUEUPABUQLVBVGQHVCBVAEVEV
+      OVATVPURRUT $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y Q $.
+    $d x y W $.
+    $d x y V $.
+    $d x y b $.
+    $d b Q $.
+    $d b W $.
+    abvunitsubg.1 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    abvunitsubg.2 $e |- ( ph -> Q e. DivRing ) $.
+    abvunitsubg.3 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    $( The elements of absolute value one form a subgroup of the
+      multiplicative group of a division ring.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    abvunitsubg $p |- ( ph -> V e. ( SubGrp ` ( ( mulGrp ` Q ) |`s ( Unit
+      ` Q ) ) ) ) $=
+      ( vx.wal vy.tru cfv wcel wa adantr simpr c1 wceq eqid syl wb cui cress co
+      cmgp csubg wss c0 wne cv csg wral w3a cdr cabv abvunitel ex ssrdv cur cbs
+      crg abvrcl ringidcld abv1 syl2anc jca abvunitb a1i mpbird ne0d unitgrpbas
+      cgrp unitgrp grpsubcld unitcl mpbid abvunitrat eqtrd ralrimiva issubg4
+      3jca ) ACBUDKBUAKZUBUCZUEKLZCWAUFZCUGUHZIUIZJUIZWBUJKZUCZCLZJCUKZICUKZULZ
+      AWDWEWLAICWAAWFCLZWFWALAWNMZBCDWFEFABUMLZWNGNZADBUNKZLZWNHNZAWNOZUOUPUQAC
+      BURKZAXBCLZXBBUSKZLZXBDKPQZMZAXEXFAXDBXBXDRZXBRZAWSBUTLZHWRBDWRRZVAZSZVBA
+      WPWSXFGHWRBXBDXKXIVCVDVEXCXGTABCDXBEFVFVGVHVIAWKICWOWJJCWOWGCLZMZWJWIXDLZ
+      WIDKZPQZMZXOXPXRXOWIWALXPXOWAWBWHWFWGBWAWBWARZWBRZVJZWHRZXOXJWBVKLZXOWSXJ
+      WOWSXNWTNZXLSBWAWBXTYAVLZSXOBCDWFEFWOWPXNWQNZYEWOWNXNXANZUOZXOBCDWGEFYGYE
+      WOXNOZUOZVMXDBWAWIXHXTVNSXOXQWFDKZPXOBDWFWGYEYIYKXOWGXDLZWGDKPQZMZYNXOXNY
+      OYJXNYOTXOBCDWGEFVFVGVOYMYNOSVPXOWFXDLZYLPQZMZYQXOWNYRYHWNYRTXOBCDWFEFVFV
+      GVOYPYQOSVQVEWJXSTXOBCDWIEFVFVGVHVRVRVTAYDWCWMTAXJYDXMYFSIWAJCWBWHYBYCVSS
+      VH $.
+  $}
+
+  ${
+    $d b Q $.
+    $d b W $.
+    $d b R $.
+    $d b X $.
+    abvoneballb.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ R } $.
+    $( Membership in a closed ball centered at the multiplicative
+      identity.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvoneballb $p |- ( X e. B <-> ( X e. ( Base ` Q ) /\ ( W ` ( X ( -g `
+      Q ) ( 1r ` Q ) ) ) <_ R ) ) $=
+      ( cv cur cfv csg co cle wbr cbs wceq id oveq1d fveq2d breq1d elrab2 ) FHZ
+      BIJZBKJZLZDJZCMNEUCUDLZDJZCMNFEBOJAUBEPZUFUHCMUIUEUGDUIUBEUCUDUIQRSTGUA
+      $.
+  $}
+
+  ${
+    $d b ph $.
+    $d b Q $.
+    $d b W $.
+    $d b R $.
+    abvoneballcld.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ R } $.
+    abvoneballcld.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvoneballcld.3 $e |- ( ph -> R e. RR ) $.
+    $( Closed balls about unity are closed in the absolute value topology.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    abvoneballcld $p |- ( ph -> B e. ( Clsd ` ( MetOpen ` ( W o. ( -g ` Q
+      ) ) ) ) ) $=
+      ( cfv co cle wbr crab wceq a1i eqid wcel syl ringidcld cur csg ccom cmopn
+      cv cbs ccld cabv adantr crg abvrcl simpr abvmetval abvsubsym eqtrd breq1d
+      wa rabeqbidva eqcomd cxmet cxr abvmet metxmet rexrd blcld syl3anc eqeltrd
+      cmet ) ABCUAJZFUEZECUBJZUCZKZDLMZFCUFJZNZVLUDJZUGJZABVJVIVKKEJZDLMZFVONZV
+      PBWAOAGPAVPWAAVNVTFVOVOVOVOOAVOQZPAVJVORZUQZVMVSDLWDVMVIVJVKKEJVSWDCEVIVJ
+      AECUHJZRZWCHUIZWDVOCVIWBVIQZWDWFCUJRZWGWECEWEQZUKZSTZAWCULZUMWDCEVIVJWGWL
+      WMUNUOUPURUSUOAVLVOUTJRZVIVORDVARVPVRRAVLVOVHJRZWNAWFWOHWECEVKVOWBWJVKQVB
+      SVLVOVCSAVOCVIWBWHAWFWIHWKSTADIVDFVLVIDVPVQVOVQQVPQVEVFVG $.
+  $}
+
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
   Unit balls of nonarchimedean absolute values
@@ -714073,6 +715046,33 @@ $)
       OVMUBZFPZVPQRZXEWTQRZVECGHBWDWDWNGVAZWSXFXAXGXHWQXEWRVPQXHWPXDFXHWNGWOVMX
       HVFZVBVCZXHWNGFXIVCVGXHWQXEWTQXJVHVIWOHVAZXFVQXGVTXKXEVOVPQXKXDVNFXKWOHGV
       MXKVFZVJVCZVHXKXEVOWTVSQXMXKWOHFXLVCVGVIVKUOVL $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v X $.
+    $d u v Y $.
+    $d u v R $.
+    abvuladdbound.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvuladdbound.2 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q
+      ) ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q )
+      v ) ) <_ ( W ` v ) ) ) $.
+    abvuladdbound.3 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvuladdbound.4 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvuladdbound.5 $e |- ( ph -> R e. RR ) $.
+    abvuladdbound.6 $e |- ( ph -> ( W ` X ) <_ R ) $.
+    abvuladdbound.7 $e |- ( ph -> ( W ` Y ) <_ R ) $.
+    $( An ultrametric bound on both summands also bounds their sum.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 25-Dec-2026.) $)
+    abvuladdbound $p |- ( ph -> ( W ` ( X ( +g ` Q ) Y ) ) <_ R ) $=
+      ( cfv co cle eqid wcel cminusg csg cplusg cbs crg cgrp abvrcl syl ringgrp
+      cabv grpsubinv fveq2d grpinvcld wceq syl2anc eqbrtrd abvulbound eqbrtrrd
+      abvneg ) AGHDUAPZPZDUBPZQZFPGHDUCPZQZFPERAVCVEFADUDPZVDDVBUTGHVFSZVDSVBSU
+      TSZADUETZDUFTAFDUJPZTZVIIVJDFVJSZUGUHDUIUHZKLUKULABCDEFGVAIJKAVFDUTHVGVHV
+      MLUMMNAVAFPZHFPZERAVKHVFTVNVOUNILVJVFDFUTHVLVGVHUSUOOUPUQUR $.
   $}
 
   ${
@@ -736069,6 +737069,1419 @@ $)
 
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Power estimates for ultrametric absolute values
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    abvpowle1.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowle1.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowle1.3 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvpowle1.4 $e |- ( ph -> N e. NN0 ) $.
+    abvpowle1.5 $e |- ( ph -> ( W ` X ) <_ 1 ) $.
+    $( The closed unit ball of an absolute value on a division ring is
+      closed under nonnegative integer powers.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    abvpowle1 $p |- ( ph -> ( W ` ( N ( .g ` ( mulGrp ` Q ) ) X ) ) <_ 1 ) $=
+      ( cmgp cfv co cexp c1 cle eqid wcel syl syl2anc cmg cabv cbs cnzr drngnzr
+      cdr abvexp cr abvcl 1red cc0 wbr abvge0 leexp1ad cz nn0zd breqtrd eqbrtrd
+      wceq 1exp ) ACEBKLUALZMDLEDLZCNMZOPABUBLZBUCLZBVADCEVDQZVAQVEQZABUFRBUDRF
+      BUESGHIUGAVCOCNMZOPAVBOCADVDRZEVERZVBUHRGHVDVEBDEVFVGUITAUJIAVIVJUKVBPULG
+      HVDVEBDEVFVGUMTJUNACUORVHOUSACIUPCUTSUQUR $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v A $.
+    $d u v B $.
+    $d u v X $.
+    $d u v Y $.
+    $d u v R $.
+    abvprodnear.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprodnear.2 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvprodnear.3 $e |- ( ph -> A e. ( Base ` Q ) ) $.
+    abvprodnear.4 $e |- ( ph -> B e. ( Base ` Q ) ) $.
+    abvprodnear.5 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvprodnear.6 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvprodnear.7 $e |- ( ph -> R e. RR ) $.
+    abvprodnear.8 $e |- ( ph -> ( W ` ( A ( -g ` Q ) B ) ) <_ R ) $.
+    abvprodnear.9 $e |- ( ph -> ( W ` ( X ( -g ` Q ) Y ) ) <_ R ) $.
+    abvprodnear.10 $e |- ( ph -> ( W ` X ) <_ 1 ) $.
+    abvprodnear.11 $e |- ( ph -> ( W ` B ) <_ 1 ) $.
+    $( Two products are close when corresponding factors are close and the
+      indicated cross factors are in the closed unit ball.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    abvprodnear $p |- ( ph -> ( W ` ( ( A ( .r ` Q ) X ) ( -g ` Q ) ( B (
+      .r ` Q ) Y ) ) ) <_ R ) $=
+      ( cmulr cfv co csg cplusg cle cabv wcel crg abvrcl syl ringprodsub fveq2d
+      eqid cgrp ringgrp grpsubcld ringcld abvmulbound c1 cmul abvmul syl3anc cr
+      cbs wceq abvcl syl2anc cc0 abvge0 lemul12ad eqbrtrd recnd mullidd breqtrd
+      1red wbr abvuladdbound ) ABIFUBUCZUDCJVTUDFUEUCZUDZHUCBCWAUDZIVTUDZCIJWAU
+      DZVTUDZFUFUCUDZHUCGUGAWBWGHABCFIJAHFUHUCZUIZFUJUIZKWHFHWHUOZUKULZMNOPUMUN
+      ADEFGHWDWFKLAFVFUCZFVTWCIWMUOZVTUOZWLAWMFWABCWNWAUOZAWJFUPUIWLFUQULZMNURZ
+      OUSAWMFVTCWEWNWOWLNAWMFWAIJWNWPWQOPURZUSQAFGHWCIKWROQRTUTAWFHUCZVAGVBUDZG
+      UGAWTCHUCZWEHUCZVBUDZXAUGAWICWMUIZWEWMUIZWTXDVGKNWSWHWMFVTHCWEWKWNWOVCVDA
+      XBVAXCGAWIXEXBVEUIKNWHWMFHCWKWNVHVIAVQAWIXFXCVEUIKWSWHWMFHWEWKWNVHVIQAWIX
+      EVJXBUGVRKNWHWMFHCWKWNVKVIAWIXFVJXCUGVRKWSWHWMFHWEWKWNVKVIUASVLVMAGAGQVNV
+      OVPVSVM $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v X $.
+    $d u v Y $.
+    $d u v N $.
+    $d u v i $.
+    $d u v j $.
+    $d i j ph $.
+    $d i j Q $.
+    $d i j W $.
+    $d i j X $.
+    $d i j Y $.
+    $d i j N $.
+    abvpowdist.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowdist.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowdist.3 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q ) (
+      ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v )
+      ) <_ ( W ` v ) ) ) $.
+    abvpowdist.4 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvpowdist.5 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvpowdist.6 $e |- ( ph -> N e. NN0 ) $.
+    abvpowdist.7 $e |- ( ph -> ( W ` X ) <_ 1 ) $.
+    abvpowdist.8 $e |- ( ph -> ( W ` Y ) <_ 1 ) $.
+    $( Power maps of nonnegative integer exponent are nonexpanding on the
+      closed unit ball for an ultrametric absolute value.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    abvpowdist $p |- ( ph -> ( W ` ( ( N ( .g ` ( mulGrp ` Q ) ) X ) ( -g
+      ` Q ) ( N ( .g ` ( mulGrp ` Q ) ) Y ) ) ) <_ ( W ` ( X ( -g ` Q ) Y
+      ) ) ) $=
+      ( cfv co cle adantr vi vj cn0 wcel cmgp cmg csg wbr cv cc0 c1 wceq oveq1d
+      caddc id oveq12d fveq2d breq1d c0g cur cbs eqid mgpbas ringidval syl cgrp
+      mulg0 cabv abvrcl ringgrp ringidcld grpsubid syl2anc eqtrd abv0 grpsubcld
+      crg abvge0 eqbrtrd wa cmulr cmnd ringmgp simpr mgpplusg mulgnn0p1 syl3anc
+      wo wral mulgnn0cld cr abvcl leidd cdr abvpowle1 abvprodnear nn0indd mpdan
+      ) AEUCUDEGDUEQZUFQZRZEHWTRZDUGQZRZFQZGHXCRZFQZSUHZNAUAUIZGWTRZXIHWTRZXCRZ
+      FQZXGSUHUJGWTRZUJHWTRZXCRZFQZXGSUHUBUIZGWTRZXRHWTRZXCRZFQZXGSUHZXRUKUNRZG
+      WTRZYDHWTRZXCRZFQZXGSUHXHUAEUBXIUJULZXMXQXGSYIXLXPFYIXJXNXKXOXCYIXIUJGWTY
+      IUOZUMYIXIUJHWTYJUMUPUQURXIXRULZXMYBXGSYKXLYAFYKXJXSXKXTXCYKXIXRGWTYKUOZU
+      MYKXIXRHWTYLUMUPUQURXIYDULZXMYHXGSYMXLYGFYMXJYEXKYFXCYMXIYDGWTYMUOZUMYMXI
+      YDHWTYNUMUPUQURXIEULZXMXEXGSYOXLXDFYOXJXAXKXBXCYOXIEGWTYOUOZUMYOXIEHWTYPU
+      MUPUQURAXQUJXGSAXQDUSQZFQZUJAXPYQFAXPDUTQZYSXCRZYQAXNYSXOYSXCAGDVAQZUDZXN
+      YSULLUUAWTWSGYSUUADWSWSVBZUUAVBZVCZDYSWSUUCYSVBZVDZWTVBZVGVEAHUUAUDZXOYSU
+      LMUUAWTWSHYSUUEUUGUUHVGVEUPADVFUDZYSUUAUDYTYQULADVQUDZUUJAFDVHQZUDZUUKJUU
+      LDFUULVBZVIZVEZDVJZVEZAUUADYSUUDUUFUUPVKUUADXCYSYQUUDYQVBZXCVBZVLVMVNUQAU
+      UMYRUJULJUULDFYQUUNUUSVOVEVNAUUMXFUUAUDZUJXGSUHJAUUADXCGHUUDUUTUURLMVPUUL
+      UUADFXFUUNUUDVRVMVSAXRUCUDZVTZYCVTZYHXSGDWAQZRZXTHUVERZXCRZFQXGSUVDYGUVHF
+      UVDYEUVFYFUVGXCUVDWSWBUDZUVBUUBYEUVFULUVDUUKUVIUVDUUMUUKUVCUUMYCAUUMUVBJT
+      TZUUOVEZDWSUUCWCVEZUVCUVBYCAUVBWDTZUVCUUBYCAUUBUVBLTTZUUAUVEWTWSXRGUUEUUH
+      DUVEWSUUCUVEVBWEZWFWGUVDUVIUVBUUIYFUVGULUVLUVMUVCUUIYCAUUIUVBMTTZUUAUVEWT
+      WSXRHUUEUUHUVOWFWGUPUQUVDXSXTBCDXGFGHUVJUVCCUIZBUIZXCRFQZUVQFQSUHUVSUVRFQ
+      SUHWHBUUAWICUUAWIZYCAUVTUVBKTTUVDUUAWTWSXRGUUEUUHUVLUVMUVNWJUVDUUAWTWSXRH
+      UUEUUHUVLUVMUVPWJUVNUVPUVDUUMUVAXGWKUDUVJUVDUUADXCGHUUDUUTUVDUUKUUJUVKUUQ
+      VEUVNUVPVPUULUUADFXFUUNUUDWLVMZUVCYCWDUVDXGUWAWMUVCGFQUKSUHZYCAUWBUVBOTTU
+      VDDXRFHUVCDWNUDZYCAUWCUVBITTUVJUVPUVMUVCHFQUKSUHZYCAUWDUVBPTTWOWPVSWQWR
+      $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v X $.
+    $d u v R $.
+    abvulnear1.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvulnear1.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvulnear1.3 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q ) (
+      ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v )
+      ) <_ ( W ` v ) ) ) $.
+    abvulnear1.4 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvulnear1.5 $e |- ( ph -> R e. RR ) $.
+    abvulnear1.6 $e |- ( ph -> R <_ 1 ) $.
+    abvulnear1.7 $e |- ( ph -> ( W ` ( X ( -g ` Q ) ( 1r ` Q ) ) ) <_ R ) $.
+    $( A point at distance at most one from unity belongs to the closed
+      unit ball.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 25-Dec-2026.) $)
+    abvulnear1 $p |- ( ph -> ( W ` X ) <_ 1 ) $=
+      ( cfv co c1 cle wcel eqid cur csg cplusg cgrp cbs wceq crg abvrcl ringgrp
+      cabv ringidcld grpnpcan syl3anc fveq2d grpsubcld 1red abvcl syl2anc letrd
+      syl cr cdr abv1 leidd eqbrtrd abvuladdbound eqbrtrrd ) AGDUAOZDUBOZPZVHDU
+      COZPZFOGFOQRAVLGFADUDSZGDUEOZSVHVNSVLGUFADUGSZVMAFDUJOZSZVOIVPDFVPTZUHUTZ
+      DUIUTZKAVNDVHVNTZVHTZVSUKZVNVKDVIGVHWAVKTVITZULUMUNABCDQFVJVHIJAVNDVIGVHW
+      AWDVTKWCUOZWCAUPZAVJFOZEQAVQVJVNSWGVASIWEVPVNDFVJVRWAUQURLWFNMUSAVHFOZQQR
+      ADVBSVQWHQUFHIVPDVHFVRWBVCURAQWFVDVEVFVG $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v X $.
+    $d u v R $.
+    abvulunit.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvulunit.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvulunit.3 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q ) (
+      ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v )
+      ) <_ ( W ` v ) ) ) $.
+    abvulunit.4 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvulunit.5 $e |- ( ph -> R e. RR ) $.
+    abvulunit.6 $e |- ( ph -> R < 1 ) $.
+    abvulunit.7 $e |- ( ph -> ( W ` ( X ( -g ` Q ) ( 1r ` Q ) ) ) <_ R ) $.
+    $( A point at distance strictly less than one from unity has absolute
+      value one.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvulunit $p |- ( ph -> ( W ` X ) = 1 ) $=
+      ( cfv c1 cle wbr wcel adantr wceq 1red ltled abvulnear1 cur cdr cabv eqid
+      wa abv1 syl2anc cbs crg abvrcl syl ringidcld abvcl leidd csg cgrp ringgrp
+      cr co grpsubcld wn ltnled mpbid cv wo wral simpr abvulrecover eqbrtrrd ex
+      clt mtod mpbird letrd jca letri3d ) AGFOZPUAWAPQRZPWAQRZUIAWBWCABCDEFGHIJ
+      KLAEPLAUBZMUCNUDADUEOZFOZPWAQADUFSZFDUGOZSZWFPUAZHIWHDWEFWHUHZWEUHZUJZUKA
+      BCDWAFGWEIJKADULOZDWEWNUHZWLAWIDUMSZIWHDFWKUNZUOZUPZAWIGWNSZWAVBSIKWHWNDF
+      GWKWOUQUKZAWAXAURAGWEDUSOZVCZFOZEWAAWIXCWNSXDVBSIAWNDXBGWEWOXBUHAWPDUTSWR
+      DVAUOKWSVDWHWNDFXCWKWOUQUKLXANAEWALXAAEWAVORWAEQRZVEAXEPEQRZAEPVORXFVEMAE
+      PLWDVFVGAXEXFAXEUIZWFPEQXGWGWIWJAWGXEHTAWIXEITZWMUKXGBCDEFGWEXHACVHZBVHZX
+      BVCFOZXIFOQRXKXJFOQRVIBWNVJCWNVJXEJTAWTXEKTXGWNDWEWOWLXGWIWPXHWQUOUPAEVBS
+      XELTAXEVKAXDEQRXENTVLVMVNVPAEWALXAVFVQUCVRVLVMVSAWAPXAWDVTVQ $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v X $.
+    $d u v R $.
+    $d u v N $.
+    abvpownear1.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvpownear1.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpownear1.3 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvpownear1.4 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvpownear1.5 $e |- ( ph -> R e. RR ) $.
+    abvpownear1.6 $e |- ( ph -> R <_ 1 ) $.
+    abvpownear1.7 $e |- ( ph -> ( W ` ( X ( -g ` Q ) ( 1r ` Q ) ) ) <_ R ) $.
+    abvpownear1.8 $e |- ( ph -> N e. NN0 ) $.
+    $( Every closed ball about unity of radius at most one is stable under
+      nonnegative integer powers.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 25-Dec-2026.) $)
+    abvpownear1 $p |- ( ph -> ( W ` ( ( N ( .g ` ( mulGrp ` Q ) ) X ) ( -g
+      ` Q ) ( 1r ` Q ) ) ) <_ R ) $=
+      ( cfv co wcel eqid cmgp cmg cur csg cabv cbs cr crg abvrcl ringgrp mgpbas
+      cgrp syl cmnd ringmgp mulgnn0cld ringidcld grpsubcld syl2anc cle cn0 wceq
+      abvcl ringidval mulgnn0z oveq2d fveq2d abvulnear1 abv1 1red leidd eqbrtrd
+      c1 cdr abvpowdist eqbrtrrd letrd ) AFHDUAQZUBQZRZDUCQZDUDQZRZGQZHWAWBRZGQ
+      ZEAGDUEQZSZWCDUFQZSWDUGSJAWIDWBVTWAWITZWBTZADUHSZDULSAWHWLJWGDGWGTZUIUMZD
+      UJUMZAWIVSVRFHWIDVRVRTZWJUKZVSTZAWLVRUNSZWNDVRWPUOUMZPLUPAWIDWAWJWATZWNUQ
+      ZURWGWIDGWCWMWJVCUSAWHWEWISWFUGSJAWIDWBHWAWJWKWOLXBURWGWIDGWEWMWJVCUSMAVT
+      FWAVSRZWBRZGQWDWFUTAXDWCGAXCWAVTWBAWSFVASXCWAVBWTPWIVSVRFWAWQWRDWAVRWPXAV
+      DVEUSVFVGABCDFGHWAIJKLXBPABCDEGHIJKLMNOVHAWAGQZVMVMUTADVNSWHXEVMVBIJWGDWA
+      GWMXAVIUSAVMAVJVKVLVOVPOVQ $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v A $.
+    $d u v B $.
+    $d u v X $.
+    $d u v Y $.
+    $d u v C $.
+    $d u v R $.
+    abvproderror.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvproderror.2 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvproderror.3 $e |- ( ph -> A e. ( Base ` Q ) ) $.
+    abvproderror.4 $e |- ( ph -> B e. ( Base ` Q ) ) $.
+    abvproderror.5 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvproderror.6 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvproderror.7 $e |- ( ph -> C e. ( Base ` Q ) ) $.
+    abvproderror.8 $e |- ( ph -> R e. RR ) $.
+    abvproderror.9 $e |- ( ph -> ( W ` ( A ( -g ` Q ) B ) ) <_ ( W ` ( X (
+      -g ` Q ) Y ) ) ) $.
+    abvproderror.10 $e |- ( ph -> ( W ` ( B ( -g ` Q ) ( 1r ` Q ) ) ) <_ R
+      ) $.
+    abvproderror.11 $e |- ( ph -> ( W ` ( X ( -g ` Q ) ( 1r ` Q ) ) ) <_ R
+      ) $.
+    abvproderror.12 $e |- ( ph -> ( W ` ( ( A ( -g ` Q ) B ) ( -g ` Q ) C
+      ) ) <_ ( R x. ( W ` ( X ( -g ` Q ) Y ) ) ) ) $.
+    $( Propagate a first-order error bound through one multiplication.
+      The approximation C to A minus B is incremented by X minus Y.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 25-Dec-2026.) $)
+    abvproderror $p |- ( ph -> ( W ` ( ( ( A ( .r ` Q ) X ) ( -g ` Q ) ( B
+      ( .r ` Q ) Y ) ) ( -g ` Q ) ( C ( +g ` Q ) ( X ( -g ` Q ) Y ) ) ) )
+      <_ ( R x. ( W ` ( X ( -g ` Q ) Y ) ) ) ) $=
+      ( cfv co csg cplusg cur cmul cle cabv wcel crg eqid abvrcl ringprodsuberr
+      cmulr syl fveq2d cgrp ringgrp grpsubcld ringidcld ringcld grpcld cr abvcl
+      cbs syl2anc remulcld wceq abvmul syl3anc cc0 wbr abvge0 lemul12ad eqbrtrd
+      recnd mulcomd breqtrd abvuladdbound leidd ) ABJGUQUDZUECKWDUEGUFUDZUEFJKW
+      EUEZGUGUDZUEWEUEZIUDBCWEUEZJGUHUDZWEUEZWDUEZWIFWEUEZWGUEZCWJWEUEZWFWDUEZW
+      GUEZIUDHWFIUDZUIUEZUJAWHWQIABCFGJKAIGUKUDZULZGUMULZLWTGIWTUNZUOURZNOPQRUP
+      USADEGWSIWNWPLMAGVHUDZWGGWLWMXEUNZWGUNAXBGUTULXDGVAURZAXEGWDWIWKXFWDUNZXD
+      AXEGWEBCXFWEUNZXGNOVBZAXEGWEJWJXFXIXGPAXEGWJXFWJUNXDVCZVBZVDZAXEGWEWIFXFX
+      IXGXJRVBZVEAXEGWDWOWFXFXHXDAXEGWECWJXFXIXGOXKVBZAXEGWEJKXFXIXGPQVBZVDAHWR
+      SAXAWFXEULZWRVFULLXPWTXEGIWFXCXFVGVIZVJZADEGWSIWLWMLMXMXNXSAWLIUDZWRHUIUE
+      ZWSUJAXTWIIUDZWKIUDZUIUEZYAUJAXAWIXEULZWKXEULZXTYDVKLXJXLWTXEGWDIWIWKXCXF
+      XHVLVMAYBWRYCHAXAYEYBVFULLXJWTXEGIWIXCXFVGVIXRAXAYFYCVFULLXLWTXEGIWKXCXFV
+      GVISAXAYEVNYBUJVOLXJWTXEGIWIXCXFVPVIAXAYFVNYCUJVOLXLWTXEGIWKXCXFVPVITUBVQ
+      VRAWRHAWRXRVSAHSVSVTWAUCWBAWPIUDZWOIUDZWRUIUEZWSUJAXAWOXEULZXQYGYIVKLXOXP
+      WTXEGWDIWOWFXCXFXHVLVMAYHHWRWRAXAYJYHVFULLXOWTXEGIWOXCXFVGVISXRXRAXAYJVNY
+      HUJVOLXOWTXEGIWOXCXFVPVIAXAXQVNWRUJVOLXPWTXEGIWFXCXFVPVIUAAWRXRWCVQVRWBVR
+      $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v X $.
+    $d u v Y $.
+    $d u v N $.
+    $d u v R $.
+    $d u v i $.
+    $d u v j $.
+    $d i j ph $.
+    $d i j Q $.
+    $d i j W $.
+    $d i j X $.
+    $d i j Y $.
+    $d i j N $.
+    $d i j R $.
+    abvpowerror.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowerror.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowerror.3 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvpowerror.4 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvpowerror.5 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvpowerror.6 $e |- ( ph -> R e. RR ) $.
+    abvpowerror.7 $e |- ( ph -> R <_ 1 ) $.
+    abvpowerror.8 $e |- ( ph -> ( W ` ( X ( -g ` Q ) ( 1r ` Q ) ) ) <_ R ) $.
+    abvpowerror.9 $e |- ( ph -> ( W ` ( Y ( -g ` Q ) ( 1r ` Q ) ) ) <_ R ) $.
+    abvpowerror.10 $e |- ( ph -> N e. NN0 ) $.
+    $( On a closed ball of radius R at most one about unity, the
+      difference of N-th powers differs from N times the difference by at
+      most R times the distance.  No condition on the residue
+      characteristic is required.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 25-Dec-2026.) $)
+    abvpowerror $p |- ( ph -> ( W ` ( ( ( N ( .g ` ( mulGrp ` Q ) ) X ) (
+      -g ` Q ) ( N ( .g ` ( mulGrp ` Q ) ) Y ) ) ( -g ` Q ) ( N ( .g ` Q )
+      ( X ( -g ` Q ) Y ) ) ) ) <_ ( R x. ( W ` ( X ( -g ` Q ) Y ) ) ) ) $=
+      ( co vi vj cn0 wcel cmgp cfv cmg csg cmul cle wbr cv cc0 c1 caddc wceq id
+      oveq1d oveq12d fveq2d breq1d c0g cur cbs eqid mgpbas ringidval mulg0 cgrp
+      syl crg cabv abvrcl ringgrp ringidcld grpsubid syl2anc grpsubcld grpidcld
+      eqtrd abv0 cr abvcl 0red abvge0 letrd mulge0d eqbrtrd cmulr cplusg adantr
+      wa cmnd ringmgp simpr mgpplusg mulgnn0p1 syl3anc grpmnd wo mulgnn0cld cdr
+      wral abvulnear1 abvpowdist abvpownear1 abvproderror nn0indd mpdan ) AFUCU
+      DFHDUEUFZUGUFZTZFIXKTZDUHUFZTZFHIXNTZDUGUFZTZXNTZGUFZEXPGUFZUITZUJUKZSAUA
+      ULZHXKTZYDIXKTZXNTZYDXPXQTZXNTZGUFZYBUJUKUMHXKTZUMIXKTZXNTZUMXPXQTZXNTZGU
+      FZYBUJUKUBULZHXKTZYQIXKTZXNTZYQXPXQTZXNTZGUFZYBUJUKZYQUNUOTZHXKTZUUEIXKTZ
+      XNTZUUEXPXQTZXNTZGUFZYBUJUKYCUAFUBYDUMUPZYJYPYBUJUULYIYOGUULYGYMYHYNXNUUL
+      YEYKYFYLXNUULYDUMHXKUULUQZURUULYDUMIXKUUMURUSUULYDUMXPXQUUMURUSUTVAYDYQUP
+      ZYJUUCYBUJUUNYIUUBGUUNYGYTYHUUAXNUUNYEYRYFYSXNUUNYDYQHXKUUNUQZURUUNYDYQIX
+      KUUOURUSUUNYDYQXPXQUUOURUSUTVAYDUUEUPZYJUUKYBUJUUPYIUUJGUUPYGUUHYHUUIXNUU
+      PYEUUFYFUUGXNUUPYDUUEHXKUUPUQZURUUPYDUUEIXKUUQURUSUUPYDUUEXPXQUUQURUSUTVA
+      YDFUPZYJXTYBUJUURYIXSGUURYGXOYHXRXNUURYEXLYFXMXNUURYDFHXKUURUQZURUURYDFIX
+      KUUSURUSUURYDFXPXQUUSURUSUTVAAYPUMYBUJAYPDVBUFZGUFZUMAYOUUTGAYOUUTUUTXNTZ
+      UUTAYMUUTYNUUTXNAYMDVCUFZUVCXNTZUUTAYKUVCYLUVCXNAHDVDUFZUDZYKUVCUPMUVEXKX
+      JHUVCUVEDXJXJVEZUVEVEZVFZDUVCXJUVGUVCVEZVGZXKVEZVHVJAIUVEUDZYLUVCUPNUVEXK
+      XJIUVCUVIUVKUVLVHVJUSADVIUDZUVCUVEUDUVDUUTUPADVKUDZUVNAGDVLUFZUDZUVOKUVPD
+      GUVPVEZVMZVJZDVNZVJZAUVEDUVCUVHUVJUVTVOZUVEDXNUVCUUTUVHUUTVEZXNVEZVPVQVTA
+      XPUVEUDZYNUUTUPAUVEDXNHIUVHUWEUWBMNVRZUVEXQDXPUUTUVHUWDXQVEZVHVJUSAUVNUUT
+      UVEUDUVBUUTUPUWBAUVEDUUTUVHUWDUWBVSUVEDXNUUTUUTUVHUWDUWEVPVQVTUTAUVQUVAUM
+      UPKUVPDGUUTUVRUWDWAVJVTAEYAOAUVQUWFYAWBUDKUWGUVPUVEDGXPUVRUVHWCVQAUMHUVCX
+      NTZGUFZEAWDAUVQUWIUVEUDZUWJWBUDKAUVEDXNHUVCUVHUWEUWBMUWCVRZUVPUVEDGUWIUVR
+      UVHWCVQOAUVQUWKUMUWJUJUKKUWLUVPUVEDGUWIUVRUVHWEVQQWFAUVQUWFUMYAUJUKKUWGUV
+      PUVEDGXPUVRUVHWEVQWGWHAYQUCUDZWLZUUDWLZUUKYRHDWIUFZTZYSIUWPTZXNTZUUAXPDWJ
+      UFZTZXNTZGUFYBUJUWOUUJUXBGUWOUUHUWSUUIUXAXNUWOUUFUWQUUGUWRXNUWOXJWMUDZUWM
+      UVFUUFUWQUPUWOUVOUXCUWOUVQUVOUWNUVQUUDAUVQUWMKWKWKZUVSVJZDXJUVGWNVJZUWNUW
+      MUUDAUWMWOWKZUWNUVFUUDAUVFUWMMWKWKZUVEUWPXKXJYQHUVIUVLDUWPXJUVGUWPVEWPZWQ
+      WRUWOUXCUWMUVMUUGUWRUPUXFUXGUWNUVMUUDAUVMUWMNWKWKZUVEUWPXKXJYQIUVIUVLUXIW
+      QWRUSUWODWMUDZUWMUWFUUIUXAUPUWOUVNUXKUWOUVOUVNUXEUWAVJZDWSVJZUXGUWOUVEDXN
+      HIUVHUWEUXLUXHUXJVRZUVEUWTXQDYQXPUVHUWHUWTVEWQWRUSUTUWOYRYSBCUUADEGHIUXDU
+      WNCULZBULZXNTGUFZUXOGUFUJUKUXQUXPGUFUJUKWTBUVEXCCUVEXCZUUDAUXRUWMLWKWKZUW
+      OUVEXKXJYQHUVIUVLUXFUXGUXHXAUWOUVEXKXJYQIUVIUVLUXFUXGUXJXAUXHUXJUWOUVEXQD
+      YQXPUVHUWHUXMUXGUXNXAUWNEWBUDZUUDAUXTUWMOWKWKZUWOBCDYQGHIUWNDXBUDZUUDAUYB
+      UWMJWKWKZUXDUXSUXHUXJUXGUWOBCDEGHUYCUXDUXSUXHUYAUWNEUNUJUKZUUDAUYDUWMPWKW
+      KZUWNUWJEUJUKZUUDAUYFUWMQWKWKZXDUWOBCDEGIUYCUXDUXSUXJUYAUYEUWNIUVCXNTGUFE
+      UJUKZUUDAUYHUWMRWKWKZXDXEUWOBCDEYQGIUYCUXDUXSUXJUYAUYEUYIUXGXFUYGUWNUUDWO
+      XGWHXHXI $.
+  $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Local extraction of roots by contraction
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    abvcorrdist.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvcorrdist.2 $e |- ( ph -> Q e. DivRing ) $.
+    abvcorrdist.3 $e |- ( ph -> C e. ( Base ` Q ) ) $.
+    abvcorrdist.4 $e |- ( ph -> C =/= ( 0g ` Q ) ) $.
+    abvcorrdist.5 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvcorrdist.6 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvcorrdist.7 $e |- ( ph -> A e. ( Base ` Q ) ) $.
+    abvcorrdist.8 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvcorrdist.9 $e |- ( ph -> B e. ( Base ` Q ) ) $.
+    $( The distance after a correction is the absolute value of the error
+      in the linear prediction times the absolute value of the inverse
+      slope.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 25-Dec-2026.) $)
+    abvcorrdist $p |- ( ph -> ( W ` ( ( X ( -g ` Q ) ( ( A ( -g ` Q ) Z )
+      ( .r ` Q ) ( ( invr ` Q ) ` C ) ) ) ( -g ` Q ) ( Y ( -g ` Q ) ( ( B
+      ( -g ` Q ) Z ) ( .r ` Q ) ( ( invr ` Q ) ` C ) ) ) ) ) = ( ( W ` ( (
+      A ( -g ` Q ) B ) ( -g ` Q ) ( ( X ( -g ` Q ) Y ) ( .r ` Q ) C ) ) )
+      x. ( W ` ( ( invr ` Q ) ` C ) ) ) ) $=
+      ( cfv co csg cinvr cmulr cmul drngcorrsub fveq2d cabv wcel wceq eqid cgrp
+      cbs crg abvrcl syl ringgrp grpsubcld ringcld drnginvrcld abvmul abvsubsym
+      c0g syl3anc oveq1d 3eqtrd ) AGBIEUASZTDEUBSZSZEUCSZTVFTHCIVFTVHVITVFTVFTZ
+      FSGHVFTZDVITZBCVFTZVFTZVHVITZFSZVNFSZVHFSZUDTZVMVLVFTFSZVRUDTAVJVOFABCDEG
+      HIKLMNOPQRUEUFAFEUGSZUHZVNEULSZUHVHWCUHVPVSUIJAWCEVFVLVMWCUJZVFUJZAEUMUHZ
+      EUKUHAWBWFJWAEFWAUJZUNUOZEUPUOZAWCEVIVKDWDVIUJZWHAWCEVFGHWDWEWIOQUQLURZAW
+      CEVFBCWDWEWIPRUQZUQAWCEVGDEVBSZWDWMUJVGUJKLMUSWAWCEVIFVNVHWGWDWJUTVCAVQVT
+      VRUDAEFVLVMJWKWLVAVDVE $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v N $.
+    $d u v C $.
+    $d u v Z $.
+    $d u v R $.
+    $d u v X $.
+    $d u v Y $.
+    abvpowcorrdist.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowcorrdist.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowcorrdist.3 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q
+      ) ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q )
+      v ) ) <_ ( W ` v ) ) ) $.
+    abvpowcorrdist.4 $e |- ( ph -> N e. NN0 ) $.
+    abvpowcorrdist.5 $e |- ( ph -> C = ( N ( .g ` Q ) ( 1r ` Q ) ) ) $.
+    abvpowcorrdist.6 $e |- ( ph -> C =/= ( 0g ` Q ) ) $.
+    abvpowcorrdist.7 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvpowcorrdist.8 $e |- ( ph -> R e. RR ) $.
+    abvpowcorrdist.9 $e |- ( ph -> R <_ 1 ) $.
+    abvpowcorrdist.10 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvpowcorrdist.11 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvpowcorrdist.12 $e |- ( ph -> ( W ` ( X ( -g ` Q ) ( 1r ` Q ) ) ) <_
+      R ) $.
+    abvpowcorrdist.13 $e |- ( ph -> ( W ` ( Y ( -g ` Q ) ( 1r ` Q ) ) ) <_
+      R ) $.
+    $( On the ball of radius R about unity, correction for an N-th root
+      with constant slope N has Lipschitz bound R divided by the absolute
+      value of N.  Here C is the image of N in the division ring.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 25-Dec-2026.) $)
+    abvpowcorrdist $p |- ( ph -> ( W ` ( ( X ( -g ` Q ) ( ( ( N ( .g ` (
+      mulGrp ` Q ) ) X ) ( -g ` Q ) Z ) ( .r ` Q ) ( ( invr ` Q ) ` C ) )
+      ) ( -g ` Q ) ( Y ( -g ` Q ) ( ( ( N ( .g ` ( mulGrp ` Q ) ) Y ) ( -g
+      ` Q ) Z ) ( .r ` Q ) ( ( invr ` Q ) ` C ) ) ) ) ) <_ ( ( R / ( W ` C
+      ) ) x. ( W ` ( X ( -g ` Q ) Y ) ) ) ) $=
+      ( cmgp cfv cmg co csg cinvr cmul cdiv cle cur cbs eqid cgrp wcel cmnd crg
+      cmulr cabv abvrcl syl ringgrp grpmnd ringidcld mulgnn0cld eqeltrd ringmgp
+      mgpbas abvcorrdist oveq2d nn0zd grpsubcld ringmulcast eqtrd fveq2d oveq1d
+      cr abvcl syl2anc remulcld c0g drnginvrcld cc0 abvge0 abvpowerror lemul1ad
+      wbr eqbrtrd recnd mul32d c1 abvinvval wne clt abvgt0 syl3anc elrpd rpne0d
+      divrecd eqcomd breqtrd ) AIGIEUEUFZUGUFZUHZKEUIUFZUHDEUJUFZUFZEVAUFZUHXHU
+      HJGJXFUHZKXHUHXJXKUHXHUHXHUHHUFZFIJXHUHZHUFZUKUHZXJHUFZUKUHZFDHUFZULUHZXO
+      UKUHZUMAXMXGXLXHUHZGXNEUGUFZUHZXHUHZHUFZXQUKUHZXRUMAXMYBXNDXKUHZXHUHZHUFZ
+      XQUKUHYGAXGXLDEHIJKMLADGEUNUFZYCUHZEUOUFZPAYMYCEGYKYMUPZYCUPZAEUQURZEUSUR
+      AEUTURZYPAHEVBUFZURZYQMYREHYRUPZVCVDZEVEVDZEVFVDZOAYMEYKYNYKUPUUAVGVHVIZQ
+      RUAAYMXFXEGIYMEXEXEUPZYNVKZXFUPZAYQXEUSURUUAEXEUUEVJVDZOUAVHZUBAYMXFXEGJU
+      UFUUGUUHOUBVHZVLAYJYFXQUKAYIYEHAYHYDYBXHAYHXNYLXKUHYDADYLXNXKPVMAEGXNUUAA
+      GOVNAYMEXHIJYNXHUPZUUBUAUBVOZVPVQVMVRVSVQAYFXPXQAYSYEYMURYFVTURMAYMEXHYBY
+      DYNUUKUUBAYMEXHXGXLYNUUKUUBUUIUUJVOAYMYCEGXNYNYOUUCOUULVHVOYRYMEHYEYTYNWA
+      WBAFXOSAYSXNYMURXOVTURMUULYRYMEHXNYTYNWAWBZWCAYSXJYMURZXQVTURMAYMEXIDEWDU
+      FZYNUUOUPZXIUPLUUDQWEZYRYMEHXJYTYNWAWBZAYSUUNWFXQUMWJMUUQYRYMEHXJYTYNWGWB
+      ABCEFGHIJLMNUAUBSTUCUDOWHWIWKAXRFXQUKUHZXOUKUHYAAFXOXQAFSWLZAXOUUMWLAXQUU
+      RWLWMAUUSXTXOUKAUUSFWNXSULUHZUKUHZXTAXQUVAFUKAEHDLMUUDQWOVMAXTUVBAFXSUUTA
+      XSAYSDYMURZXSVTURMUUDYRYMEHDYTYNWAWBZWLAXSAXSUVDAYSUVCDUUOWPWFXSWQWJMUUDQ
+      YRYMEHDUUOYTYNUUPWRWSWTXAXBXCVQVSVQXD $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v N $.
+    $d u v C $.
+    $d u v R $.
+    $d u v X $.
+    abvpowimagebd.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowimagebd.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowimagebd.3 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q
+      ) ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q )
+      v ) ) <_ ( W ` v ) ) ) $.
+    abvpowimagebd.4 $e |- ( ph -> N e. NN0 ) $.
+    abvpowimagebd.5 $e |- ( ph -> C = ( N ( .g ` Q ) ( 1r ` Q ) ) ) $.
+    abvpowimagebd.6 $e |- ( ph -> R e. RR+ ) $.
+    abvpowimagebd.7 $e |- ( ph -> R <_ 1 ) $.
+    abvpowimagebd.8 $e |- ( ph -> R < ( W ` C ) ) $.
+    abvpowimagebd.9 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvpowimagebd.10 $e |- ( ph -> ( W ` ( X ( -g ` Q ) ( 1r ` Q ) ) ) <_
+      R ) $.
+    $( The N-th power maps the closed ball about unity of radius R into
+      the ball of radius R times the absolute value of N when R is smaller
+      than that absolute value.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvpowimagebd $p |- ( ph -> ( W ` ( ( N ( .g ` ( mulGrp ` Q ) ) X ) (
+      -g ` Q ) ( 1r ` Q ) ) ) <_ ( R x. ( W ` C ) ) ) $=
+      ( cfv cmul co cur csg cmulr cmgp cmg cbs eqid cabv wcel crg abvrcl syl
+      cgrp ringgrp ringidcld grpsubcld cmnd grpmnd mulgnn0cld eqeltrd
+      ringcld mgpbas ringmgp rpred cr abvcl syl2anc remulcld cle wceq abvmul
+      syl3anc cc0 wbr abvge0 leidd lemul12ad eqbrtrd abvsubsym cn0 ringidval
+      mulgnn0z oveq2d nn0zd ringmulcast eqtrd eqcomd oveq12d fveq2d c0g
+      grpsubid abv0 rpge0d abvpowerror eqbrtrrd ltled letrd lemul2ad
+      abvulrecover )
+      ABCEFDHTZUAUBZHIEUCTZEUDTZUBZDEUETZUBZGIEUFTZUGTZUBZXDXEUBZKLAEUHTZEXG
+      XFDXMUIZXGUIZAHEUJTZUKZEULUKZKXPEHXPUIZUMUNZAXMEXEIXDXNXEUIZAXREUOUKZX
+      TEUPUNZRAXMEXDXNXDUIZXTUQZURZADGXDEUGTZUBZXMNAXMYGEGXDXNYGUIAYBEUSUKYC
+      EUTUNMYEVAVBZVCZAXMEXEXKXDXNYAYCAXMXJXIGIXMEXIXIUIZXNVDZXJUIZAXRXIUSUK
+      ZXTEXIYKVEUNZMRVAYEURZAFXBAFOVFZAXQDXMUKZXBVGUKKYIXPXMEHDXSXNVHVIZVJZA
+      XHHTZXFHTZXBUAUBZXCVKAXQXFXMUKZYRUUAUUCVLKYFYIXPXMEXGHXFDXSXNXOVMVNAUU
+      BFXBXBAXQUUDUUBVGUKKYFXPXMEHXFXSXNVHVIZYQYSYSAXQUUDVOUUBVKVPKYFXPXMEHX
+      FXSXNVQVIAXQYRVOXBVKVPKYIXPXMEHDXSXNVQVISAXBYSVRVSVTAXHXLXEUBHTXLXHXEU
+      BZHTZXCVKAEHXHXLKYJYPWAAUUGFUUBUAUBZXCAXQUUFXMUKUUGVGUKKAXMEXEXLXHXNYA
+      YCYPYJURXPXMEHUUFXSXNVHVIAFUUBYQUUEVJYTAXKGXDXJUBZXEUBZGXFYGUBZXEUBZHT
+      UUGUUHVKAUULUUFHAUUJXLUUKXHXEAUUIXDXKXEAYNGWBUKUUIXDVLYOMXMXJXIGXDYLYM
+      EXDXIYKYDWCWDVIWEAXHUUKAXHXFYHXGUBUUKADYHXFXGNWEAEGXFXTAGMWFYFWGWHWIWJ
+      WKABCEFGHIXDJKLRYEYQPSAXDXDXEUBZHTZVOFVKAUUNEWLTZHTZVOAUUMUUOHAYBXDXMU
+      KUUMUUOVLYCYEXMEXEXDUUOXNUUOUIZYAWMVIWKAXQUUPVOVLKXPEHUUOXSUUQWNUNWHAF
+      OWOZVTMWPWQAUUBXBFUUEYSYQUURAUUBFXBUUEYQYSSAFXBYQYSQWRWSWTWSVTXA $.
+  $}
+
+  ${
+    abvpowcorr1.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowcorr1.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowcorr1.3 $e |- ( ph -> N e. NN0 ) $.
+    abvpowcorr1.4 $e |- ( ph -> C = ( N ( .g ` Q ) ( 1r ` Q ) ) ) $.
+    abvpowcorr1.5 $e |- ( ph -> C =/= ( 0g ` Q ) ) $.
+    abvpowcorr1.6 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvpowcorr1.7 $e |- ( ph -> R e. RR ) $.
+    abvpowcorr1.8 $e |- ( ph -> ( W ` ( Z ( -g ` Q ) ( 1r ` Q ) ) ) <_ ( R
+      x. ( W ` C ) ) ) $.
+    $( The first correction starting at unity lies within the prescribed
+      radius when the target lies within the scaled radius.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    abvpowcorr1 $p |- ( ph -> ( W ` ( ( ( 1r ` Q ) ( -g ` Q ) ( ( ( N ( .g
+      ` ( mulGrp ` Q ) ) ( 1r ` Q ) ) ( -g ` Q ) Z ) ( .r ` Q ) ( ( invr `
+      Q ) ` C ) ) ) ( -g ` Q ) ( 1r ` Q ) ) ) <_ R ) $=
+      ( cfv co cmul eqid wcel cur cmgp cmg csg cinvr cmulr cle cgrp cabv abvrcl
+      cbs crg ringgrp ringidcld mgpbas cmnd ringmgp mulgnn0cld grpsubcld grpmnd
+      syl c0g eqeltrd drnginvrcld ringcld abvsubsym cabl ringabl ablnncan eqtrd
+      fveq2d wceq abvmul syl3anc cr abvcl syl2anc remulcld cc0 abvge0 ringidval
+      wbr cn0 mulgnn0z oveq1d eqbrtrd leidd lemul12ad c1 mulassd cdiv abvinvval
+      recnd oveq2d wne abvgt0 elrpd rpcnd rpne0d recidd mulridd 3eqtrd breqtrd
+      clt ) ACUAPZEXECUBPZUCPZQZGCUDPZQZBCUEPZPZCUFPZQZXIQZXEXIQFPZDBFPZRQZXLFP
+      ZRQZDUGAXPXNFPZXTUGAXPXEXOXIQZFPYAACFXOXEIACUKPZCXIXEXNYCSZXISZACULTZCUHT
+      ZAFCUIPZTZYFIYHCFYHSZUJVAZCUMVAZAYCCXEYDXESZYKUNZAYCCXMXJXLYDXMSZYKAYCCXI
+      XHGYDYEYLAYCXGXFEXEYCCXFXFSZYDUOZXGSZAYFXFUPTZYKCXFYPUQVAZJYNURMUSZAYCCXK
+      BCVBPZYDUUBSZXKSHABEXECUCPZQYCKAYCUUDCEXEYDUUDSAYGCUPTYLCUTVAJYNURVCZLVDZ
+      VEZUSYNVFAYBXNFAYCCXIXEXNYDYEAYFCVGTYKCVHVAYNUUGVIVKVJAYAXJFPZXSRQZXTUGAY
+      IXJYCTZXLYCTZYAUUIVLIUUAUUFYHYCCXMFXJXLYJYDYOVMVNAUUHXRXSXSAYIUUJUUHVOTIU
+      UAYHYCCFXJYJYDVPVQADXQNAYIBYCTZXQVOTIUUEYHYCCFBYJYDVPVQZVRAYIUUKXSVOTIUUF
+      YHYCCFXLYJYDVPVQZUUNAYIUUJVSUUHUGWBIUUAYHYCCFXJYJYDVTVQAYIUUKVSXSUGWBIUUF
+      YHYCCFXLYJYDVTVQAUUHGXEXIQFPZXRUGAUUHXEGXIQZFPUUOAXJUUPFAXHXEGXIAYSEWCTXH
+      XEVLYTJYCXGXFEXEYQYRCXEXFYPYMWAWDVQWEVKACFXEGIYNMVFVJOWFAXSUUNWGWHWFWFAXT
+      DXQXSRQZRQDWIRQDADXQXSADNWMZAXQUUMWMAXSUUNWMWJAUUQWIDRAUUQXQWIXQWKQZRQWIA
+      XSUUSXQRACFBHIUUELWLWNAXQAXQAXQUUMAYIUULBUUBWOVSXQXDWBIUUELYHYCCFBUUBYJYD
+      UUCWPVNWQZWRAXQUUTWSWTVJWNADUURXAXBXC $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v N $.
+    $d u v C $.
+    $d u v R $.
+    $d u v Z $.
+    $d u v X $.
+    abvpowcorrcl.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowcorrcl.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowcorrcl.3 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvpowcorrcl.4 $e |- ( ph -> N e. NN0 ) $.
+    abvpowcorrcl.5 $e |- ( ph -> C = ( N ( .g ` Q ) ( 1r ` Q ) ) ) $.
+    abvpowcorrcl.6 $e |- ( ph -> C =/= ( 0g ` Q ) ) $.
+    abvpowcorrcl.7 $e |- ( ph -> R e. RR+ ) $.
+    abvpowcorrcl.8 $e |- ( ph -> R <_ 1 ) $.
+    abvpowcorrcl.9 $e |- ( ph -> R < ( W ` C ) ) $.
+    abvpowcorrcl.10 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvpowcorrcl.11 $e |- ( ph -> ( W ` ( Z ( -g ` Q ) ( 1r ` Q ) ) ) <_ (
+      R x. ( W ` C ) ) ) $.
+    abvpowcorrcl.12 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvpowcorrcl.13 $e |- ( ph -> ( W ` ( X ( -g ` Q ) ( 1r ` Q ) ) ) <_ R
+      ) $.
+    $( The correction for extracting an N-th root preserves the closed
+      ball about unity if the target is in the scaled ball.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    abvpowcorrcl $p |- ( ph -> ( W ` ( ( X ( -g ` Q ) ( ( ( N ( .g ` (
+      mulGrp ` Q ) ) X ) ( -g ` Q ) Z ) ( .r ` Q ) ( ( invr ` Q ) ` C ) )
+      ) ( -g ` Q ) ( 1r ` Q ) ) ) <_ R ) $=
+      ( cur cfv cmgp cmg csg cinvr cmulr cbs eqid crg wcel cgrp cabv abvrcl syl
+      co ringgrp ringidcld mgpbas cmnd ringmgp mulgnn0cld grpsubcld c0g eqeltrd
+      grpmnd drnginvrcld ringcld rpred abvpowcorr1 cle abvsubsym w3a grpnnncan2
+      wceq 3jca syl2anc fveq2d cdiv cmul cr abvcl wne cc0 clt wbr syl3anc elrpd
+      abvgt0 rpdivcld remulcld grpsubid abv0 rpge0d eqbrtrd abvpowcorrdist 1red
+      eqtrd c1 abvge0 crp divlt1lt mpbird ltled lemul12ad recnd mullidd breqtrd
+      wb letrd abvulrecover ) ABCEFHEUDUEZGXOEUFUEZUGUEZUSZJEUHUEZUSZDEUIUEZUEZ
+      EUJUEZUSZXSUSZXOXSUSZIGIXQUSZJXSUSZYBYCUSZXSUSZXOXSUSZLMAEUKUEZEXSYEXOYLU
+      LZXSULZAEUMUNZEUOUNZAHEUPUEZUNZYOLYQEHYQULZUQURZEUTURZAYLEXSXOYDYMYNUUAAY
+      LEXOYMXOULYTVAZAYLEYCXTYBYMYCULZYTAYLEXSXRJYMYNUUAAYLXQXPGXOYLEXPXPULZYMV
+      BZXQULZAYOXPVCUNYTEXPUUDVDURZNUUBVETVFAYLEYADEVGUEZYMUUHULZYAULKADGXOEUGU
+      EZUSYLOAYLUUJEGXOYMUUJULAYPEVCUNUUAEVIURNUUBVEVHZPVJZVKVFZUUBVFZAYLEXSYJX
+      OYMYNUUAAYLEXSIYIYMYNUUAUBAYLEYCYHYBYMUUCYTAYLEXSYGJYMYNUUAAYLXQXPGIUUEUU
+      FUUGNUBVETVFUULVKVFZUUBVFZAFQVLZADEFGHJKLNOPTUUQUAVMAYFYKXSUSHUEYKYFXSUSZ
+      HUEZFVNAEHYFYKLUUNUUPVOAUUSYJYEXSUSZHUEZFVNAUURUUTHAYPYJYLUNZYEYLUNZXOYLU
+      NZVPUURUUTVRUUAAUVBUVCUVDUUOUUMUUBVSYLEXSYJYEXOYMYNVQVTWAAUVAFDHUEZWBUSZI
+      XOXSUSZHUEZWCUSZFAYRUUTYLUNUVAWDUNLAYLEXSYJYEYMYNUUAUUOUUMVFYQYLEHUUTYSYM
+      WEVTAUVFUVHAUVFAFUVEQAUVEAYRDYLUNZUVEWDUNLUUKYQYLEHDYSYMWEVTAYRUVJDUUHWFW
+      GUVEWHWILUUKPYQYLEHDUUHYSYMUUIWLWJWKZWMZVLZAYRUVGYLUNZUVHWDUNLAYLEXSIXOYM
+      YNUUAUBUUBVFZYQYLEHUVGYSYMWEVTZWNUUQABCDEFGHIXOJKLMNOPTUUQRUBUUBUCAXOXOXS
+      USZHUEZWGFVNAUVRUUHHUEZWGAUVQUUHHAYPUVDUVQUUHVRUUAUUBYLEXSXOUUHYMUUIYNWOV
+      TWAAYRUVSWGVRLYQEHUUHYSUUIWPURXAAFQWQWRWSAUVIXBFWCUSFVNAUVFXBUVHFUVMAWTZU
+      VPUUQAUVFUVLWQAYRUVNWGUVHVNWILUVOYQYLEHUVGYSYMXCVTAUVFXBUVMUVTAUVFXBWHWIZ
+      FUVEWHWIZSAFWDUNUVEXDUNUWAUWBXLUUQUVKFUVEXEVTXFXGUCXHAFAFUUQXIXJXKXMWRWRX
+      N $.
+  $}
+
+  ${
+    $d a b $.
+    $d a ph $.
+    $d a Q $.
+    $d a B $.
+    $d a X $.
+    $d a C $.
+    $d a N $.
+    $d a Z $.
+    $d b Q $.
+    $d b W $.
+    $d b R $.
+    $d b X $.
+    abvpowcorrval.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ R } $.
+    abvpowcorrval.2 $e |- F = ( a e. B |-> ( a ( -g ` Q ) ( ( ( N ( .g ` (
+      mulGrp ` Q ) ) a ) ( -g ` Q ) Z ) ( .r ` Q ) ( ( invr ` Q ) ` C ) )
+      ) ) $.
+    abvpowcorrval.3 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowcorrval.4 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowcorrval.5 $e |- ( ph -> N e. NN0 ) $.
+    abvpowcorrval.6 $e |- ( ph -> C = ( N ( .g ` Q ) ( 1r ` Q ) ) ) $.
+    abvpowcorrval.7 $e |- ( ph -> C =/= ( 0g ` Q ) ) $.
+    abvpowcorrval.8 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvpowcorrval.9 $e |- ( ph -> X e. B ) $.
+    $( Evaluation of the correction map on the ball about unity.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    abvpowcorrval $p |- ( ph -> ( F ` X ) = ( X ( -g ` Q ) ( ( ( N ( .g `
+      ( mulGrp ` Q ) ) X ) ( -g ` Q ) Z ) ( .r ` Q ) ( ( invr ` Q ) ` C )
+      ) ) ) $=
+      ( cv cmgp cfv cmg co csg cinvr cmulr cbs cmpt wceq wa simpr oveq2d oveq1d
+      a1i oveq12d eqid crg wcel cgrp abvrcl syl ringgrp cur cle wbr abvoneballb
+      cabv wb mpbid simpl mgpbas cmnd mulgnn0cld grpsubcld c0g grpmnd ringidcld
+      ringmgp eqeltrd drnginvrcld ringcld fvmptd ) AKIKUBZGWFDUCUDZUEUDZUFZJDUG
+      UDZUFZCDUHUDZUDZDUIUDZUFZWJUFZIGIWHUFZJWJUFZWMWNUFZWJUFBFDUJUDZFKBWPUKULA
+      NUQAWFIULZUMZWFIWOWSWJAXAUNZXBWKWRWMWNXBWIWQJWJXBWFIGWHXCUOUPUPURUAAWTDWJ
+      IWSWTUSZWJUSZADUTVAZDVBVAZAHDVJUDZVAXFPXHDHXHUSVCVDZDVEVDZAIWTVAZIDVFUDZW
+      JUFHUDEVGVHZUMZXKAIBVAZXNUAXOXNVKABDEHILMVIUQVLXKXMVMVDZAWTDWNWRWMXDWNUSX
+      IAWTDWJWQJXDXEXJAWTWHWGGIWTDWGWGUSZXDVNWHUSAXFWGVOVAXIDWGXQWAVDQXPVPTVQAW
+      TDWLCDVRUDZXDXRUSWLUSOACGXLDUEUDZUFWTRAWTXSDGXLXDXSUSAXGDVOVAXJDVSVDQAWTD
+      XLXDXLUSXIVTVPWBSWCWDVQWE $.
+  $}
+
+  ${
+    $d u v a b $.
+    $d u v a b ph $.
+    $d u v a b Q $.
+    $d u v a b W $.
+    $d u v a b N $.
+    $d u v a b C $.
+    $d u v a b R $.
+    $d u v a b Z $.
+    $d u v a B $.
+    $d u v F $.
+    abvpowcorrf.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ R } $.
+    abvpowcorrf.2 $e |- F = ( a e. B |-> ( a ( -g ` Q ) ( ( ( N ( .g ` (
+      mulGrp ` Q ) ) a ) ( -g ` Q ) Z ) ( .r ` Q ) ( ( invr ` Q ) ` C ) )
+      ) ) $.
+    abvpowcorrf.3 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowcorrf.4 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowcorrf.5 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvpowcorrf.6 $e |- ( ph -> N e. NN0 ) $.
+    abvpowcorrf.7 $e |- ( ph -> C = ( N ( .g ` Q ) ( 1r ` Q ) ) ) $.
+    abvpowcorrf.8 $e |- ( ph -> C =/= ( 0g ` Q ) ) $.
+    abvpowcorrf.9 $e |- ( ph -> R e. RR+ ) $.
+    abvpowcorrf.10 $e |- ( ph -> R <_ 1 ) $.
+    abvpowcorrf.11 $e |- ( ph -> R < ( W ` C ) ) $.
+    abvpowcorrf.12 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvpowcorrf.13 $e |- ( ph -> ( W ` ( Z ( -g ` Q ) ( 1r ` Q ) ) ) <_ (
+      R x. ( W ` C ) ) ) $.
+    $( The correction is a self-map of the closed ball about unity.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    abvpowcorrf $p |- ( ph -> F : B --> B ) $=
+      ( cv cmgp cfv cmg csg cinvr cmulr wcel cbs cur cle wbr eqid crg cgrp cabv
+      co wa adantr abvrcl syl ringgrp simpr wb abvoneballb a1i mpbid simpl cmnd
+      mgpbas ringmgp cn0 mulgnn0cld grpsubcld c0g wceq grpmnd ringidcld eqeltrd
+      cdr wne drnginvrcld ringcld wo wral crp c1 cmul abvpowcorrcl mpbird fmptd
+      clt jca ) ALBLUGZIWTFUHUIZUJUIZVCZKFUKUIZVCZEFULUIZUIZFUMUIZVCZXDVCZBHAWT
+      BUNZVDZXJBUNZXJFUOUIZUNZXJFUPUIZXDVCJUIGUQURZVDZXLXOXQXLXNFXDWTXIXNUSZXDU
+      SZXLFUTUNZFVAUNZXLJFVBUIZUNZYAAYDXKQVEZYCFJYCUSVFVGZFVHVGZXLWTXNUNZWTXPXD
+      VCJUIGUQURZVDZYHXLXKYJAXKVIXKYJVJXLBFGJWTMNVKVLVMZYHYIVNVGZXLXNFXHXEXGXSX
+      HUSYFXLXNFXDXCKXSXTYGXLXNXBXAIWTXNFXAXAUSZXSVPXBUSXLYAXAVOUNYFFXAYMVQVGAI
+      VRUNXKSVEZYLVSAKXNUNXKUEVEZVTXLXNFXFEFWAUIZXSYPUSXFUSAFWFUNXKPVEZXLEIXPFU
+      JUIZVCZXNAEYSWBXKTVEZXLXNYRFIXPXSYRUSXLYBFVOUNYGFWCVGYNXLXNFXPXSXPUSYFWDV
+      SWEAEYPWGXKUAVEZWHWIVTXLCDEFGIJWTKYQYEADUGZCUGZXDVCJUIZUUBJUIUQURUUDUUCJU
+      IUQURWJCXNWKDXNWKXKRVEYNYTUUAAGWLUNXKUBVEAGWMUQURXKUCVEAGEJUIZWRURXKUDVEY
+      OAKXPXDVCJUIGUUEWNVCUQURXKUFVEYLXLYJYIYKYHYIVIVGWOWSXMXRVJXLBFGJXJMNVKVLW
+      POWQ $.
+  $}
+
+  ${
+    $d u v a b x y $.
+    $d u v a b x y ph $.
+    $d u v a b x y Q $.
+    $d u v a b x y W $.
+    $d u v a b x y N $.
+    $d u v a b x y C $.
+    $d u v a b x y R $.
+    $d u v a b x y Z $.
+    $d u v a x y B $.
+    $d u v x y F $.
+    abvpowcorrlip.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ R } $.
+    abvpowcorrlip.2 $e |- F = ( a e. B |-> ( a ( -g ` Q ) ( ( ( N ( .g ` (
+      mulGrp ` Q ) ) a ) ( -g ` Q ) Z ) ( .r ` Q ) ( ( invr ` Q ) ` C ) )
+      ) ) $.
+    abvpowcorrlip.3 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowcorrlip.4 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowcorrlip.5 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q
+      ) ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q )
+      v ) ) <_ ( W ` v ) ) ) $.
+    abvpowcorrlip.6 $e |- ( ph -> N e. NN0 ) $.
+    abvpowcorrlip.7 $e |- ( ph -> C = ( N ( .g ` Q ) ( 1r ` Q ) ) ) $.
+    abvpowcorrlip.8 $e |- ( ph -> C =/= ( 0g ` Q ) ) $.
+    abvpowcorrlip.9 $e |- ( ph -> R e. RR+ ) $.
+    abvpowcorrlip.10 $e |- ( ph -> R <_ 1 ) $.
+    abvpowcorrlip.11 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    $( The Lipschitz estimate for the correction in the metric of the
+      division ring.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvpowcorrlip $p |- ( ( ph /\ ( x e. B /\ y e. B ) ) -> ( ( F ` x ) (
+      W o. ( -g ` Q ) ) ( F ` y ) ) <_ ( ( R / ( W ` C ) ) x. ( x ( W o. (
+      -g ` Q ) ) y ) ) ) $=
+      ( cv wcel wa cfv csg ccom co cdiv cmul cle cmgp cmg cinvr cmulr cdr
+      adantr cabv cn0 cur wceq c0g wne cbs simpr simpl syl abvpowcorrval
+      oveq12d eqid crg cgrp abvrcl ringgrp wbr wb abvoneballb a1i mpbid
+      mgpbas cmnd ringmgp mulgnn0cld grpsubcld grpmnd ringidcld eqeltrd
+      drnginvrcld ringcld abvmetval eqtrd wo wral crp rpred c1
+      abvpowcorrdist eqbrtrd eqcomd oveq2d breqtrd )
+      ABUGZCUHZDUGZCUHZUIZUIZXGJUJZXIJUJZLHUKUJZULZUMZIGLUJUNUMZXGXIXOUMLUJZ
+      UOUMZXRXGXIXPUMZUOUMUPXLXQXGKXGHUQUJZURUJZUMZMXOUMZGHUSUJZUJZHUTUJZUMZ
+      XOUMZXIKXIYCUMZMXOUMZYGYHUMZXOUMZXOUMLUJZXTUPXLXQYJYNXPUMYOXLXMYJXNYNX
+      PXLCGHIJKLXGMNOPQAHVAUHXKRVBZALHVCUJZUHZXKSVBZAKVDUHXKUAVBZAGKHVEUJZHU
+      RUJZUMZVFXKUBVBZAGHVGUJZVHXKUCVBZAMHVIUJZUHXKUFVBZXLXKXHAXKVJZXHXJVKVL
+      ZVMXLCGHIJKLXIMNOPQYPYSYTUUDUUFUUHXLXKXJUUIXHXJVJVLZVMVNXLHLYJYNYSXLUU
+      GHXOXGYIUUGVOZXOVOZXLHVPUHZHVQUHZXLYRUUNYSYQHLYQVOVRVLZHVSVLZXLXGUUGUH
+      ZXGUUAXOUMLUJIUPVTZUIZUURXLXHUUTUUJXHUUTWAXLCHILXGOPWBWCWDZUURUUSVKVLZ
+      XLUUGHYHYEYGUULYHVOZUUPXLUUGHXOYDMUULUUMUUQXLUUGYCYBKXGUUGHYBYBVOZUULW
+      EZYCVOZXLUUNYBWFUHUUPHYBUVDWGVLZYTUVBWHUUHWIXLUUGHYFGUUEUULUUEVOYFVOYP
+      XLGUUCUUGUUDXLUUGUUBHKUUAUULUUBVOXLUUOHWFUHUUQHWJVLYTXLUUGHUUAUULUUAVO
+      UUPWKWHWLUUFWMZWNWIXLUUGHXOXIYMUULUUMUUQXLXIUUGUHZXIUUAXOUMLUJIUPVTZUI
+      ZUVIXLXJUVKUUKXJUVKWAXLCHILXIOPWBWCWDZUVIUVJVKVLZXLUUGHYHYLYGUULUVCUUP
+      XLUUGHXOYKMUULUUMUUQXLUUGYCYBKXIUVEUVFUVGYTUVMWHUUHWIUVHWNWIWOWPXLEFGH
+      IKLXGXIMYPYSAFUGZEUGZXOUMLUJZUVNLUJUPVTUVPUVOLUJUPVTWQEUUGWRFUUGWRXKTV
+      BYTUUDUUFUUHXLIAIWSUHXKUDVBWTAIXAUPVTXKUEVBUVBUVMXLUUTUUSUVAUURUUSVJVL
+      XLUVKUVJUVLUVIUVJVJVLXBXCXLXSYAXRUOXLYAXSXLHLXGXIYSUVBUVMWOXDXEXF $.
+  $}
+
+  ${
+    $d u v a b x y z $.
+    $d u v a b x y z ph $.
+    $d u v a b x y z Q $.
+    $d u v a b x y z W $.
+    $d u v a b x y z N $.
+    $d u v a b x y z C $.
+    $d u v a b x y z R $.
+    $d u v a b x y z Z $.
+    $d u v a x y z B $.
+    abvpowroot.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ R } $.
+    abvpowroot.2 $e |- ( ph -> Q e. DivRing ) $.
+    abvpowroot.3 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpowroot.4 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q ) (
+      ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v )
+      ) <_ ( W ` v ) ) ) $.
+    abvpowroot.5 $e |- ( ph -> N e. NN0 ) $.
+    abvpowroot.6 $e |- ( ph -> C = ( N ( .g ` Q ) ( 1r ` Q ) ) ) $.
+    abvpowroot.7 $e |- ( ph -> C =/= ( 0g ` Q ) ) $.
+    abvpowroot.8 $e |- ( ph -> R e. RR+ ) $.
+    abvpowroot.9 $e |- ( ph -> R <_ 1 ) $.
+    abvpowroot.10 $e |- ( ph -> R < ( W ` C ) ) $.
+    abvpowroot.11 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvpowroot.12 $e |- ( ph -> ( W ` ( Z ( -g ` Q ) ( 1r ` Q ) ) ) <_ ( R
+      x. ( W ` C ) ) ) $.
+    abvpowroot.13 $e |- ( ph -> ( W o. ( -g ` Q ) ) e. ( CMet ` ( Base ` Q
+      ) ) ) $.
+    $( Local extraction of N-th roots in a complete ultrametric division
+      ring.  Write C for N times unity.  If zero is less than R and R is
+      smaller than the absolute value of C, each target at distance at
+      most R times that absolute value from unity has exactly one N-th
+      root in the closed ball of radius R about unity, provided R is at
+      most one.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvpowroot $p |- ( ph -> E! z e. B ( N ( .g ` ( mulGrp ` Q ) ) z ) = Z
+      ) $=
+      ( cv va cmgp cfv cmg co csg cinvr cmulr cmpt wceq wreu vx.wal vy.tru
+      ccom cdiv cbs rpred abvoneballcld cur wcel cle wbr wa eqid cabv crg
+      abvrcl syl ringidcld cc0 c0g cgrp ringgrp grpsubid syl2anc fveq2d abv0
+      eqtrd rpge0d eqbrtrd jca wb abvoneballb a1i mpbird ne0d cr cmnd grpmnd
+      mulgnn0cld eqeltrd abvcl wne clt abvgt0 syl3anc elrpd rpdivcld c1 crp
+      divlt1lt cres wf abvpowcorrf wfn ffnd fnresdm feq1d abvpowcorrlip
+      bfpcld cdr adantr cn0 simpr abvpowcorrval eqeq1d mpbid simpl mgpbas
+      ringmgp drngcorrfix bitrd reubidva )
+      ACUFZUGBUGUFZIYKGUHUIZUJUIZUKKGULUIZUKFGUMUIUIZGUNUIZUKYNUKUOZUIZYJUPZ
+      CBUQIYJYMUKZKUPZCBUQAURUSCJYNUTBYQHFJUIZVAUKZGVBUIZUEABGHJLMOAHTVCZVDA
+      BGVEUIZAUUFBVFZUUFUUDVFZUUFUUFYNUKZJUIZHVGVHZVIZAUUHUUKAUUDGUUFUUDVJZU
+      UFVJZAJGVKUIZVFZGVLVFZOUUOGJUUOVJZVMZVNZVOZAUUJVPHVGAUUJGVQUIZJUIZVPAU
+      UIUVBJAGVRVFZUUHUUIUVBUPAUUQUVDUUTGVSZVNZUVAUUDGYNUUFUVBUUMUVBVJZYNVJV
+      TWAWBAUUPUVCVPUPOUUOGJUVBUURUVGWCVNWDAHTWEWFWGUUGUULWHABGHJUUFLMWIWJWK
+      WLAHUUBTAUUBAUUPFUUDVFZUUBWMVFOAFIUUFGUJUIZUKZUUDRAUUDUVIGIUUFUUMUVIVJ
+      ZAUVDGWNVFZUVFGWOZVNQUVAWPWQZUUOUUDGJFUURUUMWRWAAUUPUVHFUVBWSZVPUUBWTV
+      HOUVNSUUOUUDGJFUVBUURUUMUVGXAXBXCZXDAUUCXEWTVHZHUUBWTVHZUBAHWMVFUUBXFV
+      FUVQUVRWHUUEUVPHUUBXGWAWKABBYQBXHZXIBBYQXIABDEFGHYQIJKUGLMYQVJZNOPQRST
+      UAUBUCUDXJZABBUVSYQAYQBXKUVSYQUPABBYQUWAXLBYQXMVNXNWKAURBUSDEFGHYQIJKU
+      GLMUVTNOPQRSTUAUCXOXPAYSUUACBAYJBVFZVIZYSYJYTKYNUKYOYPUKYNUKZYJUPUUAUW
+      CYRUWDYJUWCBFGHYQIJYJKUGLMUVTAGXQVFUWBNXRZAUUPUWBOXRZAIXSVFUWBQXRZAFUV
+      JUPUWBRXRZAUVOUWBSXRZAKUUDVFUWBUCXRZAUWBXTZYAYBUWCYTFGYJKUWEUWCFUVJUUD
+      UWHUWCUUDUVIGIUUFUUMUVKUWCUVDUVLUWCUUQUVDUWCUUPUUQUWFUUSVNZUVEVNUVMVNU
+      WGUWCUUDGUUFUUMUUNUWLVOWPWQUWIUWJUWCYJUUDVFZYJUUFYNUKJUIHVGVHZVIZUWMUW
+      CUWBUWOUWKUWBUWOWHUWCBGHJYJLMWIWJYCUWMUWNYDVNZUWCUUDYMYLIYJUUDGYLYLVJZ
+      UUMYEYMVJUWCUUQYLWNVFUWLGYLUWQYFVNUWGUWPWPYGYHYIYC $.
+  $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Principal unit subgroups and additive residue classes
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d x u v ph $.
+    $d x u v Q $.
+    $d x u v W $.
+    $d x u v B $.
+    $d x u v V $.
+    $d x u v R $.
+    $d x u v b $.
+    $d b Q $.
+    $d b W $.
+    $d b R $.
+    abvprinss.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ R } $.
+    abvprinss.2 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    abvprinss.3 $e |- ( ph -> Q e. DivRing ) $.
+    abvprinss.4 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprinss.5 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q ) (
+      ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v )
+      ) <_ ( W ` v ) ) ) $.
+    abvprinss.6 $e |- ( ph -> R e. RR+ ) $.
+    abvprinss.7 $e |- ( ph -> R < 1 ) $.
+    $( A closed ball about unity of positive radius less than one lies on
+      the sphere of absolute value one.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvprinss $p |- ( ph -> B C_ V ) $=
+      ( wcel cfv wbr adantr vx.wal cv wa cbs c1 wceq cur csg co cle abvoneballb
+      simpr wb a1i mpbid simpl syl cdr cabv wo wral crp rpred clt abvulunit jca
+      abvunitb mpbird ex ssrdv ) AUABGAUAUBZBQZVKGQZAVLUCZVMVKEUDRZQZVKHRUEUFZU
+      CZVNVPVQVNVPVKEUGREUHRZUIHRFUJSZUCZVPVNVLWAAVLULVLWAUMVNBEFHVKIJUKUNUOZVP
+      VTUPUQZVNCDEFHVKAEURQVLLTAHEUSRQVLMTADUBZCUBZVSUIHRZWDHRUJSWFWEHRUJSUTCVO
+      VADVOVAVLNTWCVNFAFVBQVLOTVCAFUEVDSVLPTVNWAVTWBVPVTULUQVEVFVMVRUMVNEGHVKIK
+      VGUNVHVIVJ $.
+  $}
+
+  ${
+    $d b Q $.
+    $d b W $.
+    $d b R $.
+    abvprin1.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r `
+      Q ) ) ) <_ R } $.
+    abvprin1.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprin1.3 $e |- ( ph -> R e. RR+ ) $.
+    $( Unity lies in every closed ball of positive radius centered there.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    abvprin1 $p |- ( ph -> ( 1r ` Q ) e. B ) $=
+      ( cur cfv wcel cbs csg co cle eqid syl cc0 wceq wbr wa cabv crg ringidcld
+      abvrcl c0g cgrp ringgrp grpsubid syl2anc fveq2d abv0 eqtrd rpge0d eqbrtrd
+      jca wb abvoneballb a1i mpbird ) ACJKZBLZVBCMKZLZVBVBCNKZOZEKZDPUAZUBZAVEV
+      IAVDCVBVDQZVBQAECUCKZLZCUDLZHVLCEVLQZUFRZUEZAVHSDPAVHCUGKZEKZSAVGVREACUHL
+      ZVEVGVRTAVNVTVPCUIRVQVDCVFVBVRVKVRQZVFQUJUKULAVMVSSTHVLCEVRVOWAUMRUNADIUO
+      UPUQVCVJURABCDEVBFGUSUTVA $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v b $.
+    $d u v R $.
+    $d u v X $.
+    $d b Q $.
+    $d b W $.
+    $d b R $.
+    $d b X $.
+    abvprinel.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ R } $.
+    abvprinel.2 $e |- ( ph -> Q e. DivRing ) $.
+    abvprinel.3 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprinel.4 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q ) (
+      ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v )
+      ) <_ ( W ` v ) ) ) $.
+    abvprinel.5 $e |- ( ph -> R e. RR+ ) $.
+    abvprinel.6 $e |- ( ph -> R < 1 ) $.
+    abvprinel.7 $e |- ( ph -> X e. B ) $.
+    $( Elements in a closed ball of radius less than one about unity are
+      units of absolute value one.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvprinel $p |- ( ph -> ( X e. ( Unit ` Q ) /\ ( W ` X ) = 1 ) ) $=
+      ( cfv wcel c1 eqid cui wceq cbs c0g wne wa cur csg co cle wbr abvoneballb
+      a1i mpbid simpl syl cc0 crp rpred simpr abvulunit 1rp eqeltrd rpne0d cabv
+      wb abveq0 syl2anc necon3bid jca cdr drngunit mpbird ) AHEUAQZRZHGQZSUBAVO
+      HEUCQZRZHEUDQZUEZUFZAVRVTAVRHEUGQEUHQUIGQFUJUKZUFZVRAHBRZWCPWDWCVFABEFGHI
+      JULUMUNZVRWBUOUPZAVPUQUEVTAVPAVPSURACDEFGHKLMWFAFNUSOAWCWBWEVRWBUTUPVAZSU
+      RRAVBUMVCVDAVPUQHVSAGEVEQZRVRVPUQUBHVSUBVFLWFWHVQEGHVSWHTVQTZVSTZVGVHVIUN
+      VJAEVKRVOWAVFKVQEVNHVSWIVNTWJVLUPVMWGVJ $.
+  $}
+
+  ${
+    $d u v x y ph $.
+    $d u v x y Q $.
+    $d u v x y W $.
+    $d u v x y R $.
+    $d u v x y b $.
+    $d u v x y B $.
+    $d b Q $.
+    $d b W $.
+    $d b R $.
+    abvprinsubg.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ R } $.
+    abvprinsubg.2 $e |- ( ph -> Q e. DivRing ) $.
+    abvprinsubg.3 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprinsubg.4 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvprinsubg.5 $e |- ( ph -> R e. RR+ ) $.
+    abvprinsubg.6 $e |- ( ph -> R < 1 ) $.
+    $( The closed ball of any positive radius less than one about unity is
+      a multiplicative subgroup for an ultrametric absolute value.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    abvprinsubg $p |- ( ph -> B e. ( SubGrp ` ( ( mulGrp ` Q ) |`s ( Unit
+      ` Q ) ) ) ) $=
+      ( cfv co wcel wa adantr syl vx.wal vy.tru cmgp cui cress csubg wss c0 wne
+      cv csg wral w3a c1 wceq cdr cabv cle wbr wo cbs crp simpr abvprinel simpl
+      clt ex ssrdv cur abvprin1 ne0d eqid unitgrpbas crg cgrp unitgrp grpsubcld
+      abvrcl unitcl abvunitdist ringgrp wb abvoneballb a1i mpbid ringidcld 3jca
+      grpnnncan2 syl2anc fveq2d rpred abvulbound eqbrtrrd eqbrtrd jca ralrimiva
+      mpbird issubg4 ) ABEUCOEUDOZUEPZUFOQZBWSUGZBUHUIZUAUJZUBUJZWTUKOZPZBQZUBB
+      ULZUABULZUMZAXBXCXJAUABWSAXDBQZXDWSQZAXLRZXMXDGOUNUOZRZXMXNBCDEFGXDHIAEUP
+      QZXLJSZAGEUQOZQZXLKSZADUJZCUJZEUKOZPGOZYBGOURUSYEYCGOURUSUTCEVAOZULDYFULZ
+      XLLSZAFVBQZXLMSZAFUNVFUSZXLNSZAXLVCZVDXMXOVEZTVGVHABEVIOZABEFGHIKMVJVKAXI
+      UABXNXHUBBXNXEBQZRZXHXGYFQZXGYOYDPGOZFURUSZRZYQYRYTYQXGWSQYRYQWSWTXFXDXEE
+      WSWTWSVLZWTVLZVMZXFVLZYQEVNQZWTVOQZYQXTUUFXNXTYPYASZXSEGXSVLVRZTZEWSWTUUB
+      UUCVPZTYQXPXMYQBCDEFGXDHIXNXQYPXRSZUUHXNYGYPYHSZXNYIYPYJSZXNYKYPYLSZXNXLY
+      PYMSZVDYNTZYQXEWSQZXEGOUNUOZRZUURYQBCDEFGXEHIUULUUHUUMUUNUUOXNYPVCZVDZUUR
+      UUSVETZVQYFEWSXGYFVLZUUBVSTYQYSXDXEYDPZGOZFURYQEGXDXEUUHUUQUVCYQUUTUUSUVB
+      UURUUSVCTVTYQXDYOYDPZXEYOYDPZYDPZGOUVFFURYQUVIUVEGYQEVOQZXDYFQZXEYFQZYOYF
+      QZUMUVIUVEUOYQUUFUVJUUJEWATZYQUVKUVLUVMYQUVKUVGGOFURUSZRZUVKYQXLUVPUUPXLU
+      VPWBYQBEFGXDHIWCWDWEZUVKUVOVETZYQUVLUVHGOFURUSZRZUVLYQYPUVTUVAYPUVTWBYQBE
+      FGXEHIWCWDWEZUVLUVSVETZYQYFEYOUVDYOVLUUJWFZWGYFEYDXDXEYOUVDYDVLZWHWIWJYQC
+      DEFGUVGUVHUUHUUMYQYFEYDXDYOUVDUWDUVNUVRUWCVQYQYFEYDXEYOUVDUWDUVNUWBUWCVQY
+      QFUUNWKYQUVPUVOUVQUVKUVOVCTYQUVTUVSUWAUVLUVSVCTWLWMWNWOXHUUAWBYQBEFGXGHIW
+      CWDWQWPWPWGAUUGXAXKWBAUUFUUGAXTUUFKUUITUUKTUAWSUBBWTXFUUDUUEWRTWQ $.
+  $}
+
+  ${
+    $d b Q $.
+    $d b W $.
+    $d b X $.
+    $d b Y $.
+    $d b R $.
+    abvprinrat.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ R } $.
+    abvprinrat.2 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    abvprinrat.3 $e |- ( ph -> Q e. DivRing ) $.
+    abvprinrat.4 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprinrat.5 $e |- ( ph -> X e. V ) $.
+    abvprinrat.6 $e |- ( ph -> Y e. V ) $.
+    $( For two elements of absolute value one, their distance is at most R
+      precisely when their quotient belongs to the closed ball about unity
+      of radius R.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvprinrat $p |- ( ph -> ( ( X ( W o. ( -g ` Q ) ) Y ) <_ R <-> ( Y (
+      -g ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) ) X ) e. B ) ) $=
+      ( cfv co wcel eqid syl csg ccom cle wbr cmgp cui cur cbs abvunitel unitcl
+      cress wa abvmetval abvsubsym eqtrd c1 wceq abvunitb a1i mpbid abvunitdist
+      simpr eqtr4d breq1d unitgrpbas crg cgrp cabv abvrcl unitgrp grpsubcld a1d
+      wb pm4.71rd abvoneballb bicomd 3bitrd ) AGHFCUAPZUBQZDUCUDHGCUEPCUFPZUKQZ
+      UAPZQZCUGPVRQFPZDUCUDZWCCUHPZRZWEULZWCBRZAVSWDDUCAVSHGVRQFPZWDAVSGHVRQFPW
+      JACFGHMAGVTRGWFRZACEFGIKLMNUIZWFCVTGWFSZVTSZUJTZAHVTRHWFRACEFHIKLMOUIZWFC
+      VTHWMWNUJTZUMACFGHMWOWQUNUOACFHGMWPWLAWKGFPUPUQZULZWRAGERZWSNWTWSVMACEFGI
+      KURUSUTWKWRVBTVAVCVDAWEWGAWGWEAWCVTRWGAVTWAWBHGCVTWAWNWASZVEWBSACVFRZWAVG
+      RAFCVHPZRXBMXCCFXCSVITCVTWAWNXAVJTWPWLVKWFCVTWCWMWNUJTVLVNAWIWHWIWHVMABCD
+      FWCIJVOUSVPVQ $.
+  $}
+
+  ${
+    $d x y u v ph $.
+    $d x y u v Q $.
+    $d x y u v W $.
+    $d x y u v R $.
+    $d x y u v I $.
+    $d x y u v F $.
+    $d x y u v A $.
+    $d x y u v B $.
+    $d x y u v V $.
+    $d x y u v b $.
+    $d b Q $.
+    $d b W $.
+    $d b R $.
+    abvprincount.1 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ R } $.
+    abvprincount.2 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    abvprincount.3 $e |- ( ph -> Q e. Field ) $.
+    abvprincount.4 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprincount.5 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvprincount.6 $e |- ( ph -> R e. RR+ ) $.
+    abvprincount.7 $e |- ( ph -> R < 1 ) $.
+    abvprincount.8 $e |- ( ph -> I e. ( SubGrp ` ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) ) ) $.
+    abvprincount.9 $e |- ( ph -> I C_ V ) $.
+    abvprincount.10 $e |- ( ph -> B C_ I ) $.
+    abvprincount.11 $e |- ( ph -> F Fn A ) $.
+    abvprincount.12 $e |- ( ph -> I C_ A ) $.
+    abvprincount.13 $e |- ( ph -> A. x e. A A. y e. A ( ( F ` x ) = ( F `
+      y ) <-> ( x ( W o. ( -g ` Q ) ) y ) <_ R ) ) $.
+    $( Count multiplicative cosets of a ball about unity in a subgroup of
+      the elements of absolute value one using a map that identifies
+      points at distance at most R.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvprincount $p |- ( ph -> ( # ` ( Base ` ( ( ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) |`s I ) /s ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s
+      I ) ~QG B ) ) ) ) = ( # ` ( F " I ) ) ) $=
+      ( cmgp cfv cui cress co ccrg wcel cabl fldcrngd unitabl cfield bj-flddrng
+      eqid syl cdr abvprinsubg cv wa wceq csg ccom cle wbr wb wss adantr sseldd
+      simpr wral wi rsp mpd cabv abvprinrat bitrd ablqcountres ) ABCEJHUHUIHUJU
+      IZUKULZKDAHUMUNWEUOUNAHQUPHWDWEWDUTWEUTUQVAUBADFGHIMNOAHURUNHVBUNZQHUSVAZ
+      RSTUAVCUDUEUFABVDZKUNZVEZEVDZKUNZVEZWHJUIWKJUIVFZWHWKMHVGUIVHULIVIVJZWKWH
+      WEVGUIULDUNWMWKCUNZWNWOVKZWMKCWKWJKCVLZWLAWRWIUFVMVMZWJWLVOZVNWMWQECVPZWP
+      WQVQWMWHCUNZXAWMKCWHWSWJWIWLAWIVOVMZVNWMXABCVPZXBXAVQWJXDWLAXDWIUGVMVMXAB
+      CVRVAVSWQECVRVAVSWMDHILMWHWKNOPWJWFWLAWFWIWGVMVMWJMHVTUIUNZWLAXEWIRVMVMWM
+      KLWHWJKLVLZWLAXFWIUCVMVMZXCVNWMKLWKXGWTVNWAWBWC $.
+  $}
+
+  ${
+    $d x b Q $.
+    $d x b W $.
+    $d x V $.
+    $d x b A $.
+    abvunitss.1 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvunitss.2 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    $( The sphere of absolute value one is contained in the closed unit
+      ball.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 26-Dec-2026.) $)
+    abvunitss $p |- V C_ A $=
+      ( vx.wal wss wtru cv wcel wa cfv c1 cle simpr wb a1i syl cbs wbr abvunitb
+      wceq mpbid simpl 1red leidd eqbrtrd jca abvballclb mpbird ex ssrdv mptru
+      ) CAIJHCAJHKZCLZUPALZJUQMZURUPBUANLZUPDNZOPUBZMZUSUTVBUSUTVAOUDZMZUTUSUQV
+      EJUQQUQVERUSBCDUPEGUCSUEZUTVDUFTUSVAOOPUSVEVDVFUTVDQTUSOUSUGUHUIUJURVCRUS
+      ABDUPEFUKSULUMUNUO $.
+  $}
+
+  ${
+    $d u v b x y q ph $.
+    $d u v b x y q Q $.
+    $d u v b x y q W $.
+    $d u v b x y q A $.
+    $d u v b x y q B $.
+    $d u v b x y q S $.
+    $d u v b x y q V $.
+    $d u v b x y q Z $.
+    abvprinproj.1 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvprinproj.2 $e |- S = ( Q |`s A ) $.
+    abvprinproj.3 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ ( W ` Z ) } $.
+    abvprinproj.4 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    abvprinproj.5 $e |- ( ph -> Q e. Field ) $.
+    abvprinproj.6 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprinproj.7 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvprinproj.8 $e |- ( ph -> Z e. A ) $.
+    abvprinproj.9 $e |- ( ph -> ( W ` Z ) e. RR+ ) $.
+    abvprinproj.10 $e |- ( ph -> ( W ` Z ) < 1 ) $.
+    $( The index of the ball about unity of radius equal to the absolute
+      value of Z in the sphere of absolute value one is the number of
+      residue classes modulo Z represented by that sphere.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    abvprinproj $p |- ( ph -> ( # ` ( Base ` ( ( ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) |`s V ) /s ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s
+      V ) ~QG B ) ) ) ) = ( # ` ( ( q e. ( Base ` S ) |-> [ q ] ( S ~QG (
+      ( RSpan ` S ) ` { Z } ) ) ) " V ) ) ) $=
+      ( vx.wal vy.tru cfv cbs cv csn crsp cqg co cec cmpt cfield cdr bj-flddrng
+      wcel syl abvunitsubg abvprinss cqus wfo wfn wceq csg ccom cle wbr wb wral
+      ssidd wa abvballproj simpl fofn wss abvunitss a1i simpr abvprincount ) AU
+      CBCUDDEFJIUEZKGUFUEKUGGJUHGUIUEUEUJUKZULUMZHHILOPQRSUAUBAFHILPAFUNUQFUOUQ
+      QFUPURZRUSAHVKACDEFWAHILOPWDRSUAUBUTABGWBVAUKUFUEZWCVBZWCBVCAWFUCUGZWCUEU
+      DUGZWCUEVDWGWHIFVEUEVFUKWAVGVHVIUDBVJUCBVJZVLZWFABDEFGIJKUCLUDMNQRSTUAVMZ
+      WFWIVNURBWEWCVOURHBVPABFHILMPVQVRAWJWIWKWFWIVSURVT $.
+  $}
+
+  ${
+    $d u v b x y q ph $.
+    $d u v b x y q Q $.
+    $d u v b x y q W $.
+    $d u v b x y q A $.
+    $d u v b x y q B $.
+    $d u v b x y q S $.
+    $d u v b x y q V $.
+    $d u v b x y q Z $.
+    abvprinfi.1 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvprinfi.2 $e |- S = ( Q |`s A ) $.
+    abvprinfi.3 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ ( W ` Z ) } $.
+    abvprinfi.4 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    abvprinfi.5 $e |- ( ph -> Q e. Field ) $.
+    abvprinfi.6 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprinfi.7 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q ) (
+      ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v )
+      ) <_ ( W ` v ) ) ) $.
+    abvprinfi.8 $e |- ( ph -> Z e. A ) $.
+    abvprinfi.9 $e |- ( ph -> ( W ` Z ) e. RR+ ) $.
+    abvprinfi.10 $e |- ( ph -> ( W ` Z ) < 1 ) $.
+    abvprinfi.11 $e |- ( ph -> ( Base ` ( S /s ( S ~QG ( ( RSpan ` S ) ` {
+      Z } ) ) ) ) e. Fin ) $.
+    $( A finite additive quotient of the valuation ring gives finite index
+      for the corresponding subgroup of principal units.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    abvprinfi $p |- ( ph -> ( Base ` ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q )
+      ) |`s V ) /s ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) ~QG B )
+      ) ) e. Fin ) $=
+      ( vq vx.wal vy.tru cmgp cfv cui cress co cqg cqus cbs chash csn crsp cmpt
+      cv cec cima wceq cfn wcel abvprinproj cvv cn0 wi fvex a1i wfo csg cle wbr
+      ccom wb wa abvballproj simpl syl foima eqeltrd wss abvunitss imass2 ssfid
+      wral hashcl hashvnfin syl2anc mpd ) AFUFUGFUHUGUIUJHUIUJZWKCUKUJULUJZUMUG
+      ZUNUGUCGUMUGUCURGJUOGUPUGUGUKUJZUSUQZHUTZUNUGZVAZWMVBVCZABCDEFGHIJUCKLMNO
+      PQRSTUAVDAWMVEVCZWQVFVCZWRWSVGWTAWLUMVHVIAWPVBVCXAAWOBUTZWPAXBGWNULUJUMUG
+      ZVBABXCWOVJZXBXCVAAXDUDURZWOUGUEURZWOUGVAXEXFIFVKUGVNUJJIUGVLVMVOUEBWFUDB
+      WFZVPXDABDEFGIJUCUDKUELMPQRSTVQXDXGVRVSBXCWOVTVSUBWAAHBWBZWPXBWBXHABFHIKL
+      OWCVIHBWOWDVSWEWPWGVSWMWQVEWHWIWJ $.
+  $}
+
+  ${
+    $d i t b ph $.
+    $d i t b Q $.
+    $d i t b W $.
+    $d i t b A $.
+    $d i t b H $.
+    $d i t b Y $.
+    $d i L $.
+    abvafffo.1 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvafffo.2 $e |- H = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r `
+      Q ) ) ) <_ ( W ` Y ) } $.
+    abvafffo.3 $e |- L = ( t e. H |-> ( ( t ( -g ` Q ) ( 1r ` Q ) ) ( /r `
+      Q ) Y ) ) $.
+    abvafffo.4 $e |- ( ph -> Q e. Field ) $.
+    abvafffo.5 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvafffo.6 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvafffo.7 $e |- ( ph -> ( W ` Y ) e. RR+ ) $.
+    $( Subtracting unity and dividing on the right by Y maps the ball
+      about unity of radius equal to the absolute value of Y onto the
+      closed unit ball.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvafffo $p |- ( ph -> L : H -onto-> A ) $=
+      ( cfv co wcel adantr vi wfo cv cur csg cdvr wral wceq wrex wa cfield cabv
+      cbs eqid crg cgrp abvrcl syl ringgrp cle simpr wb abvoneballb mpbid simpl
+      wbr a1i ringidcld grpsubcld crp abvballdiv ralrimiva cplusg c1 abvballclb
+      cmulr ringcld grpcld cmul grppncan syl3anc fveq2d abvmul eqtrd cr syl2anc
+      abvcl cc0 abvge0 lemul1ad recnd mullidd breqtrd eqbrtrd jca mpbird oveq1d
+      1red cui c0g wne rpne0d abveq0 necon3bid flddrngd drngunit dvrcan3 eqcomd
+      cdr rspcedeqvd fompt ) AEBFUBZCUCZDUDQZDUEQZRZHDUFQZRZBSZCEUGZUAUCZXRUHCE
+      UIZUABUGZUJZAXTYCAXSCEAXMESZUJZBDGXPHIJADUKSZYEMTAGDULQZSZYENTZYFDUMQZDXO
+      XMXNYKUNZXOUNZYFDUOSZDUPSZYFYIYNYJYHDGYHUNZUQZURZDUSZURYFXMYKSZXPGQHGQZUT
+      VFZUJZYTYFYEUUCAYEVAYEUUCVBYFEDUUAGXMIKVCVGVDZYTUUBVEURYFYKDXNYLXNUNZYRVH
+      VIAHYKSZYEOTAUUAVJSZYEPTYFUUCUUBUUDYTUUBVAURVKVLAYBUABAYABSZUJZCYAHDVPQZR
+      ZXNDVMQZRZEYAXRUUIUUMESZUUMYKSZUUMXNXORZGQZUUAUTVFZUJZUUIUUOUURUUIYKUULDU
+      UKXNYLUULUNZUUIYNYOUUIYIYNAYIUUHNTZYQURZYSURZUUIYKDUUJYAHYLUUJUNZUVBUUIYA
+      YKSZYAGQZVNUTVFZUJZUVEUUIUUHUVHAUUHVAUUHUVHVBUUIBDGYAIJVOVGVDZUVEUVGVEURZ
+      AUUFUUHOTZVQZUUIYKDXNYLUUEUVBVHZVRUUIUUQUVFUUAVSRZUUAUTUUIUUQUUKGQZUVNUUI
+      UUPUUKGUUIYOUUKYKSXNYKSUUPUUKUHUVCUVLUVMYKUULDXOUUKXNYLUUTYMVTWAZWBUUIYIU
+      VEUUFUVOUVNUHUVAUVJUVKYHYKDUUJGYAHYPYLUVDWCWAWDUUIUVNVNUUAVSRUUAUTUUIUVFV
+      NUUAUUIYIUVEUVFWESUVAUVJYHYKDGYAYPYLWGWFUUIWRUUIYIUUFUUAWESUVAUVKYHYKDGHY
+      PYLWGWFZUUIYIUUFWHUUAUTVFUVAUVKYHYKDGHYPYLWIWFUUIUVHUVGUVIUVEUVGVAURWJUUI
+      UUAUUIUUAUVQWKWLWMWNWOUUNUUSVBUUIEDUUAGUUMIKVCVGWPUUIXMUUMUHZUJZXRYAUVSXR
+      UUPHXQRZYAUVSXPUUPHXQUVSXMUUMXNXOUUIUVRVAWQWQUUIUVTYAUHUVRUUIUVTUUKHXQRZY
+      AUUIUUPUUKHXQUVPWQUUIYNUVEHDWSQZSZUWAYAUHUVBUVJUUIUWCUUFHDWTQZXAZUJZUUIUU
+      FUWEUVKUUIUUAWHXAUWEUUIUUAAUUGUUHPTXBUUIUUAWHHUWDUUIYIUUFUUAWHUHHUWDUHVBU
+      VAUVKYHYKDGHUWDYPYLUWDUNZXCWFXDVDWOUUIDXISUWCUWFVBUUIDAYGUUHMTXEYKDUWBHUW
+      DYLUWBUNZUWGXFURWPYKXQDUUJUWBYAHYLUWHXQUNUVDXGWAWDTWDXHXJVLWOXLYDVBACEBUA
+      XRFLXKVGWP $.
+  $}
+
+  ${
+    $d t b Q $.
+    $d t b W $.
+    $d t b Y $.
+    $d t b X $.
+    $d t ph $.
+    $d t H $.
+    abvaffval.1 $e |- H = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ ( W ` Y ) } $.
+    abvaffval.2 $e |- L = ( t e. H |-> ( ( t ( -g ` Q ) ( 1r ` Q ) ) ( /r
+      ` Q ) Y ) ) $.
+    abvaffval.3 $e |- ( ph -> Q e. Field ) $.
+    abvaffval.4 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvaffval.5 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvaffval.6 $e |- ( ph -> ( W ` Y ) e. RR+ ) $.
+    abvaffval.7 $e |- ( ph -> X e. H ) $.
+    $( Evaluation of the affine coordinate on a ball about unity.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    abvaffval $p |- ( ph -> ( L ` X ) = ( ( X ( -g ` Q ) ( 1r ` Q ) ) ( /r
+      ` Q ) Y ) ) $=
+      ( cfv co wcel eqid cv cur csg cdvr cbs cmpt wceq a1i simpr oveq1d crg cui
+      wa cabv abvrcl syl cgrp ringgrp cle wbr abvoneballb mpbid simpl ringidcld
+      wb grpsubcld c0g wne cc0 rpne0d abveq0 syl2anc necon3bid jca cdr flddrngd
+      drngunit mpbird dvrcl syl3anc fvmptd ) ABGBUAZCUBQZCUCQZRZHCUDQZRZGWCWDRZ
+      HWFRZDECUEQZEBDWGUFUGAKUHAWBGUGZUMZWEWHHWFWLWBGWCWDAWKUIUJUJPACUKSZWHWJSH
+      CULQZSZWIWJSAFCUNQZSZWMMWPCFWPTZUOUPZAWJCWDGWCWJTZWDTAWMCUQSWSCURUPAGWJSZ
+      WHFQHFQZUSUTZUMZXAAGDSZXDPXEXDVEADCXBFGIJVAUHVBXAXCVCUPAWJCWCWTWCTWSVDVFA
+      WOHWJSZHCVGQZVHZUMZAXFXHNAXBVIVHXHAXBOVJAXBVIHXGAWQXFXBVIUGHXGUGVEMNWPWJC
+      FHXGWRWTXGTZVKVLVMVBVNACVOSWOXIVEACLVPWJCWNHXGWTWNTZXJVQUPVRWJWFCWNWHHWTX
+      KWFTVSVTWA $.
+  $}
+
+  ${
+    $d t b Q $.
+    $d t b W $.
+    $d t b Y $.
+    $d t b X $.
+    $d t b Z $.
+    $d t ph $.
+    $d t H $.
+    abvaffdist.1 $e |- H = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ ( W ` Y ) } $.
+    abvaffdist.2 $e |- L = ( t e. H |-> ( ( t ( -g ` Q ) ( 1r ` Q ) ) ( /r
+      ` Q ) Y ) ) $.
+    abvaffdist.3 $e |- ( ph -> Q e. Field ) $.
+    abvaffdist.4 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvaffdist.5 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvaffdist.6 $e |- ( ph -> ( W ` Y ) e. RR+ ) $.
+    abvaffdist.7 $e |- ( ph -> X e. H ) $.
+    abvaffdist.8 $e |- ( ph -> Z e. H ) $.
+    $( The original distance is the distance in affine coordinates times
+      the absolute value of Y.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    abvaffdist $p |- ( ph -> ( X ( W o. ( -g ` Q ) ) Z ) = ( ( W ` Y ) x.
+      ( ( L ` X ) ( W o. ( -g ` Q ) ) ( L ` Z ) ) ) ) $=
+      ( cfv wcel cmulr csg ccom cmul cur cdvr abvaffval oveq1d crg cbs cui wceq
+      co cabv eqid abvrcl syl ringgrp cle wbr wa wb abvoneballb a1i mpbid simpl
+      cgrp ringidcld grpsubcld c0g wne rpne0d abveq0 syl2anc necon3bid flddrngd
+      cc0 jca drngunit mpbird dvrcan1 syl3anc eqtrd oveq12d abvdistsubr eqeltrd
+      cdr dvrcl abvdistmulr eqtr3d ) AGESZHCUASZUMZIESZHWLUMZFCUBSZUCZUMZGIWQUM
+      ZHFSZWKWNWQUMUDUMAWRGCUESZWPUMZIXAWPUMZWQUMWSAWMXBWOXCWQAWMXBHCUFSZUMZHWL
+      UMZXBAWKXEHWLABCDEFGHJKLMNOPQUGZUHACUITZXBCUJSZTZHCUKSZTZXFXBULAFCUNSZTZX
+      HNXMCFXMUOZUPUQZAXICWPGXAXIUOZWPUOZAXHCVGTXPCURUQZAGXITZXBFSWTUSUTZVAZXTA
+      GDTZYBQYCYBVBADCWTFGJKVCVDVEXTYAVFUQZAXICXAXQXAUOXPVHZVIZAXLHXITZHCVJSZVK
+      ZVAZAYGYIOAWTVQVKYIAWTPVLAWTVQHYHAXNYGWTVQULHYHULVBNOXMXICFHYHXOXQYHUOZVM
+      VNVOVEVRACWGTXLYJVBACMVPXICXKHYHXQXKUOZYKVSUQVTZXIXDCWLXKXBHXQYLXDUOZWLUO
+      ZWAWBWCAWOXCHXDUMZHWLUMZXCAWNYPHWLABCDEFIHJKLMNOPRUGZUHAXHXCXITZXLYQXCULX
+      PAXICWPIXAXQXRXSAIXITZXCFSWTUSUTZVAZYTAIDTZUUBRUUCUUBVBADCWTFIJKVCVDVEYTU
+      UAVFUQZYEVIZYMXIXDCWLXKXCHXQYLYNYOWAWBWCWDACFGIXANYDUUDYEWEWCACFWKWNHNAWK
+      XEXIXGAXHXJXLXEXITXPYFYMXIXDCXKXBHXQYLYNWHWBWFAWNYPXIYRAXHYSXLYPXITXPUUEY
+      MXIXDCXKXCHXQYLYNWHWBWFOWIWJ $.
+  $}
+
+  ${
+    $d a c x y b ph $.
+    $d a c x y b Q $.
+    $d a c x y b W $.
+    $d a c x y b A $.
+    $d a c x y b H $.
+    $d a c x y b Y $.
+    $d a c x y b R $.
+    $d a c x y b F $.
+    $d a c x y b L $.
+    $d a c x y b J $.
+    $d t ph $.
+    $d t Q $.
+    $d t W $.
+    $d t A $.
+    $d t H $.
+    $d t Y $.
+    $d t R $.
+    $d t F $.
+    $d t J $.
+    $d t a $.
+    $d t c $.
+    $d t x $.
+    $d t y $.
+
+    $d t b $.
+    abvaffproj.1 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvaffproj.2 $e |- H = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ ( W ` Y ) } $.
+    abvaffproj.3 $e |- L = ( t e. H |-> ( ( t ( -g ` Q ) ( 1r ` Q ) ) ( /r
+      ` Q ) Y ) ) $.
+    abvaffproj.4 $e |- ( ph -> Q e. Field ) $.
+    abvaffproj.5 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvaffproj.6 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvaffproj.7 $e |- ( ph -> ( W ` Y ) e. RR+ ) $.
+    abvaffproj.8 $e |- ( ph -> R e. RR ) $.
+    abvaffproj.9 $e |- ( ph -> F : A -onto-> J ) $.
+    abvaffproj.10 $e |- ( ph -> A. a e. A A. c e. A ( ( F ` a ) = ( F ` c
+      ) <-> ( a ( W o. ( -g ` Q ) ) c ) <_ R ) ) $.
+    $( Transport a partition of the closed unit ball by distance to the
+      ball about unity of radius equal to the absolute value of Y.  The
+      distance threshold is multiplied by that radius.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    abvaffproj $p |- ( ph -> ( ( F o. L ) : H -onto-> J /\ A. x e. H A. y
+      e. H ( ( ( F o. L ) ` x ) = ( ( F o. L ) ` y ) <-> ( x ( W o. ( -g `
+      Q ) ) y ) <_ ( ( W ` Y ) x. R ) ) ) ) $=
+      ( ccom wfo cv cfv wceq csg co cmul cle wb wral abvafffo foco syl2anc wcel
+      wbr wa wf fof syl adantr simpr fvco3d eqeq12d fveq2d eqeq1d oveq1d breq1d
+      id bibi12d eqeq2d oveq2d ffvelcdmd rspc2dv cmet cr cabv abvmet abvballclb
+      cbs c1 a1i mpbid simpl metcl syl3anc crp lemul2d cfield abvaffdist eqcomd
+      eqid 3bitrd bitrd ralrimiva jca ) AIJHKUGZUHZBUIZXCUJZDUIZXCUJZUKZXEXGLFU
+      LUJZUGZUMZMLUJZGUNUMZUOVBZUPZDIUQZBIUQACJHUHICKUHZXDUEACEFIKLMOQRSTUAUBUC
+      URZICJHKUSUTAXQBIAXEIVAZVCZXPDIYAXGIVAZVCZXIXEKUJZHUJZXGKUJZHUJZUKZXOYCXF
+      YEXHYGYCICXEHKYAICKVDZYBAYIXTAXRYIXSICKVEVFVGVGZYAXTYBAXTVHVGZVIYCICXGHKY
+      JYAYBVHZVIVJYCYHYDYFXKUMZGUOVBZXMYMUNUMZXNUOVBXOYCNUIZHUJZPUIZHUJZUKZYPYR
+      XKUMZGUOVBZUPZYHYNUPYEYSUKZYDYRXKUMZGUOVBZUPNYDYFPCCYPYDUKZYTUUDUUBUUFUUG
+      YQYEYSUUGYPYDHUUGVOZVKVLUUGUUAUUEGUOUUGYPYDYRXKUUHVMVNVPYRYFUKZUUDYHUUFYN
+      UUIYSYGYEUUIYRYFHUUIVOZVKVQUUIUUEYMGUOUUIYRYFYDXKUUJVRVNVPYAUUCPCUQNCUQZY
+      BAUUKXTUFVGVGYCICXEKYJYKVSZYCICXGKYJYLVSZVTYCYMGXMYCXKFWFUJZWAUJVAZYDUUNV
+      AZYFUUNVAZYMWBVAYCLFWCUJZVAZUUOYAUUSYBAUUSXTUAVGVGZUURFLXJUUNUUNWRUURWRXJ
+      WRWDVFYCUUPYDLUJWGUOVBZVCZUUPYCYDCVAZUVBUULUVCUVBUPYCCFLYDOQWEWHWIUUPUVAW
+      JVFYCUUQYFLUJWGUOVBZVCZUUQYCYFCVAZUVEUUMUVFUVEUPYCCFLYFOQWEWHWIUUQUVDWJVF
+      YDYFXKUUNWKWLYAGWBVAZYBAUVGXTUDVGVGYAXMWMVAZYBAUVHXTUCVGVGZWNYCYOXLXNUOYC
+      XLYOYCEFIKLXEMXGORSYAFWOVAZYBAUVJXTTVGVGUUTYAMUUNVAZYBAUVKXTUBVGVGUVIYKYL
+      WPWQVNWSWTXAXAXB $.
+  $}
+
+  ${
+    $d x b Q $.
+    $d x b W $.
+    $d x b T $.
+    $d x b R $.
+    $d x ph $.
+    $d x H $.
+    $d x B $.
+    abvoneballss.1 $e |- H = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ T } $.
+    abvoneballss.2 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ R } $.
+    abvoneballss.3 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvoneballss.4 $e |- ( ph -> T e. RR ) $.
+    abvoneballss.5 $e |- ( ph -> R e. RR ) $.
+    abvoneballss.6 $e |- ( ph -> T <_ R ) $.
+    $( Increasing the radius enlarges the closed ball about unity.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    abvoneballss $p |- ( ph -> H C_ B ) $=
+      ( wcel wa cfv syl adantr eqid vx.wal cv cbs cur csg cle simpr abvoneballb
+      co wbr wb a1i mpbid simpl cabv cr cgrp abvrcl ringgrp ringidcld grpsubcld
+      crg abvcl syl2anc letrd jca mpbird ex ssrdv ) AUAFBAUAUBZFOZVJBOZAVKPZVLV
+      JCUCQZOZVJCUDQZCUEQZUIZGQZDUFUJZPZVMVOVTVMVOVSEUFUJZPZVOVMVKWCAVKUGVKWCUK
+      VMFCEGVJHIUHULUMZVOWBUNRZVMVSEDVMGCUOQZOZVRVNOVSUPOAWGVKKSZVMVNCVQVJVPVNT
+      ZVQTVMCVBOZCUQOVMWGWJWHWFCGWFTZURRZCUSRWEVMVNCVPWIVPTWLUTVAWFVNCGVRWKWIVC
+      VDAEUPOVKLSADUPOVKMSVMWCWBWDVOWBUGRAEDUFUJVKNSVEVFVLWAUKVMBCDGVJHJUHULVGV
+      HVI $.
+  $}
+
+  ${
+    $d a c x y u v q t b ph $.
+    $d a c x y u v q t b Q $.
+    $d a c x y u v q t b W $.
+    $d a c x y u v q t b A $.
+    $d a c x y u v q t b H $.
+    $d a c x y u v q t b Y $.
+    $d a c x y u v q t b Z $.
+    $d a c x y u v q t b S $.
+    $d a c x y u v q t b B $.
+    abvprinidx.1 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvprinidx.2 $e |- S = ( Q |`s A ) $.
+    abvprinidx.3 $e |- H = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ ( W ` Y ) } $.
+    abvprinidx.4 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ ( ( W ` Y ) x. ( W ` Z ) ) } $.
+    abvprinidx.5 $e |- ( ph -> Q e. Field ) $.
+    abvprinidx.6 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprinidx.7 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q ) (
+      ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v )
+      ) <_ ( W ` v ) ) ) $.
+    abvprinidx.8 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvprinidx.9 $e |- ( ph -> ( W ` Y ) e. RR+ ) $.
+    abvprinidx.10 $e |- ( ph -> ( W ` Y ) < 1 ) $.
+    abvprinidx.11 $e |- ( ph -> Z e. A ) $.
+    abvprinidx.12 $e |- ( ph -> ( W ` Z ) e. RR+ ) $.
+    $( For a ball H about unity of radius equal to the absolute value of Y
+      and the ball B with radius scaled by the absolute value of Z, the
+      multiplicative index of B in H is the additive index of the
+      principal ideal generated by Z in the valuation ring.  Affine
+      coordinates identify the two coset partitions.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    abvprinidx $p |- ( ph -> ( # ` ( Base ` ( ( ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) |`s H ) /s ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s
+      H ) ~QG B ) ) ) ) = ( # ` ( Base ` ( S /s ( S ~QG ( ( RSpan ` S ) `
+      { Z } ) ) ) ) ) ) $=
+      ( vq vt vx.wal vy.tru va vc cmgp cfv cui cress co cqg cqus cbs chash crsp
+      cv csn cec cmpt cur csg cdvr ccom cima cmul wceq crab eqid rpmulcld rpred
+      c1 1red cle rpge0d wcel wbr wa wb abvballclb a1i mpbid simpr syl lemul2ad
+      rpcnd mulridd breqtrd lelttrd cfield cdr bj-flddrng abvprinsubg abvprinss
+      abvoneballss wfo wfn wral abvballproj simpl abvaffproj ssidd abvprincount
+      fofn foima fveq2d eqtrd ) AFUKULFUMULUNUOHUNUOZXLCUPUOUQUOURULUSULUEGURUL
+      UEVAGKVBGUTULULUPUOZVCVDZUFHUFVAFVEULFVFULZUOJFVGULUOVDZVHZHVIZUSULGXMUQU
+      OURULZUSULAUGHCUHDEFJIULZKIULZVJUOZXQHLVAIULVPVKLFURULZVLZILPYDVMZQRSAXTY
+      AUAUDVNZAYBXTVPAYBYFVOZAXTUAVOZAVQZAYBXTVPVJUOXTVRAYAVPXTAYAUDVOZYIYHAXTU
+      AVSAKYCVTZYAVPVRWAZWBZYLAKBVTZYMUCYNYMWCABFIKLMWDWEWFYKYLWGWHWIAXTAXTUAWJ
+      WKWLZUBWMAHDEFXTILOAFWNVTFWOVTQFWPWHZRSUAUBWQAHDEFXTYDILOYEYPRSUAUBWRAHFX
+      TYBCILPORYGYHYOWSAHXSXQWTZXQHXAAYQUGVAZXQULUHVAZXQULVKYRYSIXOVHZUOYBVRWAW
+      CUHHXBUGHXBZWBZYQAUGBUHUFFYAXNHXSXPIJUILUJMOXPVMQRTUAYJABXSXNWTZUIVAZXNUL
+      UJVAZXNULVKUUDUUEYTUOYAVRWAWCUJBXBUIBXBZWBZUUCABDEFGIKUEUILUJMNQRSUCUDXCZ
+      UUCUUFXDWHAUUGUUFUUHUUCUUFWGWHXEZYQUUAXDWHZHXSXQXHWHAHXFAUUBUUAUUIYQUUAWG
+      WHXGAXRXSUSAYQXRXSVKUUJHXSXQXIWHXJXK $.
+  $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
   Comparisons of numeric and topological limits
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
 $)
@@ -736153,11 +738566,12 @@ $)
 
   ${
     $d ch x $.  $d ph x $.
-    rexlimddv2.h1 $e |- ( ph -> E. x e. A ps ) $.
-    rexlimddv2.h2 $e |- ( ( ( ph /\ x e. A ) /\ ps ) -> ch ) $.
+    rexlimddv2OLD.h1 $e |- ( ph -> E. x e. A ps ) $.
+    rexlimddv2OLD.h2 $e |- ( ( ( ph /\ x e. A ) /\ ps ) -> ch ) $.
     $( Restricted existential elimination rule of natural deduction.
-       (Contributed by Glauco Siliprandi, 5-Feb-2022.) $)
-    rexlimddv2 $p |- ( ph -> ch ) $=
+       (Contributed by Glauco Siliprandi, 5-Feb-2022.)
+       (Proof modification is discouraged.)  (New usage is discouraged.) $)
+    rexlimddv2OLD $p |- ( ph -> ch ) $=
     ( cv wcel anasss rexlimddv ) ABCDEFADHEIBCGJK $.
   $}
 
@@ -737942,7 +740356,7 @@ $)
     syl cfn prfi a1i df-xr cnrefiisp reximddv3 clt nfra1 nfan simpll uztrn2
     nfv adantll neqne impel ad5ant2345 ad2antrr ffvelcdmd adantlr ad3antrrr
     subcld abscld adantl3r rpred ltnled mpbid condan ralrimia climuz simprd
-    rspa nfcv r19.21bi rexlimddv2 w3a uzid3 weq fveq2 sylan 3adant1 3adant3
+    rspa nfcv r19.21bi rexlimddv2OLD w3a uzid3 weq fveq2 sylan 3adant1 3adant3
     eqeq1d eqeltrrd ad4ant134 xlimconst2 pm2.61dan ) ABUBNZCBUCOZAYJPZYKCBU
     FOZAYMYJJQYLBCDEADUDNYJFQGAERCUGZYJHQAYJUEUHUIAYJUJZPZKUKZCSZBULZKLUKZU
     MSZUNZYKLEYPYRBUOZMUKZYRBUPUQZURSZUSOZUTZKEUNZUUBLEVBZMVAYPUAUKZTNZUUKB
@@ -738094,7 +740508,7 @@ $)
     vj vm cdm clsi clsp cv cuz cres wf cz xlimdm ad2antlr xlimxrre eluzelz2
     wbr biimpi eqid frexr cc cpm fuzxrpmcn ad3antrrr adantl xlimres simpllr
     co mpbid xlimclimdm climliminflimsupd wss fdmd ssd eqsstrd liminfresuz2
-    elexd eqcomd ad5ant14 limsupresuz2 3eqtr4d rexlimddv2 wn simpll breqtrd
+    elexd eqcomd ad5ant14 limsupresuz2 3eqtr4d rexlimddv2OLD wn simpll breqtrd
     adantll liminfcld limsupcld cle liminflelimsupuz xlimpnfliminf breqtrrd
     pnfged xrletrid syl2anc adantlr simplll xlimcl syl simplr wne xrnpnfmnf
     neqne adantlll xlimmnflimsup eqbrtrd pm2.61dan mnfxr a1i xlimmnflimsup2
@@ -801894,7 +804308,8 @@ $)
     mvthresabs $p |- ( ph -> ( abs ` ( ( ( F ` B ) - ( F ` A ) ) / ( B - A
       ) ) ) <_ C ) $=
       ( co cfv cmin cabs cle cv cr cdv cdiv wceq wbr cioo mvthres wcel wa simpr
-      fveq2d wss ioossicc a1i sstrd adantr sseld mpd syldan eqbrtrrd rexlimddv2
+      fveq2d wss ioossicc a1i sstrd adantr sseld mpd syldan eqbrtrrd
+      rexlimddv2OLD
       cicc ) ABUAZUBGUCPQZDGQCGQRPDCRPUDPZUEZVFSQZETUFBCDUGPZABCDFGHIJKLMNUHAVD
       VIUIZUJZVGUJZVESQZVHETVLVEVFSVKVGUKULVKVMETUFZVGAVJVDFUIZVNVKVJVOAVJUKVKV
       IFVDAVIFUMVJAVICDVCPZFVIVPUMACDUNUOLUPUQURUSOUTUQVAVB $.
@@ -827756,6 +830171,27 @@ $)
       ZDBNVFUAILUCUDVFUBIUEUFZOIGNVFUQIZIDUGPGVGUHZOIZDQAVHVJOAGBVFDACUIRZVFUJR
       AVLCUKRZULZVLACUMRZVNECUNUOVLVMUPSCVEVFVETVFTZURSFUSUTAVODVARVKDQPEFGVGCV
       FDVIVPVGTVITVBVCVD $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z Q $.
+    $d z N $.
+    idompowkerfi.1 $e |- ( ph -> Q e. IDomn ) $.
+    idompowkerfi.2 $e |- ( ph -> N e. NN ) $.
+    $( The kernel of a positive power map on the units of an integral
+      domain is finite.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    idompowkerfi $p |- ( ph -> ( `' ( z e. ( Base ` ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) ) |-> ( N ( .g ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) )
+      z ) ) " { ( 0g ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) ) } ) e. Fin ) $=
+      ( cmgp cfv cui cress co cbs cv cmg cmpt ccnv c0g wcel syl eqid cima chash
+      csn cnsg cn0 cle wbr cfn cghm cabl cz ccrg cdomn wa cidom wb isidom mpbid
+      a1i simpl unitabl nnzd mulgghm syl2anc ghmker nnnn0d idompowkerle hashbnd
+      syl3anc ) ABCGHCIHZJKZLHZDBMVKNHZKOZPVKQHZUCUAZVKUDHZRZDUERVPUBHDUFUGVPUH
+      RAVNVKVKUIKRZVRAVKUJRZDUKRVSACULRZVTAWACUMRZUNZWAACUORZWCEWDWCUPACUQUSURW
+      AWBUTSCVJVKVJTVKTVASADFVBBVLVMVKDVLTVMTVCVDVKVKVNVOVOTVESADFVFABCDEFVGVPD
+      VQVHVI $.
   $}
 
   ${
@@ -877447,6 +879883,196 @@ $( NB: With more infrastructure, the prime ` P ` in ~ rtprmirr could be
     ( cc wcel cc0 wne wa clog cfv cim csin ci cmul co ce cabs cdiv cr logcl
     wceq imcld resinval syl efiarg fveq2d eqtrd ) ABCADEFZAGHZIHZJHZKUHLMNH
     ZIHZAAOHPMZIHUFUHQCUIUKSUFUGARTUHUAUBUFUJULIAUCUDUE $.
+  $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Power subgroups of the real and complex multiplicative groups
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d x y ph $.
+    $d x y N $.
+    rppowran.1 $e |- ( ph -> N e. NN ) $.
+    $( Every positive real is an N-th power in the same multiplicative
+      group for each positive integer N.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 25-Dec-2026.) $)
+    rppowran $p |- ( ph -> ran ( x e. RR+ |-> ( x ^ N ) ) = RR+ ) $=
+      ( vy.tru crp cv cexp co cmpt crn nfv eqid wcel wa simpr cn adantr c1 wceq
+      nnzd rpexpcld rnmptssd cdiv ccxp 1rp nnrpd rpdivcld rpred rpcxpcld oveq1d
+      a1i cc rpcnd cxproot syl2anc eqtr2d elrnmptdv ex ssrdv eqssd ) ABFBGZCHIZ
+      JZKZFABFVCFVDABLVDMZAVBFNZOZVBCAVGPVHCACQNZVGDRUAUBUCAEFVEAEGZFNZVJVENAVK
+      OZBFVCVJSCUDIZUEIZVJVDFVFVLVJVMAVKPZVLVMVLSCSFNVLUFULVLCAVIVKDRZUGUHUIUJV
+      OVLVBVNTZOZVCVNCHIZVJVRVBVNCHVLVQPUKVLVSVJTZVQVLVJUMNVIVTVLVJVOUNVPVJCUOU
+      PRUQURUSUTVA $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y N $.
+    cnnzpowran.1 $e |- ( ph -> N e. NN ) $.
+    $( Every nonzero complex number is an N-th power in the same
+      multiplicative group for each positive integer N.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    cnnzpowran $p |- ( ph -> ran ( x e. ( CC \ { 0 } ) |-> ( x ^ N ) ) = (
+      CC \ { 0 } ) ) $=
+      ( vy.tru cc cc0 csn cv cexp co wa simpr eldifad adantr eldifsnbd eldifsnd
+      wcel c1 wceq cdif cmpt crn nfv eqid nnnn0d expcld nnzd rnmptssd cdiv ccxp
+      cn expne0d crp 1rp a1i nnrpd rpdivcld rpcnd cxpcld cxpne0d oveq1d cxproot
+      syl2anc eqtr2d elrnmptdv ex ssrdv eqssd ) ABFGHZUAZBIZCJKZUBZUCZVKABVKVMV
+      KVNABUDVNUEZAVLVKRZLZVMFGVRVLCVRVLFVJAVQMZNZVRCACULRZVQDOZUFUGVRVLCVTVRVL
+      FGVSPVRCWBUHUMQUIAEVKVOAEIZVKRZWCVORAWDLZBVKVMWCSCUJKZUKKZWCVNVKVPWEWGFGW
+      EWCWFWEWCFVJAWDMZNZWEWFWESCSUNRWEUOUPWECAWAWDDOZUQURUSZUTWEWCWFWIWEWCFGWH
+      PWKVAQWHWEVLWGTZLZVMWGCJKZWCWMVLWGCJWEWLMVBWEWNWCTZWLWEWCFRWAWOWIWJWCCVCV
+      DOVEVFVGVHVI $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y N $.
+    renzevenpowran.1 $e |- ( ph -> N e. NN ) $.
+    renzevenpowran.2 $e |- ( ph -> 2 || N ) $.
+    $( The even powers of nonzero reals are exactly the positive reals for
+      a fixed positive exponent.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 25-Dec-2026.) $)
+    renzevenpowran $p |- ( ph -> ran ( x e. ( RR \ { 0 } ) |-> ( x ^ N ) )
+      = RR+ ) $=
+      ( vy.tru cr cc0 csn cdif cv cexp co crp wcel wa simpr adantr rpred wceq
+      cmpt crn nfv eldifad cn nnnn0d reexpcld c2 cdvds wbr expevenpos eldifsnbd
+      eqid recnd nnzd expne0d ne0gt0d elrpd rnmptssd c1 nnrpd rpreccld rpcxpcld
+      cdiv ccxp rpne0d eldifsnd oveq1d cc rpcnd cxproot syl2anc elrnmptdv ssrdv
+      eqtr2d ex eqssd ) ABGHIZJZBKZCLMZUAZUBZNABVSWANWBABUCWBUMZAVTVSOZPZWAWFVT
+      CWFVTGVRAWEQZUDZWFCACUEOZWEDRZUFZUGZWFWAWLWFVTCWHWKAUHCUIUJWEERUKWFVTCWFV
+      TWHUNWFVTGHWGULWFCWJUOUPUQURUSAFNWCAFKZNOZWMWCOAWNPZBVSWAWMUTCVDMZVEMZWMW
+      BNWDWOWQGHWOWQWOWMWPAWNQZWOWPWOCWOCAWIWNDRZVAVBSVCZSWOWQWTVFVGWRWOVTWQTZP
+      ZWAWQCLMZWMXBVTWQCLWOXAQVHWOXCWMTZXAWOWMVIOWIXDWOWMWRVJWSWMCVKVLRVOVMVPVN
+      VQ $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y N $.
+    renzoddpowran.1 $e |- ( ph -> N e. NN ) $.
+    renzoddpowran.2 $e |- ( ph -> -. 2 || N ) $.
+    $( The odd powers of nonzero reals exhaust the nonzero reals for a
+      fixed positive exponent.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 25-Dec-2026.) $)
+    renzoddpowran $p |- ( ph -> ran ( x e. ( RR \ { 0 } ) |-> ( x ^ N ) )
+      = ( RR \ { 0 } ) ) $=
+      ( cr cc0 cexp co wcel simpr eldifad adantr eldifsnd cneg rpred rpcnd wceq
+      wa wbr vy.tru csn cdif cv cmpt crn nfv cn nnnn0d reexpcld recnd eldifsnbd
+      eqid nnzd expne0d rnmptssd clt cdiv ccxp negelrpd nnrpd rpreccld rpcxpcld
+      c1 renegcld rpne0d negne0d cc c2 cdvds wn oexpneg syl3anc cxproot syl2anc
+      oveq1d negeqd negnegd 3eqtrd eqtr2d elrnmptdv lenltd mpbird ne0gt0d elrpd
+      cle 0red pm2.61dan ex ssrdv eqssd ) ABFGUBZUCZBUDZCHIZUEZUFZWMABWMWOWMWPA
+      BUGWPUMZAWNWMJZSZWOFGWTWNCWTWNFWLAWSKZLZWTCACUHJZWSDMZUIUJWTWNCWTWNXBUKWT
+      WNFGXAULWTCXDUNUONUPAUAWMWQAUAUDZWMJZXEWQJZAXFSZXEGUQTZXGXHXISZBWMWOXEOZV
+      DCURIZUSIZOZXEWPWMWRXJXNFGXJXMXJXMXJXKXLXJXEXJXEFWLXHXFXIAXFKZMZLZXHXIKUT
+      ZXJXLXJCXJCXHXCXIAXCXFDMZMZVAVBPVCZPVEXJXMXJXMYAQZXJXMYAVFVGNXPXJWNXNRZSZ
+      WOXNCHIZXEYDWNXNCHXJYCKVPXJYEXERYCXJYEXMCHIZOZXKOXEXJXMVHJXCVICVJTVKZYEYG
+      RYBXTXHYHXIAYHXFEMMXMCVLVMXJYFXKXJXKVHJXCYFXKRXJXKXRQXTXKCVNVOVQXJXEXJXEX
+      QUKVRVSMVTWAXHXIVKZSZBWMWOXEXLUSIZXEWPWMWRYJYKFGYJYKYJXEXLYJXEYJXEFWLXHXF
+      YIXOMZLZYJXEYMYJGXEWFTYIXHYIKYJGXEYJWGYMWBWCYJXEFGYLULWDWEZYJXLYJCYJCXHXC
+      YIXSMZVAVBPVCZPYJYKYPVFNYLYJWNYKRZSZWOYKCHIZXEYRWNYKCHYJYQKVPYJYSXERZYQYJ
+      XEVHJXCYTYJXEYNQYOXECVNVOMVTWAWHWIWJWK $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x N $.
+    cnnzpowidx.1 $e |- ( ph -> N e. NN ) $.
+    $( The subgroup of N-th powers has index one in the multiplicative
+      group of complex numbers for positive N.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    cnnzpowidx $p |- ( ph -> ( # ` ( Base ` ( ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) /s ( ( ( mulGrp ` CCfld ) |`s ( CC \ { 0 } ) ) ~QG
+      ran ( x e. ( CC \ { 0 } ) |-> ( x ^ N ) ) ) ) ) ) = 1 ) $=
+      ( cc cc0 csn cdif cv cexp cmpt crn ccnfld cfv wcel cndrng cnfldbas cnfld0
+      co a1i cmgp cress cgrp cdr drngmgp ax-mp cbs cnnzpowran drngui unitgrpbas
+      eqid wceq eqtrd qushashfull ) ABEFGHZBICJSKLZMUANUOUBSZUQUCOZAMUDOURPEMUQ
+      FQRUQUKZUEUFTAUPUOUQUGNZABCDUHUOUTULAMUOUQEMFQRPUIUSUJTUMUN $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x N $.
+    renzoddpowidx.1 $e |- ( ph -> N e. NN ) $.
+    renzoddpowidx.2 $e |- ( ph -> -. 2 || N ) $.
+    $( The subgroup of N-th powers has index one in the multiplicative
+      group of real numbers for odd positive N.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    renzoddpowidx $p |- ( ph -> ( # ` ( Base ` ( ( ( mulGrp ` RRfld ) |`s
+      ( RR \ { 0 } ) ) /s ( ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 } ) ) ~QG
+      ran ( x e. ( RR \ { 0 } ) |-> ( x ^ N ) ) ) ) ) ) = 1 ) $=
+      ( cr cc0 csn cdif cv cexp cmpt crefld cfv wcel bj-rrdrg rebase re0g a1i
+      co crn cmgp cress cgrp cdr eqid drngmgp cbs renzoddpowran wceq unitgrpbas
+      ax-mp drngui eqtrd qushashfull ) ABFGHIZBJCKTLUAZMUBNUPUCTZURUDOZAMUEOUSP
+      FMURGQRURUFZUGULSAUQUPURUHNZABCDEUIUPVAUJAMUPURFMGQRPUMUTUKSUNUO $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x N $.
+    renzevenpowidx.1 $e |- ( ph -> N e. NN ) $.
+    renzevenpowidx.2 $e |- ( ph -> 2 || N ) $.
+    $( For even positive N the subgroup of N-th powers has index two in
+      the multiplicative group of real numbers.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      25-Dec-2026.) $)
+    renzevenpowidx $p |- ( ph -> ( # ` ( Base ` ( ( ( mulGrp ` RRfld ) |`s
+      ( RR \ { 0 } ) ) /s ( ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 } ) ) ~QG
+      ran ( x e. ( RR \ { 0 } ) |-> ( x ^ N ) ) ) ) ) ) = 2 ) $=
+      ( crefld cmgp cfv cr cc0 csn cdif cress co cqg cqus cbs chash crp c2 cexp
+      cv cmpt crn renzevenpowran qushasheqd wceq rensgnidx a1i eqtrd ) AFGHIJKL
+      ZMNZULBUKBUBCUANUCUDZONPNQHRHULULSONPNQHRHZTAUMSULABCDEUEUFUNTUGAUHUIUJ
+      $.
+  $}
+
+  ${
+    cnreunitod.1 $e |- ( ph -> X e. ( Unit ` CCfld ) ) $.
+    cnreunitod.2 $e |- ( ph -> X e. RR ) $.
+    cnreunitod.3 $e |- ( ph -> ( abs ` X ) = 1 ) $.
+    cnreunitod.4 $e |- ( ph -> N e. NN ) $.
+    cnreunitod.5 $e |- ( ph -> ( ( od ` ( ( mulGrp ` CCfld ) |`s ( Unit `
+      CCfld ) ) ) ` X ) = N ) $.
+    $( A real unit of the complex field of absolute value one and positive
+      order has order two or one.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    cnreunitod $p |- ( ph -> ( N = 2 \/ N = 1 ) ) $=
+      ( c2 wceq c1 ccnfld cfv co cexp cmul wcel eqid syl eqtrd cdvds wbr wo cui
+      cmgp cod eqcomd cmg c0g unitgrpbas cvv cplusg cnfldmul mgpplusg ressplusg
+      cress fvex ax-mp mulg2 recnd sqvald cabs cr absresq oveq1d sq1 a1i cfield
+      cnfldfld fldcrngd crngringd cnfld1 unitgrpid cgrp cz wb unitgrp 2z oddvds
+      crg syl3anc mpbird eqbrtrd cprime cn 2prm dvdsprime syl2anc mpbid ) ABIUA
+      UBZBIJBKJUCZABCLUEMZLUDMZUPNZUFMZMZIUAAWPBHUGAWPIUAUBZICWNUHMZNZWNUIMZJZA
+      WSCIONZWTAWSCCPNZXBACWMQZWSXCJDWMPWRWNCLWMWNWMRZWNRZUJZWRRZWMUKQPWNULMJLU
+      DUQWMPWLWNUKXFLPWLWLRUMUNUOURUSSAXBXCACACEUTVAUGTAXBKWTAXBCVBMZIONZKAXJXB
+      ACVCQXJXBJECVDSUGAXJKIONZKAXIKIOFVEXKKJAVFVGTTALVTQZKWTJALALLVHQAVIVGVJVK
+      ZLWMKWNXEXFVLVMSTTAWNVNQZXDIVOQZWQXAVPAXLXNXMLWMWNXEXFVQSDXOAVRVGCWRWNIWO
+      WMWTXGWORXHWTRVSWAWBWCAIWDQZBWEQWJWKVPXPAWFVGGIBWGWHWI $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x N $.
+    renzsmallpowidx.1 $e |- ( ph -> N e. NN ) $.
+    renzsmallpowidx.2 $e |- ( ph -> ( N = 2 \/ N = 1 ) ) $.
+    $( For exponent one or two the real multiplicative power index equals
+      the exponent.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    renzsmallpowidx $p |- ( ph -> ( # ` ( Base ` ( ( ( mulGrp ` RRfld )
+      |`s ( RR \ { 0 } ) ) /s ( ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 } ) )
+      ~QG ran ( x e. ( RR \ { 0 } ) |-> ( x ^ N ) ) ) ) ) ) = N ) $=
+      ( c2 wceq cfv co c1 adantr cdvds wbr a1i simpr breq2d mpbird eqcomd eqtrd
+      wa crefld cmgp cr cc0 csn cdif cress cv cexp cmpt crn cqg cqus chash wcel
+      cbs cn z2even renzevenpowidx wn n2dvds1 notbid renzoddpowidx mpjaodan ) A
+      CFGZUAUBHUCUDUEUFZUGIZVGBVFBUHCUIIUJUKULIUMIUPHUNHZCGCJGZAVETZVHFCVJBCACU
+      QUOZVEDKVJFCLMZFFLMZVMVJURNVJCFFLAVEOZPQUSVJCFVNRSAVITZVHJCVOBCAVKVIDKVOV
+      LUTFJLMZUTZVQVOVANVOVLVPVOCJFLAVIOZPVBQVCVOCJVRRSEVD $.
   $}
 
 $(
@@ -948380,6 +951006,24 @@ $)
   $}
 
   ${
+    $d ph y z $.  $d ps y z $.  $d ch x $.  $d th x $.  $d x y z $.
+    nninfdescd.x $e |- ( x = z -> ( ps <-> th ) ) $.
+    nninfdescd.y $e |- ( x = y -> ( ps <-> ch ) ) $.
+    nninfdescd.s $e |- ( ph -> ( ( z e. NN /\ th )
+                                 -> E. y e. NN ( ch /\ y < z ) ) ) $.
+    $( Infinite descent for positive integers.  If every positive integer
+       satisfying a predicate has a smaller positive integer satisfying it, the
+       predicate has no witnesses.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.)  Transformation into deduction form and usage of
+       ~ infdesc .  (Revised by AV, 5-Dec-2026.) $)
+    nninfdescd $p |- ( ph -> -. E. x e. NN ps ) $=
+      ( wn cn wral wrex crab c0 wceq c1 cuz cfv wss nnuz eqimssi a1i cv wcel
+      wa clt wbr imp infdesc rabeq0 sylib ralnex ) ABKELMZBELNKABELOPQUOABDC
+      GEFLRHILRSTZUAALUPUBUCUDAGUEZLUFDUGCFUEUQUHUIUGFLNJUJUKBELULUMBELUNUM
+      $.
+  $}
+
+  ${
     fltdiv.h1 $e |- ( ph -> S e. CC ) $.
     fltdiv.h2 $e |- ( ph -> S =/= 0 ) $.
     fltdiv.h3 $e |- ( ph -> A e. CC ) $.
@@ -959975,6 +962619,39 @@ $)
   $}
 
   ${
+    eznormle3qu.a $e |- ( ph -> A e. RR ) $.
+    eznormle3qu.b $e |- ( ph -> B e. RR ) $.
+    eznormle3qu.1 $e |- ( ph -> ( abs ` A ) <_ ( 1 / 2 ) ) $.
+    eznormle3qu.2 $e |- ( ph -> ( abs ` B ) <_ ( 1 / 2 ) ) $.
+    $( The Eisenstein norm is less than or equal to three quarters when both
+       real coordinates have absolute value at most one half.  Proof prepared
+       with AI assistance from OpenAI Codex.  (Contributed by Beckett
+       Kaplinski, 22-Nov-2026.)  Extracted from proof for ~ eznormlt1 and proof
+       revised.  (Revised by AV, 10-Dec-2026.) $)
+    eznormle3qu $p |- ( ph
+           -> ( ( abs ` ( A + ( B x. ( bRoU ` 3 ) ) ) ) ^ 2 ) <_ ( 3 / 4 ) ) $=
+      ( c3 cbru cfv cmul co caddc cabs c2 cexp c1 c4 cdiv cle cmin eznormre
+      cneg resqcld recnd remulcld negsubd oveq1d renegcld readdcld cr wcel
+      4re 4ne0 rereccli readdcli a1i wceq absresq syl abscld sqvald eqtr3d
+      halfre absge0d lemul12ad cc cc0 wne wa ax1cn 2cnne0 divmuldiv mp4an
+      1t1e1 2t2e4 oveq12i eqtri breqtrdi eqbrtrd leabsd absnegd absmuld
+      eqtrd lemul1ad wbr halfge0 lemul2ad letrd le2addd eqbrtrrd 4cn divdiri
+      1p1e2 oveq1i eqtr3i 2cn 2p1e3 ) ABCHIJKLMLNJOPLZQRSLZWTMLZWTMLZHRSLZTA
+      WSBOPLZBCKLZUALZCOPLZMLZXBTABCDEUBAXDXEUCZMLZXGMLXHXBTAXJXFXGMAXDXEAXD
+      ABDUDZUEAXEABCDEUFZUEZUGUHAXJXGXAWTAXDXIXKAXEXLUIZUJACEUDXAUKULAWTWTRU
+      MUNUOZXOUPUQWTUKULAXOUQZAXDXIWTWTXKXNXPXPAXDBNJZXQKLZWTTAXQOPLZXDXRABU
+      KULXSXDURDBUSUTAXQAXQABABDUEZVAZUEVBVCAXRQOSLZYBKLZWTTAXQYBXQYBYAYBUKU
+      LAVDUQZYAYDABXTVEZYEFFVFYCQQKLZOOKLZSLZWTQVGULZYIOVGULOVHVIVJZYJYCYHUR
+      VKVKVLVLQQOOVMVNYFQYGRSVOVPVQVRZVSVTAXIXINJZWTXNAXIAXIXNUEVAXPAXIXNWAA
+      YLXQCNJZKLZWTTAYLXENJYNAXEXMWBABCXTACEUEZWCWDAYNYCWTTAYNYBYMKLYCAXQYMY
+      AACYOVAZUFAYBYMYDYPUFAYBYBYDYDUFAXQYBYMYAYDYPACYOVEZFWEAYMYBYBYPYDYDVH
+      YBTWFAWGUQGWHWIYKVSVTWIWJAXGYMYMKLZWTTAYMOPLZXGYRACUKULYSXGURECUSUTAYM
+      AYMYPUEVBVCAYRYCWTTAYMYBYMYBYPYDYPYDYQYQGGVFYKVSVTWJWKVTXBORSLZWTMLZXC
+      XAYTWTMQQMLZRSLXAYTQQRVKVKWLUNWMUUBORSWNWOWPWOOQMLZRSLUUAXCOQRWQVKWLUN
+      WMUUCHRSWRWOWPVRVS $.
+  $}
+
+  ${
     eznormlt1.h1 $e |- ( ph -> A e. RR ) $.
     eznormlt1.h2 $e |- ( ph -> B e. RR ) $.
     eznormlt1.h3 $e |- ( ph -> ( abs ` A ) <_ ( 1 / 2 ) ) $.
@@ -960015,6 +962692,117 @@ $)
       ZSVTAHQVTWAZYAUWCVTWAUWDAXIUGAHQQYHYIAQQUCUBAXJUGXKXLXMUWCSVLAQXEURXN
       UGWRXO
     $.
+  $}
+
+  ${
+    ezapproxcn.s $e |- S = ( sqrt ` 3 ) $.
+    ezapproxcn.i $e |- I = ( Im ` X ) $.
+    $( Lemma 1 for ~ ezapproxcn .  Proof prepared with AI assistance from
+       OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.)
+       Extracted from proof for ~ eznormapprox and proof revised.  (Revised by
+       AV, 10-Dec-2026.) $)
+    ezapproxcnlem1 $p |- ( X e. CC -> ( I / S ) e. RR ) $=
+      ( cc wcel cdiv co cim cfv c3 csqrt cr oveq12i imcl 3re 3pos sqrtpclii
+      a1i cc0 wne sqrtgt0ii gt0ne0ii redivcld eqeltrid ) CFGZBAHICJKZLMKZHIN
+      BUHAUIHEDOUGUHUICPUINGUGLQRSZTUIUAUBUGUIUJLQRUCUDTUEUF $.
+
+    ezapproxcn.r $e |- R = ( Re ` X ) $.
+    ezapproxcn.a $e |- A = ( |_ ` ( ( R + ( I / S ) ) + ( 1 / 2 ) ) ) $.
+    ezapproxcn.b $e |- B = ( |_ ` ( ( 2 x. ( I / S ) ) + ( 1 / 2 ) ) ) $.
+    $( Lemma 2 for ~ ezapproxcn .  Proof prepared with AI assistance from
+       OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.)
+       Extracted from proof for ~ eznormapprox and proof revised.  (Revised by
+       AV, 10-Dec-2026.) $)
+    ezapproxcnlem2 $p |- ( X e. CC -> ( A e. ZZ /\ B e. ZZ ) ) $=
+      ( cc wcel cz cdiv co caddc c1 c2 cfl cfv cre cr recl eqeltrid
+      ezapproxcnlem1 readdcld halfre a1i flcld cmul 2re remulcld jca )
+      FLMZANMBNMUOACEDOPZQPZRSOPZQPZTUANJUOUSUOUQURUOCUPUOCFUBUAUCIFUDUEDEFG
+      HUFZUGURUCMUOUHUIZUGUJUEUOBSUPUKPZURQPZTUANKUOVCUOVBURUOSUPSUCMUOULUIU
+      TUMVAUGUJUEUN $.
+
+    $( Lemma 3 for ~ ezapproxcn .  Proof prepared with AI assistance from
+       OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.)
+       Extracted from proof for ~ eznormapprox and proof revised.  (Revised by
+       AV, 10-Dec-2026.) $)
+    ezapproxcnlem3 $p |- ( X e. CC -> ( abs ` ( A - ( R + ( I / S ) ) ) )
+                                      <_ ( 1 / 2 ) ) $=
+      ( cc wcel cdiv co caddc cr cmin cabs cfv c1 c2 cle wbr cre recl
+      eqeltrid ezapproxcnlem1 readdcld cfl oveq1i fveq2i rddif eqbrtrid syl
+      ) FLMZCEDNOZPOZQMZAURROZSTZUAUBNOZUCUDUPCUQUPCFUETQIFUFUGDEFGHUHUIUSVA
+      URVBPOUJTZURROZSTVBUCUTVDSAVCURRJUKULURUMUNUO $.
+
+    $( Lemma 4 for ~ ezapproxcn .  Proof prepared with AI assistance from
+       OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.)
+       Extracted from proof for ~ eznormapprox and proof revised.  (Revised by
+       AV, 11-Dec-2026.) $)
+    ezapproxcnlem4 $p |- ( X e. CC -> ( abs ` ( B - ( 2 x. ( I / S ) ) ) )
+                                      <_ ( 1 / 2 ) ) $=
+      ( cc wcel c2 cdiv co cmul cr cmin cabs cfv c1 cle wbr 2re a1i
+      ezapproxcnlem1 remulcld caddc cfl oveq1i fveq2i rddif eqbrtrid syl )
+      FLMZNEDOPZQPZRMZBURSPZTUAZUBNOPZUCUDUPNUQNRMUPUEUFDEFGHUGUHUSVAURVBUIP
+      UJUAZURSPZTUAVBUCUTVDTBVCURSKUKULURUMUNUO $.
+
+    ezapproxcn.e $e |- E = ( A + ( B x. ( bRoU ` 3 ) ) ) $.
+    $( Lemma 5 for ~ ezapproxcn .  Proof prepared with AI assistance from
+       OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.)
+       Extracted from proof for ~ eznormapprox and proof revised.  (Revised by
+       AV, 11-Dec-2026.) $)
+    ezapproxcnlem5 $p |- ( X e. CC -> ( E - X ) = ( ( A - ( R + ( I / S ) ) )
+                        + ( ( B - ( 2 x. ( I / S ) ) ) x. ( bRoU ` 3 ) ) ) ) $=
+      ( cc wcel cmin co cdiv caddc c2 cmul c3 cbru cfv cre cneg ci cim recl
+      recnd ezapproxcnlem1 negcld axicn a1i cr imcl eqeltrid mulcld addcld
+      addassd cc0 addcomd add32d oveq2i eqtrdi oveq1d negidd 3eqtrd addlidd
+      oveq2d eqtrd wceq oveq1i c1 csqrt 2cnd cn 3nn brucn mp1i mul32d
+      mulcomd eqid bru3val neg1cn 3cn sqrtcl wne 2ne0 divcan2d adddid 1cnd
+      mulneg2d mulridd negeqd mul12d 3re 3pos sqrtpclii sqrtgt0ii gt0ne0ii
+      divcan1d eqtrid oveq12d replim 3eqtr4rd cz wa ezapproxcnlem2 zcn
+      adantr syl simpl2im addsub4d subdird eqcomd ) GNOZEGPQECFDRQZSQZTXRUAQ
+      ZUBUCUDZUAQZSQZPQZAXSPQZBYAUAQZYBPQZSQZYEBXTPQYAUAQZSQXQGYCEPXQGUEUDZX
+      RSQZXRUFZUGFUAQZSQZSQZYJUGGUHUDZUAQZSQZYCGXQYOYJXRYNSQZSQYRXQYJXRYNXQY
+      JGUIZUJXQXRDFGHIUKUJZXQYLYMXQXRUUAULZXQUGFUGNOXQUMUNZXQFXQFYPUOIGUPZUQ
+      UJZURZUSZUTXQYSYQYJSXQYSYNXRSQZVAYQSQZYQXQXRYNUUAUUGVBXQUUHYLXRSQZYQSQ
+      ZXRYLSQZYQSQUUIXQUUHUUJYMSQUUKXQYLYMXRUUBUUFUUAVCYMYQUUJSFYPUGUAIVDVDV
+      EXQUUJUULYQSXQYLXRUUBUUAVBVFXQUULVAYQSXQXRUUAVGVFVHXQYQXQUGYPUUCXQYPUU
+      DUJURVIVHVJVKXQXSYKYBYNSXSYKVLXQCYJXRSJVMUNXQYBXRTYAUAQZUAQZXRVNUFZUGU
+      BVOUDZUAQZSQZUAQZYNXQYBUUMXRUAQUUNXQTXRYAXQVPZUUAUBVQOYANOXQVRUBVSVTZW
+      AXQUUMXRXQTYAUUTUVAURUUAWBVKXQUUMUURXRUAXQUUMTUURTRQZUAQUURXQYAUVBTUAY
+      AUVBVLXQYAYAWCWDUNVJXQUURTXQUUOUUQUUONOXQWEUNZXQUGUUPUUCUBNOUUPNOXQWFU
+      BWGVTZURZUSUUTTVAWHXQWIUNWJVKVJXQUUSXRUUOUAQZXRUUQUAQZSQYNXQXRUUOUUQUU
+      AUVCUVEWKXQUVFYLUVGYMSXQUVFXRVNUAQZUFYLXQXRVNUUAXQWLWMXQUVHXRXQXRUUAWN
+      WOVKXQUVGUGXRUUPUAQZUAQYMXQXRUGUUPUUAUUCUVDWPXQUVIFUGUAXQUVIFUUPRQZUUP
+      UAQFXRUVJUUPUADUUPFRHVDVMXQFUUPUUEUVDUUPVAWHXQUUPUBWQWRWSUBWQWRWTXAUNX
+      BXCVJVKXDVKVHXDGXEXFVJXQYDAYFSQZYCPQYHEUVKYCPMVMXQAYFXSYBXQAXGOZBXGOZX
+      HANOZABCDFGHIJKLXIZUVLUVNUVMAXJXKXLXQBYAXQUVLUVMBNOUVOBXJXMZUVAURXQCXR
+      XQCXQCYJUOJYTUQUJUUAUSXQXTYAXQTXRUUTUUAURZUVAURXNXCXQYGYIYESXQYIYGXQBX
+      TYAUVPUVQUVAXOXPVJVH $.
+
+    $( Construction of an Eisenstein integer which is within squared distance
+       less than one of a given complex number.  Proof prepared with AI
+       assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.)  Extracted from proof for ~ eznormapprox and proof
+       revised.  (Revised by AV, 11-Dec-2026.) $)
+    ezapproxcn $p |- ( X e. CC -> ( ( abs ` ( E - X ) ) ^ 2 ) < 1 ) $=
+      ( cc wcel cmin co cabs cfv c2 cexp cdiv caddc cmul c3 cbru c1 clt
+      ezapproxcnlem5 fveq2d oveq1d cz wa cr ezapproxcnlem2 zre adantr syl
+      cre recl eleq1i sylibr ezapproxcnlem1 readdcld resubcld adantl 2re a1i
+      remulcld ezapproxcnlem3 ezapproxcnlem4 eznormlt1 eqbrtrd ) GNOZEGPQZRS
+      ZTUAQACFDUBQZUCQZPQZBTVQUDQZPQZUEUFSUDQUCQZRSZTUAQUGUHVNVPWCTUAVNVOWBR
+      ABCDEFGHIJKLMUIUJUKVNVSWAVNAVRVNAULOZBULOZUMZAUNOZABCDFGHIJKLUOZWDWGWE
+      AUPUQURVNCVQVNGUSSZUNOCUNOGUTCWIUNJVAVBDFGHIVCZVDVEVNBVTVNWFBUNOZWHWEW
+      KWDBUPVFURVNTVQTUNOVNVGVHWJVIVEABCDFGHIJKLVJABCDFGHIJKLVKVLVM $.
+
+    $( The constructed number is an Eisenstein integer.  Proof prepared with AI
+       assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.)  Extracted from proof for ~ eznormapprox and proof
+       revised.  (Revised by AV, 11-Dec-2026.) $)
+    ezapproxcnez $p |- ( X e. CC -> E e. ( Z[] ` ( bRoU ` 3 ) ) ) $=
+      ( cc wcel c3 cbru cfv cz wa caz cn 3nn brucn ax-mp ezapproxcnlem2
+      ancomd ccnfld csubrg cmul co azsubrg adantr zelaz adantrl cnfldmul
+      adantrr adcnelaz subrgmcld w3a caddc cnfldadd subrgacl eqeltrid
+      syl3anc sylancr ) GNOZPQRZNOZBSOZASOZTZEVHUARZOZPUBOVIUCPUDUEVGVKVJABC
+      DFGHIJKLUFUGVIVLTZVMUHUIROZAVMOZBVHUJUKZVMOZVNVIVPVLVHULUMZVIVKVQVJAVH
+      UNUOVOVMUHUJBVHUPVTVIVJBVMOVKBVHUNUQVIVHVMOVLVHURUMUSVPVQVSUTEAVRVAUKV
+      MMVMVAUHAVRVBVCVDVEVF $.
   $}
 
   ${
@@ -960125,6 +962913,36 @@ $)
       UAXSULXTYAYBYCUVEUUAUVEUUAUYAXHYDYEVHYFWHYGWIUUDUUGUUCUUFEYPDDYPFVRZY
       QUUEUUBYPDYNUYBYHYIYJYKUQ
     $.
+  $}
+
+  ${
+      $d ph q $.  $d A q $.  $d B q $.  $d Z q $.
+    ezdivalgo.z $e |- Z = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezdivalgo.a $e |- ( ph -> A e. Z ) $.
+    ezdivalgo.b $e |- ( ph -> B e. Z ) $.
+    ezdivalgo.n $e |- ( ph -> B =/= 0 ) $.
+    $d A r $.  $d B r $.  $d Z r $.  $d ph q r $.
+    $( Division algorithm for Eisenstein integers:  For two Eisenstein integers
+       ` A ` and ` B ` with ` B =/= 0 ` there are Eisenstein integers ` q ` and
+       ` r ` so that ` A = q x. B + r ` and ` || r || < || B || ` ( where
+       ` || X || ` is the norm for the Eisenstein integers). ` q ` can be
+       selected so that ` || q - A / B || < 1 ` ( such a ` q ` exists because
+       of ~ eznormapprox , and such a ` q ` can be constructed, see ` E ` in
+       ~ ezapproxcn and ~ ezapproxcnez ), then ` r = A - B x. q ` being an
+       Eisenstein integer with ` || r || < || B || ` by ~ ezdivalg .
+       (Contributed by AV, 9-Dec-2026.) $)
+    ezdivalgo $p |- ( ph -> E. q e. Z E. r e. Z
+                          ( A = ( ( q x. B ) + r )
+                            /\ ( ( abs ` r ) ^ 2 ) < ( ( abs ` B ) ^ 2 ) ) ) $=
+      ( cv cmul co cmin wcel cabs cfv c2 cexp clt wbr wa caddc wceq wrex
+      oveq2 eqeq2d fveq2 oveq1d breq1d anbi12d simprl cc c3 cbru caz ezsscn
+      eqsstri sselid adantr sseli adantl mulcld mulcomd oveq2d lsubrotld
+      eqcomd simpr anim12i rspcedvdw ezdivalg reximddv3 ) ABCFKZLMZNMZDOZVOP
+      QZRSMZCPQRSMZTUAZUBZBVMCLMZEKZUCMZUDZWCPQZRSMZVSTUAZUBZEDUEFDAVMDOZUBZ
+      WAUBWIBWBVOUCMZUDZVTUBEVODWCVOUDZWEWMWHVTWNWDWLBWCVOWBUCUFUGWNWGVRVSTW
+      NWFVQRSWCVOPUHUIUJUKWKVPVTULWKWMWAVTWKWLBWKBWBVOABUMOWJADUMBDUNUOQUPQU
+      MGUQURZHUSUTWKVMCWJVMUMOADUMVMWOVAVBZACUMOWJADUMCWOIUSUTZVCWKWBVNBNWKV
+      MCWPWQVDVEVFVGVPVTVHVIVJABCDFGHIJVKVL $.
   $}
 
   ${
@@ -963267,6 +966085,88 @@ $)
   $}
 
   ${
+    $d X a b c d e f $.
+    $( Lemma 1 for ~ flt3wodesc :  Change the bound variables of the restricted
+       existential quantifiers.  (Contributed by AV, 6-Dec-2026.) $)
+    flt3wodesclem1 $p |- ( E. a e. ( ZZ \ { 0 } )
+                           E. b e. ( ZZ \ { 0 } )
+                           E. c e. ( ZZ \ { 0 } )
+            ( ( ( ( ( a ^ 3 ) + ( b ^ 3 ) ) + ( c ^ 3 ) ) = 0 /\ 2 || c
+                /\ ( ( c gcd a ) = 1 /\ ( c gcd b ) = 1 /\ ( a gcd b ) = 1 ) )
+              /\ X = ( abs ` c ) )
+                       <-> E. d e. ( ZZ \ { 0 } )
+                           E. e e. ( ZZ \ { 0 } )
+                           E. f e. ( ZZ \ { 0 } )
+            ( ( ( ( ( d ^ 3 ) + ( e ^ 3 ) ) + ( f ^ 3 ) ) = 0 /\ 2 || f
+                /\ ( ( f gcd d ) = 1 /\ ( f gcd e ) = 1 /\ ( d gcd e ) = 1 ) )
+              /\ X = ( abs ` f ) ) ) $=
+      ( cv c3 cexp co caddc cc0 wceq c2 cdvds wbr cgcd c1 w3a cabs cfv wa cz
+      csn cdif weq oveq1 3ad2ant1 3ad2ant2 oveq12d 3ad2ant3 eqeq1d wb breq2
+      oveq12 ancoms 3adant2 3adant1 3adant3 3anbi123d fveq2 eqeq2d anbi12d
+      cbvrex3va ) DHZIJKZEHZIJKZLKZFHZIJKZLKZMNZOVKPQZVKVFRKZSNZVKVHRKZSNZVF
+      VHRKZSNZTZTZCVKUAUBZNZUCGHZIJKZBHZIJKZLKZAHZIJKZLKZMNZOWKPQZWKWFRKZSNZ
+      WKWHRKZSNZWFWHRKZSNZTZTZCWKUAUBZNZUCDUDMUEUFZXFEFABGXFDGUGZEBUGZFAUGZT
+      ZWCXCWEXEXJVNWNVOWOWBXBXJVMWMMXJVJWJVLWLLXJVGWGVIWILXGXHVGWGNXIVFWFIJU
+      HUIXHXGVIWINXIVHWHIJUHUJUKXIXGVLWLNXHVKWKIJUHULUKUMXIXGVOWOUNXHVKWKOPU
+      OULXJVQWQVSWSWAXAXGXIVQWQUNXHXGXIUCVPWPSXIXGVPWPNVKWKVFWFRUPUQUMURXHXI
+      VSWSUNXGXHXIUCVRWRSXIXHVRWRNVKWKVHWHRUPUQUMUSXGXHWAXAUNXIXGXHUCVTWTSVF
+      WFVHWHRUPUMUTVAVAXIXGWEXEUNXHXIWDXDCVKWKUAVBVCULVDVE $.
+  $}
+
+  ${
+    $d a b c r s t y z $.  $d r s t x y z $.
+    flt3wodesclem2.s $e |- ( ( ( a e. ( ZZ \ { 0 } ) /\ b e. ( ZZ \ { 0 } )
+                          /\ c e. ( ZZ \ { 0 } ) )
+               /\ ( ( ( ( a ^ 3 ) + ( b ^ 3 ) ) + ( c ^ 3 ) ) = 0 /\ 2 || c
+               /\ ( ( c gcd a ) = 1 /\ ( c gcd b ) = 1 /\ ( a gcd b ) = 1 ) ) )
+            -> E. s e. ( ZZ \ { 0 } ) E. t e. ( ZZ \ { 0 } )
+               E. r e. ( ZZ \ { 0 } )
+               ( ( ( ( ( s ^ 3 ) + ( t ^ 3 ) ) + ( r ^ 3 ) ) = 0 /\ 2 || r
+                 /\ ( ( r gcd s ) = 1 /\ ( r gcd t ) = 1 /\ ( s gcd t ) = 1 ) )
+                 /\ ( abs ` r ) < ( abs ` c ) ) ) $.
+    $( Lemma 2 for ~ flt3wodesc .  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.)  Extraction from proof of ~ flt3wodesc and usage of
+       ~ nninfdescd .  (Revised by AV, 6-Dec-2026.) $)
+    flt3wodesclem2 $p |- -. E. x e. NN E. s e. ( ZZ \ { 0 } )
+                            E. t e. ( ZZ \ { 0 } ) E. r e. ( ZZ \ { 0 } )
+             ( ( ( ( ( s ^ 3 ) + ( t ^ 3 ) ) + ( r ^ 3 ) ) = 0 /\ 2 || r
+                 /\ ( ( r gcd s ) = 1 /\ ( r gcd t ) = 1 /\ ( s gcd t ) = 1 ) )
+               /\ x = ( abs ` r ) ) $=
+      ( cv c3 cexp co caddc cc0 wceq c2 cdvds wbr cgcd c1 w3a cabs cfv wa cz
+      csn cdif wrex cn wn wtru vy.tru vz eqeq1 anbi2d rexbidv 2rexbidv wcel
+      clt wi flt3wodesclem1 ad2ant2lr breq1 anbi12d wne eldifsn nnabscl
+      sylbi 3ad2ant3 adantr adantl oveq1 oveq1d eqeq1d oveq2 3anbi13d anbi1d
+      oveq2d 3anbi23d breq2 3anbi12d 3anbi123d fveq2 eqeq2d simpl1 simpl2
+      simpl3 simprl eqidd jca 3rspcedvdw simprrr wb mpbird ex imp rspcedvdw
+      expr rexlimdvvva anbi1i rexbii imbitrrdi mpd biimtrrid a1i nninfdescd
+      mptru ) CIZJKLZBIZJKLZMLZDIZJKLZMLZNOZPXMQRZXMXHSLZTOZXMXJSLZTOZXHXJSL
+      ZTOZUAZUAZAIZXMUBUCZOZUDZDUENUFUGZUHZBYJUHCYJUHZAUIUHUJUKYLYEULIZYGOZU
+      DZDYJUHZBYJUHCYJUHZYEUMIZYGOZUDZDYJUHZBYJUHCYJUHZAULUMYFYROZYKUUACYJYJ
+      BUUCYIYTDYJUUCYHYSYEYFYRYGUNUOUPUQYFYMOZYKYPCYJYJBUUDYIYODYJUUDYHYNYEY
+      FYMYGUNUOUPUQYRUIURZUUBUDYQYMYRUSRZUDZULUIUHZUTUKUUEUUBUUHUUBEIZJKLZFI
+      ZJKLZMLZGIZJKLZMLZNOZPUUNQRZUUNUUISLZTOZUUNUUKSLZTOZUUIUUKSLZTOZUAZUAZ
+      YRUUNUBUCZOZUDZGYJUHFYJUHEYJUHUUEUUHDBYREFGCVAUUEUVIUUHEYJYJFGYJUUEUUI
+      YJURUUKYJURUUNYJURUAZUDZUVIUUHUVKUVIUDZYEYGUVGUSRZUDZDYJUHBYJUHCYJUHZU
+      UHUVJUVFUVOUUEUVHHVBUVLUVOUVFYMUVGOZUDZGYJUHZFYJUHEYJUHZUUFUDZULUIUHZU
+      UHUVLUVNUWACYJYJBDYJUVLXHYJURZXJYJURZXMYJURZUAZUVNUWAUVLUWEUVNUDZUDZUV
+      TUVFYGUVGOZUDZGYJUHZFYJUHEYJUHZYGYRUSRZUDULYGUIYNUVSUWKUUFUWLYNUVRUWJE
+      YJYJFYNUVQUWIGYJYNUVPUWHUVFYMYGUVGUNUOUPUQYMYGYRUSVCVDUWFYGUIURZUVLUWE
+      UWMUVNUWDUWBUWMUWCUWDXMUEURXMNVEUDUWMXMUENVFXMVGVHVIVJVKUWGUWKUWLUWFUW
+      KUVLUWFUWIXIUULMLZUUOMLZNOZUURUUNXHSLZTOZUVBXHUUKSLZTOZUAZUAZUWHUDXLUU
+      OMLZNOZUURUWRUUNXJSLZTOZYCUAZUAZUWHUDYEYGYGOZUDEXHXJFGXMYJYJYJUUIXHOZU
+      VFUXBUWHUXJUUQUWPUVEUXAUURUXJUUPUWONUXJUUMUWNUUOMUXJUUJXIUULMUUIXHJKVL
+      VMVMVNUXJUUTUWRUVDUWTUVBUXJUUSUWQTUUIXHUUNSVOVNUXJUVCUWSTUUIXHUUKSVLVN
+      VPVPVQUUKXJOZUXBUXHUWHUXKUWPUXDUXAUXGUURUXKUWOUXCNUXKUWNXLUUOMUXKUULXK
+      XIMUUKXJJKVLVRVMVNUXKUVBUXFUWTYCUWRUXKUVAUXETUUKXJUUNSVOVNUXKUWSYBTUUK
+      XJXHSVOVNVSVPVQUUNXMOZUXHYEUWHUXIUXLUXDXPUURXQUXGYDUXLUXCXONUXLUUOXNXL
+      MUUNXMJKVLVRVNUUNXMPQVTUXLUWRXSUXFYAYCUXLUWQXRTUUNXMXHSVLVNUXLUXEXTTUU
+      NXMXJSVLVNWAWBUXLUVGYGYGUUNXMUBWCWDVDUWBUWCUWDUVNWEUWBUWCUWDUVNWFUWBUW
+      CUWDUVNWGUWFYEUXIUWEYEUVMWHUWFYGWIWJWKVKUVLUWFUWLUVIUWFUWLUTZUVKUVHUXM
+      UVFUVHUWFUWLUVHUWFUDUWLUVMUVHUWEYEUVMWLUVHUWLUVMWMUWFYRUVGYGUSVTVJWNWO
+      VKVKWPWJWQWRWSUUGUVTULUIYQUVSUUFGFYMCBDEVAWTXAXBXCWOWSXDWPXEXFXG $.
+  $}
+
+  ${
     $d a b $.
     $d a c $.
     $d a q $.
@@ -963321,7 +966221,7 @@ $)
       syl zcnd simprd absrpcld rpgt0d jca elnnz mpbird oveq1d eqidd oveq12d
       breq2d 3anbi123d fveq2d eqeq2d anbi12d simp1d simp2d 3rspcedvdw rspcedvdw
       vq vy.tru nfv nfcv nfre1 nfan nfrexw adantr 3jca simprl breq1d simprr ex
-      rexlimdvvva mpd rexlimd nnnodesc cbvrexvw biimpri con3i ax-mp rexlimiv
+      rexlimdvvva mpd rexlimd nnnodescOLD cbvrexvw biimpri con3i ax-mp rexlimiv
       pm2.21 )
       HIDJZKLMZEJZKLMZNMZFJZKLMZNMZOPZQXTRSZXTXOTMZUAPZXTXQTMZUAPZXOXQTMZUA
       PZUBZUBZFUCOUDUEZUFEYMUFDYMUFZIUGYNHUHYNHUIUJUHYLHDYMYMEFYMUHXOYMUKZX
@@ -1055456,7 +1058356,7 @@ $( This proof uses the existing rules for nonnegative sums,
     ex wb imp nfcv esumcl esumsnf cop wrex cab wi nfeq2 nfim eqeq2d imbi12d
     opeq1 chvarfv cmpt ccnv wfun vsnid opelxpd c2nd cfv wreu c1st fvex elsn
     xp2nd xp1st sylib mpbirand eqcom bitrdi ad2antlr eqtrd syldan vsnex cin
-    eqop sselda esumsplit xpexg sylancr syl syl2an2 f1mptrn csbcnv csbmpt12
+    eqop sselda esumsplit xpexg sylancr syl syl2an2 f1mptrn csbcnvOLD csbmpt12
     sbcfung csbopg csbvarg csbconstg opeq12d mpteq2dv cnveqd eqtr3id funeqd
     reu6i bitrd esumc nfab1 rexbidv rexsn abid 3bitr4ri eqri eqtrdi oveq12d
     elxp2 wn eldifbd disjsn sylibr simprl anassrs snssd iunxun nfxp xpeq12d
@@ -1078738,7 +1081638,7 @@ $)
       cdm wf citg2m cioo crn ctg crest ccn eqid uniretop cnf syl ctop wss retop
       wceq a1i restuni syl2anc feq2d mpbird cnsmfvoltrace wbr wral bndthabs cc0
       cmeas cpnf cico simpr recnd abscld absge0d wb elrege0 ffvelcdmd id fveq2d
-      breq1d raleqtrrdv rspcdva leabsd letrd ralrimiva itgrmbdfin rexlimddv2
+      breq1d raleqtrrdv rspcdva leabsd letrd ralrimiva itgrmbdfin rexlimddv2OLD
       jca ) ACUFZUCZLBUGZBWMUDMNZCDWNDOBMPMUEUHQLNZRAWOUIUJUKMZWNULQZUCZLBUGZAB
       WSWRUMQNXAJBWSWRWTLWTUNUOUPUQAWNWTLBAWRURNZWNLUSWNWTVAZXBAUTVBHWNWRLUOVCV
       DZVEVFZAWPWQABCEGXEJVGZAKOZBMZPMZUAOZSVHZKWTVIZWQUALAKBWSUAIJVJAXJLNZRZXL
@@ -1083346,7 +1086246,8 @@ $)
       cfv cmpt wa citgrm cdv wbr crp wrex wceq id oveq1d oveq12d sseq1d rexbidv
       wral crn ctg opnrebl sylib simprd rspcdva cmeas adantr simpld simpr sseld
       clt w3a mpd ltsubrpd ltaddrpd cxr wb rpred resubcld rexrd readdcld elioo2
-      3jca syl2anc mpbird cc0 cpnf cico adantlr cle itgrmdvioo rexlimddv2 ) ADU
+      3jca syl2anc mpbird cc0 cpnf cico adantlr cle itgrmdvioo rexlimddv2OLD )
+      ADU
       DUFZUGUHZDXHUIUHZUJUHZGUKZKULZUMZUNCUOCXMUPUTZUQKBXNBUFZCUTURUTVAUSUHUNUQ
       VBVBDKCVCUHUNJVDUHVEVBUDVFAUEUFZXHUGUHZXQXHUIUHZUJUHZGUKZUDVFVGZXLUDVFVGU
       EGDXQDVHZYAXLUDVFYCXTXKGYCXRXIXSXJUJYCXQDXHUGYCVIZVJYCXQDXHUIYDVJVKVLVMAG
@@ -1083464,7 +1086365,8 @@ $)
       a1i mpd eqeltrd itgrmcncmp ralrimiva cc0 cpnf recnd abscld absge0d jca wb
       cico elrege0 mpbird adantlr cop r19.21bi df-ov fveq2d cxp txtopon syl3anc
       eqtrd cnf2 opelxpd ffvelcdmd id breq1d toponuni raleqtrrdv rspcdva leabsd
-      syl letrd eqbrtrd itgrmdvbd rexlimddv2 ) AULUOZKUPZUQUPZUMUOZURUSZULUTVAV
+      syl letrd eqbrtrd itgrmdvbd rexlimddv2OLD )
+      AULUOZKUPZUQUPZUMUOZURUSZULUTVAV
       BUPZHVCVDZYQNVEZVFZVCVDZVGVDZVFZVHZYTVICVJCYSVKUPZVLNBYTBUOZCUPUQUPVMVNVD
       VIVLWBWBDNCVOVDVIMVPVDUSWBUMVIAULKUUBUMAYRVQVLUUAVQVLZUUBVQVLUASYRUUAVRVS
       UFVTAYOVIVLZWBZUUDWBZBCDFGYOUQUPZIJMNUNUUINWCVAVFVLZUUDAUULUUHOWAWAUUIYTN
@@ -1290261,7 +1293163,7 @@ $)
     cdm wf1 wf ccnv wfn crn cuhgr usgruhgr subgruhgrfun sylan ancoms funfnd
     wral cumgr simplrl usgrumgr simpr subumgredg2 syl3anc ralrimiva syl2anc
     fnfvrnss df-f sylanbrc simp2 usgrfs df-f1 anim1i anim12ci df-3an sylibr
-    ffun sylbi f1ssf1 wb subgrv isusgrs mpbird ex anabsi8 ) BFGZABUAUBZAFGZ
+    ffun sylbi f1ssf1OLD wb subgrv isusgrs mpbird ex anabsi8 ) BFGZABUAUBZAFGZ
     WLAHIZBHIZJZAKIZBKIZJZAUCIZWNQZJZUDZWLWKLZWMUEWOWRAWTBWQWNWNMZWOMZWQMZW
     RMZWTMUFXCXDWMXCXDLZWMWQUKZCNUGIUHUICXAUJZWQULZXIXJXKWQUMZWQUNOZXLXIWQX
     JUOZWQUPXKJZXMXDXOXCXDWQWKWLWQOZWKBUQGWLXQBURABUSUTVAVBPZXIXODNZWQIXKGZ
@@ -1311081,6 +1313983,160 @@ $)
       UIARBRZQFSZCVLTVSCOTVLVKOVIHVKUJVJUKULVMVRVSCVLVMVNVLPZVRQQZVPFSZVRFRVSVT
       WBVMVRCDVLEFVIVOLMHVKCHCUMVHVOLVGVNDJUQUNUOZUPURWAVRFVMVTVRUSUTVPVRFVAVBA
       BCDVLEWCGVCVDVSCVLOVEVF $.
+  $}
+
+  $( The vertices of a simple path are distinct, so the converse of the vertex
+     word ` P ` is a function.  As in ~ upgrwlkdvspth , dv stands for distinct
+     vertices.  (Contributed by Mingli Yuan, 11-Aug-2026.) $)
+  spthdv $p |- ( F ( SPaths ` G ) P -> Fun `' P ) $=
+      ( cspths cfv wbr ctrls ccnv wfun isspth simprbi ) BACDEFBACGEFAHIABCJK
+       $.
+
+  ${
+    $d G f $.  $d P f $.
+    $( In an undirected pseudograph, a walk given by a word of distinct
+       vertices admits a sequence of edge indices making it a simple path.
+       This is the word version of ~ upgrwlkdvspth .  (Contributed by Mingli
+       Yuan, 11-Aug-2026.)  (Revised by Mingli Yuan, 20-Dec-2026.) $)
+    upgrwwlkdvspth $p |- ( ( G e. UPGraph /\ P e. ( WWalks ` G ) /\
+                              Fun `' P ) ->
+                            E. f f ( SPaths ` G ) P ) $=
+      ( cupgr wcel cwwlks cfv ccnv wfun w3a cv cwlks wbr wex cspths
+      wlkiswwlksupgr2 imp 3adant3 wa simp1 adantr simpr simp3 upgrwlkdvspth
+      syl3anc ex eximdv mpd ) CDEZBCFGEZBHIZJZAKZBCLGMZANZUMBCOGMZANUIUJUOUK
+      UIUJUOABCPQRULUNUPAULUNUPULUNSUIUNUKUPULUIUNUIUJUKTUAULUNUBULUKUNUIUJU
+      KUCUABUMCUDUEUFUGUH $.
+  $}
+
+  ${
+    $d G f $.  $d N f $.  $d W f $.
+    $( The vertices of a simple path of length ` N ` are distinct.  Apply
+       ~ spthdv to an edge sequence supplied by ~ wspthnp .  (Contributed by
+       Mingli Yuan, 11-Aug-2026.)  (Revised by Mingli Yuan, 20-Dec-2026.) $)
+    wspthndv $p |- ( W e. ( N WSPathsN G ) -> Fun `' W ) $=
+      ( cwwspthsn co wcel cbvex4vw.vf cv cspths cfv wbr wex ccnv wfun cn0
+      cvv wa cwwlksn wspthnp simp3d spthdv exlimiv syl ) CBADEFZGHZCAIJKZGLZ
+      CMNZUDBOFAPFQCBAREFUGGABCSTUFUHGCUEAUAUBUC $.
+  $}
+
+  $( The vertex word of a simple path of length ` N ` is a word over the vertex
+     set of the graph.  (Contributed by Mingli Yuan, 11-Aug-2026.) $)
+  wspthnwrd $p |- ( W e. ( N WSPathsN G ) ->
+                         W e. Word ( Vtx ` G ) ) $=
+      ( cwwspthsn co wcel cwwlksn cvtx cfv cword wspthsswwlkn sseli cn0
+      chash c1 caddc wceq wwlknbp1 simp2d syl ) CBADEZFCBAGEZFZCAHIJFZUAUBCA
+      BKLUCBMFUDCNIBOPEQABCRST $.
+
+  $( The vertex word of a simple path of length ` N ` maps its domain
+     one-to-one into the vertex set.  Combine ~ wspthnwrd and ~ wspthndv using
+     ~ df-f1 .  (Contributed by Mingli Yuan, 11-Aug-2026.) $)
+  wspthnf1vtx $p |- ( W e. ( N WSPathsN G ) ->
+      W : dom W -1-1-> ( Vtx ` G ) ) $=
+      ( cwwspthsn co wcel cdm cvtx cfv wf1 wf ccnv wfun cc0 chash cfzo cword
+      wceq wspthnwrd wrddm eqcomd syl wrdf feq2dd wspthndv wa wb df-f1 a1i
+      mpbir2and ) CBADEFZCGZAHIZCJZULUMCKZCLMZUKNCOIPEZULUMCUKCUMQFZUQULRABC
+      SZURULUQUMCTUAUBUKURUQUMCKUSUMCUCUBUDABCUEUNUOUPUFUGUKULUMCUHUIUJ $.
+
+  $( Appending a vertex ` S ` outside the range of ` W ` preserves injectivity
+     of the vertex word.  No adjacency assumption is needed.  (Contributed by
+     Mingli Yuan, 11-Aug-2026.)  (Revised by Mingli Yuan, 20-Dec-2026.) $)
+  wspthnextf1 $p |- ( ( W e. ( N WSPathsN G ) /\
+                         S e. ( Vtx ` G ) /\ -. S e. ran W ) ->
+      ( W ++ <" S "> ) : dom ( W ++ <" S "> ) -1-1-> ( Vtx ` G ) ) $=
+      ( cwwspthsn co wcel cvtx cfv crn wn w3a cs1 cvv fvexd cword wspthnwrd
+      3ad2ant1 s1cl 3ad2ant2 cdm wf1 wspthnf1vtx id s1f1 cin csn c0 wceq
+      s1rn ineq2d simp3 disjsn sylibr eqtrd ccatf1 ) DCBEFGZABHIZGZADJZGKZLZ
+      DAMZURNVBBHOUQUSDURPZGVABCDQRUSUQVCVDGVAAURSTUQUSDUAURDUBVABCDUCRUSUQV
+      CUAURVCUBVAUSURAUSUDUETVBUTVCJZUFUTAUGZUFZUHVBVEVFUTUSUQVEVFUIVAAURUJT
+      UKVBVAVGUHUIUQUSVAULUTAUMUNUOUP $.
+
+  $( After appending a vertex outside the range of ` W ` , the converse of the
+     extended word is a function.  This expresses the distinctness of its
+     vertices.  (Contributed by Mingli Yuan, 11-Aug-2026.) $)
+  wspthnextdv $p |- ( ( W e. ( N WSPathsN G ) /\
+                          S e. ( Vtx ` G ) /\ -. S e. ran W ) ->
+                         Fun `' ( W ++ <" S "> ) ) $=
+      ( cwwspthsn co wcel cvtx cfv crn wn w3a cs1 cconcat cdm wf1 ccnv wfun
+      wspthnextf1 wf df-f1 simprbi syl ) DCBEFGABHIZGADJGKLDAMNFZOZUDUEPZUEQ
+      RZABCDSUGUFUDUETUHUFUDUEUAUBUC $.
+
+  $( Appending a vertex adjacent to the last vertex of a simple path of length
+     ` N ` gives a walk of length ` N + 1 ` .  The appended vertex may already
+     occur on the path.  (Contributed by Mingli Yuan, 11-Aug-2026.)  (Revised
+     by Mingli Yuan, 20-Dec-2026.) $)
+  wspthnextwwlk $p |- ( ( W e. ( N WSPathsN G ) /\
+                           S e. ( Vtx ` G ) /\
+                           { ( lastS ` W ) , S } e. ( Edg ` G ) ) ->
+      ( W ++ <" S "> ) e. ( ( N + 1 ) WWalksN G ) ) $=
+      ( cwwspthsn co wcel cwwlksn cvtx cfv clsw cpr cedg cs1 cconcat c1
+      caddc wspthsswwlkn sseli eqid wwlksnext syl3an1 ) DCBEFZGDCBHFZGABIJZG
+      DKJALBMJZGDANOFCPQFBHFGUCUDDBCRSADUFBCUEUETUFTUAUB $.
+
+  $( Lemma for ~ wspthnext .  Adjacency gives a walk one edge longer by
+     ~ wspthnextwwlk .  The condition that ` S ` is new gives distinct vertices
+     by ~ wspthnextdv .  (Contributed by Mingli Yuan, 11-Aug-2026.)  (Revised
+     by Mingli Yuan, 20-Dec-2026.) $)
+  wspthnextlem $p |- ( ( W e. ( N WSPathsN G ) /\
+                         S e. ( Vtx ` G ) /\
+                         ( { ( lastS ` W ) , S } e. ( Edg ` G ) /\
+                           -. S e. ran W ) ) ->
+      ( ( W ++ <" S "> ) e. ( ( N + 1 ) WWalksN G ) /\
+        Fun `' ( W ++ <" S "> ) ) ) $=
+      ( cwwspthsn co wcel cvtx cfv clsw cpr cedg crn wn wa w3a cs1 cconcat
+      c1 caddc cwwlksn ccnv wfun simp3 simpld wspthnextwwlk syld3an3 simprd
+      wspthnextdv jca ) DCBEFGZABHIGZDJIAKBLIGZADMGNZOZPZDAQRFZCSTFBUAFGZUQU
+      BUCZUKULUOUMURUPUMUNUKULUOUDZUEABCDUFUGUKULUOUNUSUPUMUNUTUHABCDUIUGUJ
+      $.
+
+  ${
+    $d G f $.  $d S f $.  $d W f $.
+    $( In an undirected pseudograph, appending a vertex adjacent to the last
+       vertex of a simple path extends the path by one edge if the vertex does
+       not already occur on the path.  Use ~ upgrwwlkdvspth to obtain the edge
+       indices of the extended path.  (Contributed by Mingli Yuan,
+       11-Aug-2026.) $)
+    wspthnext $p |- ( ( G e. UPGraph /\
+        ( W e. ( N WSPathsN G ) /\ S e. ( Vtx ` G ) /\
+          ( { ( lastS ` W ) , S } e. ( Edg ` G ) /\ -. S e. ran W ) ) ) ->
+        ( W ++ <" S "> ) e. ( ( N + 1 ) WSPathsN G ) ) $=
+      ( cupgr wcel cwwspthsn co cvtx cfv clsw cpr cedg crn wn wa w3a cs1
+      cconcat c1 caddc cwwlksn cbvex4vw.vf cv cspths wbr wex ccnv wfun simpr
+      wspthnextlem syl simpld cwwlks simpl wwlkswwlksn simprd 3jca
+      upgrwwlkdvspth jca iswspthn sylibr ) BEFZDCBGHFABIJFDKJALBMJFADNFOPQZP
+      ZDARSHZCTUAHZBUBHFZUCUDVFBUEJUFUCUGZPVFVGBGHFVEVHVIVEVHVFUHUIZVEVDVHVJ
+      PVCVDUJABCDUKULZUMZVEVCVFBUNJFZVJQVIVEVCVMVJVCVDUOVEVHVMVLBVGVFUPULVEV
+      HVJVKUQURUCVFBUSULUTUCBVGVFVAVB $.
+  $}
+
+  ${
+    $d G m w $.  $d N m w $.  $d S m w $.  $d W m w $.  $d m w $.
+    $( In an undirected pseudograph, every vertex joined by an edge to the last
+       vertex of a longest simple path occurs on the path.  If ` S ` did not
+       occur in ` W ` , ~ wspthnext would give a simple path of length
+       ` ( N + 1 ) ` , contradicting the upper bound ` N ` .
+
+       Here ` N ` counts the edges of the path represented by ` W ` .  If
+       ` N = 0 ` , the path consists of a single vertex.  The conclusion then
+       says that ` S ` is that vertex, so the edge in the antecedent is a loop
+       in ` G ` .  (Contributed by Mingli Yuan, 11-Aug-2026.)  (Revised by
+       Mingli Yuan, 20-Dec-2026.)  (Revised by Mingli Yuan, 22-Dec-2026.) $)
+    wspthmaxend $p |- ( ( ( G e. UPGraph /\
+          W e. ( N WSPathsN G ) /\
+          A. m A. w ( w e. ( m WSPathsN G ) -> m <_ N ) ) /\
+        ( S e. ( Vtx ` G ) /\
+          { ( lastS ` W ) , S } e. ( Edg ` G ) ) ) ->
+        S e. ran W ) $=
+      ( cupgr wcel cwwspthsn co cv cle wbr wi wal w3a cvtx cfv clsw cpr cedg
+      wa crn c1 caddc clt wn cn0 cr simpl2 wspthnn0 nn0re 3syl ltp1d
+      peano2re syl ltnled mpbid cs1 cconcat simpll3 simpll1 simpll2 simplrl
+      simplrr simpr jca wspthnext syl13anc cvv ovex wceq simpl oveq1d
+      eleq12d breq1d imbi12d spc2gv mp2an sylc ex mt3d ) DGHZFEDIJHZAKZCKZDI
+      JZHZWFELMZNZAOCOZPZBDQRHZFSRBTDUARHZUBZUBZBFUCHZEUDUEJZELMZWPEWRUFMWSU
+      GWPEWPWDEUHHEUIHZWCWDWKWOUJDEFUKEULUMZUNWPEWRXAWPWTWRUIHXAEUOUPUQURWPW
+      QUGZWSWPXBUBZWKFBUSZUTJZWRDIJZHZWSWCWDWKWOXBVAXCWCWDWMWNXBUBXGWCWDWKWO
+      XBVBWCWDWKWOXBVCWLWMWNXBVDXCWNXBWLWMWNXBVEWPXBVFVGBDEFVHVIWRVJHXEVJHWK
+      XGWSNZNEUDUEVKFXDUTVKWJXHCWRXEAVJVJWFWRVLZWEXEVLZUBZWHXGWIWSXKWEXEWGXF
+      XIXJVFXKWFWRDIXIXJVMZVNVOXKWFWRELXLVPVQVRVSVTWAWB $.
   $}
 
 $(
@@ -1381166,7 +1384222,8 @@ $)
       cr simpr wceq breq2d ralbidv cbvrexvw sylib ctop cmptop syl fveq1d fveq2d
       id breq1d cbvral2vw a1i simprd oveq12d oveq1d anbi2i rexbii ralbii eleq1d
       wb mpbid oveq2d anbi12d rexbidv cbvralvw anbi2d eleq2d raleqdv ascolisuff
-      bitri rexlimddv2 impbida ) AUEUFOZEUGUHZGXBUJOOUIUHUKULZCPZBPZOZQOZHPZUMU
+      bitri rexlimddv2OLD impbida )
+      AUEUFOZEUGUHZGXBUJOOUIUHUKULZCPZBPZOZQOZHPZUMU
       NZCEUOZRZBGRZHVEUPZIPZDPZULZXFXNXEOZUQUHZQOZFPZURUNZCXORBGRZSZDEUPZFUSRZI
       XJRZSZAXCSBCDEFGHIAEUTULXCJTAEUKULZXCKTAGEXAVAUHVBZXCLTAXCVFVCAYGSZXGUAPZ
       UMUNZCXJRZBGRZXCUAVEYJXMYNUAVEUPYJXMYFAYGVFZVDXLYNHVEUAXHYKVGZXKYMBGYPXIY
@@ -1408876,6 +1411933,25 @@ $)
       XIBWEWCCWDDXNXHWCSZWAUHAWHDCWEAXIBWCWDDXNXPXOXMGWBVGT $.
   $}
 
+  ${
+    qextrhmint.1 $e |- ( ph -> K /FldExt ( CCfld |`s QQ ) ) $.
+    qextrhmint.2 $e |- ( ph -> F e. ( K RingHom Q ) ) $.
+    qextrhmint.3 $e |- ( ph -> N e. ZZ ) $.
+    $( A unital ring homomorphism from an extension of the rationals sends
+      each integer to the corresponding multiple of unity.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    qextrhmint $p |- ( ph -> ( F ` N ) = ( N ( .g ` Q ) ( 1r ` Q ) ) ) $=
+      ( cfv cur cmg co cmulr cbs eqid ccnfld wcel syl cz wceq cress cfldext wbr
+      cfield fldextfld1 fldcrngd crngringd csubrg wss qextzsubrg subrgss sseldd
+      cq ringridmd ringidcld qextmulg eqtr3d fveq2d cghm rhmghm ghmmulg syl3anc
+      crh rhm1 oveq2d 3eqtrd ) AECIEDJIZDKIZLZCIZEVGCIZBKIZLZEBJIZVLLAEVICAEVGD
+      MIZLEVIADNIZDVOVGEVPOZVOOVGOZADADADPUMUALZUBUCDUDQFDVSUERUFUGZASVPEASDUHI
+      QSVPUIADFUJSVPDVQUKRHULUNADEVGFHAVPDVGVQVRVTUOZUPUQURACDBUSLQZESQVGVPQVJV
+      MTACDBVCLQZWBGDBCUTRHWAVPVHVLCDBEVGVQVHOVLOVAVBAVKVNEVLAWCVKVNTGDBVGCVNVR
+      VNOVDRVEVF $.
+  $}
+
 
   ${
     numfldints.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
@@ -1422794,6 +1425870,108 @@ $)
   $}
 
   ${
+    $d p q ph $.
+    $d p q K $.
+    $d p q S $.
+    $d p q X $.
+    $d p q W $.
+    nfabsintprodlem.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfabsintprodlem.2 $e |- ( ph -> X e. ( K IntgRing ZZ ) ) $.
+    nfabsintprodlem.3 $e |- ( ph -> X =/= 0 ) $.
+    nfabsintprodlem.4 $e |- ( ph -> S e. Fin ) $.
+    nfabsintprodlem.5 $e |- ( ph -> S C_ ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfabsintprodlem.6 $e |- ( ph -> { p e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) | X e. p } C_ S ) $.
+    nfabsintprodlem.7 $e |- ( ph -> W e. Word ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfabsintprodlem.8 $e |- ( ph -> ( ( RSpan ` ( K |`s ( K IntgRing ZZ )
+      ) ) ` { X } ) = ( ( mulGrp ` ( IDLsrg ` ( K |`s ( K IntgRing ZZ ) )
+      ) ) gsum W ) ) $.
+    $( Use a prime factorization of the principal ideal to multiply the
+      reciprocals of the normalized finite absolute values over any finite
+      set containing its support.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfabsintprodlem $p |- ( ph -> prod_ q e. S ( 1 / NFAbs ( K , q , X ) )
+      = ( ( K |`s ( K IntgRing ZZ ) ) IdlNm ( ( RSpan ` ( K |`s ( K
+      IntgRing ZZ ) ) ) ` { X } ) ) ) $=
+      ( co clog cfv wcel eqtrd c1 cv cnfabs cdiv cprod cz cirng csn crsp cidlnm
+      cress wceq ccnv cima chash cmul csu crp 1rp a1i ccnfld cfinext wbr adantr
+      wa cq cprmidl cc0 cdif wss sseldd cbs numfldints syl wne nfabsrp rpdivcld
+      simpr relogfprodd cnfvalop cexp cneg nfabsval crg numfldintcrng crngringd
+      clidl eldifad prmidlidl syl2anc eldifsnbd numfldidlnmcl nnne0d nfvalintcl
+      nncnd nn0zd expnegd oveq2d nnexpcld recrecd fveq2d nnrpd relogexp cidlsrg
+      cword cmgp cgsu nfvalint oveq1d sumeq2dv crn crab numfldprincsupp eqsstrd
+      eqcomd numfldidllogsum fprodrpcl numfldprincnmcl rplog11d mpbid ) ABUAFUB
+      ZCEUCZUDPZFUEZQRZCCUFUGPZUKPZEUHYGUIRRZUJPZQRZULYDYIULAYEBDUMYAUHUNUORZYG
+      YAUJPZQRZUPPZFUQZYJAYEBYCQRZFUQYOABYCFKAYABSZVEZUAYBUAURSYRUSUTYRYACEACVA
+      VFUKPVBVCYQHVDZYRBYGVGRZVHUHZUHZVIZYAABUUCVJYQLVDAYQVRVKZYRYFCVLRZEYRUFYF
+      VJZYFUUEVJZVEUUGYRCYSVMUUFUUGVRVNAEYFSYQIVDZVKAEVHVOYQJVDZVPVQZVSABYPYNFY
+      RYPYACEVTZYMUPPZYNYRYPYLUUKWAPZQRZUULYRYCUUMQYRYCUAUAUUMUDPZUDPUUMYRYBUUO
+      UAUDYRYBYLUUKWBWAPUUOYRYACEUUIWCYRYLUUKYRYLYRYACYSYRYGWDSYAYTSYAYGWGRSYRY
+      GYRCYSWEWFYRYAYTUUBUUDWHYAYGWIWJYRYAYTUUAUUDWKWLZWOYRYLUUPWMYRUUKYRYACEYS
+      UUHUUIWNZWPZWQTWRYRUUMYRUUMYRYLUUKUUPUUQWSZWOYRUUMUUSWMWTTXAYRYLURSUUKUFS
+      UUNUULULYRYLUUPXBUURYLUUKXCWJTYRUUKYKYMUPYRYACDEYSUUHADUUCXESYQNVDAYHYGXD
+      RXFRDXGPZULYQOVDXHXITXJTAYJYOAYJYGUUTUJPZQRYOAYIUVAQAYHUUTYGUJOWRXAABCDFH
+      NKLADXKEGUBSGUUCXLBAGECDHINAYHUUTOXOXMMXNXPTXOTAYDYIABYCFKUUJXQAYIACEHIJX
+      RXBXSXT $.
+  $}
+
+  ${
+    $d p q w ph $.
+    $d p q w K $.
+    $d p q w S $.
+    $d p q w X $.
+    nfabsintprod.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfabsintprod.2 $e |- ( ph -> X e. ( K IntgRing ZZ ) ) $.
+    nfabsintprod.3 $e |- ( ph -> X =/= 0 ) $.
+    nfabsintprod.4 $e |- ( ph -> S e. Fin ) $.
+    nfabsintprod.5 $e |- ( ph -> S C_ ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfabsintprod.6 $e |- ( ph -> { p e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) | X e. p } C_ S ) $.
+    $( For a nonzero algebraic integer the product of reciprocal finite
+      absolute values over a finite set containing all its prime divisors
+      equals the absolute norm of its principal ideal.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    nfabsintprod $p |- ( ph -> prod_ q e. S ( 1 / NFAbs ( K , q , X ) ) =
+      ( ( K |`s ( K IntgRing ZZ ) ) IdlNm ( ( RSpan ` ( K |`s ( K IntgRing
+      ZZ ) ) ) ` { X } ) ) ) $=
+      ( vw csn co cress cfv cv wcel adantr cz cirng crsp cidlsrg cmgp cgsu wceq
+      c1 cnfabs cdiv cprod cidlnm cprmidl cc0 cword numfldprincfac wa ccnfld cq
+      cdif cfinext wbr wne cfn wss crab simpr simpl nfabsintprodlem rexlimddv
+      syl ) ADNCCUAUBOZPOZUCQQZVMUDQUEQMRZUFOUGZBUHERCDUIUJOEUKVMVNULOUGMVMUMQU
+      NNNUTZUOZADMCGHIUPAVOVRSZVPUQZUQZBCVODEFACURUSPOVAVBVTGTADVLSVTHTADUNVCVT
+      ITABVDSVTJTABVQVEVTKTADFRSFVQVFBVEVTLTWAVTVSAVTVGZVSVPVHVKWAVTVPWBVSVPVGV
+      KVIVJ $.
+  $}
+
+  ${
+    $d p q ph $.
+    $d p q K $.
+    $d p q S $.
+    $d p q N $.
+    nfabsnnprod.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfabsnnprod.2 $e |- ( ph -> N e. NN ) $.
+    nfabsnnprod.3 $e |- ( ph -> S e. Fin ) $.
+    nfabsnnprod.4 $e |- ( ph -> S C_ ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfabsnnprod.5 $e |- ( ph -> { p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) | N e. p } C_ S ) $.
+    $( For a positive rational integer the finite-place contribution over
+      a set containing all primes dividing it is the integer raised to the
+      degree of the number field.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfabsnnprod $p |- ( ph -> prod_ q e. S ( 1 / NFAbs ( K , q , N ) ) = (
+      N ^ ( K [:] ( CCfld |`s QQ ) ) ) ) $=
+      ( c1 cv cnfabs cdiv co cz cress cfv wss cprod cirng crsp cidlnm ccnfld cq
+      csn cextdg cexp cbs wa numfldints simpl nnzd sseldd nnne0d numfldzprincnm
+      syl nfabsintprod eqtrd ) ABLEMCDNOPEUACCQUBPZRPZDUGVBUCSSUDPDCUEUFRPUHPUI
+      PABCDEFGAQVADAQVATZVACUJSTZUKVCACGULVCVDUMURADHUNUOADHUPIJKUSACDGHUQUT $.
+  $}
+
+  ${
     nfabs1.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
     nfabs1.2 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) )
       ) \ { { 0 } } ) ) $.
@@ -1428103,6 +1431281,82 @@ $)
   $}
 
   ${
+    $d t f x g u v ph $.
+    $d t f x g u v K $.
+    $d t f x g u v P $.
+    $d t f x g u v D $.
+    $d t f x g u v Q $.
+    $d t f x g u v R $.
+    $d t f x g u v I $.
+    $d t f x g u v W $.
+    $d t f x g u v N $.
+    nfqintabs.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i (
+      Cau ` D ) ) ) $.
+    nfqintabs.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqintabs.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqintabs.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K ,
+      P , g ) ) $.
+    nfqintabs.5 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqintabs.6 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfqintabs.7 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P
+      , t ) ) o. ( -g ` K ) ) ) $.
+    nfqintabs.8 $e |- ( ph -> N e. ZZ ) $.
+    $( The absolute value of an integer multiple of unity in the
+      completion is the normalized finite-place absolute value of the
+      integer.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfqintabs $p |- ( ph -> ( W ` ( N ( .g ` Q ) ( 1r ` Q ) ) ) = NFAbs (
+      K , P , N ) ) $=
+      ( vv vu cbs cfv cv cqg co cec cmpt cn csn cxp cur cmg cnfabs ccnfld cress
+      ccom cq finextfldext nfqembrhm qextrhmint fveq2d cz csubrg wss qextzsubrg
+      wcel eqid subrgss syl sseldd nfqembabs eqtr3d ) ALUBIUDUEUBUFIJUGUHUIUJUC
+      KUDUEZUKUCUFULUMUJUSZUEZMUELHUNUEHUOUEUHZMUEGKLUPAVRVSMAHVQKLAKUQUTURUHRV
+      AZAUBUCCDFGHIJKNOPRSTVBUAVCVDABUBUCCDEFGHIJKMLNOPQRSTAVEVPLAVEKVFUEVIVEVP
+      VGAKVTVHVEVPKVPVJVKVLUAVMVNVO $.
+  $}
+
+  ${
+    $d t f x g  ph $.
+    $d t f x g  K $.
+    $d t f x g  P $.
+    $d t f x g  D $.
+    $d t f x g  Q $.
+    $d t f x g  R $.
+    $d t f x g  I $.
+    $d t f x g  W $.
+    $d t f x g  N $.
+    nfqintnz.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i (
+      Cau ` D ) ) ) $.
+    nfqintnz.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D ) )
+      | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqintnz.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqintnz.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K ,
+      P , g ) ) $.
+    nfqintnz.5 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqintnz.6 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ )
+      ) ) \ { { 0 } } ) ) $.
+    nfqintnz.7 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P ,
+      t ) ) o. ( -g ` K ) ) ) $.
+    nfqintnz.8 $e |- ( ph -> N e. NN ) $.
+    $( Every positive integer remains nonzero in a finite completion,
+      including integers divisible by the residue characteristic.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    nfqintnz $p |- ( ph -> ( N ( .g ` Q ) ( 1r ` Q ) ) =/= ( 0g ` Q ) ) $=
+      ( cur cfv cmg co cc0 wne c0g cnfabs crp nnzd nfqintabs cz cbs csubrg wcel
+      wss ccnfld cq cress finextfldext qextzsubrg subrgss sseldd nnne0d nfabsrp
+      eqid syl eqeltrd rpne0d cgrp cmnd crg nfqabs abvrcl ringgrp grpmnd nnnn0d
+      cabv ringidcld mulgnn0cld nfqabs0 necon3bid mpbid ) ALHUBUCZHUDUCZUEZMUCZ
+      UFUGWGHUHUCZUGAWHAWHGKLUIUJABCDEFGHIJKLMNOPQRSTALUAUKZULAGKLRSAUMKUNUCZLA
+      UMKUOUCUPUMWKUQAKAKURUSUTUERVAVBUMWKKWKVGVCVHWJVDALUAVEVFVIVJAWHUFWGWIABC
+      DEFGHIJKMWGNOPQRSTAHUNUCZWFHLWEWLVGZWFVGAHVKUPZHVLUPAHVMUPZWNAMHVSUCZUPWO
+      ABCDEFGHIJKMNOPQRSTVNWPHMWPVGVOVHZHVPVHHVQVHALUAVRAWLHWEWMWEVGWQVTWAWBWCW
+      D $.
+  $}
+
+  ${
     $d t f g x ph $.
     $d t f g x K $.
     $d t f g x P $.
@@ -1431080,6 +1434334,259 @@ $)
   $}
 
   ${
+    $d j m ph $.
+    $d j m K $.
+    $d j m P $.
+    $d j m Q $.
+    $d j m W $.
+    $d j m F $.
+    $d j m X $.
+    $d j m L $.
+    nfqlogval.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqlogval.2 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfqlogval.3 $e |- F = ( j e. ( Unit ` Q ) |-> ( iota_ m e. ZZ ( W ` j
+      ) = ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^ m ) ) ) $.
+    nfqlogval.4 $e |- ( ph -> X e. ( Unit ` Q ) ) $.
+    nfqlogval.5 $e |- ( ph -> L e. ZZ ) $.
+    nfqlogval.6 $e |- ( ph -> ( W ` X ) = ( ( ( K |`s ( K IntgRing ZZ ) )
+      IdlNm P ) ^ L ) ) $.
+    $( Recover the exponent of the place norm in the absolute value of a
+      nonzero element.  This exponent is the negative of the usual
+      additive valuation.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfqlogval $p |- ( ph -> ( F ` X ) = L ) $=
+      ( cfv cz cirng co cress cidlnm cv cexp wceq crio cui cvv cmpt a1i wa
+      simpr fveq2d eqeq1d riotabidv wcel riotaex fvmptd ccnfld cq cfinext
+      wbr adantr crg cprmidl clidl numfldintcrng crngringd cc0 csn cdif
+      eldifad prmidlidl syl2anc eldifsnbd numfldidlnmcl nnred numfldprmnmgt1
+      eqtr3d expcand oveq2d eqcomd eqtrd impbida riota5 )
+      AJFQJIQZGGRSTUATZBUBTZEUCZUDTZUEZERUFZHADJDUCZIQZWJUEZERUFZWLCUGQZFUHF
+      DWQWPUIUEAMUJAWMJUEZUKZWOWKERWSWNWFWJWSWMJIAWRULUMUNUONWLUHUPAWKERUQUJ
+      URAWKERHOAWIRUPZUKZWKWIHUEZXAWKUKZWHWIHXCWHXCBGXAGUSUTUATVAVBZWKAXDWTK
+      VCVCZXCWGVDUPBWGVEQZUPBWGVFQUPXCWGXCGXEVGVHXCBXFVIVJZVJZXABXFXHVKUPZWK
+      AXIWTLVCVCZVLBWGVMVNXCBXFXGXJVOVPVQXAWTWKAWTULVCXAHRUPZWKAXKWTOVCVCXCB
+      GXEXJVRXCWFWJWHHUDTZXAWKULXAWFXLUEZWKAXMWTPVCZVCVSVTXAXBUKZWFXLWJXAXMX
+      BXNVCXOWJXLXOWIHWHUDXAXBULWAWBWCWDWEWC $.
+  $}
+
+  ${
+    $d t f x g m j i ph $.
+    $d t f x g m j i K $.
+    $d t f x g m j i P $.
+    $d t f x g m j i D $.
+    $d t f x g m j i Q $.
+    $d t f x g m j i R $.
+    $d t f x g m j i I $.
+    $d t f x g m j i W $.
+    $d t f x g m j i F $.
+    $d t f x g m j i X $.
+    nfqlogcl.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i (
+      Cau ` D ) ) ) $.
+    nfqlogcl.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D ) )
+      | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqlogcl.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqlogcl.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K ,
+      P , g ) ) $.
+    nfqlogcl.5 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqlogcl.6 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ )
+      ) ) \ { { 0 } } ) ) $.
+    nfqlogcl.7 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P ,
+      t ) ) o. ( -g ` K ) ) ) $.
+    nfqlogcl.8 $e |- F = ( j e. ( Unit ` Q ) |-> ( iota_ m e. ZZ ( W ` j )
+      = ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^ m ) ) ) $.
+    nfqlogcl.9 $e |- ( ph -> X e. ( Unit ` Q ) ) $.
+    $( The absolute value of every nonzero element of the completion is
+      the place norm raised to its recovered integer exponent.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    nfqlogcl $p |- ( ph -> ( ( F ` X ) e. ZZ /\ ( W ` X ) = ( ( ( K |`s (
+      K IntgRing ZZ ) ) IdlNm P ) ^ ( F ` X ) ) ) ) $=
+      ( cfv cz cirng co cress cidlnm vi cv cexp wceq wcel wa cbs c0g wne cui
+      cdr wb cfield cqg cqus a1i nfseqfield eqeltrd bj-flddrng syl eqid
+      drngunit mpbid simpl simpr nfqvaluepow ccnfld cq cfinext wbr adantr
+      cprmidl cc0 csn cdif cnfabs cmpt csg ccom nfqlogval oveq2d eqcomd
+      eqtrd jca rexlimddv )
+      APOUFZNNUGUHUIUJUIZGUKUIZULUMZUNUIZUOZPLUFZUGUPZWQWSXCUNUIZUOZUQULUGAB
+      CDEPFGHIULMNOQRSTUAUBUCAPHURUFZUPZPHUSUFZUTZUQZXHAPHVAUFZUPZXKUEAHVBUP
+      ZXMXKVCAHVDUPXNAHIIMVEUIVFUIZVDHXOUOASVGACDFGIMNQRUAUBUCVHVIHVJVKXGHXL
+      PXIXGVLXLVLXIVLVMVKVNZXHXJVOVKAXKXJXPXHXJVPVKVQAWTUGUPZXBUQZUQZXDXFXSX
+      CWTUGXSGHJKLNWTOPANVRVSUJUIVTWAXRUAWBAGWRWCUFWDWEWEWFUPXRUBWBUDAXMXRUE
+      WBXSXRXQAXRVPZXQXBVOVKZXSXRXBXTXQXBVPVKZWKZYAVIXSWQXAXEYBXSXEXAXSXCWTW
+      SUNYCWLWMWNWOWP $.
+  $}
+
+  ${
+    $d t f x g m j a c ph $.
+    $d t f x g m j a c K $.
+    $d t f x g m j a c P $.
+    $d t f x g m j a c D $.
+    $d t f x g m j a c Q $.
+    $d t f x g m j a c R $.
+    $d t f x g m j a c I $.
+    $d t f x g m j a c W $.
+    $d t f x g m j a c F $.
+    nfqlogghm.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i (
+      Cau ` D ) ) ) $.
+    nfqlogghm.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqlogghm.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqlogghm.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K ,
+      P , g ) ) $.
+    nfqlogghm.5 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqlogghm.6 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfqlogghm.7 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P
+      , t ) ) o. ( -g ` K ) ) ) $.
+    nfqlogghm.8 $e |- F = ( j e. ( Unit ` Q ) |-> ( iota_ m e. ZZ ( W ` j
+      ) = ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^ m ) ) ) $.
+    $( The integer exponent of the place norm in the absolute value is
+      additive under multiplication.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfqlogghm $p |- ( ph -> F e. ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) )
+      GrpHom ZZring ) ) $=
+      ( va vc cmulr cfv caddc cmgp cui cress co czring cz eqid unitgrpbas
+      zringbas cvv wcel cplusg wceq fvex mgpplusg ressplusg ax-mp zringplusg
+      crg cgrp cqg cqus cfield a1i nfseqfield eqeltrd fldcrngd crngringd
+      unitgrp syl zringgrp wf wfn cv wral wa cirng cidlnm cexp crio riotaex
+      fnmpti ccnfld cq cfinext wbr adantr cprmidl cc0 csn cdif cbs cnfabs
+      cmpt csg ccom simpr nfqlogcl simpl ralrimiva jca wb ffnfv mpbird cabv
+      nfqabs abvrcl unitmulcl syl3anc zaddcld cmul unitcl abvmul oveq12d
+      eqtrd cc wne clidl numfldintcrng eldifad prmidlidl syl2anc eldifsnbd
+      numfldidlnmcl nncnd nnne0d expaddz eqcomd nfqlogval isghmd )
+      AUDUEHUFUGZUHHUIUGZHUJUGZUKULZUMLUUAUNHUUAUUBUUAUOZUUBUOZUPUQUUAURUSYS
+      UUBUTUGVAHUJVBUUAYSYTUUBURUUDHYSYTYTUOYSUOZVCVDVEVFAHVGUSZUUBVHUSAHAHA
+      HIIMVIULVJULZVKHUUGVAARVLACDFGIMNPQTUAUBVMVNVOVPHUUAUUBUUCUUDVQVRUMVHU
+      SAVSVLAUUAUNLVTZLUUAWAZUDWBZLUGZUNUSZUDUUAWCZWDZAUUIUUMUUIAJUUAJWBOUGN
+      NUNWEULUKULZGWFULZKWBWGULVAZKUNWHLUUQKUNWIUCWJVLAUULUDUUAAUUJUUAUSZWDZ
+      UULUUJOUGZUUPUUKWGULZVAZWDZUULUUSBCDEFGHIJKLMNOUUJPQRSANWKWLUKULWMWNZU
+      URTWOAGUUOWPUGZWQWRZWRZWSUSZUURUAWOAFCNWTUGGNCWBXAXBNXCUGXDVAZUURUBWOU
+      CAUURXEXFUULUVBXGZVRXHXIUUHUUNXJAUDUUAUNLXKVLXLAUURUEWBZUUAUSZWDZWDZGH
+      JKLNUUKUVKLUGZUHULZOUUJUVKYSULZAUVDUVMTWOZAUVHUVMUAWOZUCUVNUUFUURUVLUV
+      QUUAUSUVNOHXMUGZUSZUUFUVNBCDEFGHIMNOPQRSUVRUVSAUVIUVMUBWOZXNZUVTHOUVTU
+      OZXOVRUVNUVMUURAUVMXEZUURUVLXGVRZUVNUVMUVLUWEUURUVLXEVRZHYSUUAUUJUVKUU
+      CUUEXPXQUVNUUKUVOUVNUVCUULUVNBCDEFGHIJKLMNOUUJPQRSUVRUVSUWBUCUWFXFZUVJ
+      VRZUVNUVOUNUSZUVKOUGZUUPUVOWGULZVAZWDZUWJUVNBCDEFGHIJKLMNOUVKPQRSUVRUV
+      SUWBUCUWGXFZUWJUWMXGVRZXRUVNUVQOUGZUVAUWLXSULZUUPUVPWGULZUVNUWQUUTUWKX
+      SULZUWRUVNUWAUUJHWTUGZUSZUVKUXAUSZUWQUWTVAUWCUVNUURUXBUWFUXAHUUAUUJUXA
+      UOZUUCXTVRUVNUVLUXCUWGUXAHUUAUVKUXDUUCXTVRUVTUXAHYSOUUJUVKUWDUXDUUEYAX
+      QUVNUUTUVAUWKUWLXSUVNUVCUVBUWHUULUVBXEVRUVNUWNUWMUWOUWJUWMXEVRYBYCUVNU
+      WSUWRUVNUUPYDUSZUUPWQYEZWDUULUWJWDUWSUWRVAUVNUXEUXFUVNUUPUVNGNUVRUVNUU
+      OVGUSGUVEUSGUUOYFUGUSUVNUUOUVNNUVRYGVPUVNGUVEUVGUVSYHGUUOYIYJUVNGUVEUV
+      FUVSYKYLZYMUVNUUPUXGYNXIUVNUULUWJUWIUWPXIUUPUUKUVOYOYJYPYCYQYR $.
+  $}
+
+  ${
+    $d t f x g m j a ph $.
+    $d t f x g m j a K $.
+    $d t f x g m j a P $.
+    $d t f x g m j a D $.
+    $d t f x g m j a Q $.
+    $d t f x g m j a R $.
+    $d t f x g m j a I $.
+    $d t f x g m j a W $.
+    $d t f x g m j a F $.
+    nfqlogrn.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i (
+      Cau ` D ) ) ) $.
+    nfqlogrn.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D ) )
+      | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqlogrn.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqlogrn.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K ,
+      P , g ) ) $.
+    nfqlogrn.5 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqlogrn.6 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ )
+      ) ) \ { { 0 } } ) ) $.
+    nfqlogrn.7 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P ,
+      t ) ) o. ( -g ` K ) ) ) $.
+    nfqlogrn.8 $e |- F = ( j e. ( Unit ` Q ) |-> ( iota_ m e. ZZ ( W ` j )
+      = ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^ m ) ) ) $.
+    $( The exponent homomorphism is onto the integers.  A uniformizer maps
+      to minus one, so the image subgroup contains one.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    nfqlogrn $p |- ( ph -> ran F = ( Base ` ZZring ) ) $=
+      ( crn cmgp cfv cui cress co czring cghm wcel csubg nfqlogghm ghmrn syl
+      c1 cneg cminusg cn 1nn a1i nncnd negnegd eqcomd cz wceq 1z znegcld
+      zringinvg eqtrd va cv cirng cidlnm cexp cbs nfqunifex wa ccnfld cq
+      cfinext wbr adantr cprmidl cc0 csn cdif cnfabs cmpt csg ccom c0g wne
+      simpr simpl crp crg clidl numfldintcrng crngringd eldifad prmidlidl
+      syl2anc eldifsnbd numfldidlnmcl nnrpd rpexpcld eqeltrd rpne0d nfqabs0
+      necon3bid mpbid jca cdr wb cfield cqg cqus nfseqfield bj-flddrng eqid
+      drngunit mpbird nfqlogval wfn crio riotaex fnmpti fnfvelrn rexlimddv
+      subginvcl zringsubg1 )
+      ALUDZALHUEUFHUGUFZUHUIZUJUKUIULYNUJUMUFULZABCDEFGHIJKLMNOPQRSTUAUBUCUN
+      YPUJLUOUPZAUQUQURZUJUSUFZUFZYNAUQYSURZUUAAUUBUQAUQAUQUQUTULAVAVBVCVDVE
+      AYSVFULUUBUUAVGAUQUQVFULZAVHVBVIYSVJUPVKAYQYSYNULZUUAYNULYRAVLVMZOUFZN
+      NVFVNUIUHUIZGVOUIZYSVPUIZVGZUUDVLHVQUFZABVLCDEFGHIMNOPQRSTUAUBVRAUUEUU
+      KULZUUJVSZVSZYSUUELUFZYNUUNUUOYSUUNGHJKLNYSOUUEANVTWAUHUIWBWCUUMTWDZAG
+      UUGWEUFZWFWGZWGZWHULUUMUAWDZUCUUNUUEYOULZUULUUEHWMUFZWNZVSZUUNUULUVCUU
+      NUUMUULAUUMWOZUULUUJWPUPZUUNUUFWFWNUVCUUNUUFUUNUUFUUIWQUUNUUMUUJUVEUUL
+      UUJWOUPZUUNUUHYSUUNUUHUUNGNUUPUUNUUGWRULGUUQULGUUGWSUFULUUNUUGUUNNUUPW
+      TXAUUNGUUQUUSUUTXBGUUGXCXDUUNGUUQUURUUTXEXFXGUUNUQUUCUUNVHVBVIZXHXIXJU
+      UNUUFWFUUEUVBUUNBCDEFGHIMNOUUEPQRSUUPUUTAFCNVQUFGNCVMWIWJNWKUFWLVGUUMU
+      BWDZUVFXKXLXMXNUUNHXOULZUVAUVDXPUUNHXQULUVJUUNHIIMXRUIXSUIZXQHUVKVGUUN
+      RVBUUNCDFGIMNPQUUPUUTUVIXTXIHYAUPUUKHYOUUEUVBUUKYBYOYBUVBYBYCUPYDZUVHU
+      VGYEVEUUNLYOYFZUVAUUOYNULUVMUUNJYOJVMOUFUUHKVMVPUIVGZKVFYGLUVNKVFYHUCY
+      IVBUVLYOUUELYJXDXIYKYNUJYTYSYTYBYLXDXIYM $.
+  $}
+
+  ${
+    $d t f x g m j a b ph $.
+    $d t f x g m j a b K $.
+    $d t f x g m j a b P $.
+    $d t f x g m j a b D $.
+    $d t f x g m j a b Q $.
+    $d t f x g m j a b R $.
+    $d t f x g m j a b I $.
+    $d t f x g m j a b W $.
+    $d t f x g m j a b F $.
+    $d t f x g m j a b V $.
+    nfqlogker.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i (
+      Cau ` D ) ) ) $.
+    nfqlogker.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqlogker.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqlogker.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K ,
+      P , g ) ) $.
+    nfqlogker.5 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqlogker.6 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfqlogker.7 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P
+      , t ) ) o. ( -g ` K ) ) ) $.
+    nfqlogker.8 $e |- F = ( j e. ( Unit ` Q ) |-> ( iota_ m e. ZZ ( W ` j
+      ) = ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^ m ) ) ) $.
+    nfqlogker.9 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    $( The kernel of the exponent homomorphism is exactly the sphere of
+      absolute value one.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfqlogker $p |- ( ph -> V = ( `' F " { ( 0g ` ZZring ) } ) ) $=
+      ( va ccnv czring c0g cfv csn cima cv wcel wa cui cfield cdr cqg co
+      cqus wceq a1i ccnfld cq cress cfinext wbr adantr cz cirng cprmidl cc0
+      cdif cbs cnfabs cmpt csg ccom nfseqfield eqeltrd bj-flddrng syl nfqabs
+      simpr abvunitel 0z c1 cidlnm cexp wb abvunitb mpbid crg clidl
+      numfldintcrng crngringd eldifad prmidlidl syl2anc eldifsnbd
+      numfldidlnmcl nncnd exp0d eqcomd eqtrd nfqlogval zring0 fvex elsn
+      mpbird jca wfn crio riotaex fnmpti elpreima simpl eqid unitcl nfqlogcl
+      oveq2d impbida eqrdv )
+      AUGOLUHUIUJUKZULZUMZAUGUNZOUOZYIYHUOZAYJUPZYKYIHUQUKZUOZYILUKZYGUOZUPZ
+      YLYNYPYLHOPYIQUFYLHURUOHUSUOYLHIIMUTVAVBVAZURHYRVCYLTVDYLCDFGIMNRSANVE
+      VFVGVAVHVIZYJUBVJZAGNNVKVLVAVGVAZVMUKZVNULZULZVOUOZYJUCVJZAFCNVPUKGNCU
+      NVQVRNVSUKVTVCZYJUDVJZWAWBHWCWDYLBCDEFGHIMNPRSTUAYTUUFUUHWEAYJWFZWGZYL
+      YPYOYFVCZYLYOVNYFYLGHJKLNVNPYIYTUUFUEUUJVNVKUOYLWHVDYLYIPUKZWIUUAGWJVA
+      ZVNWKVAZYLYIHVPUKZUOZUULWIVCZUPZUUQYLYJUURUUIYJUURWLZYLHOPYIQUFWMZVDWN
+      UUPUUQWFWDYLUUNWIYLUUMYLUUMYLGNYTYLUUAWOUOZGUUBUOZGUUAWPUKUOZYLUUAYLNY
+      TWQWRYLGUUBUUDUUFWSGUUAWTZXAYLGUUBUUCUUFXBXCXDXEXFXGXHVNYFVCZYLXIVDXGY
+      PUUKWLZYLYOYFYILXJXKZVDXLXMAYKYQWLZYJALYMXNZUVHUVIAJYMJUNPUKUUMKUNWKVA
+      VCZKVKXOLUVJKVKXPUEXQVDYMYIYGLXRWDZVJXLAYKUPZYJUURUVLUUPUUQUVLYNUUPUVL
+      YQYNUVLYKYQAYKWFAUVHYKUVKVJWNZYNYPXSWDZUUOHYMYIUUOXTYMXTYAWDUVLUULUUNW
+      IUVLUULUUMYOWKVAZUUNUVLYOVKUOZUULUVOVCZUPUVQUVLBCDEFGHIJKLMNPYIRSTUAAY
+      SYKUBVJZAUUEYKUCVJZAUUGYKUDVJUEUVNYBUVPUVQWFWDUVLYOVNUUMWKUVLYOYFVNUVL
+      YPUUKUVLYQYPUVMYNYPWFWDUVFUVLUVGVDWNUVLVNYFUVEUVLXIVDXFXGYCXGUVLUUMUVL
+      UUMUVLGNUVRUVLUVAUVBUVCUVLUUAUVLNUVRWQWRUVLGUUBUUDUVSWSUVDXAUVLGUUBUUC
+      UVSXBXCXDXEXGXMUUSUVLUUTVDXLYDYE $.
+  $}
+
+  ${
     $d t f g x ph $.
     $d t f g x K $.
     $d t f g x P $.
@@ -1431308,6 +1434815,158 @@ $)
       ABCDEFGHIJKLMNOPQSUAUBUCUDUEUFUGUHUIUJUKULUUAUUBUOUUDZUUJUVAWTXMAUUKUUTUU
       NAUVBUVAUWNUUJUVAXCXMAUUSUUMRVLAUWLVGUQUUSUUMAUWLUURVGUWMYTABCDEFGHIJKLMN
       OPQSUAUBUCUDUEUFUGUHUIUJUKULUUCUUEUUFUUGYC $.
+  $}
+
+  ${
+    $d t f x g b u v ph $.
+    $d t f x g b u v K $.
+    $d t f x g b u v P $.
+    $d t f x g b u v D $.
+    $d t f x g b u v Q $.
+    $d t f x g b u v R $.
+    $d t f x g b u v I $.
+    $d t f x g b u v W $.
+    $d t f x g b u v E $.
+    $d t f x g b u v B $.
+    $d t f x g b u v M $.
+    $d t f x g b u v S $.
+    $d t f x g b u v Z $.
+    $d t f x g b u v Y $.
+    $d t f x g b u v L $.
+    nfqvalhash.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i
+      ( Cau ` D ) ) ) $.
+    nfqvalhash.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqvalhash.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqvalhash.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K
+      , P , g ) ) $.
+    nfqvalhash.5 $e |- E = ( ( v e. ( Base ` R ) |-> [ v ] ( R ~QG I ) )
+      o. ( u e. ( Base ` K ) |-> ( NN X. { u } ) ) ) $.
+    nfqvalhash.6 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    nfqvalhash.7 $e |- M = { b e. ( Base ` Q ) | ( W ` b ) < 1 } $.
+    nfqvalhash.8 $e |- S = ( Q |`s B ) $.
+    nfqvalhash.9 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqvalhash.10 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfqvalhash.11 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K ,
+      P , t ) ) o. ( -g ` K ) ) ) $.
+    nfqvalhash.12 $e |- ( ph -> Z e. B ) $.
+    nfqvalhash.13 $e |- ( ph -> L e. NN0 ) $.
+    nfqvalhash.14 $e |- ( ph -> ( W ` Z ) = ( ( ( K |`s ( K IntgRing ZZ )
+      ) IdlNm P ) ^ -u L ) ) $.
+    nfqvalhash.15 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    nfqvalhash.16 $e |- ( ph -> ( W ` Y ) = ( ( ( K |`s ( K IntgRing ZZ )
+      ) IdlNm P ) ^ -u 1 ) ) $.
+    $( In the presence of a uniformizer, the additive index of a principal
+      ideal in the valuation ring is the residue field size raised to the
+      valuation of its generator.  Valuation zero gives the whole ring.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    nfqvalhash $p |- ( ph -> ( # ` ( Base ` ( S /s ( S ~QG ( ( RSpan ` S )
+      ` { Z } ) ) ) ) ) = ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^ L )
+      ) $=
+      ( cn wcel csn crsp cfv cqg co cqus cbs chash cirng cress cidlnm cexp wceq
+      cz cc0 wa cmgp cmg cfield a1i ccnfld cq cfinext wbr adantr cprmidl cnfabs
+      cdif cmpt csg ccom nfseqfield eqeltrd nfqabs nfqballul abvballss clt cneg
+      cv c1 neg1lt0 crg clidl numfldintcrng crngringd eldifad prmidlidl syl2anc
+      eldifsnbd numfldidlnmcl nnred 1z znegcld numfldprmnmgt1 mpbid nncnd exp0d
+      0z ltexp2d breqtrd eqbrtrd jca wb abvballopb mpbird sseldd cn0 abvballpow
+      simpl syl crp simpr eqtrd eqcomd oveq2d abvballspaneq fveq2d cur cle eqid
+      oveq1d cc wne nnne0d nn0zd expmulz nn0cnd mulm1d nnrpd rpexpcld nfqidxpow
+      cmul cfn cgrp csubrg abvballring subrgring ringgrp cabv abvrcl bj-flddrng
+      ringidcld abv1 1red leidd abvballclb negeqd neg0 subrg1 sneqd qushashfull
+      cdr 1rp rsp1 wo elnn0 mpjaodan ) AQUSUTZMMUAVAMVBVCZVCZVDVEZVFVEZVGVCZVHV
+      CZPPVNVIVEVJVEZJVKVEZQVLVEZVMQVOVMZAUVRVPZUWDMMQTMVQVCVRVCVEZVAUVSVCZVDVE
+      ZVFVEZVGVCZVHVCZUWGUWIUWCUWNVHUWIUWBUWMVGUWIUWAUWLMVFUWIUVTUWKMVDUWICDEKM
+      SUAUWJUBUHUJUWIKLLOVDVEVFVEZVSKUWPVMZUWIUEVTUWIFGIJLOPUCUDAPWAWBVJVEWCWDZ
+      UVRUKWEZAJUWEWFVCZVOVAZVAZWHUTZUVRULWEZAIFPVGVCJPFWSWGWIPWJVCWKVMZUVRUMWE
+      ZWLWMZUWIBFGHIJKLOPSUCUDUEUFUWSUXDUXFWNZUWIBDEFGHIJKLOPSUCUDUEUFUWSUXDUXF
+      WOZAUACUTZUVRUNWEUWIUWJCUTZUWJSVCZTSVCZQVLVEZVMZVPZUXKUWICDEKMQSTUBUHUJUX
+      GUXHUXIUWIRCTUWICKRSUBUHUIUXHWPUWITRUTZTKVGVCZUTZUXMWTWQWDZVPZUWIUXSUXTAU
+      XSUVRUQWEZUWIUXMUWFWTWRZVLVEZWTWQAUXMUYDVMUVRURWEZUWIUYDUWFVOVLVEZWTWQUWI
+      UYCVOWQWDZUYDUYFWQWDUYGUWIXAVTUWIUWFUYCVOUWIUWFUWIJPUWSUWIUWEXBUTZJUWTUTZ
+      JUWEXCVCUTZUWIUWEUWIPUWSXDXEUWIJUWTUXBUXDXFJUWEXGZXHUWIJUWTUXAUXDXIXJZXKU
+      WIWTWTVNUTUWIXLVTXMZVOVNUTUWIXRVTUWIJPUWSUXDXNXSXOUWIUWFUWIUWFUYLXPZXQXTY
+      AYBUXQUYAYCUWIKRSTUBUIYDVTYEYFAQYGUTZUVRUOWEZYHZUXKUXOYIYJUWIUXLUWFQWRZVL
+      VEZYKUWIUXLUYDQVLVEZUYSUWIUXLUXNUYTUWIUXPUXOUYQUXKUXOYLYJUWIUXMUYDQVLUYEU
+      UAYMUWIUYTUWFUYCQUULVEZVLVEZUYSUWIVUBUYTUWIUWFUUBUTZUWFVOUUCZVPUYCVNUTZQV
+      NUTZVPVUBUYTVMUWIVUCVUDUYNUWIUWFUYLUUDYBUWIVUEVUFUYMUWIQUYPUUEZYBUWFUYCQU
+      UFXHYNUWIVUAUYRUWFVLUWIQUWIQUYPUUGUUHYOYMYMZUWIUWFUYRUWIUWFUYLUUIUWIQVUGX
+      MUUJWMUWIUASVCZUYSUXLAVUIUYSVMZUVRUPWEUWIUXLUYSVUHYNYMYPYOYOYQYQUWIUWNUUM
+      UTZUWOUWGVMZVPVULUWIBCDEFGHIJKLMNOPRQSTUBUCUDUEUFUGUHUIUJUWSUXDUXFUYBUYEA
+      UVRYLUUKVUKVULYLYJYMAUWHVPZUWDWTUWGVUMUVTMVUMMXBUTZMUUNUTVUMCKUUOVCUTZVUN
+      VUMCDEKSUBUHVUMKUWPVSUWQVUMUEVTVUMFGIJLOPUCUDAUWRUWHUKWEZAUXCUWHULWEZAUXE
+      UWHUMWEZWLWMZVUMBFGHIJKLOPSUCUDUEUFVUPVUQVURWNZVUMBDEFGHIJKLOPSUCUDUEUFVU
+      PVUQVURWOZUUPZCKMUJUUQYJZMUURYJVUMUVTMYRVCZVAZUVSVCZMVGVCZVUMUVTKYRVCZVAZ
+      UVSVCVVFVUMCDEKMSUAVVHUBUHUJVUSVUTVVAAUXJUWHUNWEVUMVVHCUTZVVHUXRUTZVVHSVC
+      ZWTYSWDZVPZVUMVVKVVMVUMUXRKVVHUXRYTVVHYTZVUMSKUUSVCZUTZKXBUTVUTVVPKSVVPYT
+      ZUUTYJUVBVUMVVLWTWTYSVUMKUVLUTZVVQVVLWTVMVUMKVSUTVVSVUSKUVAYJVUTVVPKVVHSV
+      VRVVOUVCXHZVUMWTVUMUVDUVEYAYBVVJVVNYCVUMCKSVVHUBUHUVFVTYEVUMVVLWTYKVVTWTY
+      KUTVUMUVMVTWMVUMVUIWTVVLVUMVUIUYSWTAVUJUWHUPWEVUMUYSUYFWTVUMUYRVOUWFVLVUM
+      UYRVOWRZVOVUMQVOAUWHYLZUVGVWAVOVMVUMUVHVTYMYOVUMUWFVUMUWFVUMJPVUPVUMUYHUY
+      IUYJVUMUWEVUMPVUPXDXEVUMJUWTUXBVUQXFUYKXHVUMJUWTUXAVUQXIXJXPXQZYMYMVUMVVL
+      WTVVTYNYMYPVUMVVIVVEUVSVUMVVHVVDVUMVUOVVHVVDVMVVBCKMVVHUJVVOUVIYJUVJYQYMV
+      UMVUNVVFVVGVMVVCVVGMVVDUVSUVSYTVVGYTVVDYTUVNYJYMUVKVUMUWGWTVUMUWGUYFWTVUM
+      QVOUWFVLVWBYOVWCYMYNYMAUYOUVRUWHUVOZUOUYOVWDYCAQUVPVTXOUVQ $.
+  $}
+
+  ${
+    $d t f x g b u v y ph $.
+    $d t f x g b u v y K $.
+    $d t f x g b u v y P $.
+    $d t f x g b u v y D $.
+    $d t f x g b u v y Q $.
+    $d t f x g b u v y R $.
+    $d t f x g b u v y I $.
+    $d t f x g b u v y W $.
+    $d t f x g b u v y E $.
+    $d t f x g b u v y B $.
+    $d t f x g b u v y M $.
+    $d t f x g b u v y S $.
+    $d t f x g b u v y Z $.
+    $d t f x g b u v y L $.
+    nfqvalidx.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i (
+      Cau ` D ) ) ) $.
+    nfqvalidx.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqvalidx.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqvalidx.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K ,
+      P , g ) ) $.
+    nfqvalidx.5 $e |- E = ( ( v e. ( Base ` R ) |-> [ v ] ( R ~QG I ) ) o.
+      ( u e. ( Base ` K ) |-> ( NN X. { u } ) ) ) $.
+    nfqvalidx.6 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    nfqvalidx.7 $e |- M = { b e. ( Base ` Q ) | ( W ` b ) < 1 } $.
+    nfqvalidx.8 $e |- S = ( Q |`s B ) $.
+    nfqvalidx.9 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqvalidx.10 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfqvalidx.11 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P
+      , t ) ) o. ( -g ` K ) ) ) $.
+    nfqvalidx.12 $e |- ( ph -> Z e. B ) $.
+    nfqvalidx.13 $e |- ( ph -> L e. NN0 ) $.
+    nfqvalidx.14 $e |- ( ph -> ( W ` Z ) = ( ( ( K |`s ( K IntgRing ZZ ) )
+      IdlNm P ) ^ -u L ) ) $.
+    $( A generator of normalized absolute value q to the power minus L
+      gives an additive quotient of cardinality q to the power L, where q
+      is the norm of the place.  This includes units.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    nfqvalidx $p |- ( ph -> ( ( Base ` ( S /s ( S ~QG ( ( RSpan ` S ) ` {
+      Z } ) ) ) ) e. Fin /\ ( # ` ( Base ` ( S /s ( S ~QG ( ( RSpan ` S )
+      ` { Z } ) ) ) ) ) = ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^ L )
+      ) ) $=
+      ( vy.tru csn crsp cfv cqg co cqus cbs cfn wcel chash cz cirng cidlnm cexp
+      cress wceq cv c1 cneg nfqunifex wa ccnfld cfinext wbr adantr cprmidl cdif
+      cq cc0 cnfabs cmpt csg ccom cn0 simpr simpl syl nfqvalhash rexlimddv fvex
+      cvv a1i clidl numfldintcrng crngringd eldifad prmidlidl syl2anc eldifsnbd
+      wi crg numfldidlnmcl nnexpcld nnnn0d hashvnfin mpd jca ) AMMTUQMURUSUSUTV
+      AVBVAZVCUSZVDVEZXOVFUSPPVGVHVAVKVAZJVIVAZQVJVAZVLZAXTXPAUPVMZSUSXRVNVOVJV
+      AVLZXTUPKVCUSZABUPFGHIJKLOPSUBUCUDUEUJUKULVPAYAYCVEZYBVQZVQZBCDEFGHIJKLMN
+      OPQRSYATUAUBUCUDUEUFUGUHUIAPVRWDVKVAVSVTYEUJWAAJXQWBUSZWEUQZUQZWCVEYEUKWA
+      AIFPVCUSJPFVMWFWGPWHUSWIVLYEULWAATCVEYEUMWAAQWJVEYEUNWAATSUSXRQVOVJVAVLYE
+      UOWAYFYEYDAYEWKZYDYBWLWMYFYEYBYJYDYBWKWMWNWOZAXOWQVEZXSWJVEXTXPXFYLAXNVCW
+      PWRAXSAXRQAJPUJAXQXGVEJYGVEJXQWSUSVEAXQAPUJWTXAAJYGYIUKXBJXQXCXDAJYGYHUKX
+      EXHUNXIXJXOXSWQXKXDXLYKXM $.
   $}
 
   ${
@@ -1431560,6 +1435219,652 @@ $)
       CDEFGHIJKLMNOPQRTUAUBUCUDUEUFUGUHUIUJUKULUMUNYKUVKUVLYAWQUOYLZYSUUIYAWQAY
       TUUHUUEAUUJUUIUVMYSUUIYMWQAUUGUUDSVOABCDEFGHIJKLMNOPQRTUAUBUCUDUEUFUGUHUI
       UJUKULUMUNYNYOXTYD $.
+  $}
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Local power maps at finite places
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  ${
+    $d t f x g b u v z ph $.
+    $d t f x g b u v z K $.
+    $d t f x g b u v z P $.
+    $d t f x g b u v z D $.
+    $d t f x g b u v z Q $.
+    $d t f x g b u v z R $.
+    $d t f x g b u v z I $.
+    $d t f x g b u v z W $.
+    $d t f x g b u v z N $.
+    $d t f x g b u v z T $.
+    $d t f x g b u v z Z $.
+    $d t f x g b u v z B $.
+    nfqpowroot.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i
+      ( Cau ` D ) ) ) $.
+    nfqpowroot.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqpowroot.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqpowroot.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K
+      , P , g ) ) $.
+    nfqpowroot.5 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqpowroot.6 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfqpowroot.7 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P
+      , t ) ) o. ( -g ` K ) ) ) $.
+    nfqpowroot.8 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ T } $.
+    nfqpowroot.9 $e |- ( ph -> N e. NN ) $.
+    nfqpowroot.10 $e |- ( ph -> T e. RR+ ) $.
+    nfqpowroot.11 $e |- ( ph -> T <_ 1 ) $.
+    nfqpowroot.12 $e |- ( ph -> T < NFAbs ( K , P , N ) ) $.
+    nfqpowroot.13 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    nfqpowroot.14 $e |- ( ph -> ( W ` ( Z ( -g ` Q ) ( 1r ` Q ) ) ) <_ ( T
+      x. NFAbs ( K , P , N ) ) ) $.
+    $( At a finite place, every element at distance at most T times the
+      normalized absolute value of N from unity has a unique N-th root at
+      distance at most T from unity, for positive T at most one and
+      strictly below the absolute value of N.  This includes places
+      dividing N.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfqpowroot $p |- ( ph -> E! z e. B ( N ( .g ` ( mulGrp ` Q ) ) z ) = Z
+      ) $=
+      ( vv vu cur cfv cmg co cfield wcel cdr cqg cqus a1i nfseqfield bj-flddrng
+      wceq eqeltrd syl nfqabs nfqballul nnnn0d eqid nfqintnz clt nnzd nfqintabs
+      cnfabs eqcomd breqtrd csg cmul cle oveq2d nfqcomplete abvpowroot ) ACDUMU
+      NOJUOUPZJUQUPURZJLOPQRUFAJUSUTJVAUTAJKKMVBURVCURZUSJWIVGAUAVDAEFHIKMNSTUC
+      UDUEVEVHJVFVIABEFGHIJKMNPSTUAUBUCUDUEVJABUMUNEFGHIJKMNPSTUAUBUCUDUEVKAOUG
+      VLWHWHVGAWHVMVDABEFGHIJKMNOPSTUAUBUCUDUEUGVNUHUIALINOVRZWHPUPZVOUJAWKWJAB
+      EFGHIJKMNOPSTUAUBUCUDUEAOUGVPVQVSZVTUKAQWGJWAUPURPUPLWJWBURLWKWBURWCULAWJ
+      WKLWBWLWDVTABEFGHIJKMNPSTUAUBUCUDUEWEWF $.
+  $}
+
+  ${
+    $d t f x g b u v z y ph $.
+    $d t f x g b u v z y K $.
+    $d t f x g b u v z y P $.
+    $d t f x g b u v z y D $.
+    $d t f x g b u v z y Q $.
+    $d t f x g b u v z y R $.
+    $d t f x g b u v z y I $.
+    $d t f x g b u v z y W $.
+    $d t f x g b u v z y N $.
+    $d t f x g b u v z y T $.
+    $d t f x g b u v z y B $.
+    $d t f x g b u v z y H $.
+    nfqpowmap.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i (
+      Cau ` D ) ) ) $.
+    nfqpowmap.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqpowmap.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqpowmap.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K ,
+      P , g ) ) $.
+    nfqpowmap.5 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqpowmap.6 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfqpowmap.7 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P
+      , t ) ) o. ( -g ` K ) ) ) $.
+    nfqpowmap.8 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ T } $.
+    nfqpowmap.9 $e |- H = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) ( 1r
+      ` Q ) ) ) <_ ( T x. NFAbs ( K , P , N ) ) } $.
+    nfqpowmap.10 $e |- ( ph -> N e. NN ) $.
+    nfqpowmap.11 $e |- ( ph -> T e. RR+ ) $.
+    nfqpowmap.12 $e |- ( ph -> T <_ 1 ) $.
+    nfqpowmap.13 $e |- ( ph -> T < NFAbs ( K , P , N ) ) $.
+    $( At a finite place the N-th power map is a bijection between the
+      closed balls about unity of radii T and T times the normalized
+      absolute value of N, for positive T at most one and strictly less
+      than the absolute value of N.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfqpowmap $p |- ( ph -> ( z e. B |-> ( N ( .g ` ( mulGrp ` Q ) ) z ) )
+      : B -1-1-onto-> H ) $=
+      ( vy.tru cv cmgp cfv cmg co cmpt eqid wcel wa cbs cur csg cnfabs cmul
+      cle wbr mgpbas crg cmnd cabv ccnfld cq cress cfinext adantr cz cirng
+      cprmidl cc0 csn cdif ccom wceq nfqabs abvrcl syl ringmgp cn nnnn0d
+      simpr wb abvoneballb a1i mpbid simpl mulgnn0cld vv vu cfield cdr cqg
+      cqus nfseqfield eqeltrd bj-flddrng nfqballul nfqintnz crp c1 clt nnzd
+      nfqintabs eqcomd breqtrd abvpowimagebd oveq2d jca mpbird fmptd wreu
+      nfqpowroot eqcom reubidv f1omptreu )
+      ADCMULPDUMZJUNUOZUPUOZUQZDCYJURZYKUSZADCYJMYKAYGCUTZVAZYJMUTZYJJVBUOZU
+      TZYJJVCUOZJVDUOZUQQUOZLIOPVEZVFUQZVGVHZVAZYNYQUUCYNYPYIYHPYGYPJYHYHUSZ
+      YPUSVIYIUSYNJVJUTZYHVKUTYNQJVLUOZUTUUFYNBEFGHIJKNOQSTUAUBAOVMVNVOUQVPV
+      HZYMUCVQZAIOOVRVSUQVOUQVTUOWAWBWBWCUTZYMUDVQZAHEOVBUOIOEUMVEUROVDUOWDW
+      EZYMUEVQZWFZUUGJQUUGUSWGWHJYHUUEWIWHYNPAPWJUTZYMUHVQZWKZYNYGYPUTZYGYRY
+      SUQQUOLVGVHZVAZUURYNYMUUTAYMWLYMUUTWMYNCJLQYGRUFWNWOWPZUURUUSWQWHZWRYN
+      YTLPYRJUPUOUQZQUOZVFUQUUBVGYNWSWTUVCJLPQYGYNJXAUTJXBUTYNJKKNXCUQXDUQZX
+      AJUVEWEYNUAWOYNEFHIKNOSTUUIUUKUUMXEXFJXGWHUUNYNBWSWTEFGHIJKNOQSTUAUBUU
+      IUUKUUMXHUUQUVCUVCWEYNUVCUSWOALXJUTZYMUIVQALXKVGVHZYMUJVQYNLUUAUVDXLAL
+      UUAXLVHZYMUKVQYNUVDUUAYNBEFGHIJKNOPQSTUAUBUUIUUKUUMYNPUUPXMXNZXOXPUVBY
+      NUUTUUSUVAUURUUSWLWHXQYNUVDUUALVFUVIXRXPXSYOUUDWMYNMJUUBQYJRUGWNWOXTYL
+      YAAULUMZMUTZVAZYJUVJWEZDCYBUVJYJWEZDCYBUVLBCDEFGHIJKLNOPQUVJRSTUAUBAUU
+      HUVKUCVQAUUJUVKUDVQAUULUVKUEVQUFAUUOUVKUHVQAUVFUVKUIVQAUVGUVKUJVQAUVHU
+      VKUKVQUVLUVJYPUTZUVJYRYSUQQUOUUBVGVHZVAZUVOUVLUVKUVQAUVKWLUVKUVQWMUVLM
+      JUUBQUVJRUGWNWOWPZUVOUVPWQWHUVLUVQUVPUVRUVOUVPWLWHYCUVLUVMUVNDCUVMUVNW
+      MUVLYJUVJYDWOYEWPYF $.
+  $}
+
+  ${
+    $d t f x g b u v ph $.
+    $d t f x g b u v K $.
+    $d t f x g b u v P $.
+    $d t f x g b u v D $.
+    $d t f x g b u v Q $.
+    $d t f x g b u v R $.
+    $d t f x g b u v I $.
+    $d t f x g b u v W $.
+    $d t f x g b u v E $.
+    $d t f x g b u v B $.
+    $d t f x g b u v M $.
+    $d t f x g b u v S $.
+    $d t f x g b u v N $.
+    nfqintidx.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i (
+      Cau ` D ) ) ) $.
+    nfqintidx.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqintidx.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqintidx.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K ,
+      P , g ) ) $.
+    nfqintidx.5 $e |- E = ( ( v e. ( Base ` R ) |-> [ v ] ( R ~QG I ) ) o.
+      ( u e. ( Base ` K ) |-> ( NN X. { u } ) ) ) $.
+    nfqintidx.6 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    nfqintidx.7 $e |- M = { b e. ( Base ` Q ) | ( W ` b ) < 1 } $.
+    nfqintidx.8 $e |- S = ( Q |`s B ) $.
+    nfqintidx.9 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqintidx.10 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfqintidx.11 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P
+      , t ) ) o. ( -g ` K ) ) ) $.
+    nfqintidx.12 $e |- ( ph -> N e. NN ) $.
+    $( The additive index of the ideal generated by a positive integer in
+      a finite completion is the reciprocal of its normalized absolute
+      value.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 26-Dec-2026.) $)
+    nfqintidx $p |- ( ph -> ( ( Base ` ( S /s ( S ~QG ( ( RSpan ` S ) ` {
+      ( N ( .g ` Q ) ( 1r ` Q ) ) } ) ) ) ) e. Fin /\ ( # ` ( Base ` ( S
+      /s ( S ~QG ( ( RSpan ` S ) ` { ( N ( .g ` Q ) ( 1r ` Q ) ) } ) ) ) )
+      ) = ( 1 / NFAbs ( K , P , N ) ) ) ) $=
+      ( cur cfv cmg co csn crsp cqg cqus cbs cfn wcel chash c1 cnfabs cdiv wceq
+      cz cirng cress cidlnm cnfvalop cexp wa cle wbr eqid cgrp cmnd cabv nfqabs
+      crg abvrcl syl ringgrp grpmnd nnnn0d ringidcld mulgnn0cld nnzd numfldints
+      nfqintabs wss simpl sseldd nfabsintle eqbrtrd wb abvballclb mpbird nnne0d
+      jca a1i nfvalintcl cneg eqtrd nfqvalidx simpr cprmidl clidl numfldintcrng
+      crngringd eldifad prmidlidl syl2anc eldifsnbd numfldidlnmcl nncnd expnegd
+      nfabsval cc0 nn0zd oveq2d nnexpcld recrecd eqcomd ) AMMRKUMUNZKUOUNZUPZUQ
+      MURUNUNUSUPUTUPVAUNZVBVCZYKVDUNZVEJPRVFZVGUPZVHAYLYMPPVIVJUPZVKUPZJVLUPZJ
+      PRVMZVNUPZVHZVOZYLABCDEFGHIJKLMNOPYSQSYJTUAUBUCUDUEUFUGUHUIUJUKAYJCVCZYJK
+      VAUNZVCZYJSUNZVEVPVQZVOZAUUEUUGAUUDYIKRYHUUDVRZYIVRAKVSVCZKVTVCAKWCVCZUUJ
+      ASKWAUNZVCUUKABFGHIJKLOPSUAUBUCUDUIUJUKWBUULKSUULVRWDWEZKWFWEKWGWEARULWHA
+      UUDKYHUUIYHVRUUMWIWJAUUFYNVEVPABFGHIJKLOPRSUAUBUCUDUIUJUKARULWKZWMZAJPRUI
+      UJAVIYPRAVIYPWNZYPPVAUNWNZVOUUPAPUIWLUUPUUQWOWEUUNWPZWQWRXCUUCUUHWSACKSYJ
+      TUFWTXDXAAJPRUIUURARULXBZXEZAUUFYNYRYSXFVNUPZUUOAJPRUUSYAZXGXHZYLUUAWOWEA
+      YMYTYOAUUBUUAUVCYLUUAXIWEAYOYTAYOVEVEYTVGUPZVGUPYTAYNUVDVEVGAYNUVAUVDUVBA
+      YRYSAYRAJPUIAYQWCVCJYQXJUNZVCJYQXKUNVCAYQAPUIXLXMAJUVEYBUQZUQUJXNJYQXOXPA
+      JUVEUVFUJXQXRZXSAYRUVGXBAYSUUTYCXTXGYDAYTAYTAYRYSUVGUUTYEZXSAYTUVHXBYFXGY
+      GXGXC $.
+  $}
+
+  ${
+    $d t f x g b u v d ph $.
+    $d t f x g b u v d K $.
+    $d t f x g b u v d P $.
+    $d t f x g b u v d D $.
+    $d t f x g b u v d Q $.
+    $d t f x g b u v d R $.
+    $d t f x g b u v d I $.
+    $d t f x g b u v d W $.
+    $d t f x g b u v d E $.
+    $d t f x g b u v d A $.
+    $d t f x g b u v d M $.
+    $d t f x g b u v d S $.
+    $d t f x g b u v d N $.
+    $d t f x g b u v d H $.
+    $d t f x g b u v d B $.
+    $d t f x g b u v d Y $.
+    nfqprinidx.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i
+      ( Cau ` D ) ) ) $.
+    nfqprinidx.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqprinidx.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqprinidx.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K
+      , P , g ) ) $.
+    nfqprinidx.5 $e |- E = ( ( v e. ( Base ` R ) |-> [ v ] ( R ~QG I ) )
+      o. ( u e. ( Base ` K ) |-> ( NN X. { u } ) ) ) $.
+    nfqprinidx.6 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    nfqprinidx.7 $e |- M = { b e. ( Base ` Q ) | ( W ` b ) < 1 } $.
+    nfqprinidx.8 $e |- S = ( Q |`s A ) $.
+    nfqprinidx.9 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqprinidx.10 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfqprinidx.11 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K ,
+      P , t ) ) o. ( -g ` K ) ) ) $.
+    nfqprinidx.12 $e |- H = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ ( W ` Y ) } $.
+    nfqprinidx.13 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ ( ( W ` Y ) x. NFAbs ( K , P , N ) ) } $.
+    nfqprinidx.14 $e |- ( ph -> N e. NN ) $.
+    nfqprinidx.15 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    nfqprinidx.16 $e |- ( ph -> ( W ` Y ) e. RR+ ) $.
+    nfqprinidx.17 $e |- ( ph -> ( W ` Y ) < 1 ) $.
+    $( Shrinking a principal unit ball by the normalized absolute value of
+      N gives relative index equal to the reciprocal of that absolute
+      value.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 26-Dec-2026.) $)
+    nfqprinidx $p |- ( ph -> ( # ` ( Base ` ( ( ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) |`s H ) /s ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s
+      H ) ~QG B ) ) ) ) = ( 1 / NFAbs ( K , P , N ) ) ) $=
+      ( vd cmgp cfv cui cress co cqg cqus cbs chash cur cmg crsp c1 cnfabs cdiv
+      csn cv csg cmul cle wbr crab wceq a1i oveq1d fveq2d breq1d cbvrabv eqcomd
+      id eqtrd eqid nfqintabs oveq2d breq2d rabeqbidv cfield nfseqfield eqeltrd
+      nnzd nfqabs nfqballul wcel wa cgrp cmnd crg cabv abvrcl syl grpmnd nnnn0d
+      ringgrp ringidcld mulgnn0cld cirng wss numfldints simpl sseldd nfabsintle
+      cz eqbrtrd jca wb abvballclb mpbird csubrg ccnfld finextfldext qextzsubrg
+      crp cq subrgss nnne0d nfabsrp abvprinidx cfn nfqintidx simpr ) ALVBVCLVDV
+      CVEVFPVEVFZUUBDVGVFZVHVFZVIVCZVJVCZNNTLVKVCZLVLVCZVFZVQNVMVCVCVGVFVHVFVIV
+      CZVJVCZVNKRTVOZVPVFZAUUFUUBUUBVAVRZUUGLVSVCZVFZUAVCZUBUAVCZUUIUAVCZVTVFZW
+      AWBZVALVIVCZWCZVGVFZVHVFZVIVCZVJVCUUKAUUEUVFVJAUUDUVEVIAUUCUVDUUBVHADUVCU
+      UBVGADUUQUURUULVTVFZWAWBZVAUVBWCZUVCADUCVRZUUGUUOVFZUAVCZUVGWAWBZUCUVBWCZ
+      UVIDUVNWDAUPWEAUVIUVNUVIUVNWDAUVHUVMVAUVBUCUUNUVJWDZUUQUVLUVGWAUVOUUPUVKU
+      AUVOUUNUVJUUGUUOUVOWKWFWGZWHWIWEWJWLAUVCUVIAUVAUVHVAUVBUVBUVBUVBWDAUVBWMZ
+      WEAUUTUVGUUQWAAUUSUULUURVTABGHIJKLMQRTUAUDUEUFUGULUMUNATUQXAZWNZWOWPWQWJW
+      LWOWOWGWGACUVCEFLNPUAUBUUIUCUIUKUOUVAUVLUUTWAWBVAUVBUCUVOUUQUVLUUTWAUVPWH
+      WIALMMQVGVFVHVFZWRLUVTWDAUFWEAGHJKMQRUDUEULUMUNWSWTABGHIJKLMQRUAUDUEUFUGU
+      LUMUNXBZABEFGHIJKLMQRUAUDUEUFUGULUMUNXCURUSUTAUUICXDZUUIUVBXDZUUSVNWAWBZX
+      EZAUWCUWDAUVBUUHLTUUGUVQUUHWMALXFXDZLXGXDALXHXDZUWFAUALXIVCZXDUWGUWAUWHLU
+      AUWHWMXJXKZLXNXKLXLXKATUQXMAUVBLUUGUVQUUGWMUWIXOXPAUUSUULVNWAUVSAKRTULUMA
+      YCRYCXQVFZTAYCUWJXRZUWJRVIVCZXRZXEUWKARULXSUWKUWMXTXKUVRYAYBYDYEUWBUWEYFA
+      CLUAUUIUCUIYGWEYHAUUSUULYMUVSAKRTULUMAYCUWLTAYCRYIVCXDYCUWLXRARARYJYNVEVF
+      ULYKYLYCUWLRUWLWMYOXKUVRYAATUQYPYQWTYRWLAUUJYSXDZUUKUUMWDZXEUWOABCEFGHIJK
+      LMNOQRSTUAUCUDUEUFUGUHUIUJUKULUMUNUQYTUWNUWOUUAXKWL $.
+  $}
+
+  ${
+    $d t f x g b u v z ph $.
+    $d t f x g b u v z K $.
+    $d t f x g b u v z P $.
+    $d t f x g b u v z D $.
+    $d t f x g b u v z Q $.
+    $d t f x g b u v z R $.
+    $d t f x g b u v z I $.
+    $d t f x g b u v z W $.
+    $d t f x g b u v z E $.
+    $d t f x g b u v z A $.
+    $d t f x g b u v z M $.
+    $d t f x g b u v z S $.
+    $d t f x g b u v z V $.
+    $d t f x g b u v z N $.
+    $d t f x g b u v z H $.
+    $d t f x g b u v z B $.
+    $d t f x g b u v z Y $.
+    $d t f x g b u v z L $.
+    nfqballidx.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i
+      ( Cau ` D ) ) ) $.
+    nfqballidx.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqballidx.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqballidx.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K
+      , P , g ) ) $.
+    nfqballidx.5 $e |- E = ( ( v e. ( Base ` R ) |-> [ v ] ( R ~QG I ) )
+      o. ( u e. ( Base ` K ) |-> ( NN X. { u } ) ) ) $.
+    nfqballidx.6 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    nfqballidx.7 $e |- M = { b e. ( Base ` Q ) | ( W ` b ) < 1 } $.
+    nfqballidx.8 $e |- S = ( Q |`s A ) $.
+    nfqballidx.9 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqballidx.10 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfqballidx.11 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K ,
+      P , t ) ) o. ( -g ` K ) ) ) $.
+    nfqballidx.12 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    nfqballidx.13 $e |- ( ph -> N e. NN ) $.
+    nfqballidx.14 $e |- ( ph -> ( `' ( z e. V |-> ( N ( .g ` ( mulGrp ` Q
+      ) ) z ) ) " { ( 0g ` ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) )
+      } ) e. Fin ) $.
+    nfqballidx.15 $e |- H = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ ( W ` Y ) } $.
+    nfqballidx.16 $e |- B = { b e. ( Base ` Q ) | ( W ` ( b ( -g ` Q ) (
+      1r ` Q ) ) ) <_ ( ( W ` Y ) x. NFAbs ( K , P , N ) ) } $.
+    nfqballidx.17 $e |- ( ph -> Y e. A ) $.
+    nfqballidx.18 $e |- ( ph -> L e. NN0 ) $.
+    nfqballidx.19 $e |- ( ph -> ( W ` Y ) = ( ( ( K |`s ( K IntgRing ZZ )
+      ) IdlNm P ) ^ -u L ) ) $.
+    nfqballidx.20 $e |- ( ph -> ( W ` Y ) < NFAbs ( K , P , N ) ) $.
+    $( Given a sufficiently small principal unit ball and a finite power
+      kernel on the sphere, the index of powers on the sphere is the
+      kernel size times the reciprocal absolute value of the exponent.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    nfqballidx $p |- ( ph -> ( ( Base ` ( ( ( ( mulGrp ` Q ) |`s ( Unit `
+      Q ) ) |`s V ) /s ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) ~QG
+      ran ( z e. V |-> ( N ( .g ` ( mulGrp ` Q ) ) z ) ) ) ) ) e. Fin /\ (
+      # ` ( Base ` ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) /s ( (
+      ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) ~QG ran ( z e. V |-> ( N
+      ( .g ` ( mulGrp ` Q ) ) z ) ) ) ) ) ) = ( ( # ` ( `' ( z e. V |-> (
+      N ( .g ` ( mulGrp ` Q ) ) z ) ) " { ( 0g ` ( ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) |`s V ) ) } ) ) x. ( 1 / NFAbs ( K , P , N ) ) ) ) ) $=
+      ( cmgp cfv cui cress co cmg cmpt crn cqg cqus cbs cfn wcel chash ccnv c0g
+      cv csn cima c1 cnfabs cdiv cmul wceq wa cabl csubg ccrg cfield nfseqfield
+      a1i eqeltrd unitabl syl cdr bj-flddrng nfqabs abvunitsubg subgabl syl2anc
+      fldcrngd eqid unitpowresghm cnsg cin wss nfqballul cirng cidlnm cneg cexp
+      cz crp crg cprmidl clidl numfldintcrng crngringd cc0 eldifad nn0zd sseldd
+      rpred nnne0d simpl wb mpbid cle wf1o cn eqtrd oveq2d fveq2d nncnd znegcld
+      prmidlidl eldifsnbd numfldidlnmcl nnrpd rpexpcld csubrg ccnfld qextzsubrg
+      cq finextfldext subrgss nnzd nfabsrp 1red numfldints nfabsintle abvprinss
+      ltletrd abvprinsubg ablnsg eleqtrrd subgprojnsg nsgsubg rpmulcld lemul2ad
+      dfss rpge0d rpcnd mulridd abvoneballss crsp nfqvalidx abvprinfi nfqpowmap
+      breqtrd ltled resmptd f1oeq1d mpbird ressress incom eqcomd oveq1d oveq12d
+      cres wbr abvballclb nfqprinidx cnfvalop nfabsval expnegd nnexpcld recrecd
+      nfvalintcl ghmstablebij simpr jca ) AMVGVHZMVIVHZVJVKZUCVJVKZUXBEUCUBEWCU
+      WSVLVHVKZVMZVNVOVKVPVKVQVHZVRVSZUXEVTVHZUXDWAUXBWBVHWDWEVTVHZWFLSUBWGZWHV
+      KZWIVKZWJAUXFUXGUXHUXBQVJVKZUXLDVOVKZVPVKZVQVHZVTVHZWIVKZWJZWKZUXFADUXDUX
+      BQAUXAWLVSZUCUXAWMVHZVSZUXBWLVSAMWNVSUXTAMAMNNRVOVKVPVKZWOMUYCWJAUIWQAHIK
+      LNRSUGUHUOUPUQWPWRZXGZMUWTUXAUWTXHUXAXHWSWTZAMUCUDUFURAMWOVSMXAVSUYDMXBWT
+      ZABHIJKLMNRSUDUGUHUIUJUOUPUQXCZXDZUCUXAUXBUXBXHXEXFAEMUBUCUYEUSUYIXIAQUXB
+      XJVHZVSQUXBWMVHVSAQQUCXKZUYJAQUCXLZQUYKWJZAQFGMUEUDVHZUCUDUFVAURUYGUYHABF
+      GHIJKLMNRSUDUGUHUIUJUOUPUQXMZAUYNSSXRXNVKZVJVKZLXOVKZTXPZXQVKXSVEAUYRUYSA
+      UYRALSUOAUYQXTVSLUYQYAVHZVSLUYQYBVHVSAUYQASUOYCYDALUYTYEWDZWDUPYFLUYQUUBX
+      FALUYTVUAUPUUCUUDZUUEATATVDYGUUAUUFWRZAUYNUXIWFAUYNVUCYIZAUXIALSUBUOUPAXR
+      SVQVHZUBAXRSUUGVHVSXRVUEXLASASUUHUUJVJVKUOUUKUUIXRVUESVUEXHUULWTAUBUSUUMZ
+      YHAUBUSYJZUUNZYIZAUUOZVFALSUBUOUPAXRUYPUBAXRUYPXLZUYPVUEXLZWKVUKASUOUUPVU
+      KVULYKWTVUFYHZUUQZUUSZUURZUYLUYMYLAQUCUVGWQYMZAUXAUCQAQUYAUXAXJVHZAQFGMUY
+      NUDUFVAUYGUYHUYOVUCVUOUUTZAUXTVURUYAWJUYFUXAUVAWTUVBUYIUVCWRQUXBUVDWTAQMU
+      YNUYNUXIWIVKZDUDUFVBVAUYHAVUTAUYNUXIVUCVUHUVEYIVUDAVUTUYNWFWIVKUYNYNAUXIW
+      FUYNVUIVUJVUDAUYNVUCUVHVUNUVFAUYNAUYNVUCUVIUVJUVPUVKACQFGMOUCUDUEUFULUNVA
+      URUYDUYHUYOVCVUCVUOAOOUEWDOUVLVHVHVOVKVPVKVQVHZVRVSZVVAVTVHUYRTXQVKWJZWKV
+      VBABCFGHIJKLMNOPRSTUAUDUEUFUGUHUIUJUKULUMUNUOUPUQVCVDVEUVMVVBVVCYKWTUVNAQ
+      DUXDQUWFZYOQDEQUXCVMZYOABQEHIJKLMNUYNDRSUBUDUFUGUHUIUJUOUPUQVAVBUSVUCAUYN
+      WFVUDVUJVUOUVQVFUVOAQDVVDVVEAEUCQUXCVUPUVRUVSUVTUTAUXPUXJYPAUXPUXAQVJVKZV
+      VFDVOVKZVPVKZVQVHZVTVHUXJAUXOVVIVTAUXNVVHVQAUXLVVFUXMVVGVPAUXLUXAUCQXKZVJ
+      VKZVVFAUYBQUYAVSUXLVVKWJUYIVUSUCQUXAUYAUYAUWAXFAVVJQUXAVJAVVJUYKQVVJUYKWJ
+      AUCQUWBWQAQUYKVUQUWCYQYRYQZAUXLVVFDVOVVLUWDUWEYSYSABCDFGHIJKLMNOPQRSUAUBU
+      DUEUFUGUHUIUJUKULUMUNUOUPUQVAVBUSAUEMVQVHVSZUYNWFYNUWGZWKZVVMAUECVSZVVOVC
+      VVPVVOYLACMUDUEUFULUWHWQYMVVMVVNYKWTVUCVUOUWIYQZAUXJUYRLSUBUWJZXQVKZYPAUX
+      JWFWFVVSWHVKZWHVKVVSAUXIVVTWFWHAUXIUYRVVRXPXQVKVVTALSUBVUGUWKAUYRVVRAUYRV
+      UBYTAUYRVUBYJAVVRALSUBUOVUMVUGUWOZYGUWLYQYRAVVSAVVSAUYRVVRVUBVWAUWMZYTAVV
+      SVWBYJUWNYQVWBWRWRUWPZUXFUXRYKWTAUXGUXQUXKAUXSUXRVWCUXFUXRUWQWTAUXPUXJUXH
+      WIVVQYRYQUWR $.
+  $}
+
+  ${
+    $d t f x g b u v z y d ph $.
+    $d t f x g b u v z y d K $.
+    $d t f x g b u v z y d P $.
+    $d t f x g b u v z y d D $.
+    $d t f x g b u v z y d Q $.
+    $d t f x g b u v z y d R $.
+    $d t f x g b u v z y d I $.
+    $d t f x g b u v z y d W $.
+    $d t f x g b u v z y d E $.
+    $d t f x g b u v z y d A $.
+    $d t f x g b u v z y d M $.
+    $d t f x g b u v z y d S $.
+    $d t f x g b u v z y d V $.
+    $d t f x g b u v z y d N $.
+    nfqunitidx.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i
+      ( Cau ` D ) ) ) $.
+    nfqunitidx.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqunitidx.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqunitidx.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K
+      , P , g ) ) $.
+    nfqunitidx.5 $e |- E = ( ( v e. ( Base ` R ) |-> [ v ] ( R ~QG I ) )
+      o. ( u e. ( Base ` K ) |-> ( NN X. { u } ) ) ) $.
+    nfqunitidx.6 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    nfqunitidx.7 $e |- M = { b e. ( Base ` Q ) | ( W ` b ) < 1 } $.
+    nfqunitidx.8 $e |- S = ( Q |`s A ) $.
+    nfqunitidx.9 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqunitidx.10 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfqunitidx.11 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K ,
+      P , t ) ) o. ( -g ` K ) ) ) $.
+    nfqunitidx.12 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    nfqunitidx.13 $e |- ( ph -> N e. NN ) $.
+    nfqunitidx.14 $e |- ( ph -> ( `' ( z e. V |-> ( N ( .g ` ( mulGrp ` Q
+      ) ) z ) ) " { ( 0g ` ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) )
+      } ) e. Fin ) $.
+    $( The index of N-th powers in the sphere of absolute value one is the
+      size of the power kernel divided by the normalized absolute value of
+      N, provided the kernel is finite.  Use a uniformizer raised to one
+      more than the valuation of N.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfqunitidx $p |- ( ph -> ( ( Base ` ( ( ( ( mulGrp ` Q ) |`s ( Unit `
+      Q ) ) |`s V ) /s ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) ~QG
+      ran ( z e. V |-> ( N ( .g ` ( mulGrp ` Q ) ) z ) ) ) ) ) e. Fin /\ (
+      # ` ( Base ` ( ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) /s ( (
+      ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) |`s V ) ~QG ran ( z e. V |-> ( N
+      ( .g ` ( mulGrp ` Q ) ) z ) ) ) ) ) ) = ( ( # ` ( `' ( z e. V |-> (
+      N ( .g ` ( mulGrp ` Q ) ) z ) ) " { ( 0g ` ( ( ( mulGrp ` Q ) |`s (
+      Unit ` Q ) ) |`s V ) ) } ) ) x. ( 1 / NFAbs ( K , P , N ) ) ) ) ) $=
+      ( vy.tru vd cv cfv cz cirng cress cidlnm cneg cexp wceq cmgp cui cmg cmpt
+      co c1 crn cqg cqus cbs cfn wcel chash ccnv c0g cima cnfabs cdiv nfqunifex
+      csn cmul wa cur csg cnfvalop caddc cle wbr crab ccnfld cq cfinext cprmidl
+      adantr cc0 cdif ccom cn id oveq1d fveq2d breq1d cbvrabv cfield nfseqfield
+      a1i eqeltrd nfqballul abvballss clt simpr simpl syl neg1lt0 numfldintcrng
+      nfqabs crg clidl syl2anc nnred znegcld ltexp2d breqtrd eqbrtrd jca sseldd
+      mpbid wss nnzd nnne0d eqtrd nn0zd eqcomd crngringd prmidlidl eldifsnbd 1z
+      eldifad numfldidlnmcl 0z numfldprmnmgt1 nncnd exp0d abvballopb mpbird cn0
+      numfldints nfvalintcl nn0p1nn nnnn0d abvballpow wne expmulz nn0cnd mulm1d
+      wb cc oveq2d nn0red ltp1d ltnegd nfabsval nfqballidx rexlimddv ) AUQUSZUA
+      UTZQQVAVBVLZVCVLZKVDVLZVMVEZVFVLZVGZLVHUTZLVIUTVCVLTVCVLZUWADTSDUSUVTVJUT
+      VLVKZVNVOVLVPVLVQUTZVRVSUWCVTUTUWBWAUWAWBUTWGWCZVTUTVMKQSWDZWEVLWHVLVGWIU
+      QLVQUTZABUQGHIJKLMPQUAUCUDUEUFUKULUMWFAUVLUWFVSZUVSWIZWIZBCURUSZLWJUTZLWK
+      UTZVLZUAUTZKQSWLZVMWMVLZUVLNVHUTVJUTVLZUAUTZUWEWHVLZWNWOZURUWFWPDEFGHIJKL
+      MNOUWNUWRWNWOZURUWFWPPQUWPRSTUAUWQUBUCUDUEUFUGUHUIUJAQWQWRVCVLWSWOUWHUKXA
+      ZAKUVOWTUTZXBWGZWGZXCVSUWHULXAZAJGQVQUTZKQGUSWDVKQWKUTXDVGUWHUMXAZUNASXEV
+      SUWHUOXAZAUWDVRVSUWHUPXAUXAUBUSZUWKUWLVLZUAUTZUWRWNWOURUWFUBUWJUXJVGZUWNU
+      XLUWRWNUXMUWMUXKUAUXMUWJUXJUWKUWLUXMXFXGXHZXIXJUWTUXLUWSWNWOURUWFUBUXMUWN
+      UXLUWSWNUXNXIXJUWIUWQCVSZUWRUVMUWPVFVLZVGZWIZUXOUWICEFLNUWPUAUVLUBUHUJUWI
+      LMMPVOVLVPVLZXKLUXSVGUWIUEXMUWIGHJKMPQUCUDUXBUXFUXHXLXNUWIBGHIJKLMPQUAUCU
+      DUEUFUXBUXFUXHYCZUWIBEFGHIJKLMPQUAUCUDUEUFUXBUXFUXHXOUWIRCUVLUWICLRUAUBUH
+      UIUXTXPUWIUVLRVSZUWGUVMVMXQWOZWIZUWIUWGUYBUWIUWHUWGAUWHXRZUWGUVSXSXTUWIUV
+      MUVRVMXQUWIUWHUVSUYDUWGUVSXRXTZUWIUVRUVPXBVFVLZVMXQUWIUVQXBXQWOZUVRUYFXQW
+      OUYGUWIYAXMUWIUVPUVQXBUWIUVPUWIKQUXBUWIUVOYDVSKUXCVSKUVOYEUTVSUWIUVOUWIQU
+      XBYBUUAUWIKUXCUXEUXFUUEKUVOUUBYFUWIKUXCUXDUXFUUCUUFZYGZUWIVMVMVAVSUWIUUDX
+      MYHZXBVAVSUWIUUGXMUWIKQUXBUXFUUHZYIYNUWIUVPUWIUVPUYHUUIZUUJYJYKYLUYAUYCUV
+      CUWILRUAUVLUBUIUUKXMUULYMUWIUWPUWIUWOUUMVSUWPXEVSUWIKQSUXBUWIVAUVNSUWIVAU
+      VNYOZUVNUXGYOZWIUYMUWIQUXBUUNUYMUYNXSXTUWISUXIYPYMUWISUXIYQZUUOZUWOUUPXTZ
+      UUQZUURZUXOUXQXSXTUYRUWIUWRUVRUWPVFVLZUVPUWPVEZVFVLZUWIUWRUXPUYTUWIUXRUXQ
+      UYSUXOUXQXRXTUWIUVMUVRUWPVFUYEXGYRUWIUYTUVPUVQUWPWHVLZVFVLZVUBUWIVUDUYTUW
+      IUVPUVDVSZUVPXBUUSZWIUVQVAVSZUWPVAVSZWIVUDUYTVGUWIVUEVUFUYLUWIUVPUYHYQYLU
+      WIVUGVUHUYJUWIUWPUYRYSYLUVPUVQUWPUUTYFYTUWIVUCVUAUVPVFUWIUWPUWIUWPUYRUVAU
+      VBUVEYRYRZUWIUWRVUBUWEXQVUIUWIVUBUVPUWOVEZVFVLZUWEXQUWIVUAVUJXQWOZVUBVUKX
+      QWOUWIUWOUWPXQWOVULUWIUWOUWIUWOUYPUVFZUVGUWIUWOUWPVUMUWIUWPUYQYGUVHYNUWIU
+      VPVUAVUJUYIUWIUWPUWIUWPUYQYPYHUWIUWOUWIUWOUYPYSYHUYKYIYNUWIUWEVUKUWIKQSUY
+      OUVIYTYJYKUVJUVK $.
+  $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  The full multiplicative index at a finite place
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d t f x g b u v z m j ph $.
+    $d t f x g b u v z m j K $.
+    $d t f x g b u v z m j P $.
+    $d t f x g b u v z m j D $.
+    $d t f x g b u v z m j Q $.
+    $d t f x g b u v z m j R $.
+    $d t f x g b u v z m j I $.
+    $d t f x g b u v z m j W $.
+    $d t f x g b u v z m j E $.
+    $d t f x g b u v z m j A $.
+    $d t f x g b u v z m j M $.
+    $d t f x g b u v z m j S $.
+    $d t f x g b u v z m j V $.
+    $d t f x g b u v z m j N $.
+    $d t f x g b u v z m j F $.
+    nfqpowidx.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) ) i^i (
+      Cau ` D ) ) ) $.
+    nfqpowidx.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau ` D )
+      ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqpowidx.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqpowidx.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs ( K ,
+      P , g ) ) $.
+    nfqpowidx.5 $e |- E = ( ( v e. ( Base ` R ) |-> [ v ] ( R ~QG I ) ) o.
+      ( u e. ( Base ` K ) |-> ( NN X. { u } ) ) ) $.
+    nfqpowidx.6 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    nfqpowidx.7 $e |- M = { b e. ( Base ` Q ) | ( W ` b ) < 1 } $.
+    nfqpowidx.8 $e |- S = ( Q |`s A ) $.
+    nfqpowidx.9 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqpowidx.10 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfqpowidx.11 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K , P
+      , t ) ) o. ( -g ` K ) ) ) $.
+    nfqpowidx.12 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    nfqpowidx.13 $e |- ( ph -> N e. NN ) $.
+    nfqpowidx.14 $e |- F = ( j e. ( Unit ` Q ) |-> ( iota_ m e. ZZ ( W ` j
+      ) = ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^ m ) ) ) $.
+    $( Local power index at a finite place.  The quotient of the
+      multiplicative group of the completion by its N-th powers is finite.
+      Its order is N times the number of N-th roots of unity in the
+      completion divided by the normalized absolute value of N.  The
+      formula applies also at places dividing N.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    nfqpowidx $p |- ( ph -> ( ( Base ` ( ( ( mulGrp ` Q ) |`s ( Unit ` Q )
+      ) /s ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) ~QG ran ( z e. ( Base ` (
+      ( mulGrp ` Q ) |`s ( Unit ` Q ) ) ) |-> ( N ( .g ` ( ( mulGrp ` Q )
+      |`s ( Unit ` Q ) ) ) z ) ) ) ) ) e. Fin /\ ( # ` ( Base ` ( ( (
+      mulGrp ` Q ) |`s ( Unit ` Q ) ) /s ( ( ( mulGrp ` Q ) |`s ( Unit ` Q
+      ) ) ~QG ran ( z e. ( Base ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) )
+      |-> ( N ( .g ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) ) z ) ) ) ) ) ) =
+      ( N x. ( ( # ` ( `' ( z e. ( Base ` ( ( mulGrp ` Q ) |`s ( Unit ` Q
+      ) ) ) |-> ( N ( .g ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) ) z ) ) " {
+      ( 0g ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) ) } ) ) x. ( 1 / NFAbs (
+      K , P , N ) ) ) ) ) ) $=
+      ( cmgp cfv cui cress co cbs cmg cmpt crn cqg cqus cfn wcel chash ccnv c0g
+      cv csn cima cnfabs cdiv cmul wceq ccrg cabl cfield a1i nfseqfield eqeltrd
+      c1 fldcrngd eqid unitabl syl nfqlogghm nfqlogker nfqlogrn cres df-ima cdr
+      bj-flddrng nfqabs abvunitsubg unitpowrestr rneqd eqtrd oveq12d fveq2d cin
+      wa eqcomd cnveqd csubg subg0 sneqd imaeq12d cnvresima wss ghmzpowker dfss
+      mpbid cidom fldidom idompowkerfi nfqunitidx simpl ghmzpowidx simpr oveq1d
+      wb oveq2d jca ) ALUTVAZLVBVAZVCVDZYNDYNVEVAUBDVPZYNVFVAVDVGZVHVIVDVJVDVEV
+      AZVKVLZYQVMVAZUBYPVNYNVOVAZVQZVRZVMVAZWIKTUBVSVTVDZWAVDZWAVDZWBAYRYSUBYNU
+      CVCVDZUUGYPUCVRZVIVDZVJVDZVEVAZVMVAZWAVDZWBZXIZYRADRYNUBUCALWCVLYNWDVLALA
+      LMMSVIVDVJVDZWELUUPWBAUHWFAGHJKMSTUFUGUNUOUPWGWHZWJZLYMYNYMWKYNWKWLWMZABG
+      HIJKLMOPRSTUDUFUGUHUIUNUOUPUSWNZURABGHIJKLMOPRSTUCUDUEUFUGUHUIUNUOUPUSUQW
+      OZABGHIJKLMOPRSTUDUFUGUHUIUNUOUPUSWPAUUKUUGUUGDUCUBYOYLVFVAVDVGZVHZVIVDZV
+      JVDZVEVAZVKAUUJUVEVEAUUGUUGUUIUVDVJUUGUUGWBAUUGWKZWFZAUUGUUGUUHUVCVIUVHAU
+      UHYPUCWQZVHZUVCUUHUVJWBAYPUCWRWFAUVIUVBADLUBUCUURURALUCUDUEUQALWEVLZLWSVL
+      UUQLWTWMABGHIJKLMSTUDUFUGUHUIUNUOUPXAXBZXCZXDXEXFXFXGZAUVFVKVLZUVFVMVAZUV
+      BVNZUUGVOVAZVQZVRZVMVAZUUDWAVDZWBZXIZUVOABCDEFGHIJKLMNQSTUAUBUCUDUEUFUGUH
+      UIUJUKULUMUNUOUPUQURAUVTUUBVKAUVTUUBUCXHZUUBAUVTUVIVNZUUAVRZUWEAUVQUWFUVS
+      UUAAUVBUVIAUVIUVBUVMXJXKAUVRYTAYTUVRAUCYNXLVAVLYTUVRWBUVLUCYNUUGYTUVGYTWK
+      XMWMXJXNXOUWGUWEWBAUCUUAYPXPWFXEAUUBUWEAUUBUCXQZUUBUWEWBZADRYNUBUCUUSUUTU
+      RUVAXRUWHUWIYIAUUBUCXSWFXTXJXEZADLUBAUVKLYAVLUUQLYBWMURYCWHYDZUVOUWCYEWMW
+      HYFZYRUUNYEWMAYSUUMUUFAUUOUUNUWLYRUUNYGWMAUULUUEUBWAAUULUWBUUEAUULUVPUWBA
+      UUKUVFVMUVNXGAUWDUWCUWKUVOUWCYGWMXEAUWAUUCUUDWAAUVTUUBVMUWJXGYHXEYJXEYK
+      $.
+  $}
+
+  ${
+    $d t f x g b u v z m j ph $.
+    $d t f x g b u v z m j K $.
+    $d t f x g b u v z m j P $.
+    $d t f x g b u v z m j D $.
+    $d t f x g b u v z m j Q $.
+    $d t f x g b u v z m j R $.
+    $d t f x g b u v z m j I $.
+    $d t f x g b u v z m j W $.
+    $d t f x g b u v z m j E $.
+    $d t f x g b u v z m j A $.
+    $d t f x g b u v z m j M $.
+    $d t f x g b u v z m j S $.
+    $d t f x g b u v z m j V $.
+    $d t f x g b u v z m j N $.
+    $d t f x g b u v z m j F $.
+    $d t f x g b u v z m j X $.
+    nfqpowidxroot.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN ) )
+      i^i ( Cau ` D ) ) ) $.
+    nfqpowidxroot.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau `
+      D ) ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqpowidxroot.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqpowidxroot.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x NFSeqAbs (
+      K , P , g ) ) $.
+    nfqpowidxroot.5 $e |- E = ( ( v e. ( Base ` R ) |-> [ v ] ( R ~QG I )
+      ) o. ( u e. ( Base ` K ) |-> ( NN X. { u } ) ) ) $.
+    nfqpowidxroot.6 $e |- A = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    nfqpowidxroot.7 $e |- M = { b e. ( Base ` Q ) | ( W ` b ) < 1 } $.
+    nfqpowidxroot.8 $e |- S = ( Q |`s A ) $.
+    nfqpowidxroot.9 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqpowidxroot.10 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfqpowidxroot.11 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs ( K
+      , P , t ) ) o. ( -g ` K ) ) ) $.
+    nfqpowidxroot.12 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    nfqpowidxroot.13 $e |- ( ph -> N e. NN ) $.
+    nfqpowidxroot.14 $e |- F = ( j e. ( Unit ` Q ) |-> ( iota_ m e. ZZ ( W
+      ` j ) = ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^ m ) ) ) $.
+    nfqpowidxroot.15 $e |- ( ph -> X e. ( Unit ` ( K |`s ( K IntgRing ZZ )
+      ) ) ) $.
+    nfqpowidxroot.16 $e |- ( ph -> ( ( od ` ( ( mulGrp ` ( K |`s ( K
+      IntgRing ZZ ) ) ) |`s ( Unit ` ( K |`s ( K IntgRing ZZ ) ) ) ) ) ` X
+      ) = N ) $.
+    $( If the global ring of integers contains a unit of order N, the
+      power index at each finite place is the square of N divided by the
+      normalized absolute value of N.  The embedding preserves the order
+      of the unit.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfqpowidxroot $p |- ( ph -> ( ( Base ` ( ( ( mulGrp ` Q ) |`s ( Unit `
+      Q ) ) /s ( ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) ~QG ran ( z e. ( Base
+      ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) ) |-> ( N ( .g ` ( ( mulGrp `
+      Q ) |`s ( Unit ` Q ) ) ) z ) ) ) ) ) e. Fin /\ ( # ` ( Base ` ( ( (
+      mulGrp ` Q ) |`s ( Unit ` Q ) ) /s ( ( ( mulGrp ` Q ) |`s ( Unit ` Q
+      ) ) ~QG ran ( z e. ( Base ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) )
+      |-> ( N ( .g ` ( ( mulGrp ` Q ) |`s ( Unit ` Q ) ) ) z ) ) ) ) ) ) =
+      ( ( N ^ 2 ) / NFAbs ( K , P , N ) ) ) ) $=
+      ( cmgp cfv cui cress co cbs cv cmg cmpt crn cqg cqus wcel chash c2 cnfabs
+      cfn cexp cdiv wceq ccnv c0g csn cima c1 cmul wa nfqpowidx simpl syl simpr
+      cec cn cxp ccom cfield cidom a1i nfseqfield eqeltrd fldidom cod nfqembrhm
+      cz nfqembf1 numfldintsubrg rhmf1subod eqid unitgrpbas eleqtrdi idompowker
+      cirng oveq1d oveq2d eqtrd nncnd 1nn csubrg ccnfld finextfldext qextzsubrg
+      wss subrgss nnzd sseldd nnne0d nfabsrp rpcnd rpne0d divcld mulassd eqcomd
+      cq sqvald sqcld divrecd jca ) ALVCVDLVEVDZVFVGZUUADUUAVHVDZUBDVIUUAVJVDVG
+      VKZVLVMVGVNVGVHVDZVSVOZUUDVPVDZUBVQVTVGZKTUBVRZWAVGZWBAUUEUUFUBUUCWCUUAWD
+      VDWEWFVPVDZWGUUHWAVGZWHVGZWHVGZWBZWIZUUEABCDEFGHIJKLMNOPQRSTUAUBUCUDUFUGU
+      HUIUJUKULUMUNUOUPUQURUSUTWJZUUEUUNWKWLAUUFUUGUUKWHVGZUUIAUUFUBUBWHVGZUUKW
+      HVGZUUQAUUFUBUBUUKWHVGZWHVGZUUSAUUFUUMUVAAUUOUUNUUPUUEUUNWMWLAUULUUTUBWHA
+      UUJUBUUKWHADLUBUEEMVHVDEVIMSVMVGZWNVKFTVHVDZWOFVIWEWPVKWQZVDZALWRVOLWSVOA
+      LMUVBVNVGZWRLUVFWBAUIWTAGHJKMSTUGUHUOUPUQXAXBLXCWLUSAUVEYTUUBAUVEYTVOZUVE
+      UUAXDVDVDUBWBZWIZUVGATXFXNVGTLUVDUBUEAEFGHJKLMSTUGUHUIUOUPUQXEAEFGHJKLMST
+      UGUHUIUOUPUQXGATUOXHVAVBXIZUVGUVHWKWLLYTUUAYTXJUUAXJXKXLAUVIUVHUVJUVGUVHW
+      MWLXMXOXPXQAUUSUVAAUBUBUUKAUBUSXRZUVKAWGUUHAWGWGWOVOAXSWTXRAUUHAKTUBUOUPA
+      XFUVCUBAXFTXTVDVOXFUVCYDATATYAYOVFVGUOYBYCXFUVCTUVCXJYEWLAUBUSYFYGAUBUSYH
+      YIZYJZAUUHUVLYKZYLYMYNXQAUURUUGUUKWHAUUGUURAUBUVKYPYNXOXQAUUIUUQAUUGUUHAU
+      BUVKYQUVMUVNYRYNXQYS $.
+  $}
+
+  ${
+    $d p q ph $.
+    $d p q K $.
+    $d p q N $.
+    $d p q S $.
+    nfqpowprod.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqpowprod.2 $e |- ( ph -> N e. NN ) $.
+    nfqpowprod.3 $e |- ( ph -> S e. Fin ) $.
+    nfqpowprod.4 $e |- ( ph -> S C_ ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfqpowprod.5 $e |- ( ph -> { p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) | N e. p } C_ S ) $.
+    $( Product of the finite-place factors in ~ nfqpowidxroot over a
+      finite set containing every prime dividing N.  The correction for
+      primes dividing the exponent contributes N to the field degree.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    nfqpowprod $p |- ( ph -> prod_ q e. S ( ( N ^ 2 ) / NFAbs ( K , q , N
+      ) ) = ( ( ( N ^ 2 ) ^ ( # ` S ) ) x. ( N ^ ( K [:] ( CCfld |`s QQ )
+      ) ) ) ) $=
+      ( cexp co cprod c1 cmul cfv wcel adantr cz c2 cv cnfabs cdiv chash ccnfld
+      cq cress cextdg wa nncnd sqcld cfinext wbr cirng cprmidl cc0 csn cdif wss
+      cn simpr sseldd cbs numfldints syl simpl nnzd nnne0d nfabsrp rpcnd rpne0d
+      divrecd prodeq2dv crp 1rp a1i rpdivcld fprodmul eqtrd cfn wceq fprodconst
+      cc syl2anc nfabsnnprod oveq12d ) ABDUALMZEUBZCDUCZUDMZENZBWHENZBOWJUDMZEN
+      ZPMZWHBUEQLMZDCUFUGUHMZUIMLMZPMAWLBWHWNPMZENWPABWKWTEAWIBRZUJZWHWJXBDXBDA
+      DVARXAHSZUKULZXBWJXBWICDACWRUMUNXAGSZXBBCCTUOMZUHMUPQUQURURUSZWIABXGUTXAJ
+      SAXAVBVCXBXFCVDQZDXBTXFUTZXFXHUTZUJZXJXBCXEVEZXIXJVBVFXBTXFDXBXKXIXLXIXJV
+      GVFXBDXCVHVCVCXBDXCVIVJZVKXBWJXMVLVMVNABWHWNEIXDXBWNXBOWJOVORXBVPVQXMVRVK
+      VSVTAWMWQWOWSPABWARWHWDRWMWQWBIADADHUKULBWHEWCWEABCDEFGHIJKWFWGVT $.
   $}
 
 $(
@@ -1448362,6 +1452667,146 @@ $)
       cn clog cc0 wceq crh wral cfn wa cq cfinext wbr adantr nfulogker rabbidva
       simpr nfulogfi eqeltrd ) ABFZCCGHIJIZKLUQMLZJINLLSOZBURPUPEFLQLTLUAUBECRU
       CIUDZBURPUEAUSUTBURAUPUROZUFECUPACRUGJIUHUIVADUJAVAUMUKULABECDUNUO $.
+  $}
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Power indices at archimedean places
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  ${
+    nfrealunitod.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfrealunitod.2 $e |- ( ph -> N e. NN ) $.
+    nfrealunitod.3 $e |- ( ph -> X e. ( Unit ` ( K |`s ( K IntgRing ZZ ) )
+      ) ) $.
+    nfrealunitod.4 $e |- ( ph -> ( ( od ` ( ( mulGrp ` ( K |`s ( K
+      IntgRing ZZ ) ) ) |`s ( Unit ` ( K |`s ( K IntgRing ZZ ) ) ) ) ) ` X
+      ) = N ) $.
+    nfrealunitod.5 $e |- ( ph -> H e. ( K RingHom CCfld ) ) $.
+    nfrealunitod.6 $e |- ( ph -> ran H C_ RR ) $.
+    $( If a number field admits a real embedding, every unit of finite
+      order in its ring of integers has order one or two.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    nfrealunitod $p |- ( ph -> ( N = 2 \/ N = 1 ) ) $=
+      ( cfv ccnfld wcel co wceq cc cc0 syl a1i cui cmgp cress cod wa cz cbs wf1
+      cirng cq wi eqid numfldemb simpl cnfldbas f1eq3 numfldintsubrg rhmf1subod
+      wb mpbid crn cr wfn wf f1f ffn wss numfldints simpr numfldintbas eleqtrrd
+      unitss sseldd fnfvelrn syl2anc cabs clog c1 eqeltrd nfulogtors log1 eqtrd
+      cn eqcomd nfulogpos crp 1rp rplog11d cnreunitod ) ADEBLZAWJMUALZNZWJMUBLW
+      KUCOUDLLDPZUEZWLACUFUIOZCMBDEJACUGLZQBUHZWPMUGLZBUHZAWQRUJNRBLRPUKZUEWQAR
+      WPBCWPULFJUMWQWTUNSZAQWRPZWQWSUSXBAUOTQWRWPBUPSUTACFUQHIURZWLWMUNSABVAZVB
+      WJKABWPVCZEWPNWJXDNAWPQBVDZXEAWQXFXAWPQBVESWPQBVFSAWOWPEAUFWOVGZWOWPVGZUE
+      XHACFVHXGXHVISAECWOUCOZUGLZWOAXIUALZXJEXKXJVGAXJXIXKXJULXKULVLTHVMACFVJVK
+      VMWPEBVNVOVMAWJVPLZVQLZVRVQLZPXLVRPAXMRXNABCEFJHAEXIUBLXKUCOUDLLDWCIGVSVT
+      AXNRXNRPAWATWDWBAXLVRABCEFJHWEVRWFNAWGTWHUTGAWNWMXCWLWMVISWI $.
+  $}
+
+  ${
+    $d x a ph $.
+    $d x a K $.
+    $d x a P $.
+    $d x a X $.
+    $d x a N $.
+    nfarchpowidx.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfarchpowidx.2 $e |- ( ph -> N e. NN ) $.
+    nfarchpowidx.3 $e |- ( ph -> X e. ( Unit ` ( K |`s ( K IntgRing ZZ ) )
+      ) ) $.
+    nfarchpowidx.4 $e |- ( ph -> ( ( od ` ( ( mulGrp ` ( K |`s ( K
+      IntgRing ZZ ) ) ) |`s ( Unit ` ( K |`s ( K IntgRing ZZ ) ) ) ) ) ` X
+      ) = N ) $.
+    nfarchpowidx.5 $e |- ( ph -> P e. ran ArchPl ( K ) ) $.
+    $( Power index at an archimedean place in the presence of a global
+      unit of order N.  The number of embeddings in the place selects the
+      real or complex multiplicative group.  The index is N squared
+      divided by N to this local degree.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfarchpowidx $p |- ( ph -> if ( ( # ` P ) = 1 , ( # ` ( Base ` ( ( (
+      mulGrp ` RRfld ) |`s ( RR \ { 0 } ) ) /s ( ( ( mulGrp ` RRfld ) |`s
+      ( RR \ { 0 } ) ) ~QG ran ( x e. ( RR \ { 0 } ) |-> ( x ^ N ) ) ) ) )
+      ) , ( # ` ( Base ` ( ( ( mulGrp ` CCfld ) |`s ( CC \ { 0 } ) ) /s (
+      ( ( mulGrp ` CCfld ) |`s ( CC \ { 0 } ) ) ~QG ran ( x e. ( CC \ { 0
+      } ) |-> ( x ^ N ) ) ) ) ) ) ) = ( ( N ^ 2 ) / ( N ^ ( # ` P ) ) ) ) $=
+      ( cfv chash c1 co cexp c2 wcel adantr eqtrd va cv carchpl wceq crefld cc0
+      cmgp cr csn cdif cress cmpt crn cqg cqus cbs ccnfld cif cdiv crh wrex wfn
+      cc wb archplfn a1i fvelrnb syl mpbid wa simpr fveq2d eqcomd simpl iftrued
+      wss archplre cn cq cfinext wbr cirng cui cod nfrealunitod renzsmallpowidx
+      cz oveq2d nncnd exp1d wne nnne0d sqdivid syl2anc wn 1ne2 archplcx neeqtrd
+      necomd neneqd iffalsed cnnzpowidx 2z expne0d dividd pm2.61dan rexlimddv
+      sqcld ) AUAUBZDUCZLZCUDZCMLZNUDZUEUGLUHUFUIZUJZUKOZXQBXPBUBEPOZULUMUNOUOO
+      UPLMLZUQUGLVCXOUJZUKOZYABXTXRULUMUNOUOOUPLMLZURZEQPOZEXMPOZUSOZUDZUADUQUT
+      OZACXJUMRZXLUAYHVAZKAXJYHVBZYIYJVDYKADVEVFUAYHCXJVGVHVIAXIYHRZXLVJZVJZXIU
+      MUHVPZYGYNYOVJZYCEYFYPYCXSEYPXNXSYBYPXMXKMLZNYPYQXMYPXKCMYPYMXLYNYMYOAYMV
+      KZSZYLXLVKZVHVLVMYPXIDYPYMYLYSYLXLVNZVHZYNYOVKZVQTZVOYPBEYNEVRRZYOAUUEYMH
+      SZSZYPXIDEFYNDUQVSUKOVTWAZYOAUUHYMGSSUUGYNFDDWGWBOUKOZWCLZRZYOAUUKYMISSYN
+      FUUIUGLUUJUKOWDLLEUDZYOAUULYMJSSUUBUUCWEWFTYPYFEYPYFYDEUSOZEYPYEEYDUSYPYE
+      ENPOEYPXMNEPUUDWHYPEYPEUUGWIZWJTWHYPEVCREUFWKUUMEUDUUNYPEUUGWLEWMWNTVMTYN
+      YOWOZVJZYCNYFUUPYCYBNUUPXNXSYBUUPXMNUUPNXMUUPNQXMNQWKUUPWPVFUUPXMQUUPXMYQ
+      QUUPYQXMUUPXKCMUUPYMXLYNYMUUOYRSZYTVHVLVMUUPXIDUUPYMYLUUQUUAVHYNUUOVKWQTZ
+      VMWRWSWTXAUUPBEYNUUEUUOUUFSZXBTUUPYFNUUPYFYDYDUSONUUPYEYDYDUSUUPXMQEPUURW
+      HWHUUPYDUUPEUUPEUUSWIZXHUUPEQUUTUUPEUUSWLQWGRUUPXCVFXDXETVMTXFXG $.
+  $}
+
+  ${
+    $d j ph $.
+    $d j K $.
+    $d j N $.
+    archpldegprod.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    archpldegprod.2 $e |- ( ph -> N e. NN ) $.
+    $( Multiplying the powers of N weighted by archimedean local degrees
+      gives N to the degree of the number field.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      26-Dec-2026.) $)
+    archpldegprod $p |- ( ph -> prod_ j e. ran ArchPl ( K ) ( N ^ ( # ` j
+      ) ) = ( N ^ ( K [:] ( CCfld |`s QQ ) ) ) ) $=
+      ( cfv cexp co clog wceq cmul csu wcel cn nnrpd syl rpexpcld cz eqtrd nnzd
+      carchpl crn cv chash cprod ccnfld cq cress cextdg archplfi adantr cfn cn0
+      wa simpr archplfin hashcl nn0zd relogfprodd crp relogexp syl2anc sumeq2dv
+      nnne0d logcld nn0cnd fsummulc1 eqcomd archpldeg oveq1d cfinext finextdgnn
+      nncnd wbr fprodrpcl rplog11d mpbid ) ACUBUCZDBUDZUEGZHIZBUFZJGZDCUGUHUIIZ
+      UJIZHIZJGZKWCWGKAWDWFDJGZLIZWHAWDVSWABMZWILIZWJAWDVSWAWILIZBMZWLAWDVSWBJG
+      ZBMWNAVSWBBACEUKZAVTVSNZUOZDWAWRDADONWQFULPZWRWAWRVTUMNWAUNNWRVTCAWQUPUQV
+      TURQZUSZRZUTAVSWOWMBWRDVANZWASNWOWMKWSXADWAVBVCVDTAWLWNAVSWAWIBWPADADFVNA
+      DFVEVFWRWAWTVGVHVITAWKWFWILABCEVJVKTAWHWJAXCWFSNWHWJKADFPZAWFACWEVLVOWFON
+      ECWEVMQUAZDWFVBVCVITAWCWGAVSWBBWPXBVPADWFXDXERVQVR $.
+  $}
+
+  ${
+    $d x j ph $.
+    $d x j K $.
+    $d x j N $.
+    $d x j X $.
+    nfarchpowprod.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfarchpowprod.2 $e |- ( ph -> N e. NN ) $.
+    nfarchpowprod.3 $e |- ( ph -> X e. ( Unit ` ( K |`s ( K IntgRing ZZ )
+      ) ) ) $.
+    nfarchpowprod.4 $e |- ( ph -> ( ( od ` ( ( mulGrp ` ( K |`s ( K
+      IntgRing ZZ ) ) ) |`s ( Unit ` ( K |`s ( K IntgRing ZZ ) ) ) ) ) ` X
+      ) = N ) $.
+    $( The product of the archimedean power indices with a global unit of
+      order N.  The denominator records the local degrees and cancels the
+      finite absolute values.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfarchpowprod $p |- ( ph -> prod_ j e. ran ArchPl ( K ) if ( ( # ` j )
+      = 1 , ( # ` ( Base ` ( ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 } ) ) /s
+      ( ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 } ) ) ~QG ran ( x e. ( RR \ {
+      0 } ) |-> ( x ^ N ) ) ) ) ) ) , ( # ` ( Base ` ( ( ( mulGrp ` CCfld
+      ) |`s ( CC \ { 0 } ) ) /s ( ( ( mulGrp ` CCfld ) |`s ( CC \ { 0 } )
+      ) ~QG ran ( x e. ( CC \ { 0 } ) |-> ( x ^ N ) ) ) ) ) ) ) = ( ( ( N
+      ^ 2 ) ^ ( # ` ran ArchPl ( K ) ) ) / ( N ^ ( K [:] ( CCfld |`s QQ )
+      ) ) ) ) $=
+      ( crn chash cfv cress co cexp cprod cdiv wcel adantr carchpl cv c1 crefld
+      wceq cmgp cr cc0 csn cdif cmpt cqg cqus cbs ccnfld cc cif c2 cq cextdg wa
+      cfinext wbr cn cz cirng simpr nfarchpowidx prodeq2dv archplfi nncnd sqcld
+      cui cod nnrpd cfn cn0 archplfin hashcl syl nn0zd rpexpcld rpne0d fproddiv
+      rpcnd eqtrd fprodconst syl2anc archpldegprod oveq12d ) ADUAKZCUBZLMZUCUEU
+      DUFMUGUHUIZUJZNOZWPBWOBUBEPOZUKKULOUMOUNMLMUOUFMUPWNUJZNOZWSBWRWQUKKULOUM
+      OUNMLMUQZCQZWKEURPOZCQZWKEWMPOZCQZROZXBWKLMPOZEDUOUSNOZUTOPOZROAXAWKXBXDR
+      OZCQXFAWKWTXJCAWLWKSZVAZBWLDEFADXHVBVCXKGTAEVDSXKHTZAFDDVEVFONOZVMMZSXKIT
+      AFXNUFMXONOVNMMEUEXKJTAXKVGZVHVIAWKXBXDCADGVJZXLEXLEXMVKVLXLXDXLEWMXLEXMV
+      OXLWMXLWLVPSWMVQSXLWLDXPVRWLVSVTWAWBZWEXLXDXRWCWDWFAXCXGXEXIRAWKVPSXBUPSX
+      CXGUEXQAEAEHVKVLWKXBCWGWHACDEGHWIWJWF $.
   $}
 
 $(
@@ -1468083,6 +1472528,118 @@ $)
       DEFGHILMNOPUAUBWHXQXRWIVOWJAXIWSWSCWSUHUDJXAWSUJUDUGUKULZUNUGZUOUGZUHUDZU
       SUDXJAXHYBUSAXGYAUHAXFXTWSUOAXEXSWSUNACDEFGHIJLMNOPQUAUBWKWLWLWMWMACDEFGH
       IJKLMNROQPSTUAUBWNWOWP $.
+  $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Local power indices and the global image of S-units
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d p q j x ph $.
+    $d p q j x K $.
+    $d p q j x S $.
+    $d p q j x N $.
+    $d p q j x X $.
+    nflocalpowprod.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nflocalpowprod.2 $e |- ( ph -> N e. NN ) $.
+    nflocalpowprod.3 $e |- ( ph -> S e. Fin ) $.
+    nflocalpowprod.4 $e |- ( ph -> S C_ ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) $.
+    nflocalpowprod.5 $e |- ( ph -> { p e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) | N e. p } C_ S ) $.
+    nflocalpowprod.6 $e |- ( ph -> X e. ( Unit ` ( K |`s ( K IntgRing ZZ )
+      ) ) ) $.
+    nflocalpowprod.7 $e |- ( ph -> ( ( od ` ( ( mulGrp ` ( K |`s ( K
+      IntgRing ZZ ) ) ) |`s ( Unit ` ( K |`s ( K IntgRing ZZ ) ) ) ) ) ` X
+      ) = N ) $.
+    $( Product of local power indices for a field containing a primitive
+      N-th root of unity, with S containing every finite place dividing N.
+      The finite indices are written in the form proved in ~ nfqpowidxroot
+      .  The degree factors cancel by ~ nfabsnnprod and ~ archpldegprod .
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 26-Dec-2026.) $)
+    nflocalpowprod $p |- ( ph -> ( prod_ q e. S ( ( N ^ 2 ) / NFAbs ( K ,
+      q , N ) ) x. prod_ j e. ran ArchPl ( K ) if ( ( # ` j ) = 1 , ( # `
+      ( Base ` ( ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 } ) ) /s ( ( ( mulGrp
+      ` RRfld ) |`s ( RR \ { 0 } ) ) ~QG ran ( x e. ( RR \ { 0 } ) |-> ( x
+      ^ N ) ) ) ) ) ) , ( # ` ( Base ` ( ( ( mulGrp ` CCfld ) |`s ( CC \ {
+      0 } ) ) /s ( ( ( mulGrp ` CCfld ) |`s ( CC \ { 0 } ) ) ~QG ran ( x
+      e. ( CC \ { 0 } ) |-> ( x ^ N ) ) ) ) ) ) ) ) = ( ( N ^ ( ( # ` S )
+      + ( # ` ran ArchPl ( K ) ) ) ) ^ 2 ) ) $=
+      ( c2 cexp co cmul cv cnfabs cdiv cprod carchpl crn chash cfv c1 wceq cmgp
+      crefld cr cc0 csn cdif cress cmpt cqg cqus cbs ccnfld cc cif caddc cextdg
+      cq nfqpowprod nfarchpowprod oveq12d cn0 wcel 2nn0 a1i nnexpcld cfn hashcl
+      syl nncnd cfinext wbr cn finextdgnn nnnn0d archplfi nnne0d divcld mulassd
+      eqtrd divcan2d oveq2d expaddd eqcomd nn0addcld expmuld nn0cnd mulcomd
+      sqcld ) ACFQRSZHUAEFUBUCSHUDZEUEUFZDUAUGUHUIUJULUKUHUMUNUOZUPZUQSZXDBXCBU
+      AFRSZURUFUSSUTSVAUHUGUHVBUKUHVCXBUPZUQSZXGBXFXEURUFUSSUTSVAUHUGUHVDDUDZTS
+      ZWSCUGUHZXAUGUHZVESZRSZFXLRSQRSZAXIWSXJRSZWSXKRSZTSZXMAXIXOFEVBVGUQSZVFSZ
+      RSZXPXTUCSZTSZTSZXQAXIXOXTTSZYATSYCAWTYDXHYATACEFHIJKLMNVHABDEFGJKOPVIVJA
+      XOXTYAAXOAWSXJAFQKQVKVLAVMVNZVOZACVPVLXJVKVLLCVQVRZVOVSAXTAFXSKAXSAEXRVTW
+      AXSWBVLJEXRWCVRWDVOZVSZAXPXTAXPAWSXKYFAXAVPVLXKVKVLAEJWEXAVQVRZVOVSZYIAXT
+      YHWFZWGWHWIAYBXPXOTAXPXTYKYIYLWJWKWIAXMXQAWSXJXKAFAFKVSZWRYJYGWLWMWIAXMFX
+      LQTSZRSZXNAXMFQXLTSZRSZYOAYQXMAFQXLYMAXJXKYGYJWNZYEWOWMAYPYNFRAQXLAQYEWPA
+      XLYRWPWQWKWIAFXLQYMYEYRWOWIWI $.
+  $}
+
+  ${
+    $d p q j x t v w ph $.
+    $d p q j x t v w K $.
+    $d p q j x t v w S $.
+    $d p q j x t v w N $.
+    $d p q j x t v w X $.
+    $d p q j x t v w Y $.
+    $d p q j x t v w G $.
+    $d p q j x t v w P $.
+    $d p q j x t v w D $.
+    nfsunitpowcmp.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfsunitpowcmp.2 $e |- ( ph -> S C_ ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfsunitpowcmp.3 $e |- ( ph -> Y = ( ( mrCls ` ( SubGrp ` G ) ) ` S ) ) $.
+    nfsunitpowcmp.4 $e |- ( ph -> D = ( `' P " Y ) ) $.
+    nfsunitpowcmp.5 $e |- ( ph -> N e. NN ) $.
+    nfsunitpowcmp.6 $e |- ( ph -> S e. Fin ) $.
+    nfsunitpowcmp.7 $e |- ( ph -> X e. ( Unit ` ( K |`s ( K IntgRing ZZ )
+      ) ) ) $.
+    nfsunitpowcmp.8 $e |- ( ph -> ( ( od ` ( ( mulGrp ` ( K |`s ( K
+      IntgRing ZZ ) ) ) |`s ( Unit ` ( K |`s ( K IntgRing ZZ ) ) ) ) ) ` X
+      ) = N ) $.
+    nfsunitpowcmp.9 $e |- G = { <. ( Base ` ndx ) , ( ( K FracIdl ( K
+      IntgRing ZZ ) ) \ { { 0 } } ) >. , <. ( +g ` ndx ) , ( K IdlMul ( K
+      IntgRing ZZ ) ) >. } $.
+    nfsunitpowcmp.10 $e |- P = ( t e. ( Unit ` K ) |-> ( ( LSpan ` ( (
+      subringAlg ` K ) ` ( K IntgRing ZZ ) ) ) ` { t } ) ) $.
+    nfsunitpowcmp.11 $e |- ( ph -> { p e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) | N e. p } C_ S ) $.
+    $( The product of the local multiplicative power indices over S and
+      all archimedean places equals the square of the size of the image of
+      the S-units modulo global N-th powers.  Assume a primitive N-th root
+      of unity and include in S all finite places dividing N.  Use ~
+      nfqpowidxroot for the finite factors and ~ nfarchpowidx for the
+      infinite ones.  The global image is the one counted in ~
+      nfsunitimage .  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 26-Dec-2026.) $)
+    nfsunitpowcmp $p |- ( ph -> ( prod_ q e. S ( ( N ^ 2 ) / NFAbs ( K , q
+      , N ) ) x. prod_ j e. ran ArchPl ( K ) if ( ( # ` j ) = 1 , ( # ` (
+      Base ` ( ( ( mulGrp ` RRfld ) |`s ( RR \ { 0 } ) ) /s ( ( ( mulGrp `
+      RRfld ) |`s ( RR \ { 0 } ) ) ~QG ran ( x e. ( RR \ { 0 } ) |-> ( x ^
+      N ) ) ) ) ) ) , ( # ` ( Base ` ( ( ( mulGrp ` CCfld ) |`s ( CC \ { 0
+      } ) ) /s ( ( ( mulGrp ` CCfld ) |`s ( CC \ { 0 } ) ) ~QG ran ( x e.
+      ( CC \ { 0 } ) |-> ( x ^ N ) ) ) ) ) ) ) ) = ( ( # ` ( ( w e. ( Base
+      ` ( ( mulGrp ` K ) |`s ( Unit ` K ) ) ) |-> [ w ] ( ( ( mulGrp ` K )
+      |`s ( Unit ` K ) ) ~QG ran ( v e. ( Base ` ( ( mulGrp ` K ) |`s (
+      Unit ` K ) ) ) |-> ( N ( .g ` ( ( mulGrp ` K ) |`s ( Unit ` K ) ) )
+      v ) ) ) ) " D ) ) ^ 2 ) ) $=
+      ( c2 cexp co cv cnfabs cdiv cprod carchpl crn chash cfv c1 wceq crefld cr
+      cmgp cc0 csn cdif cress cmpt cqg cqus cbs ccnfld cc cif caddc cui cmg cec
+      cmul cima nflocalpowprod nfsunitimage oveq1d eqcomd eqtrd ) AHLUHUIUJOUKK
+      LULUMUJOUNKUOUPZIUKUQURUSUTVAVCURVBVDVEZVFZVGUJZWIBWHBUKLUIUJZVHUPVIUJVJU
+      JVKURUQURVLVCURVMWGVFZVGUJZWLBWKWJVHUPVIUJVJUJVKURUQURVNIUNVSUJLHUQURWFUQ
+      URVOUJUIUJZUHUIUJZCKVCURKVPURVGUJZVKURZCUKWODWPLDUKWOVQURUJVHUPVIUJVRVHFV
+      TUQURZUHUIUJZABHIKLMOPQUAUBRUGUCUDWAAWRWNAWQWMUHUIACDEFGHJKLMNQRSTUAUBUCU
+      DUEUFWBWCWDWE $.
   $}
 
 $(
