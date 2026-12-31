@@ -788,6 +788,33 @@ $)
     XJXMUUDMCXMYKTYLXBXFOXMYKXDYRAXKXDYKWKUUAWLXMXFXBUGYKUUBUOWNWMXIUUDBCMY
     SWTYLXFOYTWAWOWPWQWR $.
   $}
+  ${
+    $d x ph $.
+    $d x J $.
+    $d x F $.
+    $d x T $.
+    cncmpabsmax.1 $e |- ( ph -> J e. Comp ) $.
+    cncmpabsmax.2 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cncmpabsmax.3 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncmpabsmax.4 $e |- ( ph -> T =/= (/) ) $.
+    $( A continuous complex function on a nonempty compact space is
+      bounded in absolute value by the maximum of its modulus.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cncmpabsmax $p |- ( ph -> ( sup ( ran ( abs o. F ) , RR , < ) e. ( 0
+      [,) +oo ) /\ A. x e. T ( abs ` ( F ` x ) ) <_ sup ( ran ( abs o. F )
+      , RR , < ) ) ) $=
+      ( cabs crn cr co wcel cfv cle wbr wral cc eqid ccom clt csup cpnf cico cv
+      cc0 absfico a1i ctopon ccnfld ctopn ccn cnfldtopon cnf2 syl3anc fcod frnd
+      cuni cioo ctg cnabscomp wceq toponuni syl eqnetrrd cncmpmax simp1d sseldd
+      wf c0 wa adantr simpr fvco3d eleqtrd simp3d r19.21bi syldan ralrimiva jca
+      eqbrtrrd ) AJDUAZKZLUBUCZUGUDUEMZNBUFZDOJOZWEPQZBCRAWDWFWEACWFWCACSWFJDSW
+      FJVJAUHUIAECUJONZUKULOZSUJONZDEWKUMMNCSDVJZGWLAWKWKTUNUIHDEWKCSUOUPZUQURA
+      WEWDNZWELNZWGWCOZWEPQZBEUSZRZABWSWCEUTKVAOZWSTXATFADEHVBACWSVKAWJCWSVCZGC
+      EVDVEZIVFVGZVHVIAWIBCAWGCNZVLZWQWHWEPXFCSWGJDAWMXEWNVMAXEVNZVOAXEWGWSNWRX
+      FWGCWSXGAXBXEXCVMVPAWRBWSAWOWPWTXDVQVRVSWBVTWA $.
+  $}
+
 
   ${
     $d F a $.  $d F b $.  $d J a $.  $d J b $.  $d K b $.  $d X a $.
@@ -6014,6 +6041,826 @@ $)
       RUUNYTWRZWOUUOXKXKXRXPUUOXKWLUVAWOUUOUUMXAXBXCAUURUUTXDUUNAUURUUTSXGWRXHA
       KYCYBTYIXEUAXFAXSXTFHHAHWLAXNXNEXRXPYTAXNXAXIXJXC $.
   $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Uniform approximation by continuous multipliers
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d x f s ph $.
+    $d x f s N $.
+    $d x f s T $.
+    $d x f s C $.
+    $d x f s F $.
+    cfnscalecl.1 $e |- ( ph -> C e. CC ) $.
+    cfnscalecl.2 $e |- ( ph -> F e. N ) $.
+    cfnscalecl.3 $e |- ( ( ( ph /\ x e. CC ) /\ f e. N ) -> ( s e. T |-> (
+      x x. ( f ` s ) ) ) e. N ) $.
+    $( Apply closure of a family of functions under complex scalar
+      multiplication.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cfnscalecl $p |- ( ph -> ( s e. T |-> ( C x. ( F ` s ) ) ) e. N ) $=
+      ( cv cfv cmul co cmpt wcel wceq mpteq2dv cc oveq2d eleq1d wral ralbidv wa
+      fveq1 oveq1 ralrimiva rspcdva ) ADFEDLZCLZMZNOZPZHQZDFEUJGMZNOZPZHQCHGUKG
+      RZUNURHUSDFUMUQUSULUPENUJUKGUFUASUBADFBLZULNOZPZHQZCHUCZUOCHUCBTEUTERZVCU
+      OCHVEVBUNHVEDFVAUMUTEULNUGSUBUDAVDBTAUTTQUEVCCHKUHUHIUIJUI $.
+  $}
+
+  ${
+    $d f g s ph $.
+    $d f g s N $.
+    $d f g s T $.
+    $d f g s F $.
+    $d f g s G $.
+    cfnaddcl.1 $e |- ( ph -> F e. N ) $.
+    cfnaddcl.2 $e |- ( ph -> G e. N ) $.
+    cfnaddcl.3 $e |- ( ( ph /\ f e. N /\ g e. N ) -> ( s e. T |-> ( ( f `
+      s ) + ( g ` s ) ) ) e. N ) $.
+    $( Apply closure of a family of functions under pointwise addition.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cfnaddcl $p |- ( ph -> ( s e. T |-> ( ( F ` s ) + ( G ` s ) ) ) e. N ) $=
+      ( wcel cv cfv caddc co cmpt id nfcv stoweidlem8 syl3anc ) AAFHLGHLDEDMZFN
+      UBGNOPQHLARIJAHDBCEFGKDFSDGSTUA $.
+  $}
+
+  ${
+    $d l s x f g ph $.
+    $d l s x f g N $.
+    $d l s x f g F $.
+    $d l s x f g G $.
+    $d l s x f g C $.
+    $d l s x f g D $.
+    $d l s x f g T $.
+    cfnlincl.1 $e |- ( ph -> F e. N ) $.
+    cfnlincl.2 $e |- ( ph -> G e. N ) $.
+    cfnlincl.3 $e |- ( ph -> C e. CC ) $.
+    cfnlincl.4 $e |- ( ph -> D e. CC ) $.
+    cfnlincl.5 $e |- ( ( ph /\ f e. N /\ g e. N ) -> ( s e. T |-> ( ( f `
+      s ) + ( g ` s ) ) ) e. N ) $.
+    cfnlincl.6 $e |- ( ( ( ph /\ x e. CC ) /\ f e. N ) -> ( s e. T |-> ( x
+      x. ( f ` s ) ) ) e. N ) $.
+    $( A family closed under addition and complex scalar multiplication is
+      closed under linear combinations.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cfnlincl $p |- ( ph -> ( s e. T |-> ( ( C x. ( F ` s ) ) + ( D x. ( G
+      ` s ) ) ) ) e. N ) $=
+      ( vl cfv cmul cv co cmpt caddc wcel wa eqid wceq fveq2 oveq2d simpr ovexd
+      cvv fvmptd3 oveq12d mpteq2dva cbvmptv a1i cfnscalecl cfnaddcl eqeltrrd
+      eqeltrd ) AEHEUAZRHFRUAZISZTUBZUCZSZVCRHGVDJSZTUBZUCZSZUDUBZUCEHFVCISZTUB
+      ZGVCJSZTUBZUDUBZUCKAEHVMVRAVCHUEZUFZVHVOVLVQUDVTRVCVFVOHVGUMVGUGVDVCUHZVE
+      VNFTVDVCIUIUJZAVSUKZVTFVNTULUNVTRVCVJVQHVKUMVKUGWAVIVPGTVDVCJUIUJZWCVTGVP
+      TULUNUOUPACDEHVGVKKAVGEHVOUCZKVGWEUHARHVFEVOWBUQURABCEFHIKNLQUSVBAVKEHVQU
+      CZKVKWFUHARHVJEVQWDUQURABCEGHJKOMQUSVBPUTVA $.
+  $}
+
+  ${
+    $d a b i ph $.
+    $d a b i J $.
+    $d a b i N $.
+    $d a b i F $.
+    $d a b i G $.
+    $d a b i A $.
+    $d a b i T $.
+    cnrmultel.1 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b e. N
+      ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    cnrmultel.2 $e |- ( ph -> F e. A ) $.
+    cnrmultel.3 $e |- ( ph -> G e. N ) $.
+    $( Apply a continuous real multiplier of a family of functions N to a
+      member of the family.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnrmultel $p |- ( ph -> ( F e. ( J Cn ( topGen ` ran (,) ) ) /\ ( i e.
+      T |-> ( ( F ` i ) x. ( G ` i ) ) ) e. N ) ) $=
+      ( cfv co wcel cv cmul cmpt wral cioo crn ctg ccn wa fveq1 oveq1d mpteq2dv
+      wceq eleq1d ralbidv elrab2 sylib simpld oveq2d simprd rspcdva jca ) AEGUA
+      UBUCNUDOZPZDCDQZENZVAFNZROZSZHPZAUTDCVBVAJQZNZROZSZHPZJHTZAEBPUTVLUELDCVA
+      IQZNZVHROZSZHPZJHTVLIEUSBVMEUIZVQVKJHVRVPVJHVRDCVOVIVRVNVBVHRVAVMEUFUGUHU
+      JUKKULUMZUNAVKVFJHFVGFUIZVJVEHVTDCVIVDVTVHVCVBRVAVGFUFUOUHUJAUTVLVSUPMUQU
+      R $.
+  $}
+
+  ${
+    $d a b i ph $.
+    $d a b i J $.
+    $d a b i N $.
+    $d a b i F $.
+    $d a b i A $.
+    $d a b i T $.
+    cnrmulti.1 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b e. N
+      ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    cnrmulti.2 $e |- ( ph -> F e. ( J Cn ( topGen ` ran (,) ) ) ) $.
+    cnrmulti.3 $e |- ( ( ph /\ b e. N ) -> ( i e. T |-> ( ( F ` i ) x. ( b
+      ` i ) ) ) e. N ) $.
+    $( Criterion for a continuous real function to preserve a family under
+      multiplication.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnrmulti $p |- ( ph -> F e. A ) $=
+      ( cioo cfv co wcel cv cmul cmpt wral crn ctg ccn ralrimiva jca wceq fveq1
+      wa oveq1d mpteq2dv eleq1d ralbidv elrab2 sylibr ) AEFMUAUBNUCOZPZDCDQZENZ
+      UQIQNZROZSZGPZIGTZUHEBPAUPVCKAVBIGLUDUEDCUQHQZNZUSROZSZGPZIGTVCHEUOBVDEUF
+      ZVHVBIGVIVGVAGVIDCVFUTVIVEURUSRUQVDEUGUIUJUKULJUMUN $.
+  $}
+
+  ${
+    $d a b i t s l ph $.
+    $d a b i t s l J $.
+    $d a b i t s l N $.
+    $d a b i t s l T $.
+    $d a b i t s l A $.
+    $d a b i t s l F $.
+    $d a b i t s l G $.
+    cnrmultmul.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cnrmultmul.2 $e |- ( ph -> N C_ ( CC ^m T ) ) $.
+    cnrmultmul.3 $e |- ( ph -> F e. A ) $.
+    cnrmultmul.4 $e |- ( ph -> G e. A ) $.
+    cnrmultmul.5 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b e.
+      N ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    $( The product of two continuous real multipliers preserves a family
+      of complex functions.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnrmultmul $p |- ( ph -> ( t e. T |-> ( ( F ` t ) x. ( G ` t ) ) ) e.
+      A ) $=
+      ( cfv cmul co wcel v.vs vl cv cmpt cioo crn ctg wral wa wceq fveq1 oveq1d
+      ccn mpteq2dv eleq1d ralbidv elrab2 sylib simpld cnrmulmpt cc eqid oveq12d
+      fveq2 simpr cr ctopon wf retopon a1i cnf2 syl3anc ffvelcdmda recnd adantr
+      an32s mulcld fvmptd3 cmap sselda elmapi syl eqtrd oveq2d eqcomd mpteq2dva
+      mulassd simprd cbvralvw cbvmptv r19.21bi eqeltrd rspcdva cnrmulti ) ABDEC
+      DCUCZFQZWOGQZRSZUDZHIJKPACDFGHLAFHUEUFUGQZUMSZTZEDEUCZFQZXCKUCZQZRSZUDZIT
+      ZKIUHZAFBTXBXJUINEDXCJUCZQZXFRSZUDZITZKIUHZXJJFXABXKFUJZXOXIKIXQXNXHIXQED
+      XMXGXQXLXDXFRXCXKFUKULUNUOUPPUQURZUSZAGXATZEDXCGQZXFRSZUDZITZKIUHZAGBTXTY
+      EUIOXPYEJGXABXKGUJZXOYDKIYFXNYCIYFEDXMYBYFXLYAXFRXCXKGUKULUNUOUPPUQURZUSZ
+      UTAXEITZUIZEDXCWSQZXFRSZUDEDXDXCUADUAUCZGQZYMXEQZRSZUDZQZRSZUDZIYJEDYLYSY
+      JXCDTZUIZYLXDYBRSZYSUUBYLXDYARSZXFRSUUCUUBYKUUDXFRUUBCXCWRUUDDWSVAWSVBWOX
+      CUJWPXDWQYARWOXCFVDWOXCGVDVCYJUUAVEZUUBXDYAAUUAYIXDVATZAUUAUIZUUFYIUUGXDA
+      DVFXCFAHDVGQTZWTVFVGQTZXBDVFFVHLUUIAVIVJZXSFHWTDVFVKVLVMVNVOVPZAUUAYIYAVA
+      TZUUGUULYIUUGYAADVFXCGAUUHUUIXTDVFGVHLUUJYHGHWTDVFVKVLVMVNVOVPZVQVRULUUBX
+      DYAXFUUKUUMYJDVAXCXEYJXEVADVSSZTDVAXEVHAIUUNXEMVTXEVADWAWBVMZWGWCUUBYSUUC
+      UUBYRYBXDRUUBUAXCYPYBDYQVAYQVBYMXCUJYNYAYOXFRYMXCGVDYMXCXEVDVCZUUEUUBYAXF
+      UUMUUOVQVRWDWEWCWFYJEDXDXCUBUCZQZRSZUDZITZYTITUBIYQUUQYQUJZUUTYTIUVBEDUUS
+      YSUVBUURYRXDRXCUUQYQUKWDUNUOAUVAUBIUHZYIAXJUVCAXBXJXRWHXIUVAKIUBXEUUQUJZX
+      HUUTIUVDEDXGUUSUVDXFUURXDRXCXEUUQUKWDUNUOWIURVOYJYQYCIAYQYCUJZYIUVEAUADYP
+      EYBUUPWJVJVOAYDKIAXTYEYGWHWKWLWMWLWN $.
+  $}
+
+  ${
+    $d a b i t s f g l ph $.
+    $d a b i t s f g l J $.
+    $d a b i t s f g l N $.
+    $d a b i t s f g l T $.
+    $d a b i t s f g l A $.
+    $d a b i t s f g l F $.
+    $d a b i t s f g l G $.
+    cnrmultadd.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cnrmultadd.2 $e |- ( ph -> N C_ ( CC ^m T ) ) $.
+    cnrmultadd.3 $e |- ( ph -> F e. A ) $.
+    cnrmultadd.4 $e |- ( ph -> G e. A ) $.
+    cnrmultadd.5 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b e.
+      N ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    cnrmultadd.6 $e |- ( ( ph /\ f e. N /\ g e. N ) -> ( s e. T |-> ( ( f
+      ` s ) + ( g ` s ) ) ) e. N ) $.
+    $( The sum of two continuous real multipliers preserves a family of
+      complex functions closed under addition.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cnrmultadd $p |- ( ph -> ( t e. T |-> ( ( F ` t ) + ( G ` t ) ) ) e. A
+      ) $=
+      ( vl cv cfv caddc co cmpt cioo crn ctg ccn wcel cmul wral wa fveq1 oveq1d
+      wceq mpteq2dv eleq1d ralbidv elrab2 sylib cnraddmpt cc eqid fveq2 oveq12d
+      simpld simpr cr ctopon wf retopon a1i cnf2 syl3anc ffvelcdmda recnd an32s
+      adantr addcld fvmptd3 sselda elmapi adddird eqtrd mulcld eqcomd mpteq2dva
+      cmap syl cbvmptv simpl simprd r19.21bi eqeltrd nfcv stoweidlem8 cnrmulti
+      ) ABGHCGCUBZIUCZWTJUCZUDUEZUFZKLMNSACGIJKOAIKUGUHUIUCZUJUEZUKZHGHUBZIUCZX
+      HNUBZUCZULUEZUFZLUKZNLUMZAIBUKXGXOUNQHGXHMUBZUCZXKULUEZUFZLUKZNLUMZXOMIXF
+      BXPIUQZXTXNNLYBXSXMLYBHGXRXLYBXQXIXKULXHXPIUOUPURUSUTSVAVBZVHZAJXFUKZHGXH
+      JUCZXKULUEZUFZLUKZNLUMZAJBUKYEYJUNRYAYJMJXFBXPJUQZXTYINLYKXSYHLYKHGXRYGYK
+      XQYFXKULXHXPJUOUPURUSUTSVAVBZVHZVCAXJLUKZUNZHGXHXDUCZXKULUEZUFZFGFUBZUAGU
+      AUBZIUCZYTXJUCZULUEZUFZUCZYSUAGYTJUCZUUBULUEZUFZUCZUDUEZUFZLYOYRHGXHUUDUC
+      ZXHUUHUCZUDUEZUFZUUKYOHGYQUUNYOXHGUKZUNZYQXLYGUDUEZUUNUUQYQXIYFUDUEZXKULU
+      EUURUUQYPUUSXKULUUQCXHXCUUSGXDVDXDVEWTXHUQXAXIXBYFUDWTXHIVFWTXHJVFVGYOUUP
+      VIZUUQXIYFAUUPYNXIVDUKZAUUPUNZUVAYNUVBXIAGVJXHIAKGVKUCUKZXEVJVKUCUKZXGGVJ
+      IVLOUVDAVMVNZYDIKXEGVJVOVPVQVRVTVSZAUUPYNYFVDUKZUVBUVGYNUVBYFAGVJXHJAUVCU
+      VDYEGVJJVLOUVEYMJKXEGVJVOVPVQVRVTVSZWAWBUPUUQXIYFXKUVFUVHYOGVDXHXJYOXJVDG
+      WJUEZUKGVDXJVLALUVIXJPWCXJVDGWDWKVQZWEWFUUQUUNUURUUQUULXLUUMYGUDUUQUAXHUU
+      CXLGUUDVDUUDVEYTXHUQZUUAXIUUBXKULYTXHIVFYTXHXJVFZVGZUUTUUQXIXKUVFUVJWGWBU
+      UQUAXHUUGYGGUUHVDUUHVEUVKUUFYFUUBXKULYTXHJVFUVLVGZUUTUUQYFXKUVHUVJWGWBVGW
+      HWFWIAUUOUUKUQZYNUVOAHGUUNFUUJXHYSUQUULUUEUUMUUIUDXHYSUUDVFXHYSUUHVFVGWLV
+      NVTWFYOAUUDLUKUUHLUKUUKLUKAYNWMYOUUDXMLAUUDXMUQZYNUVPAUAGUUCHXLUVMWLVNVTA
+      XNNLAXGXOYCWNWOWPYOUUHYHLAUUHYHUQZYNUVQAUAGUUGHYGUVNWLVNVTAYINLAYEYJYLWNW
+      OWPALFDEGUUDUUHTFUUDWQFUUHWQWRVPWPWS $.
+  $}
+
+  ${
+    $d a b i f g s m n x t r h ph $.
+    $d a b i f g s m n x t r h J $.
+    $d a b i f g s m n x t r h A $.
+    $d a b i f g s m n x t r h N $.
+    $d a b i f g s m n x t r h F $.
+    $d a b i f g s m n x t r h E $.
+    $d a b i f g s m n x t r h T $.
+    stoweimult.1 $e |- ( ph -> J e. Comp ) $.
+    stoweimult.2 $e |- ( ph -> N C_ ( CC ^m T ) ) $.
+    stoweimult.3 $e |- T = U. J $.
+    stoweimult.4 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b e.
+      N ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    stoweimult.5 $e |- ( ( ph /\ f e. N /\ g e. N ) -> ( s e. T |-> ( ( f
+      ` s ) + ( g ` s ) ) ) e. N ) $.
+    stoweimult.6 $e |- ( ( ( ph /\ x e. RR ) /\ b e. N ) -> ( i e. T |-> (
+      x x. ( b ` i ) ) ) e. N ) $.
+    stoweimult.7 $e |- ( ( ph /\ ( r e. T /\ t e. T /\ r =/= t ) ) -> E. h
+      e. A ( h ` r ) =/= ( h ` t ) ) $.
+    stoweimult.8 $e |- ( ph -> F e. ( J Cn ( topGen ` ran (,) ) ) ) $.
+    stoweimult.9 $e |- ( ph -> E e. RR+ ) $.
+    $( Stone-Weierstrass for multipliers.  Let N be a real vector space of
+      complex functions on a compact space.  If the continuous real
+      functions preserving N under multiplication separate points, they
+      approximate every continuous real function uniformly.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    stoweimult $p |- ( ph -> E. m e. A A. t e. T ( abs ` ( ( m ` t ) - ( F
+      ` t ) ) ) < E ) $=
+      ( vn cioo crn ctg cfv ccn co nfcv nfv eqid wss cmul cmpt wcel wral ssrab3
+      a1i caddc ctopon ctop cuni wceq ccmp cmptop syl jca istopon sylibr adantr
+      cv wa cc cmap simpr 3expa adantllr 3impa cnrmultadd cnrmultmul cr retopon
+      cnmptc eqidd fvmptd3 oveq1d mpteq2dva eqeltrd cnrmulti stoweid ) ABCDKUHN
+      UIUJUKULZUMUNZHILMNWQPDMUOADUPWQUQSUAWRUQCWRURAJHJVQZQVQULWSRVQZULZUSUNUT
+      OVAROVBQWRCUBVCVDAKVQZCVAZUHVQZCVAZDHDVQZXBULZXFXDULZVEUNUTCVAAXCVRZXEVRZ
+      CDEFGHJXBXDNOQRXINHVFULVAZXEAXKXCANVGVAZHNVHVIZVRXKAXLXMANVJVAXLSNVKVLXMA
+      UAVDVMHNVNVOZVPVPZXIOVSHVTUNURZXEAXPXCTVPVPZXIXCXEAXCWAVPZXIXEWAZUBXJEVQZ
+      OVAZFVQZOVAZGHGVQZXTULYDYBULVEUNUTOVAZXIYAYCYEXEAYAYCYEXCAYAYCYEUCWBWCWCW
+      DWEWDAXCXEDHXGXHUSUNUTCVAXJCDHJXBXDNOQRXOXQXRXSUBWFWDABVQZWGVAZVRZCHJDHYF
+      UTZNOQRUBYHDYFNWQHWGAXKYGXNVPAWQWGVFULVAZYGYJAWHVDVPAYGWAZWIYHWTOVAZVRZJH
+      WSYIULZXAUSUNZUTJHYFXAUSUNZUTOYMJHYOYPYMWSHVAZVRZYNYFXAUSYRDWSYFYFHYIWGYI
+      UQXFWSVIYFWJYMYQWAYMYGYQYHYGYLYKVPVPWKWLWMUDWNWOUEUFUGWP $.
+  $}
+
+  ${
+    $d a b i s f g x ph $.
+    $d a b i s f g x A $.
+    $d a b i s f g x J $.
+    $d a b i s f g x T $.
+    $d a b i s f g x F $.
+    $d a b i s f g x N $.
+    cnmultparts.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cnmultparts.2 $e |- ( ph -> N C_ ( CC ^m T ) ) $.
+    cnmultparts.3 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cnmultparts.4 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b e.
+      N ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    cnmultparts.5 $e |- ( ( ph /\ f e. N /\ g e. N ) -> ( i e. T |-> ( ( f
+      ` i ) + ( g ` i ) ) ) e. N ) $.
+    cnmultparts.6 $e |- ( ( ( ph /\ x e. CC ) /\ f e. N ) -> ( i e. T |->
+      ( x x. ( f ` i ) ) ) e. N ) $.
+    cnmultparts.7 $e |- ( ( ph /\ b e. N ) -> ( s e. T |-> ( ( F ` s ) x.
+      ( b ` s ) ) ) e. N ) $.
+    cnmultparts.8 $e |- ( ( ph /\ b e. N ) -> ( s e. T |-> ( ( ( * o. F )
+      ` s ) x. ( b ` s ) ) ) e. N ) $.
+    $( If a continuous complex function and its conjugate preserve a
+      complex vector space of functions by multiplication, so do its real
+      and imaginary parts.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnmultparts $p |- ( ph -> ( ( Re o. F ) e. A /\ ( Im o. F ) e. A ) ) $=
+      ( cre ccom wcel cim cioo crn ctg cfv co cnreimcomp simpld cv wa cmul cmpt
+      ccn c1 c2 cdiv ccj caddc cc wf ctopon ccnfld ctopn cnfldtopon a1i syl3anc
+      eqid cnf2 adantr simpr fvco3d oveq1d ffvelcdmd cmap sselda syl ffvelcdmda
+      elmapi remullin eqtrd fveq2 oveq12d mulcld fvmptd3 oveq2d cjcld mpteq2dva
+      wceq eqeltrd eqcomd 2cn cc0 wne 2ne0 reccld 3expa adantllr 3impa cfnlincl
+      cnrmulti simprd ci cneg immullin csqrt sqrtm1 neg1cn sqrtcld ine0 mulne0d
+      negcld jca ) AUBIUCZCUDUEIUCZCUDACGHXQJKLMQAXQJUFUGUHUIUQUJZUDZXRXSUDZAIJ
+      PUKZULAMUMZKUDZUNZHGHUMZXQUIZYFYCUIZUOUJZUPHGURUSUTUJZYFFGFUMZIUIZYKYCUIZ
+      UOUJZUPZUIZUOUJZYJYFFGYKVAIUCZUIZYMUOUJZUPZUIZUOUJZVBUJZUPKYEHGYIUUDYEYFG
+      UDZUNZYIYJYFIUIZYHUOUJZUOUJZYJUUGVAUIZYHUOUJZUOUJZVBUJZUUDUUFYIUUGUBUIZYH
+      UOUJUUMUUFYGUUNYHUOUUFGVCYFUBIYEGVCIVDZUUEAUUOYDAJGVEUIUDVFVGUIZVCVEUIUDZ
+      IJUUPUQUJUDUUONUUQAUUPUUPVKVHVIPIJUUPGVCVLVJVMVMZYEUUEVNZVOVPUUFUUGYHUUFG
+      VCYFIUURUUSVQZYEGVCYFYCYEYCVCGVRUJZUDGVCYCVDAKUVAYCOVSYCVCGWBVTWAZWCWDUUF
+      UUDUUMUUFYQUUIUUCUULVBUUFYPUUHYJUOUUFFYFYNUUHGYOVCYOVKYKYFWLZYLUUGYMYHUOY
+      KYFIWEYKYFYCWEZWFUUSUUFUUGYHUUTUVBWGWHZWIUUFUUBUUKYJUOUUFUUBYFYRUIZYHUOUJ
+      ZUUKUUFFYFYTUVGGUUAVCUUAVKUVCYSUVFYMYHUOYKYFYRWEUVDWFUUSUUFUVFYHUUFUVFUUJ
+      VCUUFGVCYFVAIUURUUSVOZUUFUUGUUTWJWMUVBWGWHUUFUVFUUJYHUOUVHVPWDZWIWFWNWDWK
+      YEBDEHYJYJGYOUUAKTUAAYJVCUDYDAUSUSVCUDAWOVIZUSWPWQAWRVIZWSVMZUVLYEDUMZKUD
+      ZEUMZKUDZHGYFUVMUIZYFUVOUIVBUJUPKUDZAUVNUVPUVRYDAUVNUVPUVRRWTXAXBZABUMZVC
+      UDUVNHGUVTUVQUOUJUPKUDYDSXAZXCWMXDACGHXRJKLMQAXTYAYBXEYEHGYFXRUIZYHUOUJZU
+      PHGURUSXFUOUJZUTUJZYPUOUJZUWEXGZUUBUOUJZVBUJZUPKYEHGUWCUWIUUFUWCUWEUUHUOU
+      JZUWGUUKUOUJZVBUJZUWIUUFUWCUUGUEUIZYHUOUJUWLUUFUWBUWMYHUOUUFGVCYFUEIUURUU
+      SVOVPUUFUUGYHUUTUVBXHWDUUFUWIUWLUUFUWFUWJUWHUWKVBUUFYPUUHUWEUOUVEWIUUFUUB
+      UUKUWGUOUVIWIWFWNWDWKYEBDEHUWEUWGGYOUUAKTUAAUWEVCUDYDAUWDAUSXFUVJAXFURXGZ
+      XIUIZVCXFUWOWLAXJVIAUWNUWNVCUDAXKVIXLWMZWGAUSXFUVJUWPUVKXFWPWQAXMVIXNWSZV
+      MAUWGVCUDYDAUWEUWQXOVMUVSUWAXCWMXDXP $.
+  $}
+
+  ${
+    $d h ph $.
+    $d h A $.
+    $d h F $.
+    $d h T $.
+    $d h X $.
+    $d h Y $.
+    cnsepreim.1 $e |- ( ph -> F : T --> CC ) $.
+    cnsepreim.2 $e |- ( ph -> X e. T ) $.
+    cnsepreim.3 $e |- ( ph -> Y e. T ) $.
+    cnsepreim.4 $e |- ( ph -> ( F ` X ) =/= ( F ` Y ) ) $.
+    cnsepreim.5 $e |- ( ph -> ( Re o. F ) e. A ) $.
+    cnsepreim.6 $e |- ( ph -> ( Im o. F ) e. A ) $.
+    $( A pair of points distinguished by a complex function is
+      distinguished by at least one of its real and imaginary parts.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cnsepreim $p |- ( ph -> E. h e. A ( h ` X ) =/= ( h ` Y ) ) $=
+      ( cfv wceq cre cim cc adantr eqtrd cv wn wrex wne wral wa ci co ffvelcdmd
+      cmul caddc replimd ccom fvco3d eqcomd fveq1 eqeq12d simpr rspcdva oveq12d
+      wcel oveq2d neneqd pm2.65da rexnal sylibr df-ne rexbii ) AFDUAZNZGVINZOZU
+      BZDBUCZVJVKUDZDBUCAVLDBUEZUBVNAVPFENZGENZOZAVPUFZVQVRPNZUGVRQNZUJUHZUKUHZ
+      VRVTVQVQPNZUGVQQNZUJUHZUKUHZWDAVQWHOVPAVQACRFEHIUIULSVTWEWAWGWCUKVTWEGPEU
+      MZNZWAVTWEFWINZWJAWEWKOVPAWKWEACRFPEHIUNUOSVTVLWKWJODBWIVIWIOVJWKVKWJFVIW
+      IUPGVIWIUPUQAVPURZAWIBVAVPLSUSTAWJWAOVPACRGPEHJUNSTVTWFWBUGUJVTWFGQEUMZNZ
+      WBVTWFFWMNZWNAWFWOOVPAWOWFACRFQEHIUNUOSVTVLWOWNODBWMVIWMOVJWOVKWNFVIWMUPG
+      VIWMUPUQWLAWMBVAVPMSUSTAWNWBOVPACRGQEHJUNSTVBUTTAWDVROVPAVRWDAVRACRGEHJUI
+      ULUOSTAVSUBVPAVQVRKVCSVDVLDBVEVFVOVMDBVJVKVGVHVF $.
+  $}
+
+  ${
+    $d a b i s f g x y t r h j m ph $.
+    $d a b i s f g x y t r h j m A $.
+    $d a b i s f g x y t r h j m J $.
+    $d a b i s f g x y t r h j m N $.
+    $d a b i s f g x y t r h j m T $.
+    $d a b i s f g x y t r h j m I $.
+    $d a b i s f g x y t r h j m W $.
+    $d a b i s f g x y t r h j m F $.
+    $d a b i s f g x y t r h j m E $.
+    stoweicmult.1 $e |- ( ph -> J e. Comp ) $.
+    stoweicmult.2 $e |- ( ph -> N C_ ( CC ^m T ) ) $.
+    stoweicmult.3 $e |- T = U. J $.
+    stoweicmult.4 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b e.
+      N ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    stoweicmult.5 $e |- ( ( ph /\ f e. N /\ g e. N ) -> ( i e. T |-> ( ( f
+      ` i ) + ( g ` i ) ) ) e. N ) $.
+    stoweicmult.6 $e |- ( ( ( ph /\ x e. CC ) /\ f e. N ) -> ( i e. T |->
+      ( x x. ( f ` i ) ) ) e. N ) $.
+    stoweicmult.7 $e |- ( ( ph /\ j e. I ) -> ( W ` j ) e. ( J Cn (
+      TopOpen ` CCfld ) ) ) $.
+    stoweicmult.8 $e |- ( ( ( ph /\ j e. I ) /\ b e. N ) -> ( s e. T |-> (
+      ( ( W ` j ) ` s ) x. ( b ` s ) ) ) e. N ) $.
+    stoweicmult.9 $e |- ( ( ( ph /\ j e. I ) /\ b e. N ) -> ( s e. T |-> (
+      ( ( * o. ( W ` j ) ) ` s ) x. ( b ` s ) ) ) e. N ) $.
+    stoweicmult.10 $e |- ( ( ph /\ ( r e. T /\ t e. T /\ r =/= t ) ) -> E.
+      j e. I ( ( W ` j ) ` r ) =/= ( ( W ` j ) ` t ) ) $.
+    stoweicmult.11 $e |- ( ph -> F e. ( J Cn ( topGen ` ran (,) ) ) ) $.
+    stoweicmult.12 $e |- ( ph -> E e. RR+ ) $.
+    $( Approximation by real multipliers from a separating family of
+      continuous complex functions.  Assume that multiplication by each
+      function and its conjugate preserves the complex vector space N.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    stoweicmult $p |- ( ph -> E. m e. A A. t e. T ( abs ` ( ( m ` t ) - (
+      F ` t ) ) ) < E ) $=
+      ( vy.tru vh cv wcel w3a caddc co cmpt wceq fveq2 oveq12d cbvmptv eqeltrrd
+      cfv a1i cr wa simpr recnd adantr cmul adantllr cfnscalecl wne wrex ctopon
+      cc wf ccnfld ctopn ccn ctop cuni cmptop syl jca istopon sylibr cnfldtopon
+      ccmp eqid cnf2 syl3anc adantlr simp1d simp2d cre ccom cim wss 3expa 3impa
+      cmap cnmultparts simpld simprd cnsepreim rexlimdva2 mpd stoweimult ) AUMC
+      DEFGHUNIKLMOPRSTUAUBUCUDAEUOZPUPZFUOZPUPZUQZIHIUOZXMVFZXRXOVFZURUSZUTZGHG
+      UOZXMVFZYCXOVFZURUSZUTZPYBYGVAXQIHYAGYFXRYCVAXSYDXTYEURXRYCXMVBXRYCXOVBVC
+      VDVGUEVEAUMUOZVHUPZVIZTUOZPUPZVIBEIYHHYKPYJYHVSUPYLYJYHAYIVJVKVLYJYLVJYJB
+      UOZVSUPZXNIHYMXSVMUSUTPUPZYLAYNXNYOYIUFVNVNVOARUOZHUPZDUOZHUPZYPYRVPZUQZV
+      IZYPJUOZQVFZVFYRUUDVFVPZJNVQYPUNUOZVFYRUUFVFVPUNCVQZUJUUBUUEUUGJNUUBUUCNU
+      PZVIZUUEVICHUNUUDYPYRUUIHVSUUDVTZUUEAUUHUUJUUAAUUHVIZOHVRVFUPZWAWBVFZVSVR
+      VFUPZUUDOUUMWCUSUPUUJAUULUUHAOWDUPZHOWEVAZVIUULAUUOUUPAOWLUPUUOUAOWFWGUUP
+      AUCVGWHHOWIWJVLZAUUNUUHUUNAUUMUUMWMWKVGVLUGUUDOUUMHVSWNWOWPVLUUIYQUUEUUBY
+      QUUHUUBYQYSYTAUUAVJZWQVLVLUUIYSUUEUUBYSUUHUUBYQYSYTUURWRVLVLUUIUUEVJUUIWS
+      UUDWTCUPZUUEAUUHUUSUUAUUKUUSXAUUDWTCUPZUUKBCEFGHIUUDOPSTUUQAPVSHXEUSXBUUH
+      UBVLUGUDUUKXNXPYBPUPZAXNXPUVAUUHAXNXPUVAUEXCVNXDAYNXNYOUUHUFVNUHUIXFZXGWP
+      VLUUIUUTUUEAUUHUUTUUAUUKUUSUUTUVBXHWPVLXIXJXKUKULXL $.
+  $}
+
+  ${
+    $d a b i v m ph $.
+    $d a b i v m J $.
+    $d a b i v m T $.
+    $d a b i v m N $.
+    $d a b i v m A $.
+    cnrmultss.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cnrmultss.2 $e |- ( ph -> ( v e. T |-> 1 ) e. N ) $.
+    cnrmultss.3 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b e. N
+      ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    $( The continuous real multipliers belong to the family they preserve
+      if it contains the constant one.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnrmultss $p |- ( ph -> A C_ N ) $=
+      ( cv wcel cfv cmpt cr co adantr c1 vm ctopon cioo crn ctg ccn retopon a1i
+      wa wf cmul simpr cnrmultel simpld cnf2 syl3anc feqmptd cc eqid wceq eqidd
+      crp 1rp rpcnd fvmptd3 oveq2d ffvelcdmda mulridd mpteq2dva simprd eqeltrrd
+      recnd eqtrd eqeltrd ex ssrdv ) AUABGAUAMZBNZVQGNAVRUIZVQEDEMZVQOZPZGVSEDQ
+      VQVSFDUBONZUCUDUEOZQUBONZVQFWDUFRNZDQVQUJAWCVRJSAWEVRWEAUGUHSVSWFEDWAVTCD
+      TPZOZUKRZPZGNZVSBDEVQWGFGHILAVRULAWGGNVRKSUMZUNVQFWDDQUOUPZUQVSWJWBGVSEDW
+      IWAVSVTDNZUIZWIWATUKRWAWOWHTWAUKWOCVTTTDWGURWGUSCMVTUTTVAVSWNULVSTURNZWNA
+      WPVRATTVBNAVCUHVDSSVEVFWOWAWOWAVSDQVTVQWMVGVLVHVMVIVSWFWKWLVJVKVNVOVP $.
+  $}
+
+  ${
+    $d a b i s f g x t r j m v ph $.
+    $d a b i s f g x t r j m v A $.
+    $d a b i s f g x t r j m v J $.
+    $d a b i s f g x t r j m v N $.
+    $d a b i s f g x t r j m v T $.
+    $d a b i s f g x t r j m v I $.
+    $d a b i s f g x t r j m v W $.
+    $d a b i s f g x t r j m v F $.
+    $d a b i s f g x t r j m v E $.
+    stoweicreal.1 $e |- ( ph -> J e. Comp ) $.
+    stoweicreal.2 $e |- ( ph -> N C_ ( CC ^m T ) ) $.
+    stoweicreal.3 $e |- T = U. J $.
+    stoweicreal.4 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b e.
+      N ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    stoweicreal.5 $e |- ( ( ph /\ f e. N /\ g e. N ) -> ( i e. T |-> ( ( f
+      ` i ) + ( g ` i ) ) ) e. N ) $.
+    stoweicreal.6 $e |- ( ( ( ph /\ x e. CC ) /\ f e. N ) -> ( i e. T |->
+      ( x x. ( f ` i ) ) ) e. N ) $.
+    stoweicreal.7 $e |- ( ( ph /\ j e. I ) -> ( W ` j ) e. ( J Cn (
+      TopOpen ` CCfld ) ) ) $.
+    stoweicreal.8 $e |- ( ( ( ph /\ j e. I ) /\ b e. N ) -> ( s e. T |-> (
+      ( ( W ` j ) ` s ) x. ( b ` s ) ) ) e. N ) $.
+    stoweicreal.9 $e |- ( ( ( ph /\ j e. I ) /\ b e. N ) -> ( s e. T |-> (
+      ( ( * o. ( W ` j ) ) ` s ) x. ( b ` s ) ) ) e. N ) $.
+    stoweicreal.10 $e |- ( ( ph /\ ( r e. T /\ t e. T /\ r =/= t ) ) -> E.
+      j e. I ( ( W ` j ) ` r ) =/= ( ( W ` j ) ` t ) ) $.
+    stoweicreal.11 $e |- ( ph -> F e. ( J Cn ( topGen ` ran (,) ) ) ) $.
+    stoweicreal.12 $e |- ( ph -> E e. RR+ ) $.
+    stoweicreal.13 $e |- ( ph -> ( v e. T |-> 1 ) e. N ) $.
+    $( Real continuous functions on a compact space can be approximated
+      uniformly by members of a complex vector space containing one and
+      invariant under multiplication by a separating family and its
+      conjugates.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    stoweicreal $p |- ( ph -> E. m e. N A. t e. T ( abs ` ( ( m ` t ) - (
+      F ` t ) ) ) < E ) $=
+      ( cv cfv cmin co cabs clt wbr wral wrex stoweicmult wss wi ctop wcel cuni
+      wceq ctopon ccmp cmptop syl a1i jca istopon sylibr cnrmultss ssrexv mpd
+      wa ) AEUOZLUOUPWCNUPUQURUSUPMUTVAEIVBZLCVCZWDLQVCZABCEFGHIJKLMNOPQRSTUAUB
+      UCUDUEUFUGUHUIUJUKULUMVDACQVEWEWFVFACDIJPQTUAAPVGVHZIPVIVJZWBPIVKUPVHAWGW
+      HAPVLVHWGUBPVMVNWHAUDVOVPIPVQVRUNUEVSWDLCQVTVNWA $.
+  $}
+
+  ${
+    $d x i t q f g ph $.
+    $d x i t q f g N $.
+    $d x i t q f g T $.
+    $d x i t q f g X $.
+    $d x i t q f g Y $.
+    $d x i t q f g E $.
+    $d x i t q f g F $.
+    cfnreimapprox.1 $e |- ( ph -> N C_ ( CC ^m T ) ) $.
+    cfnreimapprox.2 $e |- ( ph -> F : T --> CC ) $.
+    cfnreimapprox.3 $e |- ( ph -> E e. RR+ ) $.
+    cfnreimapprox.4 $e |- ( ph -> X e. N ) $.
+    cfnreimapprox.5 $e |- ( ph -> Y e. N ) $.
+    cfnreimapprox.6 $e |- ( ph -> A. t e. T ( abs ` ( ( X ` t ) - ( ( Re
+      o. F ) ` t ) ) ) < ( E / 2 ) ) $.
+    cfnreimapprox.7 $e |- ( ph -> A. t e. T ( abs ` ( ( Y ` t ) - ( ( Im
+      o. F ) ` t ) ) ) < ( E / 2 ) ) $.
+    cfnreimapprox.8 $e |- ( ( ph /\ f e. N /\ g e. N ) -> ( i e. T |-> ( (
+      f ` i ) + ( g ` i ) ) ) e. N ) $.
+    cfnreimapprox.9 $e |- ( ( ( ph /\ x e. CC ) /\ f e. N ) -> ( i e. T
+      |-> ( x x. ( f ` i ) ) ) e. N ) $.
+    $( Combine two uniform approximations within a complex vector space of
+      functions.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cfnreimapprox $p |- ( ph -> E. q e. N A. t e. T ( abs ` ( ( q ` t ) -
+      ( F ` t ) ) ) < E ) $=
+      ( cv cfv cmin co cabs clt wbr wral c1 cmul caddc cmpt fveq1 oveq1d fveq2d
+      ci wceq breq1d ralbidv crp wcel 1rp a1i rpcnd cneg csqrt cc sqrtm1 neg1cn
+      sqrtcld eqeltrd cfnlincl wa eqid fveq2 oveq2d oveq12d simpr adantr sseldd
+      cmap wf elmapi syl ffvelcdmda mulcld addcld fvmptd3 mullidd eqtrd ccom c2
+      cre cdiv fvco3d r19.21bi eqbrtrrd reimapprox eqbrtrd ralrimiva rspcedvdw
+      cim ) ACUCZMUCZUDZXEIUDZUEUFZUGUDZHUHUIZCFUJXEGFUKGUCZKUDZULUFZURXLLUDZUL
+      UFZUMUFZUNZUDZXHUEUFZUGUDZHUHUIZCFUJMXRJXFXRUSZXKYBCFYCXJYAHUHYCXIXTUGYCX
+      GXSXHUEXEXFXRUOUPUQUTVAABDEGUKURFKLJQRAUKUKVBVCAVDVEVFZAURUKVGZVHUDZVIURY
+      FUSAVJVEAYEYEVIVCAVKVEVLVMZUAUBVNAYBCFAXEFVCZVOZYAXEKUDZURXELUDZULUFZUMUF
+      ZXHUEUFZUGUDHUHYIXTYNUGYIXSYMXHUEYIXSUKYJULUFZYLUMUFZYMYIGXEXQYPFXRVIXRVP
+      XLXEUSZXNYOXPYLUMYQXMYJUKULXLXEKVQVRYQXOYKURULXLXELVQVRVSAYHVTZYIYOYLYIUK
+      YJAUKVIVCYHYDWAAFVIXEKAKVIFWCUFZVCFVIKWDAJYSKNQWBKVIFWEWFWGZWHYIURYKAURVI
+      VCYHYGWAAFVIXELALYSVCFVILWDAJYSLNRWBLVIFWEWFWGZWHWIWJYIYOYJYLUMYIYJYTWKUP
+      WLUPUQYIHYJYKXHYTUUAAFVIXEIOWGAHVBVCYHPWAYIYJXEWOIWMUDZUEUFZUGUDZYJXHWOUD
+      ZUEUFZUGUDHWNWPUFZUHYIUUCUUFUGYIUUBUUEYJUEYIFVIXEWOIAFVIIWDYHOWAZYRWQVRUQ
+      AUUDUUGUHUICFSWRWSYIYKXEXDIWMUDZUEUFZUGUDZYKXHXDUDZUEUFZUGUDUUGUHYIUUJUUM
+      UGYIUUIUULYKUEYIFVIXEXDIUUHYRWQVRUQAUUKUUGUHUICFTWRWSWTXAXBXC $.
+  $}
+
+  ${
+    $d a b i s f g x d r j m n t q v ph $.
+    $d a b i s f g x d r j m n t q v A $.
+    $d a b i s f g x d r j m n t q v J $.
+    $d a b i s f g x d r j m n t q v N $.
+    $d a b i s f g x d r j m n t q v T $.
+    $d a b i s f g x d r j m n t q v I $.
+    $d a b i s f g x d r j m n t q v W $.
+    $d a b i s f g x d r j m n t q v F $.
+    $d a b i s f g x d r j m n t q v E $.
+    stoweicdense.1 $e |- ( ph -> J e. Comp ) $.
+    stoweicdense.2 $e |- ( ph -> N C_ ( CC ^m T ) ) $.
+    stoweicdense.3 $e |- T = U. J $.
+    stoweicdense.4 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b
+      e. N ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    stoweicdense.5 $e |- ( ( ph /\ f e. N /\ g e. N ) -> ( i e. T |-> ( (
+      f ` i ) + ( g ` i ) ) ) e. N ) $.
+    stoweicdense.6 $e |- ( ( ( ph /\ x e. CC ) /\ f e. N ) -> ( i e. T |->
+      ( x x. ( f ` i ) ) ) e. N ) $.
+    stoweicdense.7 $e |- ( ( ph /\ j e. I ) -> ( W ` j ) e. ( J Cn (
+      TopOpen ` CCfld ) ) ) $.
+    stoweicdense.8 $e |- ( ( ( ph /\ j e. I ) /\ b e. N ) -> ( s e. T |->
+      ( ( ( W ` j ) ` s ) x. ( b ` s ) ) ) e. N ) $.
+    stoweicdense.9 $e |- ( ( ( ph /\ j e. I ) /\ b e. N ) -> ( s e. T |->
+      ( ( ( * o. ( W ` j ) ) ` s ) x. ( b ` s ) ) ) e. N ) $.
+    stoweicdense.10 $e |- ( ( ph /\ ( r e. T /\ d e. T /\ r =/= d ) ) ->
+      E. j e. I ( ( W ` j ) ` r ) =/= ( ( W ` j ) ` d ) ) $.
+    stoweicdense.11 $e |- ( ph -> E e. RR+ ) $.
+    stoweicdense.12 $e |- ( ph -> ( v e. T |-> 1 ) e. N ) $.
+    stoweicdense.13 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( Uniform approximation of continuous complex functions on a compact
+      space.  The approximating vector space contains one and is invariant
+      under multiplication by a separating family of continuous functions
+      and by their conjugates.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    stoweicdense $p |- ( ph -> E. q e. N A. t e. T ( abs ` ( ( q ` t ) - (
+      F ` t ) ) ) < E ) $=
+      ( vm vn cv cfv cre ccom cmin cabs cdiv clt wbr wral wrex cioo crn ctg ccn
+      co c2 wcel cim cnreimcomp simpld rphalfcld stoweicreal simprd adantr cmap
+      wa cc wss wf ctopon ccnfld ctop cuni wceq ccmp cmptop syl a1i jca istopon
+      ctopn sylibr eqid cnfldtopon cnf2 syl3anc crp simpr oveq12d fveq2d breq1d
+      fveq2 cbvralvw sylib caddc cmpt 3expa 3impa cmul cfnreimapprox rexlimdva2
+      adantllr mpd ) AUBURZUPURZUSZYBUTMVAZUSZVBVMZVCUSZLVNVDVMZVEVFZUBIVGZUPPV
+      HEURZSURUSYLMUSVBVMVCUSLVEVFEIVGSPVHZABCDUBFGHIJKUPYIYENOPQRTUAUCUDUEUFUG
+      UHUIUJUKULAYEOVIVJVKUSVLVMZVOZVPMVAZYNVOZAMOUOVQZVRALUMVSZUNVTAYKYMUPPAYC
+      PVOZWDZYKWDZYBUQURZUSZYBYPUSZVBVMZVCUSZYIVEVFZUBIVGZUQPVHZYMUUAUUJYKAUUJY
+      TABCDUBFGHIJKUQYIYPNOPQRTUAUCUDUEUFUGUHUIUJUKULAYOYQYRWAYSUNVTWBWBUUBUUIY
+      MUQPUUBUUCPVOZWDZUUIWDZBEFGIJLMPYCUUCSUULPWEIWCVMWFZUUIUUBUUNUUKUUAUUNYKA
+      UUNYTUDWBWBWBWBUULIWEMWGZUUIUUBUUOUUKUUAUUOYKAUUOYTAOIWHUSVOZWIWSUSZWEWHU
+      SVOZMOUUQVLVMVOUUOAOWJVOZIOWKWLZWDUUPAUUSUUTAOWMVOUUSUCOWNWOUUTAUEWPWQIOW
+      RWTUURAUUQUUQXAXBWPUOMOUUQIWEXCXDWBWBWBWBUULLXEVOZUUIUUBUVAUUKUUAUVAYKAUV
+      AYTUMWBWBWBWBUULYTUUIUUBYTUUKUUAYTYKAYTXFWBWBWBUULUUKUUIUUBUUKXFWBUUMYKYL
+      YCUSZYLYEUSZVBVMZVCUSZYIVEVFZEIVGUULYKUUIUUBYKUUKUUAYKXFWBWBYJUVFUBIEYBYL
+      WLZYHUVEYIVEUVGYGUVDVCUVGYDUVBYFUVCVBYBYLYCXJYBYLYEXJXGXHXIXKXLUUMUUIYLUU
+      CUSZYLYPUSZVBVMZVCUSZYIVEVFZEIVGUULUUIXFUUHUVLUBIEUVGUUGUVKYIVEUVGUUFUVJV
+      CUVGUUDUVHUUEUVIVBYBYLUUCXJYBYLYPXJXGXHXIXKXLUUMFURZPVOZGURZPVOZJIJURZUVM
+      USZUVQUVOUSXMVMXNPVOZUULUVNUVPUVSUUIUUBUVNUVPUVSUUKUUAUVNUVPUVSYKAUVNUVPU
+      VSYTAUVNUVPUVSUGXOXTXTXTXTXPUULBURZWEVOZUVNJIUVTUVRXQVMXNPVOZUUIUUBUWAUVN
+      UWBUUKUUAUWAUVNUWBYKAUWAUVNUWBYTUHXTXTXTXTXRXSYAXSYA $.
+  $}
+
+  ${
+    $d p w l i f g ph $.
+    $d p w l i f g T $.
+    $d p w l i f g F $.
+    $d p w l i f g G $.
+    $d p w l i f g I $.
+    $d p w l i f g N $.
+    $d p w l i f g S $.
+    cfninvadd.1 $e |- ( ph -> T e. _V ) $.
+    cfninvadd.2 $e |- ( ph -> I C_ ( CC ^m T ) ) $.
+    cfninvadd.3 $e |- ( ph -> F e. N ) $.
+    cfninvadd.4 $e |- ( ph -> G e. N ) $.
+    cfninvadd.5 $e |- N = { p e. ( CC ^m T ) | A. w e. I ( l e. T |-> ( (
+      w ` l ) x. ( p ` l ) ) ) e. S } $.
+    cfninvadd.6 $e |- ( ( ph /\ f e. S /\ g e. S ) -> ( i e. T |-> ( ( f `
+      i ) + ( g ` i ) ) ) e. S ) $.
+    $( Suppose S is closed under addition.  Then so is the family N of
+      functions whose products with every member of I belong to S.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cfninvadd $p |- ( ph -> ( i e. T |-> ( ( F ` i ) + ( G ` i ) ) ) e. N
+      ) $=
+      ( cc cv cfv caddc co cmpt cmap wcel cmul wral wa wf fveq1 oveq2d mpteq2dv
+      wceq eleq1d ralbidv elrab2 simpld elmapi syl ffvelcdmda addcld fmpttd cvv
+      sylib cnex a1i elmapd mpbird fveq2 oveq12d simpr adantr fvmptd3 mpteq2dva
+      eqid cbvmptv sselda adantlr mulcld adddid eqcomd simprd r19.21bi adantllr
+      eqtrd 3expa 3impa cfnaddcl eqeltrrd eqeltrd ralrimiva jca sylibr ) AGFGUA
+      ZHUBZWPIUBZUCUDZUEZTFUFUDZUGZMFMUAZBUAZUBZXCWTUBZUHUDZUEZEUGZBJUIZUJWTKUG
+      AXBXJAXBFTWTUKAGFWSTAWPFUGZUJWQWRAFTWPHAHXAUGZFTHUKZAXLMFXEXCHUBZUHUDZUEZ
+      EUGZBJUIZAHKUGXLXRUJPMFXEXCLUAZUBZUHUDZUEZEUGZBJUIZXRLHXAKXSHUOZYCXQBJYEY
+      BXPEYEMFYAXOYEXTXNXEUHXCXSHULUMUNUPUQRURVFZUSHTFUTVAZVBZAFTWPIAIXAUGZFTIU
+      KZAYIMFXEXCIUBZUHUDZUEZEUGZBJUIZAIKUGYIYOUJQYDYOLIXAKXSIUOZYCYNBJYPYBYMEY
+      PMFYAYLYPXTYKXEUHXCXSIULUMUNUPUQRURVFZUSITFUTVAZVBZVCVDATFWTVEVETVEUGAVGV
+      HNVIVJAXIBJAXDJUGZUJZXHMFXEXNYKUCUDZUHUDZUEZEUUAMFXGUUCUUAXCFUGZUJZXFUUBX
+      EUHUUFGXCWSUUBFWTTWTVQWPXCUOZWQXNWRYKUCWPXCHVKWPXCIVKVLZUUAUUEVMUUFXNYKUU
+      AFTXCHAXMYTYGVNVBUUAFTXCIAYJYTYRVNVBVCVOUMVPUUAGFWPXDUBZWSUHUDZUEZUUDEAUU
+      KUUDUOZYTUULAGFUUJMUUCUUGUUIXEWSUUBUHWPXCXDVKUUHVLVRVHVNUUAGFWPXPUBZWPYMU
+      BZUCUDZUEUUKEUUAGFUUOUUJUUAXKUJZUUOUUIWQUHUDZUUIWRUHUDZUCUDZUUJUUPUUMUUQU
+      UNUURUCUUPMWPXOUUQFXPTXPVQXCWPUOZXEUUIXNWQUHXCWPXDVKZXCWPHVKVLUUAXKVMZUUP
+      UUIWQUUAFTWPXDUUAXDXAUGFTXDUKAJXAXDOVSXDTFUTVAVBZAXKWQTUGYTYHVTZWAVOUUPMW
+      PYLUURFYMTYMVQUUTXEUUIYKWRUHUVAXCWPIVKVLUVBUUPUUIWRUVCAXKWRTUGYTYSVTZWAVO
+      VLUUPUUJUUSUUPUUIWQWRUVCUVDUVEWBWCWGVPUUACDGFXPYMEAXQBJAXLXRYFWDWEAYNBJAY
+      IYOYQWDWEUUACUAZEUGZDUAZEUGZGFWPUVFUBWPUVHUBUCUDUEEUGZAUVGUVIUVJYTAUVGUVI
+      UVJSWHWFWIWJWKWKWLWMWNYDXJLWTXAKXSWTUOZYCXIBJUVKYBXHEUVKMFYAXGUVKXTXFXEUH
+      XCXSWTULUMUNUPUQRURWO $.
+  $}
+
+  ${
+    $d p w l i x f ph $.
+    $d p w l i x f T $.
+    $d p w l i x f F $.
+    $d p w l i x f C $.
+    $d p w l i x f I $.
+    $d p w l i x f N $.
+    $d p w l i x f S $.
+    cfninvscale.1 $e |- ( ph -> T e. _V ) $.
+    cfninvscale.2 $e |- ( ph -> I C_ ( CC ^m T ) ) $.
+    cfninvscale.3 $e |- ( ph -> C e. CC ) $.
+    cfninvscale.4 $e |- ( ph -> F e. N ) $.
+    cfninvscale.5 $e |- N = { p e. ( CC ^m T ) | A. w e. I ( l e. T |-> (
+      ( w ` l ) x. ( p ` l ) ) ) e. S } $.
+    cfninvscale.6 $e |- ( ( ( ph /\ x e. CC ) /\ f e. S ) -> ( i e. T |->
+      ( x x. ( f ` i ) ) ) e. S ) $.
+    $( Closure under scalar multiplication passes to the family of
+      functions whose products with every member of I belong to S.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cfninvscale $p |- ( ph -> ( i e. T |-> ( C x. ( F ` i ) ) ) e. N ) $=
+      ( cmul cv cfv co cmpt cc cmap wcel wral wa wf adantr wceq oveq2d mpteq2dv
+      fveq1 eleq1d ralbidv elrab2 sylib simpld elmapi syl ffvelcdmda mulcld cvv
+      fmpttd cnex a1i elmapd eqid fveq2 simpr fvmptd3 mpteq2dva oveq12d cbvmptv
+      mpbird sselda adantlr mul12d simprd r19.21bi adantllr cfnscalecl eqeltrrd
+      eqtrd eqeltrd ralrimiva jca sylibr ) AHGEHUAZIUBZTUCZUDZUEGUFUCZUGZMGMUAZ
+      CUAZUBZWQWNUBZTUCZUDZFUGZCJUHZUIWNKUGAWPXDAWPGUEWNUJAHGWMUEAWKGUGZUIEWLAE
+      UEUGZXEPUKAGUEWKIAIWOUGZGUEIUJZAXGMGWSWQIUBZTUCZUDZFUGZCJUHZAIKUGXGXMUIQM
+      GWSWQLUAZUBZTUCZUDZFUGZCJUHZXMLIWOKXNIULZXRXLCJXTXQXKFXTMGXPXJXTXOXIWSTWQ
+      XNIUOUMUNUPUQRURUSZUTIUEGVAVBZVCZVDVFAUEGWNVEVEUEVEUGAVGVHNVIVQAXCCJAWRJU
+      GZUIZXBMGWSEXITUCZTUCZUDZFYEMGXAYGYEWQGUGZUIZWTYFWSTYJHWQWMYFGWNUEWNVJWKW
+      QULZWLXIETWKWQIVKUMZYEYIVLYJEXIYEXFYIAXFYDPUKZUKYEGUEWQIAXHYDYBUKVCVDVMUM
+      VNYEHGWKWRUBZWMTUCZUDZYHFAYPYHULZYDYQAHGYOMYGYKYNWSWMYFTWKWQWRVKYLVOVPVHU
+      KYEHGEWKXKUBZTUCZUDYPFYEHGYSYOYEXEUIZYSEYNWLTUCZTUCYOYTYRUUAETYTMWKXJUUAG
+      XKUEXKVJWQWKULWSYNXIWLTWQWKWRVKWQWKIVKVOYEXEVLYTYNWLYEGUEWKWRYEWRWOUGGUEW
+      RUJAJWOWROVRWRUEGVAVBVCZAXEWLUEUGYDYCVSZVDVMUMYTEYNWLYEXFXEYMUKUUBUUCVTWF
+      VNYEBDHEGXKFYMAXLCJAXGXMYAWAWBABUAZUEUGDUAZFUGHGUUDWKUUEUBTUCUDFUGYDSWCWD
+      WEWEWGWHWIXSXDLWNWOKXNWNULZXRXCCJUUFXQXBFUUFMGXPXAUUFXOWTWSTWQXNWNUOUMUNU
+      PUQRURWJ $.
+  $}
+
+  ${
+    $d p w l v ph $.
+    $d p w l v T $.
+    $d p w l v I $.
+    $d p w l v N $.
+    $d p w l v S $.
+    cfninvone.1 $e |- ( ph -> T e. _V ) $.
+    cfninvone.2 $e |- ( ph -> I C_ ( CC ^m T ) ) $.
+    cfninvone.3 $e |- ( ph -> I C_ S ) $.
+    cfninvone.4 $e |- N = { p e. ( CC ^m T ) | A. w e. I ( l e. T |-> ( (
+      w ` l ) x. ( p ` l ) ) ) e. S } $.
+    $( If S contains I, the constant one belongs to the family N of
+      functions whose products with the members of I belong to S.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cfninvone $p |- ( ph -> ( v e. T |-> 1 ) e. N ) $=
+      ( c1 cmpt cc co wcel cv cmul cmap cfv wral wa wf crp 1rp a1i rpcnd adantr
+      fmpttd cvv cnex elmapd mpbird eqid wceq eqidd simpr fvmptd3 oveq2d sselda
+      elmapi ffvelcdmda mulridd eqtrd mpteq2dva feqmptd eqeltrd ralrimiva fveq1
+      syl eqcomd jca mpteq2dv eleq1d ralbidv elrab2 sylibr ) ACENOZPEUAQZRZIEIS
+      ZBSZUBZWCVTUBZTQZOZDRZBFUCZUDVTGRAWBWJAWBEPVTUEACENPANPRZCSZERANNUFRAUGUH
+      UIZUJUKAPEVTULULPULRAUMUHJUNUOAWIBFAWDFRZUDZWHWDDWOWHIEWEOZWDWOIEWGWEWOWC
+      ERZUDZWGWENTQWEWRWFNWETWRCWCNNEVTPVTUPWLWCUQNURWOWQUSWOWKWQAWKWNWMUJUJUTV
+      AWRWEWOEPWCWDWOWDWAREPWDUEAFWAWDKVBWDPEVCVLZVDVEVFVGWOWDWPWOIEPWDWSVHVMVF
+      AFDWDLVBVIVJVNIEWEWCHSZUBZTQZOZDRZBFUCWJHVTWAGWTVTUQZXDWIBFXEXCWHDXEIEXBW
+      GXEXAWFWETWCWTVTVKVAVOVPVQMVRVS $.
+  $}
+
+  ${
+    $d p w l v m ph $.
+    $d p w l v m T $.
+    $d p w l v m I $.
+    $d p w l v m N $.
+    $d p w l v m S $.
+    cfninvss.1 $e |- ( ph -> ( v e. T |-> 1 ) e. I ) $.
+    cfninvss.2 $e |- N = { p e. ( CC ^m T ) | A. w e. I ( l e. T |-> ( ( w
+      ` l ) x. ( p ` l ) ) ) e. S } $.
+    $( Testing against a family containing the constant one includes
+      testing the function itself.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cfninvss $p |- ( ph -> N C_ S ) $=
+      ( cv wcel wa c1 cmpt cfv cmul co cc vm eqid eqidd simpr crp 1rp a1i rpcnd
+      wceq adantr fvmptd3 oveq1d cmap wral fveq1 oveq2d mpteq2dv eleq1d ralbidv
+      elrab2 sylib simpld elmapi syl ffvelcdmda mullidd eqtrd mpteq2dva feqmptd
+      wf eqcomd simprd rspcdva eqeltrrd ex ssrdv ) AUAGDAUALZGMZVQDMAVRNZIEILZC
+      EOPZQZVTVQQZRSZPZVQDVSWEIEWCPZVQVSIEWDWCVSVTEMZNZWDOWCRSWCWHWBOWCRWHCVTOO
+      EWATWAUBCLVTUIOUCVSWGUDVSOTMZWGAWIVRAOOUEMAUFUGUHUJUJUKULWHWCVSETVTVQVSVQ
+      TEUMSZMZETVQVJVSWKIEVTBLZQZWCRSZPZDMZBFUNZVSVRWKWQNAVRUDIEWMVTHLZQZRSZPZD
+      MZBFUNWQHVQWJGWRVQUIZXBWPBFXCXAWODXCIEWTWNXCWSWCWMRVTWRVQUOUPUQURUSKUTVAZ
+      VBVQTEVCVDZVEVFVGVHVSVQWFVSIETVQXEVIVKVGVSWPWEDMBFWAWLWAUIZWOWEDXFIEWNWDX
+      FWMWBWCRVTWLWAUOULUQURVSWKWQXDVLAWAFMVRJUJVMVNVOVP $.
+  $}
+
+  ${
+    $d p w l u k d e s ph $.
+    $d p w l u k d e s T $.
+    $d p w l u k d e s F $.
+    $d p w l u k d e s G $.
+    $d p w l u k d e s I $.
+    $d p w l u k d e s N $.
+    $d p w l u k d e s S $.
+    cfninvmul.1 $e |- ( ph -> T e. _V ) $.
+    cfninvmul.2 $e |- ( ph -> I C_ ( CC ^m T ) ) $.
+    cfninvmul.3 $e |- ( ph -> G e. I ) $.
+    cfninvmul.4 $e |- ( ph -> F e. N ) $.
+    cfninvmul.5 $e |- N = { p e. ( CC ^m T ) | A. w e. I ( l e. T |-> ( (
+      w ` l ) x. ( p ` l ) ) ) e. S } $.
+    cfninvmul.6 $e |- ( ( ph /\ d e. I /\ e e. I ) -> ( k e. T |-> ( ( d `
+      k ) x. ( e ` k ) ) ) e. I ) $.
+    $( If I is closed under multiplication, multiplication by any of its
+      elements preserves the condition that every product with an element
+      of I belongs to S.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cfninvmul $p |- ( ph -> ( s e. T |-> ( ( G ` s ) x. ( F ` s ) ) ) e. N
+      ) $=
+      ( vu cv cfv cmul co cmpt cc cmap wcel wral wa wf sseldd elmapi ffvelcdmda
+      syl wceq fveq1 oveq2d mpteq2dv eleq1d ralbidv elrab2 simpld mulcld fmpttd
+      sylib cvv cnex a1i elmapd mpbird eqid fveq2 oveq12d adantr fvmptd3 sselda
+      simpr mulassd eqcomd eqtrd oveq1d mpteq2dva simprd sylibr nfv stoweidlem6
+      cbvralvw simpl syl3anc rspcdva eqeltrd ralrimiva jca ) ACECUBZIUCZWPHUCZU
+      DUEZUFZUGEUHUEZUIZNENUBZBUBZUCZXCWTUCZUDUEZUFZDUIZBJUJZUKWTKUIAXBXJAXBEUG
+      WTULACEWSUGAWPEUIUKWQWRAEUGWPIAIXAUIEUGIULZAJXAIPQUMIUGEUNUPZUOAEUGWPHAHX
+      AUIZEUGHULZAXMNEXEXCHUCZUDUEZUFZDUIZBJUJZAHKUIXMXSUKRNEXEXCLUBZUCZUDUEZUF
+      ZDUIZBJUJZXSLHXAKXTHUQZYDXRBJYFYCXQDYFNEYBXPYFYAXOXEUDXCXTHURUSUTVAVBSVCV
+      GZVDHUGEUNUPZUOVEVFAUGEWTVHVHUGVHUIAVIVJOVKVLAXIBJAXDJUIZUKZXHNEXCGEGUBZX
+      DUCZYKIUCZUDUEZUFZUCZXOUDUEZUFZDYJNEXGYQYJXCEUIZUKZXGXEXCIUCZUDUEZXOUDUEZ
+      YQYTXGXEUUAXOUDUEZUDUEZUUCYTXFUUDXEUDYTCXCWSUUDEWTUGWTVMWPXCUQWQUUAWRXOUD
+      WPXCIVNWPXCHVNVOYJYSVSZYTUUAXOYJEUGXCIAXKYIXLVPUOZYJEUGXCHAXNYIYHVPUOZVEV
+      QUSYTUUCUUEYTXEUUAXOYJEUGXCXDYJXDXAUIEUGXDULAJXAXDPVRXDUGEUNUPUOZUUGUUHVT
+      WAWBYTYQUUCYTYPUUBXOUDYTGXCYNUUBEYOUGYOVMYKXCUQYLXEYMUUAUDYKXCXDVNYKXCIVN
+      VOUUFYTXEUUAUUIUUGVEVQWCWAWBWDYJNEXCUAUBZUCZXOUDUEZUFZDUIZYRDUIUAJYOUUJYO
+      UQZUUMYRDUUONEUULYQUUOUUKYPXOUDXCUUJYOURWCUTVAAUUNUAJUJZYIAXSUUPAXMXSYGWE
+      UUNXRUAJBUUJXDUQZUUMXQDUUQNEUULXPUUQUUKXEXOUDXCUUJXDURWCUTVAWIWFVPYJAYIIJ
+      UIZYOJUIAYIWJAYIVSAUURYIQVPAJGMFEXDIMUBXDUQGWGFUBIUQGWGTWHWKWLWMWNWOYEXJL
+      WTXAKXTWTUQZYDXIBJUUSYCXHDUUSNEYBXGUUSYAXFXEUDXCXTWTURUSUTVAVBSVCWF $.
+  $}
+
+  ${
+    $d p w l a b i f g x s d e k r h j v y m n t q ph $.
+    $d p w l a b i f g x s d e k r h j v y m n t q A $.
+    $d p w l a b i f g x s d e k r h j v y m n t q J $.
+    $d p w l a b i f g x s d e k r h j v y m n t q N $.
+    $d p w l a b i f g x s d e k r h j v y m n t q T $.
+    $d p w l a b i f g x s d e k r h j v y m n t q I $.
+    $d p w l a b i f g x s d e k r h j v y m n t q S $.
+    $d p w l a b i f g x s d e k r h j v y m n t q F $.
+    $d p w l a b i f g x s d e k r h j v y m n t q E $.
+    stoweicspan.1 $e |- ( ph -> J e. Comp ) $.
+    stoweicspan.2 $e |- ( ph -> I C_ ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    stoweicspan.3 $e |- ( ph -> I C_ S ) $.
+    stoweicspan.4 $e |- ( ph -> ( v e. T |-> 1 ) e. I ) $.
+    stoweicspan.5 $e |- T = U. J $.
+    stoweicspan.6 $e |- N = { p e. ( CC ^m T ) | A. w e. I ( l e. T |-> (
+      ( w ` l ) x. ( p ` l ) ) ) e. S } $.
+    stoweicspan.7 $e |- A = { a e. ( J Cn ( topGen ` ran (,) ) ) | A. b e.
+      N ( i e. T |-> ( ( a ` i ) x. ( b ` i ) ) ) e. N } $.
+    stoweicspan.8 $e |- ( ( ph /\ d e. I /\ e e. I ) -> ( k e. T |-> ( ( d
+      ` k ) x. ( e ` k ) ) ) e. I ) $.
+    stoweicspan.9 $e |- ( ( ph /\ j e. I ) -> ( * o. j ) e. I ) $.
+    stoweicspan.10 $e |- ( ( ph /\ ( r e. T /\ h e. T /\ r =/= h ) ) -> E.
+      j e. I ( j ` r ) =/= ( j ` h ) ) $.
+    stoweicspan.11 $e |- ( ( ph /\ f e. S /\ g e. S ) -> ( i e. T |-> ( (
+      f ` i ) + ( g ` i ) ) ) e. S ) $.
+    stoweicspan.12 $e |- ( ( ( ph /\ x e. CC ) /\ f e. S ) -> ( i e. T |->
+      ( x x. ( f ` i ) ) ) e. S ) $.
+    stoweicspan.13 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    stoweicspan.14 $e |- ( ph -> E e. RR+ ) $.
+    $( Complex Stone-Weierstrass in a form for character expansions.  On a
+      compact space let I be a separating family of continuous complex
+      functions containing one and closed under products and conjugation.
+      Then any complex vector space S of functions containing I
+      approximates every continuous complex function uniformly.  The space
+      S itself need not be closed under products.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    stoweicspan $p |- ( ph -> E. q e. S A. t e. T ( abs ` ( ( q ` t ) - (
+      F ` t ) ) ) < E ) $=
+      ( vy.tru vm vn v.vs cv cfv cmin co cabs clt wbr wral wrex cid cc cmap wss
+      cmul cmpt wcel ssrab3 a1i wa cvv cuni wceq ccmp uniexg syl eqeltrd adantr
+      caddc wf ctopon ccnfld ccn ctop cmptop jca istopon sylibr eqid cnfldtopon
+      ctopn sselda cnf2 syl3anc cnex elmapd ex ssrdv simpr 3expa adantllr 3impa
+      mpbird cfninvadd cfninvscale fvi cfninvmul ccj ccom coeq2d wne w3a fveq1d
+      adantlr neeq12d biimprd reximdva mpd cfninvone stoweicdense wi cfninvss
+      ssrexv ) AFVFZUBVFVGYRQVGVHVIVJVGPVKVLFJVMZUBTVNZYSUBIVNZAVBCEFVCVDVEJMNP
+      QRSTVOUAUBUDUELUHTVPJVQVIZVRAUGJUGVFZDVFVGUUCUCVFVGVSVIVTIWADRVMUCUUBTUMW
+      BWCULUNAVCVFZTWAZVDVFZTWAZMJMVFZUUDVGUUHUUFVGWMVIVTTWAAUUEWDZUUGWDZDGHIJM
+      UUDUUFRTUCUGUUIJWEWAZUUGAUUKUUEAJSWFZWEJUULWGZAULWCZASWHWAZUULWEWAUHSWHWI
+      WJWKZWLWLUUIRUUBVRZUUGAUUQUUEANRUUBANVFZRWAZUURUUBWAZAUUSWDZUUTJVPUURWNZU
+      VASJWOVGWAZWPXEVGZVPWOVGWAZUURSUVDWQVIZWAUVBAUVCUUSASWRWAZUUMWDUVCAUVGUUM
+      AUUOUVGUHSWSWJUUNWTJSXAXBWLAUVEUUSUVEAUVDUVDXCXDWCWLARUVFUURUIXFZUURSUVDJ
+      VPXGXHUVAVPJUURWEWEAVPWEWAZUUSUVIAXIWCWLAUUKUUSUUPWLZXJXQXKXLZWLWLUUIUUEU
+      UGAUUEXMWLUUIUUGXMUMUUJGVFZIWAZHVFZIWAZMJUUHUVLVGZUUHUVNVGWMVIVTIWAZUUIUV
+      MUVOUVQUUGAUVMUVOUVQUUEAUVMUVOUVQURXNXOXOXPXRXPAVBVFZVPWAZWDZUUEWDBDGUVRI
+      JMUUDRTUCUGUVTUUKUUEAUUKUVSUUPWLWLUVTUUQUUEAUUQUVSUVKWLWLUVTUVSUUEAUVSXMW
+      LUVTUUEXMUMUVTBVFZVPWAZUVMMJUWAUVPVSVIVTIWAZUUEAUWBUVMUWCUVSUSXOXOXSUVAUU
+      RVOVGZUURUVFUVAUUSUWDUURWGZAUUSXMZUURRXTWJZUVHWKUVAUEVFZTWAZWDZDVEIJKOUWH
+      UWDRTUCUFUGUVAUUKUWIUVJWLZUVAUUQUWIAUUQUUSUVKWLWLZUVAUWDRWAUWIUVAUWDUURRU
+      WGUWFWKWLUVAUWIXMZUMUWJUFVFZRWAZKVFZRWAZOJOVFZUWNVGUWRUWPVGVSVIVTRWAZUVAU
+      WOUWQUWSUWIAUWOUWQUWSUUSAUWOUWQUWSUOXNXOXOXPZYAUWJDVEIJKOUWHYBUWDYCZRTUCU
+      FUGUWKUWLUVAUXARWAUWIUVAUXAYBUURYCRUVAUWDUURYBUWGYDUPWKWLUWMUMUWTYAAUAVFZ
+      JWALVFZJWAUXBUXCYEYFZWDZUXBUURVGZUXCUURVGZYEZNRVNUXBUWDVGZUXCUWDVGZYEZNRV
+      NUQUXEUXHUXKNRUXEUUSWDZUXKUXHUXLUXIUXFUXJUXGUXLUXBUWDUURAUUSUWEUXDUWGYHZY
+      GUXLUXCUWDUURUXMYGYIYJYKYLVAADEIJRTUCUGUUPUVKUJUMYMUTYNATIVRYTUUAYOADEIJR
+      TUCUGUKUMYPYSUBTIYQWJYL $.
+  $}
+
 
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=

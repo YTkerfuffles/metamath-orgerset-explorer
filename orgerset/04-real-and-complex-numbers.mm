@@ -14502,6 +14502,26 @@ $)
     mulcanad $p |- ( ph -> A = B ) $=
     ( cmul co wceq mulcand mpbid ) ADBJKDCJKLBCLIABCDEFGHMN $.
   $}
+  ${
+    mulcycle2.1 $e |- ( ph -> X e. CC ) $.
+    mulcycle2.2 $e |- ( ph -> Y e. CC ) $.
+    mulcycle2.3 $e |- ( ph -> R e. RR ) $.
+    mulcycle2.4 $e |- ( ph -> 0 <_ R ) $.
+    mulcycle2.5 $e |- ( ph -> Y = ( R x. X ) ) $.
+    mulcycle2.6 $e |- ( ph -> X = ( R x. Y ) ) $.
+    $( If multiplication by the same nonnegative real number interchanges
+      two complex numbers, they are equal.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    mulcycle2 $p |- ( ph -> X = Y ) $=
+      ( c1 caddc co cr a1i cc0 wbr cmul eqcomd eqtrd wcel 1re recnd clt wne 0re
+      addcld readdcld 0lt1 cle addge01d ltletrd syl2anc adddird mullidd oveq12d
+      mpbid ltne addcomd mulcanad ) ACDKBLMZEFAKBAKKNUAAUBOZUCZABGUCZUGAPNUAZPV
+      AUDQVAPUEVEAUFOZAPKVAVFVBAKBVBGUHPKUDQAUIOAPBUJQKVAUJQHAKBVBGUKUQULPVAURU
+      MAVACRMZDCLMZVADRMZAVGCDLMZVHAVGKCRMZBCRMZLMVJAKBCVCVDEUNAVKCVLDLACEUOADV
+      LISUPTACDEFUSTAVIVHAVIKDRMZBDRMZLMVHAKBDVCVDFUNAVMDVNCLADFUOACVNJSUPTSTUT
+      $.
+  $}
+
 
   ${
     mulcan2ad.h1 $e |- ( ph -> A e. CC ) $.
@@ -41211,6 +41231,29 @@ $)
     LVLBCDWKWHVKWPVMVNVOWOXDWLWCXBWOXCWLBCWNBCVPWRWOWSXCWLWCZWOWSTWNXEWNBCV
     QXCWLWNXAVRVSVHVTWAWBWDWEWFWG $.
   $}
+  ${
+    $d x y ph $.
+    $d x y A $.
+    $d x R $.
+    $d x O $.
+    $d y B $.
+    suprnmptnear.1 $e |- ( ph -> A =/= (/) ) $.
+    suprnmptnear.2 $e |- ( ph -> R e. RR+ ) $.
+    suprnmptnear.3 $e |- ( ( ph /\ x e. A ) -> B e. RR ) $.
+    suprnmptnear.4 $e |- ( ph -> E. y e. RR A. x e. A B <_ y ) $.
+    suprnmptnear.5 $e |- O = sup ( ran ( x e. A |-> B ) , RR , < ) $.
+    $( Approximate the supremum of a nonempty bounded family of real
+      numbers from below.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    suprnmptnear $p |- ( ph -> E. x e. A ( O - R ) < B ) $=
+      ( clt wbr wrex cle wn cr ltnled mpbid cmin co wral cmpt crn csup wceq a1i
+      suprclrnmpt eqeltrd ltsubrpd rpred resubcld eqeltrrd suprleubrnmpt notbid
+      nfv breqtrd rexnal sylibr cv wcel wa adantr rexbidva mpbird ) AGFUAUBZDMN
+      ZBCODVGPNZQZBCOZAVIBCUCZQZVKABCDUDUERMUFZVGPNZQZVMAVGVNMNVPAVGGVNMAGFAGVN
+      RGVNUGALUHZABCDEABUQZHJKUIUJZIUKVQURAVGVNAGFVSAFIULUMZAGVNRVQVSUNSTAVOVLA
+      BCDEVGVRHJKVTUOUPTVIBCUSUTAVHVJBCABVACVBZVCVGDAVGRVBWAVTVDJSVEVF $.
+  $}
+
 
   ${
     $d i t u v y $.
@@ -91823,6 +91866,21 @@ $( Complex conjugate function. $)
     cjcjd $p |- ( ph -> ( * ` ( * ` A ) ) = A ) $=
     ( cc wcel ccj cfv wceq cjcj syl ) ABDEBFGFGBHCBIJ $.
   $}
+  ${
+    $d t ph $.
+    $d t T $.
+    $d t F $.
+    cjcjco.1 $e |- ( ph -> F : T --> CC ) $.
+    $( Pointwise complex conjugation is an involution on complex-valued
+      functions.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cjcjco $p |- ( ph -> ( * o. ( * o. F ) ) = F ) $=
+      ( vt ccj ccom cc wf cjf a1i fcod ffnd cv wcel wa cfv adantr fvco3d eqtrd
+      simpr fveq2d ffvelcdmda cjcjd eqfnfvd ) AEBFFCGZGZCABHUGABHHFUFHHFIAJKZAB
+      HHFCUHDLZLMABHCDMAENZBOZPZUJUGQZUJCQZFQZFQZUNULUMUJUFQZFQUPULBHUJFUFABHUF
+      IUKUIRAUKUAZSULUQUOFULBHUJFCABHCIUKDRURSUBTULUNABHUJCDUCUDTUE $.
+  $}
+
 
   ${
     reim0bd.h1 $e |- ( ph -> A e. CC ) $.
@@ -95770,6 +95828,34 @@ $( Plus-or-minus symbol (for comments only) $)
     absnegd $p |- ( ph -> ( abs ` -u A ) = ( abs ` A ) ) $=
     ( cc wcel cneg cabs cfv wceq absneg syl ) ABDEBFGHBGHICBJK $.
   $}
+  ${
+    cnreabsadd.1 $e |- ( ph -> X e. CC ) $.
+    $( Adding the modulus to the real part gives a nonnegative real
+      number.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnreabsadd $p |- ( ph -> ( ( Re ` X ) + ( abs ` X ) ) e. ( 0 [,) +oo )
+      ) $=
+      ( cre cfv cabs caddc co cr wcel cc0 cle wbr wa cpnf recld abscld readdcld
+      cico cneg recnd negidd renegcld absnegd breqtrd cc absrele letrd leadd2dd
+      leabsd syl eqbrtrrd jca elrege0 sylibr ) ABDEZBFEZGHZIJZKURLMZNURKOSHJAUS
+      UTAUPUQABCPZABCQZRAUPUPTZGHKURLAUPAUPVAUAZUBAVCUQUPAUPVAUCZVBVAAVCUPFEZUQ
+      VEAUPVDQVBAVCVCFEVFLAVCVEUJAUPVDUDUEABUFJVFUQLMCBUGUKUHUIULUMURUNUO $.
+  $}
+
+  ${
+    cnimabsadd.1 $e |- ( ph -> X e. CC ) $.
+    $( Adding the modulus to the imaginary part gives a nonnegative real
+      number.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnimabsadd $p |- ( ph -> ( ( Im ` X ) + ( abs ` X ) ) e. ( 0 [,) +oo )
+      ) $=
+      ( cim cfv cabs caddc co cr wcel cc0 cle wbr wa cpnf imcld abscld readdcld
+      cico cneg recnd negidd renegcld absnegd breqtrd cc absimle letrd leadd2dd
+      leabsd syl eqbrtrrd jca elrege0 sylibr ) ABDEZBFEZGHZIJZKURLMZNURKOSHJAUS
+      UTAUPUQABCPZABCQZRAUPUPTZGHKURLAUPAUPVAUAZUBAVCUQUPAUPVAUCZVBVAAVCUPFEZUQ
+      VEAUPVDQVBAVCVCFEVFLAVCVEUJAUPVDUDUEABUFJVFUQLMCBUGUKUHUIULUMURUNUO $.
+  $}
+
 
   ${
     abscjd.h1 $e |- ( ph -> A e. CC ) $.
@@ -95779,6 +95865,22 @@ $( Plus-or-minus symbol (for comments only) $)
     abscjd $p |- ( ph -> ( abs ` ( * ` A ) ) = ( abs ` A ) ) $=
     ( cc wcel ccj cfv cabs wceq abscj syl ) ABDEBFGHGBHGICBJK $.
   $}
+  ${
+    cjunitpair.1 $e |- ( ph -> A e. CC ) $.
+    cjunitpair.2 $e |- ( ph -> B e. CC ) $.
+    cjunitpair.3 $e |- ( ph -> ( abs ` A ) = 1 ) $.
+    $( Pairing with the conjugate of a number of modulus one gives one
+      precisely at that number.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cjunitpair $p |- ( ph -> ( ( ( * ` A ) x. B ) = 1 <-> B = A ) ) $=
+      ( ccj cfv cmul co c1 wceq c2 cexp cabs eqcomd eqtrd a1i cc0 wne absvalsqd
+      cjcld mulcomd oveq1d sq1 eqeq2d wa wcel clt wbr 0lt1 ltne syl2anc eqnetrd
+      cr 0re mulne0bd mpbird simpld mulcand bitrd ) ABGHZCIJZKLVCVBBIJZLCBLAKVD
+      VCAVDKAVDKMNJZKAVDBOHZMNJZVEAVDBVBIJZVGAVBBABDUBZDUCAVGVHABDUAPQAVFKMNFUD
+      QVEKLAUERQZPUFACBVBEDVIAVBSTZBSTZAVKVLUGVDSTAVDKSVJASUOUHZSKUIUJZKSTVMAUP
+      RVNAUKRSKULUMUNAVBBVIDUQURUSUTVA $.
+  $}
+
 
   ${
     releabsd.h1 $e |- ( ph -> A e. CC ) $.
@@ -97334,6 +97436,25 @@ $( Plus-or-minus symbol (for comments only) $)
     ( cc wcel cmin co cabs cfv caddc cle wbr abs3dif syl3anc ) ABHICHIDHIBC
     JKLMBDJKLMDCJKLMNKOPEFGBCDQR $.
   $}
+  ${
+    absdiffhalf.1 $e |- ( ph -> A e. CC ) $.
+    absdiffhalf.2 $e |- ( ph -> B e. CC ) $.
+    absdiffhalf.3 $e |- ( ph -> X e. CC ) $.
+    absdiffhalf.4 $e |- ( ph -> R e. RR ) $.
+    absdiffhalf.5 $e |- ( ph -> ( abs ` ( X - A ) ) < ( R / 2 ) ) $.
+    absdiffhalf.6 $e |- ( ph -> ( abs ` ( X - B ) ) < ( R / 2 ) ) $.
+    $( Two complex numbers within half the prescribed distance of a common
+      point are within the prescribed distance of one another.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    absdiffhalf $p |- ( ph -> ( abs ` ( A - B ) ) < R ) $=
+      ( cmin co cabs cfv subcld abscld clt wbr cr caddc readdcld abs3difd c2 wa
+      cdiv abssubd eqbrtrd jca wcel wi lt2halves syl3anc mpd lelttrd ) ABCLMZNO
+      BELMZNOZECLMZNOZUAMZDAUPABCFGPQAURUTAUQABEFHPQZAUSAECHGPQZUBIABCEFGHUCAUR
+      DUDUFMZRSZUTVDRSZUEZVADRSZAVEVFAUREBLMNOVDRABEFHUGJUHKUIAURTUJUTTUJDTUJVG
+      VHUKVBVCIURUTDULUMUNUO $.
+  $}
+
 
   ${
     absmulnear.1 $e |- ( ph -> A e. CC ) $.
@@ -97369,6 +97490,27 @@ $( Plus-or-minus symbol (for comments only) $)
       DXJUQZAWPXMUQAUBUBUIUKAWJUMUQZWKAYQWRWQTAYQUBDPQWRADUBYRYSWGADYRWHUTUSUTW
       I $.
   $}
+  ${
+    absmulapprox.1 $e |- ( ph -> X e. CC ) $.
+    absmulapprox.2 $e |- ( ph -> Y e. CC ) $.
+    absmulapprox.3 $e |- ( ph -> Z e. CC ) $.
+    absmulapprox.4 $e |- ( ph -> R e. RR+ ) $.
+    absmulapprox.5 $e |- ( ph -> ( abs ` ( X - Y ) ) < ( R / ( ( abs ` Z )
+      + 1 ) ) ) $.
+    $( Scale an approximation by an arbitrary complex number, allowing the
+      multiplier to vanish.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    absmulapprox $p |- ( ph -> ( abs ` ( ( X x. Z ) - ( Y x. Z ) ) ) < R ) $=
+      ( cmul co cmin cabs cfv clt eqtrd abscld recnd c1 subdird absmuld mulcomd
+      eqcomd fveq2d subcld caddc remulcld wcel 1re readdcld rpred absge0d ltp1d
+      cr a1i ltled lemul1ad wbr cdiv cc0 lelttrd elrpd ltmuldivd mpbird eqbrtrd
+      0re ) ACEKLDEKLMLZNOZENOZCDMLZNOZKLZBPAVIVLVJKLZVMAVIVKEKLZNOVNAVHVONAVOV
+      HACDEFGHUAUDUEAVKEACDFGUFZHUBQAVLVJAVLAVKVPRZSZAVJAEHRZSUCQAVMVJTUGLZVLKL
+      ZBAVJVLVSVQUHAVTVLAVJTVSTUOUIAUJUPUKZVQUHABIULZAVJVTVLVSWBVQAVKVPUMAVJVTV
+      SWBAVJVSUNZUQURAWAVLVTKLZBPAVTVLAVTWBSVRUCAWEBPUSVLBVTUTLPUSJAVLBVTVQWCAV
+      TWBAVAVJVTVAUOUIAVGUPVSWBAEHUMWDVBVCVDVEVFVBVF $.
+  $}
+
 
   ${
     absdivnear.1 $e |- ( ph -> K e. RR ) $.
@@ -98871,6 +99013,70 @@ $( Explicit formula for the complex square root in terms of the
     VBUQKAUTGDEZVBIJTVBIJVBAGURVDVEUFAVFTVBIVFTUGAUJSUHAVBAVBAURVEUIPUKULUM
     UN $.
   $}
+  ${
+    remullin.1 $e |- ( ph -> A e. CC ) $.
+    remullin.2 $e |- ( ph -> B e. CC ) $.
+    $( Multiplication by the real part as a linear combination of
+      multiplication by the number and its conjugate.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    remullin $p |- ( ph -> ( ( Re ` A ) x. B ) = ( ( ( 1 / 2 ) x. ( A x. B
+      ) ) + ( ( 1 / 2 ) x. ( ( * ` A ) x. B ) ) ) ) $=
+      ( cre cfv cmul co c2 cdiv ccj caddc wcel oveq1d a1i eqtrd mulcld divrec2d
+      cc c1 wceq reval syl cjcld addcld 2cn cc0 wne 2ne0 div23d adddird divdird
+      eqcomd oveq12d ) ABFGZCHIZBCHIZJKIZBLGZCHIZJKIZMIZUAJKIZURHIZVDVAHIZMIAUQ
+      URVAMIZJKIZVCAUQBUTMIZCHIZJKIZVHAUQVIJKIZCHIZVKAUPVLCHABTNUPVLUBDBUCUDOAV
+      KVMAVICJABUTDABDUEZUFEJTNAUGPZJUHUIAUJPZUKUNQAVJVGJKABUTCDVNEULOQAURVAJAB
+      CDERZAUTCVNERZVOVPUMQAUSVEVBVFMAURJVQVOVPSAVAJVRVOVPSUOQ $.
+  $}
+
+  ${
+    immullin.1 $e |- ( ph -> A e. CC ) $.
+    immullin.2 $e |- ( ph -> B e. CC ) $.
+    $( Multiplication by the imaginary part as a linear combination of
+      multiplication by the number and its conjugate.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    immullin $p |- ( ph -> ( ( Im ` A ) x. B ) = ( ( ( 1 / ( 2 x. _i ) )
+      x. ( A x. B ) ) + ( -u ( 1 / ( 2 x. _i ) ) x. ( ( * ` A ) x. B ) ) )
+      ) $=
+      ( cfv cmul co c2 ci cdiv cneg caddc cmin cc wcel a1i mulcld eqcomd eqtrd
+      cim c1 ccj imval2 syl oveq1d cjcld subcld 2cn csqrt sqrtm1 neg1cn sqrtcld
+      wceq eqeltrd cc0 wne 2ne0 ine0 mulne0d div23d subdird divsubdird divrec2d
+      oveq12d reccld negsubd mulneg1d oveq2d ) ABUAFZCGHZUBIJGHZKHZBCGHZGHZVMBU
+      CFZCGHZGHZLZMHZVOVMLVQGHZMHZAVKVOVRNHZVTAVKVNVLKHZVQVLKHZNHZWCAVKVNVQNHZV
+      LKHZWFAVKBVPNHZCGHZVLKHZWHAVKWIVLKHZCGHZWKAVJWLCGABOPVJWLUNDBUDUEUFAWKWMA
+      WICVLABVPDABDUGZUHEAIJIOPAUIQZAJUBLZUJFZOJWQUNAUKQAWPWPOPAULQUMUOZRZAIJWO
+      WRIUPUQAURQJUPUQAUSQUTZVASTAWJWGVLKABVPCDWNEVBUFTAVNVQVLABCDERZAVPCWNERZW
+      SWTVCTAWDVOWEVRNAVNVLXAWSWTVDAVQVLXBWSWTVDVETAVTWCAVOVRAVMVNAVLWSWTVFZXAR
+      AVMVQXCXBRVGSTAWBVTAWAVSVOMAVMVQXCXBVHVIST $.
+  $}
+
+  ${
+    reimapprox.1 $e |- ( ph -> X e. CC ) $.
+    reimapprox.2 $e |- ( ph -> Y e. CC ) $.
+    reimapprox.3 $e |- ( ph -> Z e. CC ) $.
+    reimapprox.4 $e |- ( ph -> E e. RR+ ) $.
+    reimapprox.5 $e |- ( ph -> ( abs ` ( X - ( Re ` Z ) ) ) < ( E / 2 ) ) $.
+    reimapprox.6 $e |- ( ph -> ( abs ` ( Y - ( Im ` Z ) ) ) < ( E / 2 ) ) $.
+    $( Combine approximations to the real and imaginary parts of a complex
+      number.  The two approximants may themselves be complex.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    reimapprox $p |- ( ph -> ( abs ` ( ( X + ( _i x. Y ) ) - Z ) ) < E ) $=
+      ( ci cmul co caddc cmin cabs cfv c1 eqtrd cre cim clt replimd oveq2d cneg
+      csqrt cc wceq sqrtm1 wcel neg1cn sqrtcld eqeltrd mulcld recld recnd imcld
+      addsub4d subdid eqcomd fveq2d subcld addcld abscld readdcld rpred abstrid
+      a1i c2 cdiv rphalfcld absmuld absi mullidd eqbrtrd lt2addd rpcnd 2halvesd
+      oveq1d breqtrd lelttrd ) ACLDMNZONZEPNZQRCEUARZPNZLDEUBRZPNZMNZONZQRZBUCA
+      WEWKQAWEWGWCLWHMNZPNZONZWKAWEWDWFWMONZPNWOAEWPWDPAEHUDUEACWCWFWMFALDALSUF
+      ZUGRZUHLWRUIAUJVIAWQWQUHUKAULVIUMUNZGUOAWFAEHUPUQZALWHWSAWHAEHURUQZUOUSTA
+      WKWOAWJWNWGOALDWHWSGXAUTUEVATVBAWLWGQRZWJQRZONZBAWKAWGWJACWFFWTVCZALWIWSA
+      DWHGXAVCZUOZVDVEAXBXCAWGXEVEZAWJXGVEZVFABIVGAWGWJXEXGVHAXDBVJVKNZXJONBUCA
+      XBXCXJXJXHXIAXJABIVLVGZXKJAXCWIQRZXJUCAXCSXLMNZXLAXCLQRZXLMNXMALWIWSXFVMA
+      XNSXLMXNSUIAVNVIVTTAXLAXLAWIXFVEUQVOTKVPVQABABIVRVSWAWBVP $.
+  $}
+
 
   ${
     absdiagpart.1 $e |- ( ph -> X e. CC ) $.
@@ -116627,6 +116833,49 @@ $( Indicate that "k" is not bound in "A" in the definition of csu. $)
     ( vx.wal vy.tru cim cc cr wf wss imf axresscn fss mp2an imadd fsumrelem
     cv ) AGBCHDIEFJKILKJMJJILNOJKJIPQGTHTRS $.
   $}
+  ${
+    $d i j ph $.
+    $d i j F $.
+    $d i j A $.
+    iserrepart.1 $e |- ( ph -> F : NN --> CC ) $.
+    iserrepart.2 $e |- ( ph -> seq 1 ( + , F ) ~~> A ) $.
+    $( The series of real parts of a convergent complex series converges
+      to the corresponding part of the sum.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    iserrepart $p |- ( ph -> seq 1 ( + , ( Re o. F ) ) ~~> ( Re ` A ) ) $=
+      ( vj vi caddc c1 cseq cre cvv cn nnuz wcel a1i cc cv cfv adantr ccom serf
+      seqex cz 1z ffvelcdmda wa cfz co csu wss 1nn fzssnn syl sseldd fvco3d cuz
+      wf simpr wceq eleqtrd ffvelcdmd recld recnd fsumser eqcomd cfn fzfi eqtrd
+      fsumre eqidd fveq2d climre ) ABFHCIJZHKCUAZIJZILMNEVPLOAHVOIUCPIUDOAUEPZA
+      MQFRZVNAFCIMNVQAMQVRCDUFUBUFAVRMOZUGZVRVPSZIVRUHUIZGRZCSZGUJZKSZVRVNSZKSV
+      TWAWBWDKSZGUJZWFVTWIWAVTWHGVOIVRVTWCWBOZUGZMQWCKCVTMQCURZWJAWLVSDTTZWKWBM
+      WCVTWBMUKZWJAWNVSAIMOZWNWOAULPIVRUMUNTTVTWJUSUOZUPVTVRMIUQSZAVSUSAMWQUTZV
+      SWRANPTVAZWKWHWKWDWKMQWCCWMWPVBZVCVDVEVFVTWFWIVTWBWDGAWBVGOZVSXAAIVRVHPTW
+      TVJVFVIVTWEWGKVTWDGCIVRWKWDVKWSWTVEVLVIVM $.
+  $}
+
+  ${
+    $d i j ph $.
+    $d i j F $.
+    $d i j A $.
+    iserimpart.1 $e |- ( ph -> F : NN --> CC ) $.
+    iserimpart.2 $e |- ( ph -> seq 1 ( + , F ) ~~> A ) $.
+    $( The series of imaginary parts of a convergent complex series
+      converges to the corresponding part of the sum.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    iserimpart $p |- ( ph -> seq 1 ( + , ( Im o. F ) ) ~~> ( Im ` A ) ) $=
+      ( vj vi caddc c1 cseq cim cvv cn nnuz wcel a1i cc cv cfv adantr ccom serf
+      seqex cz 1z ffvelcdmda wa cfz co csu wss 1nn fzssnn syl sseldd fvco3d cuz
+      wf simpr wceq eleqtrd ffvelcdmd imcld recnd fsumser eqcomd cfn fzfi eqtrd
+      fsumim eqidd fveq2d climim ) ABFHCIJZHKCUAZIJZILMNEVPLOAHVOIUCPIUDOAUEPZA
+      MQFRZVNAFCIMNVQAMQVRCDUFUBUFAVRMOZUGZVRVPSZIVRUHUIZGRZCSZGUJZKSZVRVNSZKSV
+      TWAWBWDKSZGUJZWFVTWIWAVTWHGVOIVRVTWCWBOZUGZMQWCKCVTMQCURZWJAWLVSDTTZWKWBM
+      WCVTWBMUKZWJAWNVSAIMOZWNWOAULPIVRUMUNTTVTWJUSUOZUPVTVRMIUQSZAVSUSAMWQUTZV
+      SWRANPTVAZWKWHWKWDWKMQWCCWMWPVBZVCVDVEVFVTWFWIVTWBWDGAWBVGOZVSXAAIVRVHPTW
+      TVJVFVIVTWEWGKVTWDGCIVRWKWDVKWSWTVEVLVIVM $.
+  $}
+
 
   ${
     $d A k $.  $d T k $.  $d k ph $.
@@ -128001,6 +128250,42 @@ $)
     GRWBWCWDYDXKYHLXFYDXBXGWPYGDYAYLDYFJDJWEYMWFYRYSYTUUCWPUUCCUUFWHWIUULCY
     FJUUGOYDYGYDYFUUMWHWIVTSWJWKEWL $.
   $}
+  ${
+    $d k ph $.
+    $d k F $.
+    $d k G $.
+    $d n ph $.
+    $d n F $.
+    $d n G $.
+    $d n A $.
+    $d n B $.
+    $d n k $.
+    $d m n $.
+    $d m F $.
+    prodlimabsle.1 $e |- ( ph -> seq 1 ( x. , F ) ~~> A ) $.
+    prodlimabsle.2 $e |- ( ph -> seq 1 ( x. , G ) ~~> B ) $.
+    prodlimabsle.3 $e |- ( ( ph /\ k e. NN ) -> ( F ` k ) e. CC ) $.
+    prodlimabsle.4 $e |- ( ( ph /\ k e. NN ) -> ( G ` k ) e. RR ) $.
+    prodlimabsle.5 $e |- ( ( ph /\ k e. NN ) -> ( abs ` ( F ` k ) ) <_ ( G
+      ` k ) ) $.
+    $( Comparison of two convergent sequences of partial products by a
+      termwise absolute bound.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    prodlimabsle $p |- ( ph -> ( abs ` A ) <_ B ) $=
+      ( vn vm cabs cfv cn c1 wcel cr cle cv cmul cseq cmpt nnuz cz a1i cvv nnex
+      1z mptex wa co cprod cc eqidd simpr eleqtrdi simpl elfznn syl2an fprodser
+      cfz cuz cfn fzfi adantr fprodcl eqeltrrd eqid wceq fveq2d fvmptd3 climabs
+      abscld eqeltrd recnd fprodrecl eqcomd fprodabs2 eqtrd nfv absge0d fprodle
+      id wbr eqbrtrd breqtrd climle ) ABNOCLMPMUAZUBEQUCZOZNOZUDZUBFQUCZQPUEQUF
+      RAUJUGZABLWKWNQUHPUEGWNUHRAMPWMUIUKUGWPALUAZPRZULZQWQVCUMZDUAZEOZDUNZWQWK
+      OZUOWSXBDEQWQWSXAWTRZULZXBUPWSWQPQVDOAWRUQZUEURZWSAXAPRZXBUORXEAWRUSZXAWQ
+      UTZIVAZVBZWSWTXBDAWTVERZWRXNAQWQVFUGVGZXLVHVIZWSMWQWMXDNOZPWNSWNVJWJWQVKZ
+      WLXDNXRWJWQWKXRWEVLVLXGWSXDXPVOZVMZVNHWSWQWNOZXQSXTXSVPWSWTXAFOZDUNZWQWOO
+      ZSWSYBDFQWQXFYBUPXHXFYBWSAXIYBSRXEXJXKJVAZVQVBZWSWTYBDXOYEVRVIWSYAXQYDTXT
+      WSXQYCYDTWSXQWTXBNOZDUNZYCTWSXQXCNOZYHWSYIXQWSXCXDNXMVLVSWSWTXBDXOXLVTWAW
+      SWTYGYBDWSDWBXOXFXBXLVOXFXBXLWCYEWSAXIYGYBTWFXEXJXKKVAWDWGYFWHWGWI $.
+  $}
+
 
   ${
     $d ph k $.
@@ -128632,6 +128917,338 @@ $)
     SSVHZAXSARVBXREKAYOROFJUVGSSVHZUVIYHPEFUHUVJAYAARVBXTEKAYORPFJUVOSSVHZU
     VQUVRXEXFAXJXLXNUVCUVHUVPXGAXQXSYAUVSUVTUWAXGXF $.
   $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Limits of products directed by finite subsets
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d k ph $.
+    $d k A $.
+    $d k B $.
+    fprodless.1 $e |- ( ph -> A e. Fin ) $.
+    fprodless.2 $e |- ( ph -> B C_ A ) $.
+    fprodless.3 $e |- ( ( ph /\ k e. A ) -> C e. RR+ ) $.
+    fprodless.4 $e |- ( ( ph /\ k e. A ) -> 1 <_ C ) $.
+    $( A finite product of factors at least one is monotone in the index
+      set.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 31-Dec-2026.) $)
+    fprodless $p |- ( ph -> prod_ k e. B C <_ prod_ k e. A C ) $=
+      ( cprod cmul co cle c1 cfn wcel wss sselda syldan a1i cdif syl2anc cv crp
+      ssfi fprodrpcl rpcnd mullidd eqcomd cr 1re diffi wa difss rpred fprodrecl
+      syl rpge0d nfv wbr fprodge1 lemul1ad eqbrtrd cin wceq disjdifr cun undifr
+      c0 sylib fprodsplit breqtrrd ) ACDEJZBCUAZDEJZVMKLZBDEJMAVMNVMKLZVPMAVQVM
+      AVMAVMACDEABOPZCBQZCOPFGBCUEUBAEUCZCPVTBPZDUDPZACBVTGRHSUFZUGUHUIANVOVMNU
+      JPAUKTAVNDEAVRVNOPFBCULUQZAVTVNPZUMDAWEWAWBAVNBVTVNBQABCUNTRZHSUOZUPAVMWC
+      UOAVMWCURAVNDEAEUSWDWGAWEWANDMUTWFISVAVBVCAVNCDBEVNCVDVIVEACBVFTAVNCVGZBA
+      VSWHBVEGCBVHVJUIFAWAUMDHUGVKVL $.
+  $}
+  ${
+    $d b c d h y ph $.
+    $d b c d h y A $.
+    $d b c d h y R $.
+    $d b c d h y U $.
+    $d b c d h y W $.
+    fprodmonolim.1 $e |- ( ph -> W e. RR ) $.
+    fprodmonolim.2 $e |- ( ph -> R e. RR+ ) $.
+    fprodmonolim.3 $e |- ( ( ph /\ h e. A ) -> ( U ` h ) e. RR+ ) $.
+    fprodmonolim.4 $e |- ( ( ph /\ h e. A ) -> 1 <_ ( U ` h ) ) $.
+    fprodmonolim.5 $e |- ( ( ph /\ b e. ( ~P A i^i Fin ) ) -> prod_ h e. b
+      ( U ` h ) <_ W ) $.
+    $( A bounded family of finite products of real factors at least one
+      converges to its supremum as the finite index sets increase by
+      inclusion.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    fprodmonolim $p |- ( ph -> ( sup ( ran ( d e. ( ~P A i^i Fin ) |->
+      prod_ h e. d ( U ` h ) ) , RR , < ) e. RR /\ E. b e. ( ~P A i^i Fin
+      ) A. c e. ( ~P A i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( U `
+      h ) - sup ( ran ( d e. ( ~P A i^i Fin ) |-> prod_ h e. d ( U ` h ) )
+      , RR , < ) ) ) < R ) ) ) $=
+      ( vy.tru cfn cr wcel adantlr adantr cpw cin cv cfv cprod cmpt crn clt wss
+      csup cmin co cabs wbr wi wral wrex wceq nfcv prodeq1 cbvmpt rneqi supeq1i
+      a1i nfv c0 0elpw 0fi elind ne0d wa elin2d crp elin1d elpwid sselda syldan
+      simpr fprodrpcl rpred cle ralbidv ralrimiva rspcedvdw suprclrnmpt eqeltrd
+      breq2 suprnmptnear suprubrnmpt2 breqtrrd abssuble0d resubcld c1 fprodless
+      adantllr ltletrd ltsub23d eqbrtrd ex reximdva mpd jca ) AIBUAZPUBZIUCZEUC
+      ZDUDZEUEZUFZUGZQUHUJZQRZGUCZHUCZUIZXNXGEUEZXKUKULUMUDZCUHUNZUOZHXDUPZGXDU
+      QZAXKGXDXMXGEUEZUFZUGZQUHUJZQXKYEURZAQXJYDUHXIYCIXDXHGYBGXHUSIYBUSXEXMXGE
+      UTVAVBVCZVDZAGXDYBOAGVEAXDVFAXCPVFVFXCRABVGVDVFPRAVHVDVIVJZAXMXDRZVKZYBYK
+      XMXGEYKXCPXMAYJVRZVLYKXFXMRXFBRZXGVMRZYKXMBXFYKXMBYKXCPXMYLVNVOVPAYMYNYJL
+      SVQVSVTZAYBOUCZWAUNZGXDUPZYBFWAUNZGXDUPOFQYPFURYQYSGXDYPFYBWAWGWBJAYSGXDN
+      WCWDZWEWFZAXKCUKULZYBUHUNZGXDUQYAAGXDYBOCXKYIKYOYTYGWHAUUCXTGXDYKUUCXTYKU
+      UCVKZXSHXDUUDXNXDRZVKZXOXRUUFXOVKZXQXKXPUKULZCUHUUFXQUUHURZXOYKUUEUUIUUCA
+      UUEUUIYJAUUEVKZXPXKUUJXPUUJXNXGEUUJXCPXNAUUEVRZVLZUUJXFXNRZYMYNUUJXNBXFUU
+      JXNBUUJXCPXNUUKVNVOVPZAYMYNUUELSVQZVSVTZAXLUUEUUATUUJXPYEXKWAUUJGXDYBOXNX
+      PUUJGVEAYJYBQRZUUEYOSAYROQUQUUEYTTUUKUUPXMXNXGEUTWIAYFUUEYHTWJWKSSTUUGXKC
+      XPUUFXLXOUUDXLUUEYKXLUUCAXLYJUUATTTTUUFCQRZXOUUDUURUUEYKUURUUCAUURYJACKVT
+      ZTTTTUUFXPQRZXOYKUUEUUTUUCAUUEUUTYJUUPSSTZUUGUUBYBXPUUFUUBQRZXOUUDUVBUUEY
+      KUVBUUCAUVBYJAXKCUUAUUSWLTTTTUUFUUQXOUUDUUQUUEYKUUQUUCYOTTTUVAUUFUUCXOUUD
+      UUCUUEYKUUCVRTTYKUUEXOYBXPWAUNZUUCAUUEXOUVCYJUUJXOVKXNXMXGEUUJXNPRXOUULTU
+      UJXOVRUUJUUMYNXOUUOSUUJUUMWMXGWAUNZXOUUJUUMYMUVDUUNAYMUVDUUEMSVQSWNWOWOWP
+      WQWRWSWCWSWTXAXB $.
+  $}
+  ${
+    $d i j b c h ph $.
+    $d i j b c h A $.
+    $d i j b c h B $.
+    $d i j b c h R $.
+    $d i j b c h L $.
+    $d i j b c h U $.
+    $d i j b c h Y $.
+    fprodlimfinc.1 $e |- ( ph -> B C_ A ) $.
+    fprodlimfinc.2 $e |- ( ph -> B e. Fin ) $.
+    fprodlimfinc.3 $e |- ( ph -> R e. RR+ ) $.
+    fprodlimfinc.4 $e |- ( ph -> L e. CC ) $.
+    fprodlimfinc.5 $e |- ( ( ph /\ h e. A ) -> ( Y ` h ) e. CC ) $.
+    fprodlimfinc.6 $e |- ( ( ph /\ h e. ( A \ B ) ) -> ( Y ` h ) = ( U ` h
+      ) ) $.
+    fprodlimfinc.7 $e |- ( ph -> E. i e. ( ~P ( A \ B ) i^i Fin ) A. j e.
+      ( ~P ( A \ B ) i^i Fin ) ( i C_ j -> ( abs ` ( prod_ h e. j ( U ` h
+      ) - L ) ) < ( R / ( ( abs ` prod_ h e. B ( Y ` h ) ) + 1 ) ) ) ) $.
+    $( Adjoin a finite set of complex factors to a converging net of
+      finite products.  The exceptional factors may vanish.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    fprodlimfinc $p |- ( ph -> ( ( L x. prod_ h e. B ( Y ` h ) ) e. CC /\
+      E. b e. ( ~P A i^i Fin ) A. c e. ( ~P A i^i Fin ) ( b C_ c -> ( abs
+      ` ( prod_ h e. c ( Y ` h ) - ( L x. prod_ h e. B ( Y ` h ) ) ) ) < R
+      ) ) ) $=
+      ( adantr cv cfv cprod cmul co wcel wss cmin cabs clt wbr cpw cfn cin wral
+      cc wi wrex sselda syldan fprodcl mulcld c1 caddc cdiv cdif cun wceq sseq1
+      imbi1d ralbidv simpr elin2d unfi syl2anc elin1d elpwid difss2 unssd elpwd
+      wa syl elind c0 disjdifr a1i sylibr simprd undifr sylib eqcomd fprodsplit
+      unss adantlr ssdifd prodeq2dv oveq1d eqtrd adantllr fveq2d diffi eqeltrrd
+      crp ssdisjd disjdif2 simpld eqsstrrd sseq2 prodeq1 breq1d imbi12d rspcdva
+      mpd absmulapprox eqbrtrd ex ralrimiva rspcedvdw rexlimdva2 jca ) AICFUAZJ
+      UBZFUCZUDUEZUPUFKUAZLUAZUGZYFYBFUCZYDUHUEZUIUBZDUJUKZUQZLBULZUMUNZUOZKYNU
+      RZAIYCPACYBFNAYACUFYABUFZYBUPUFZACBYAMUSQUTVAZVBAGUAZHUAZUGZUUAYAEUBZFUCZ
+      IUHUEZUIUBZDYCUIUBVCVDUEVEUEZUJUKZUQZHBCVFZULZUMUNZUOZGUULURYPSAUUMYPGUUL
+      AYTUULUFZWAZUUMWAZYOYTCVGZYFUGZYKUQZLYNUOKUUQYNYEUUQVHZYLUUSLYNUUTYGUURYK
+      YEUUQYFVIVJVKUUOUUQYNUFUUMUUOYMUMUUQUUOUUQBUMUUOYTUMUFCUMUFZUUQUMUFUUOUUK
+      UMYTAUUNVLZVMAUVAUUNNTYTCVNVOZUUOYTCBUUOYTUUJUGYTBUGUUOYTUUJUUOUUKUMYTUVB
+      VPVQZYTBCVRWBACBUGUUNMTVSVTUVCWCTUUPUUSLYNUUPYFYNUFZWAZUURYKUVFUURWAZYJYF
+      CVFZUUCFUCZYCUDUEZYDUHUEZUIUBDUJUVGYIUVKUIUVGYHUVJYDUHUUOUVEUURYHUVJVHZUU
+      MAUVEUURUVLUUNAUVEWAZUURWAZYHUVHYBFUCZYCUDUEUVJUVNUVHCYBYFFUVMUVHCUNWDVHZ
+      UURAUVPUVEUVPACYFWEWFTTUVNUVHCVGZYFUVNCYFUGZUVQYFVHUVNYTYFUGZUVRUVNUURUVS
+      UVRWAZUVMUURVLYTCYFWMZWGWHCYFWIWJWKUVMYFUMUFZUURUVMYMUMYFAUVEVLZVMTZUVNYA
+      YFUFYQYRUVNYFBYAUVMYFBUGZUURUVMYFBUVMYMUMYFUWCVPVQTZUSUVMYQYRUURAYQYRUVEQ
+      WNWNZUTWLUVNUVOUVIYCUDUVNUVHYBUUCFUVNYAUVHUFZYAUUJUFZYBUUCVHZUVNUVHUUJYAU
+      VNYFBCUWFWOZUSUVMUWIUWJUURAUWIUWJUVERWNWNUTWPZWQWRWSWSWQWTUVGDUVIIYCUUOUV
+      EUURUVIUPUFZUUMAUVEUURUWMUUNUVNUVOUVIUPUWLUVNUVHYBFUVNUWBUVHUMUFZUWDYFCXA
+      ZWBUVNUWHYQYRUVNUVHBYAUVNUVHUUJUGUVHBUGUWKUVHBCVRWBUSUWGUTVAXBWSWSUVFIUPU
+      FZUURUUPUWPUVEUUOUWPUUMAUWPUUNPTTTTUVFYCUPUFZUURUUPUWQUVEUUOUWQUUMAUWQUUN
+      YSTTTTUVFDXCUFZUURUUPUWRUVEUUOUWRUUMAUWRUUNOTTTTUVGYTUVHUGZUVIIUHUEZUIUBZ
+      UUGUJUKZUVGYTYTCVFZUVHUVFUXCYTVHZUURUUPUXDUVEUUOUXDUUMUUOYTCUNWDVHUXDUUOY
+      TUUJCUVDAUUJCUNWDVHZUUNUXEACBWEWFTXDYTCXEWBTTTUVGYTYFCUVGUVSUVRUVGUURUVTU
+      VFUURVLUWAWGXFWOXGUVGUUIUWSUXBUQHUULUVHUUAUVHVHZUUBUWSUUHUXBUUAUVHYTXHUXF
+      UUFUXAUUGUJUXFUUEUWTUIUXFUUDUVIIUHUUAUVHUUCFXIWQWTXJXKUVFUUMUURUUPUUMUVEU
+      UOUUMVLTTUVGUUKUMUVHUVGUVHUUJUMUVGUWBUWNUVFUWBUURUVFYMUMYFUUPUVEVLZVMTUWO
+      WBZUVGYFBCUVFUWEUURUVFYFBUVFYMUMYFUXGVPVQTWOVTUXHWCXLXMXNXOXPXQXRXSXMXT
+      $.
+  $}
+
+  ${
+    $d i j b c h ph $.
+    $d i j b c h A $.
+    $d i j b c h B $.
+    $d i j b c h R $.
+    $d i j b c h L $.
+    $d i j b c h U $.
+    $d i j b c h Y $.
+    fprodlimfin.1 $e |- ( ph -> B C_ A ) $.
+    fprodlimfin.2 $e |- ( ph -> B e. Fin ) $.
+    fprodlimfin.3 $e |- ( ph -> R e. RR+ ) $.
+    fprodlimfin.4 $e |- ( ph -> L e. RR ) $.
+    fprodlimfin.5 $e |- ( ( ph /\ h e. A ) -> ( Y ` h ) e. RR ) $.
+    fprodlimfin.6 $e |- ( ( ph /\ h e. ( A \ B ) ) -> ( Y ` h ) = ( U ` h
+      ) ) $.
+    fprodlimfin.7 $e |- ( ph -> E. i e. ( ~P ( A \ B ) i^i Fin ) A. j e. (
+      ~P ( A \ B ) i^i Fin ) ( i C_ j -> ( abs ` ( prod_ h e. j ( U ` h )
+      - L ) ) < ( R / ( ( abs ` prod_ h e. B ( Y ` h ) ) + 1 ) ) ) ) $.
+    $( Adjoin a finite set of real factors to a converging net of finite
+      products.  The exceptional factors may vanish.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    fprodlimfin $p |- ( ph -> ( ( L x. prod_ h e. B ( Y ` h ) ) e. RR /\
+      E. b e. ( ~P A i^i Fin ) A. c e. ( ~P A i^i Fin ) ( b C_ c -> ( abs
+      ` ( prod_ h e. c ( Y ` h ) - ( L x. prod_ h e. B ( Y ` h ) ) ) ) < R
+      ) ) ) $=
+      ( wcel cv cfv cprod cmul co cr wss cmin cabs clt wbr wi cpw cfn wral wrex
+      cin sselda syldan fprodrecl remulcld cc recnd wa fprodlimfinc simprd jca
+      ) AICFUAZJUBZFUCZUDUEZUFTKUALUAZUGVLVIFUCVKUHUEUIUBDUJUKULLBUMUNUQZUOKVMU
+      PZAIVJPACVIFNAVHCTVHBTZVIUFTACBVHMURQUSUTVAAVKVBTVNABCDEFGHIJKLMNOAIPVCAV
+      OVDVIQVCRSVEVFVG $.
+  $}
+
+  ${
+    $d h b c i j r ph $.
+    $d h b c i j r X $.
+    $d h b c i j r Y $.
+    $d h b c i j r A $.
+    $d b c i j r Z $.
+    fprodlimuniq.1 $e |- ( ph -> X e. CC ) $.
+    fprodlimuniq.2 $e |- ( ph -> Z e. CC ) $.
+    fprodlimuniq.3 $e |- ( ( ph /\ h e. A ) -> ( Y ` h ) e. CC ) $.
+    fprodlimuniq.4 $e |- ( ( ph /\ r e. RR+ ) -> E. b e. ( ~P A i^i Fin )
+      A. c e. ( ~P A i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( Y ` h
+      ) - X ) ) < r ) ) $.
+    fprodlimuniq.5 $e |- ( ( ph /\ r e. RR+ ) -> E. b e. ( ~P A i^i Fin )
+      A. c e. ( ~P A i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( Y ` h
+      ) - Z ) ) < r ) ) $.
+    $( Uniqueness of the limit of a net of finite products ordered by
+      inclusion.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    fprodlimuniq $p |- ( ph -> X = Z ) $=
+      ( clt wi cfn wral adantr wcel vi vj wne wn wceq cmin co cabs cfv neirr wa
+      a1i cv wss cprod cdiv wbr cpw cin wrex crp breq2 imbi2d ralbidv ralrimiva
+      c2 rexbidv simpr abssubrp syl3anc rphalfcld rspcdva sseq1 imbi1d cbvrexvw
+      cc sylib rpred cun elin2d unfi syl2anc elin1d elpwid unssd sselda adantlr
+      cr syldan fprodcl adantllr ssun1 sseq2 prodeq1 oveq1d fveq2d breq1d elpwd
+      imbi12d elind mpd ssun2 absdiffhalf ltned rexlimdva2 ex mtod nne ) ADFUCZ
+      UDDFUEAXIDFUFUGUHUIZXJUCZXKUDAXJUJULAXIXKAXIUKZUAUMZIUMZUNZXNCUMZEUIZCUOZ
+      DUFUGZUHUIZXJVFUPUGZOUQZPZIBURZQUSZRZUAYEUTZXKXLHUMZXNUNZYBPZIYERZHYEUTZY
+      GXLYIXTGUMZOUQZPZIYERZHYEUTZYLGVAYAYMYAUEZYPYKHYEYRYOYJIYEYRYNYBYIYMYAXTO
+      VBVCVDVGAYQGVARXIAYQGVAMVESXLXJXLDVPTZFVPTZXIXJVATAYSXIJSZAYTXIKSZAXIVHDF
+      VIVJZVKZVLYKYFHYEUAYHXMUEZYJYCIYEUUEYIXOYBYHXMXNVMVNVDVOVQXLYFXKUAYEXLXMY
+      ETZUKZYFUKZUBUMZXNUNZXRFUFUGZUHUIZYAOUQZPZIYERZUBYEUTZXKUUGUUPYFXLUUPUUFX
+      LYIUUMPZIYERZHYEUTZUUPXLYIUULYMOUQZPZIYERZHYEUTZUUSGVAYAYRUVBUURHYEYRUVAU
+      UQIYEYRUUTUUMYIYMYAUULOVBVCVDVGAUVCGVARXIAUVCGVANVESUUDVLUURUUOHYEUBYHUUI
+      UEZUUQUUNIYEUVDYIUUJUUMYHUUIXNVMVNVDVOVQSSUUHUUOXKUBYEUUHUUIYETZUKZUUOUKZ
+      XJXJUVFXJWHTZUUOUUHUVHUVEUUGUVHYFXLUVHUUFXLXJUUCVRSSSSZUVGDFXJXMUUIVSZXQC
+      UOZUVFYSUUOUUHYSUVEUUGYSYFXLYSUUFUUASSSSUVFYTUUOUUHYTUVEUUGYTYFXLYTUUFUUB
+      SSSSUVFUVKVPTZUUOUUGUVEUVLYFAUUFUVEUVLXIAUUFUKZUVEUKZUVJXQCUVNXMQTZUUIQTZ
+      UVJQTZUVNYDQXMUVMUUFUVEAUUFVHSZVTUVNYDQUUIUVMUVEVHZVTXMUUIWAZWBUVNXPUVJTX
+      PBTZXQVPTZUVNUVJBXPUVNXMUUIBUVNXMBUVNYDQXMUVRWCWDUVNUUIBUVNYDQUUIUVSWCWDW
+      EWFUVMUWAUWBUVEAUWAUWBUUFLWGWGWIWJWKWGSUVIUVGXMUVJUNZUVKDUFUGZUHUIZYAOUQZ
+      UVFUWCUUOUUHUWCUVEUUGUWCYFXLUWCUUFAUWCXIUWCAXMUUIWLULSSSSSUVGYCUWCUWFPIYE
+      UVJXNUVJUEZXOUWCYBUWFXNUVJXMWMUWGXTUWEYAOUWGXSUWDUHUWGXRUVKDUFXNUVJXQCWNZ
+      WOWPWQWSUVFYFUUOUUHYFUVEUUGYFVHSSUVGYDQUVJUVGUVJBQUVGUVOUVPUVQUVGYDQXMUVF
+      UUFUUOUUHUUFUVEUUGUUFYFXLUUFVHSSSZVTUVGYDQUUIUVFUVEUUOUUHUVEVHSZVTUVTWBZU
+      VGXMUUIBUVGXMBUVGYDQXMUWIWCWDUVGUUIBUVGYDQUUIUWJWCWDWEWRUWKWTZVLXAUVGUUIU
+      VJUNZUVKFUFUGZUHUIZYAOUQZUVFUWMUUOUUHUWMUVEUUGUWMYFXLUWMUUFAUWMXIUWMAUUIX
+      MXBULSSSSSUVGUUNUWMUWPPIYEUVJUWGUUJUWMUUMUWPXNUVJUUIWMUWGUULUWOYAOUWGUUKU
+      WNUHUWGXRUVKFUFUWHWOWPWQWSUVFUUOVHUWLVLXAXCXDXEXAXEXAXFXGDFXHVQ $.
+  $}
+
+  ${
+    $d s h i j b c r ph $.
+    $d s h i j b c r X $.
+    $d s h i j b c r L $.
+    $d s h i j b c r A $.
+    $d s h i j b c r B $.
+    $d s h i j b c r U $.
+    $d s h i j b c r Y $.
+    fprodexcept.1 $e |- ( ph -> B C_ A ) $.
+    fprodexcept.2 $e |- ( ph -> B e. Fin ) $.
+    fprodexcept.3 $e |- ( ph -> X e. CC ) $.
+    fprodexcept.4 $e |- ( ph -> L e. CC ) $.
+    fprodexcept.5 $e |- ( ( ph /\ h e. A ) -> ( Y ` h ) e. CC ) $.
+    fprodexcept.6 $e |- ( ( ph /\ h e. ( A \ B ) ) -> ( Y ` h ) = ( U ` h
+      ) ) $.
+    fprodexcept.7 $e |- ( ( ph /\ r e. RR+ ) -> E. b e. ( ~P A i^i Fin )
+      A. c e. ( ~P A i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( Y ` h
+      ) - X ) ) < r ) ) $.
+    fprodexcept.8 $e |- ( ( ph /\ s e. RR+ ) -> E. i e. ( ~P ( A \ B ) i^i
+      Fin ) A. j e. ( ~P ( A \ B ) i^i Fin ) ( i C_ j -> ( abs ` ( prod_ h
+      e. j ( U ` h ) - L ) ) < s ) ) $.
+    $( Separate a finite set of exceptional factors from a convergent
+      complex product when the complementary product converges.  No
+      nonvanishing assumption is needed.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    fprodexcept $p |- ( ph -> X = ( prod_ h e. B ( Y ` h ) x. L ) ) $=
+      ( cv cfv cprod cmul co wcel cc sselda syldan fprodcl mulcld crp cmin cabs
+      wa wss clt wbr wi cpw cfn cin wral wrex adantr simpr adantlr cdif wceq c1
+      caddc cdiv breq2 imbi2d ralbidv rexbidv ralrimiva abscld 1re a1i readdcld
+      cr cc0 0re absge0d ltp1d lelttrd elrpd rpdivcld fprodlimfinc fprodlimuniq
+      rspcdva simprd mulcomd eqtrd ) AJICFUCZKUDZFUEZUFUGZWTIUFUGABFJKXALMNQAIW
+      TRACWSFPAWRCUHWRBUHZWSUIUHZACBWROUJSUKULZUMSUAALUCZUNUHZUQZXAUIUHMUCNUCZU
+      RXHWSFUEXAUOUGUPUDXEUSUTVANBVBVCVDZVEMXIVFXGBCXEEFGHIKMNACBURXFOVGACVCUHX
+      FPVGAXFVHZAIUIUHXFRVGAXBXCXFSVIAWRBCVJZUHWSWREUDZVKXFTVIXGGUCHUCZURZXMXLF
+      UEIUOUGUPUDZDUCZUSUTZVAZHXKVBVCVDZVEZGXSVFZXNXOXEWTUPUDZVLVMUGZVNUGZUSUTZ
+      VAZHXSVEZGXSVFDUNYDXPYDVKZXTYGGXSYHXRYFHXSYHXQYEXNXPYDXOUSVOVPVQVRAYADUNV
+      EXFAYADUNUBVSVGXGXEYCXJAYCUNUHXFAYCAYBVLAWTXDVTZVLWDUHAWAWBWCZAWEYBYCWEWD
+      UHAWFWBYIYJAWTXDWGAYBYIWHWIWJVGWKWNWLWOWMAIWTRXDWPWQ $.
+  $}
+
+  ${
+    $d h b c i j ph $.
+    $d h b c i j A $.
+    $d h b c i j B $.
+    $d h b c i j R $.
+    $d h b c i j L $.
+    $d h b c i j Y $.
+    fprodomitone.1 $e |- ( ph -> B C_ A ) $.
+    fprodomitone.2 $e |- ( ph -> B e. Fin ) $.
+    fprodomitone.3 $e |- ( ( ph /\ h e. A ) -> ( Y ` h ) e. CC ) $.
+    fprodomitone.4 $e |- ( ( ph /\ h e. B ) -> ( Y ` h ) = 1 ) $.
+    fprodomitone.5 $e |- ( ph -> E. b e. ( ~P A i^i Fin ) A. c e. ( ~P A
+      i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( Y ` h ) - L ) ) < R )
+      ) $.
+    $( Omit a finite set of factors equal to one from a net of finite
+      products.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    fprodomitone $p |- ( ph -> E. i e. ( ~P ( A \ B ) i^i Fin ) A. j e. (
+      ~P ( A \ B ) i^i Fin ) ( i C_ j -> ( abs ` ( prod_ h e. j ( Y ` h )
+      - L ) ) < R ) ) $=
+      ( wss cfn wcel adantr cv cfv cprod cmin co cabs clt wbr cpw cin wral wrex
+      wi cdif wa wceq sseq1 imbi1d ralbidv simpr elin2d diffi syl elin1d elpwid
+      ssdifd elpwd elind cun ssun1 cc difss2 sselda adantlr syldan ssid ssundif
+      a1i sylib unfi syl2anc fprodss oveq1d fveq2d sylibr uncom sseqtrd prodeq1
+      c1 sseq2 breq1d imbi12d unssd rspcdva mpd eqbrtrd ex ralrimiva rexlimdva2
+      rspcedvdw ) AJUAZKUAZQZXBEUAZIUBZEUCZHUDUEZUFUBZDUGUHZUMZKBUIZRUJZUKZJXLU
+      LFUAZGUAZQZXOXEEUCZHUDUEZUFUBZDUGUHZUMZGBCUNZUIZRUJZUKZFYDULZPAXMYFJXLAXA
+      XLSZUOZXMUOZYEXACUNZXOQZXTUMZGYDUKFYJYDXNYJUPZYAYLGYDYMXPYKXTXNYJXOUQURUS
+      YHYJYDSXMYHYCRYJYHYJYBRYHXARSYJRSYHXKRXAAYGUTZVAXACVBVCZYHXABCYHXABYHXKRX
+      AYNVDVEVFVGYOVHTYIYLGYDYIXOYDSZUOZYKXTYQYKUOZXSXOCVIZXEEUCZHUDUEZUFUBZDUG
+      YRXRUUAUFYRXQYTHUDYQXQYTUPZYKYHYPUUCXMAYPUUCYGAYPUOZXOYSXEEAXOYSQZYPUUEAX
+      OCVJVRTUUDXDXOSXDBSZXEVKSZUUDXOBXDUUDXOYBQXOBQUUDXOYBUUDYCRXOAYPUTZVDVEXO
+      BCVLVCZVMAUUFUUGYPNVNVOUUDXDYSXOUNZSXDCSZXEWIUPZUUDUUJCXDAUUJCQZYPAYSYSQZ
+      UUMUUNAYSVPVRYSXOCVQVSTVMAUUKUULYPOVNVOUUDXORSCRSZYSRSUUDYCRXOUUHVAAUUOYP
+      MTXOCVTWAZWBVNVNTWCWDYRXAYSQZUUBDUGUHZYRXACXOVIZYSYRYKXAUUSQYQYKUTXACXOVQ
+      WEYQUUSYSUPZYKYIUUTYPYHUUTXMAUUTYGUUTACXOWFVRTTTTWGYRXJUUQUURUMKXLYSXBYSU
+      PZXCUUQXIUURXBYSXAWJUVAXHUUBDUGUVAXGUUAUFUVAXFYTHUDXBYSXEEWHWCWDWKWLYQXMY
+      KYIXMYPYHXMUTTTYQYSXLSZYKYHYPUVBXMAYPUVBYGUUDXKRYSUUDYSBRUUPUUDXOCBUUIACB
+      QYPLTWMVGUUPVHVNVNTWNWOWPWQWRWTWSWO $.
+  $}
+
+  ${
+    $d h b c i j r s ph $.
+    $d h b c i j r s A $.
+    $d h b c i j r s B $.
+    $d h b c i j r s U $.
+    $d h b c i j r s Y $.
+    $d h b c i j r s X $.
+    $d h b c i j r s L $.
+    fprodreplace.1 $e |- ( ph -> B C_ A ) $.
+    fprodreplace.2 $e |- ( ph -> B e. Fin ) $.
+    fprodreplace.3 $e |- ( ph -> X e. CC ) $.
+    fprodreplace.4 $e |- ( ph -> L e. CC ) $.
+    fprodreplace.5 $e |- ( ( ph /\ h e. A ) -> ( Y ` h ) e. CC ) $.
+    fprodreplace.6 $e |- ( ( ph /\ h e. ( A \ B ) ) -> ( Y ` h ) = ( U ` h
+      ) ) $.
+    fprodreplace.7 $e |- ( ( ph /\ r e. RR+ ) -> E. b e. ( ~P A i^i Fin )
+      A. c e. ( ~P A i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( Y ` h
+      ) - X ) ) < r ) ) $.
+    fprodreplace.8 $e |- ( ( ph /\ h e. A ) -> ( U ` h ) e. CC ) $.
+    fprodreplace.9 $e |- ( ( ph /\ h e. B ) -> ( U ` h ) = 1 ) $.
+    fprodreplace.10 $e |- ( ( ph /\ s e. RR+ ) -> E. b e. ( ~P A i^i Fin )
+      A. c e. ( ~P A i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( U ` h
+      ) - L ) ) < s ) ) $.
+    $( Compare two complex products on the same index set.  Replacing
+      finitely many unit factors multiplies the limit by the product of
+      their replacements, even if it vanishes.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    fprodreplace $p |- ( ph -> X = ( prod_ h e. B ( Y ` h ) x. L ) ) $=
+      ( vi vj cv crp wcel wa wss adantr cfn cfv cc adantlr c1 wceq fprodomitone
+      fprodexcept ) ABCDEFUCUDGHIJKLMNOPQRSADUEZUFUGZUHBCUSFUCUDGEKLACBUIUTMUJA
+      CUKUGUTNUJAFUEZBUGVAEULZUMUGUTTUNAVACUGVBUOUPUTUAUNUBUQUR $.
+  $}
+
+
+
 
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-

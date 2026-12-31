@@ -12196,6 +12196,25 @@ $)
       XEJWACXEWQWOXEDXHUTWRSXECXEWSWTAWSXDGTZXASVHVDXEXDXCAXDVNZXCWDVASZXEXDWDX
       JXCWDVNSZVOVPTVRXEBCDWCEXHXIXKXLVQVSVT $.
   $}
+  ${
+    nfprmnormlb.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfprmnormlb.2 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfprmnormlb.3 $e |- ( ph -> A e. Prime ) $.
+    nfprmnormlb.4 $e |- ( ph -> A e. P ) $.
+    $( The norm of a prime ideal is at least the rational prime below it.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    nfprmnormlb $p |- ( ph -> A <_ ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P )
+      ) $=
+      ( cz cirng co cress cexp cle c1 wcel cn syl wbr csn cpc prmnn nncnd exp1d
+      cidlnm cprime cprmidl cfv eldifad eldifsnbd numfldprmnmover simpld nnge1d
+      wceq cc0 nnred a1i nnzd clt prmgt1 leexp2d mpbid eqbrtrrd simprd breqtrrd
+      1z ) ABBBDDIJKLKZCUEKZUAKZMKZVHNABOMKZBVJNABABABUFPZBQPGBUBRZUCUDAOVINSVK
+      VJNSAVIAVIQPZVHVJUNZABCDEACVGUGUHZUOTZTFUIACVPVQFUJGHUKZULZUMABOVIABVMUPO
+      IPAVFUQAVIVSURAVLOBUSSGBUTRVAVBVCAVNVOVRVDVE $.
+  $}
+
 
   ${
     $d x q ph $.
@@ -225259,6 +225278,569 @@ $)
   $}
 
 $(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Unramified twists of the finite Euler integral
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    eulertwistabs.1 $e |- ( ph -> Q e. RR+ ) $.
+    eulertwistabs.2 $e |- ( ph -> Z e. CC ) $.
+    eulertwistabs.3 $e |- ( ph -> W e. CC ) $.
+    eulertwistabs.4 $e |- ( ph -> ( abs ` W ) = 1 ) $.
+    $( Modulus of an unramified Euler term with a unitary character value.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    eulertwistabs $p |- ( ph -> ( abs ` ( W x. ( Q ^c -u Z ) ) ) = ( Q ^c
+      -u ( Re ` Z ) ) ) $=
+      ( cneg ccxp co cmul cabs cfv cre negcld abscxptwist renegd oveq2d eqtrd )
+      ACBDIZJKLKMNBUAONZJKBDONIZJKABCUAEADFPGHQAUBUCBJADFRST $.
+  $}
+
+  ${
+    eulertwistlt.1 $e |- ( ph -> Q e. RR ) $.
+    eulertwistlt.2 $e |- ( ph -> 1 < Q ) $.
+    eulertwistlt.3 $e |- ( ph -> Z e. CC ) $.
+    eulertwistlt.4 $e |- ( ph -> W e. CC ) $.
+    eulertwistlt.5 $e |- ( ph -> ( abs ` W ) = 1 ) $.
+    $( The geometric expansion of an unramified Euler factor has ratio of
+      modulus less than one exactly in the open right half-plane.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    eulertwistlt $p |- ( ph -> ( 0 < ( Re ` Z ) <-> ( abs ` ( W x. ( Q ^c
+      -u Z ) ) ) < 1 ) ) $=
+      ( cc0 cre cfv clt wbr ccxp co cabs c1 wcel a1i cneg cmul abscxpneglt1 0re
+      cr 1re 0lt1 lttrd elrpd negcld abscxptwist crp wceq abscxp syl2anc eqcomd
+      cc eqtrd breq1d bitr4d ) AJDKLMNBDUAZOPZQLZRMNCVBUBPQLZRMNABDEFGUCAVDVCRM
+      AVDBVAKLOPZVCABCVAABEAJRBJUESAUDTRUESAUFTEJRMNAUGTFUHUIZADGUJZHIUKAVCVEAB
+      ULSVAUQSVCVEUMVFVGBVAUNUOUPURUSUT $.
+  $}
+
+  ${
+    eulertwistne.1 $e |- ( ph -> Q e. RR ) $.
+    eulertwistne.2 $e |- ( ph -> 1 < Q ) $.
+    eulertwistne.3 $e |- ( ph -> Z e. CC ) $.
+    eulertwistne.4 $e |- ( ph -> W e. CC ) $.
+    eulertwistne.5 $e |- ( ph -> ( W = 0 \/ ( abs ` W ) = 1 ) ) $.
+    eulertwistne.6 $e |- ( ph -> ( Re ` Z ) =/= 0 ) $.
+    $( An Euler denominator with a zero or unitary coefficient cannot
+      vanish off the imaginary axis.  The zero coefficient allows an
+      omitted local factor.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    eulertwistne $p |- ( ph -> ( 1 - ( W x. ( Q ^c -u Z ) ) ) =/= 0 ) $=
+      ( c1 co cmul cc0 wcel a1i wceq wne cfv adantr cneg ccxp 1cnd 0re 1re 0lt1
+      cr clt lttrd elrpd rpcnd negcld cxpcld mulcld cabs wa simpr oveq1d mul02d
+      wbr eqtrd 0ne1 eqnetrd cre crp cc eulertwistabs clog recld renegcld recnd
+      logcxpd rplogcld negne0d mulne0d log1 neeqtrrd fveq2 necon3i syl mpjaodan
+      rpne0d abs1 necomd subne0d ) AKCBDUAZUBLZMLZAUCACWGHABWFABABEANKBNUGOAUDP
+      KUGOAUEPENKUHUTAUFPFUIUJZUKADGULUMZUNAWHKACNQZWHKRZCUOSKQZAWKUPZWHNKWNWHN
+      WGMLZNWNCNWGMAWKUQURAWONQWKAWGWJUSTVAANKRZWKWPAVBPTVCAWMUPZWHUOSZKUOSZRWL
+      WQWRKWSWQWRBDVDSZUAZUBLZKWQBCDABVEOWMWITADVFOWMGTACVFOWMHTAWMUQVGAXBKRZWM
+      AXBVHSZKVHSZRXCAXDNXEAXDXABVHSZMLNABXAWIAWTADGVIZVJVLAXAXFAWTAWTXGVKZULAX
+      FABEFVMZUKAWTXHJVNAXFXIWBVOVCXENQAVPPVQXBKXDXEXBKVHVRVSVTTVCAWSKQZWMXJAWC
+      PTVQWHKWRWSWHKUOVRVSVTIWAWDWE $.
+  $}
+
+  ${
+    $d x t f g j m b i c s y w n ph $.
+    $d x t f g j m b i c s y w n D $.
+    $d x t f g j m b i c s y w n P $.
+    $d x t f g j m b i c s y w n Q $.
+    $d x t f g j m b i c s y w n R $.
+    $d x t f g j m b i c s y w n F $.
+    $d x t f g j m b i c s y w n I $.
+    $d x t f g j m b i c s y w n K $.
+    $d x t f g j m b i c s y w n W $.
+    $d x t f g j m b i c s y w n A $.
+    $d x t f g j m b i c s y w n V $.
+    $d x t f g j m b i c s y w n G $.
+    $d x t f g j m b i c s y w n Y $.
+    $d x t f g j m b i c s y w n H $.
+    $d x t f g j m b i c s y w n Z $.
+    $d x t f g j m b i c s y w n B $.
+    nfqtwistintegral.1 $e |- R = ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN )
+      ) i^i ( Cau ` D ) ) ) $.
+    nfqtwistintegral.2 $e |- I = { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau
+      ` D ) ) | NFSeqAbs ( K , P , f ) = 0 } $.
+    nfqtwistintegral.3 $e |- Q = ( R /s ( R ~QG I ) ) $.
+    nfqtwistintegral.4 $e |- W = ( x e. ( Base ` Q ) |-> U_ g e. x
+      NFSeqAbs ( K , P , g ) ) $.
+    nfqtwistintegral.5 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfqtwistintegral.6 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfqtwistintegral.7 $e |- ( ph -> D = ( ( t e. ( Base ` K ) |-> NFAbs (
+      K , P , t ) ) o. ( -g ` K ) ) ) $.
+    nfqtwistintegral.8 $e |- F = ( j e. ( Unit ` Q ) |-> ( iota_ m e. ZZ (
+      W ` j ) = ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^ m ) ) ) $.
+    nfqtwistintegral.9 $e |- V = { b e. ( Base ` Q ) | ( W ` b ) = 1 } $.
+    nfqtwistintegral.10 $e |- ( ph -> A e. ( Unit ` Q ) ) $.
+    nfqtwistintegral.11 $e |- ( ph -> ( W ` A ) = ( ( ( K |`s ( K IntgRing
+      ZZ ) ) IdlNm P ) ^ -u 1 ) ) $.
+    nfqtwistintegral.12 $e |- G = { <. ( Base ` ndx ) , ( Base ` ( (
+      mulGrp ` Q ) |`s ( Unit ` Q ) ) ) >. , <. ( +g ` ndx ) , ( +g ` ( (
+      mulGrp ` Q ) |`s ( Unit ` Q ) ) ) >. , <. ( TopSet ` ndx ) , ( (
+      MetOpen ` ( W o. ( -g ` Q ) ) ) |`t ( Unit ` Q ) ) >. } $.
+    nfqtwistintegral.13 $e |- Y = ( y e. ( Unit ` Q ) |-> ( ( B ^ -u ( F `
+      y ) ) x. if ( ( W ` y ) <_ 1 , ( ( W ` y ) ^c Z ) , 0 ) ) ) $.
+    nfqtwistintegral.14 $e |- ( ph -> H LHaar G ) $.
+    nfqtwistintegral.15 $e |- ( ph -> V e. dom H ) $.
+    nfqtwistintegral.16 $e |- ( ph -> ( H ` V ) = 1 ) $.
+    nfqtwistintegral.17 $e |- ( ph -> Z e. CC ) $.
+    nfqtwistintegral.18 $e |- ( ph -> 0 < ( Re ` Z ) ) $.
+    nfqtwistintegral.19 $e |- ( ph -> B e. CC ) $.
+    nfqtwistintegral.20 $e |- ( ph -> ( abs ` B ) = 1 ) $.
+    $( The unramified twisted Euler integral at a finite place.  The
+      character takes the value ` B ` on a uniformizer and is trivial on
+      the local units.  With unit mass on the unit group the integrand is
+      absolutely integrable for positive real part of the exponent.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    nfqtwistintegral $p |- ( ph -> ( Y : U. dom H --> CC /\ ( ( Re o. Y )
+      e. ( SMblFn ` dom H ) /\ ( Im o. Y ) e. ( SMblFn ` dom H ) /\ ( abs
+      o. Y ) e. ( SMblFn ` dom H ) ) /\ ( ( H itg2m ( abs o. Y ) ) e. RR
+      /\ ( H itg2m ( abs o. Y ) ) = ( 1 / ( 1 - ( abs ` ( B x. ( ( ( K |`s
+      ( K IntgRing ZZ ) ) IdlNm P ) ^c -u Z ) ) ) ) ) /\ ( H itgCm Y ) = (
+      1 / ( 1 - ( B x. ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^c -u Z )
+      ) ) ) ) ) ) $=
+      ( vw v.vs vi vc vn cz co cress cneg ccxp cmul cn cv cfv c1 cmin cexp wceq
+      cui crab cmpt wcel cc0 csn syl2anc recnd cxpcld mulcld clt wbr cabs mpbid
+      cc wf cle cif adantr wne a1i fveq2 syl cbs csg ccom simpr nfqlogcl simpld
+      wa znegcld expclzd cr cfield eqeltrd eqid drngunit abvcl ifcld cvv cplusg
+      fvexd eqcomd mpbird negeqd oveq1d czring fvmptd3 eleqtrd ccnv cima oveq2d
+      wb eqtrd wreu oveq12d adantlr ex cirng cmgp cmg crg cprmidl numfldintcrng
+      cidlnm clidl crngringd prmidlidl eldifsnbd numfldidlnmcl nnred negcld cre
+      eldifad numfldprmnmgt1 eulertwistlt cdm cuni 0ne1 necomd eqnetrd neeqtrrd
+      abs0 necon3i ccnfld cq cfinext cdif cnfabs cabv nfqabs c0g cdr nfseqfield
+      cqus bj-flddrng 0cnd fmptd lhaarspace cmopn crest unitgrpbas eqcomi feq2d
+      cqg topgrpbas oveq1 cgrp cghm nfqlogghm ghmgrp1 cn0 nn0zd eleqtrdi mulgcl
+      nnm1nn0 syl3anc eqeq2d rabbidv nfqshellcos topgrpplusg oveq123d mpteq12dv
+      rabexd simprd eqidd cnveqd imaeq1d breq1d ifbieq1d neeq1d nfqshellsupport
+      mulne0bbd eleq2d eqeq1d bitrdi biantrurd bitr4d reubidva nfqlogval nn0cnd
+      elrab negnegd nfqshellweight mulexpd loczetatilehaar ) AVEUBDSSVJUUAVKVLV
+      KZJUUGVKZUCVMZVNVKZVOVKZVFVGVPVHVQZUAVRZUYJVGVQZVSVTVKZVMZWAVKZWBZVHKWCVR
+      ZWDZWEZTVIPQVGVPUYRCKUUBVRVUAVLVKZUUCVRZVKZWEZURUSUTADUYLVCAUYJUYKAUYJAUY
+      JAJSUIAUYIUUDWFJUYIUUEVRZWFJUYIUUHVRWFAUYIASUIUUFUUIAJVUHWGWHZWHZUJUUPJUY
+      IUUJWIAJVUHVUIUJUUKUULUUMZWJAUCVAUUNWKZWLAWGUCUUOVRWMWNUYMWOVRVSWMWNVBAUY
+      JDUCVUKAJSUIUJUUQVAVCVDUURWPAQUUSUUTZWQUBWRVUAWQUBWRAEVUADEVQZOVRZVMZWAVK
+      ZVUNUAVRZVSWSWNZVURUCVNVKZWGWTZVOVKZWQUBAVUNVUAWFZXLZVUQVVAVVDDVUPADWQWFZ
+      VVCVCXAADWGXBZVVCADWOVRZWGWOVRZXBVVFAVVGWGVVHAVVGVSWGVDAWGVSWGVSXBAUVAXCU
+      VBUVCVVHWGWBAUVEXCUVDDWGVVGVVHDWGWOXDUVFXEZXAVVDVUOVVDVUOVJWFVURUYJVUOWAV
+      KWBVVDBFGHIJKLMNORSUAVUNUEUFUGUHASUVGUVHVLVKUVIWNZVVCUIXAAJVUHVUJUVJWFZVV
+      CUJXAAIFSXFVRJSFVQUVKWESXGVRXHWBZVVCUKXAULAVVCXIZXJXKXMXNVVDVUSVUTWGWQVVD
+      VURUCVVDVURVVDUAKUVLVRZWFZVUNKXFVRZWFZVURXOWFAVVOVVCABFGHIJKLRSUAUEUFUGUH
+      UIUJUKUVMZXAVVDVVQVUNKUVNVRZXBZVVDVVCVVQVVTXLZVVMAVVCVWAYOZVVCAKUVOWFZVWB
+      AKXPWFVWCAKLLRUWGVKUVQVKZXPKVWDWBAUGXCAFGIJLRSUEUFUIUJUKUVPXQKUVRXEZVVPKV
+      UAVUNVVSVVPXRZVUAXRZVVSXRZXSXEXAWPXKVVNVVPKUAVUNVVNXRZVWFXTWIWJAUCWQWFZVV
+      CVAXAWKAWGWQWFZVVCAUVSZXAYAWLUQUVTAVUMVUAWQUBAVUMVUDXFVRZVUAAVUMPXFVRZVWM
+      APQURUWAAVWMVWNAVWMYBWFVWMVWNWBZAVUDXFYDVWMVUDYCVRZUAKXGVRXHUWBVRVUAUWCVK
+      ZPYBUPUWHXEZYEYPVWMVUAWBAVUAVWMKVUAVUDVWGVUDXRUWDZUWEXCYPZUWFYFAVIVQZVPWF
+      ZXLZVXAVUGVRZVXAVSVTVKZVMZCVUEVKZVWNVXCVGVXAVUFVXGVPVUGVWMVUGXRUYPVXAWBZU
+      YRVXFCVUEVXHUYQVXEUYPVXAVSVTUWIYGZYHAVXBXIZVXCVUDUWJWFZVXFVJWFZCVWMWFZVXG
+      VWMWFAVXKVXBAOVUDYIUWKVKWFVXKABFGHIJKLMNORSUAUEUFUGUHUIUJUKULUWLVUDYIOUWM
+      XEXAVXCVXEVXCVXEVXCVXBVXEUWNWFZVXJVXAUWRXEZUWOZXMZAVXMVXBACVUAVWMUNVWSUWP
+      XAVWMVUEVUDVXFCVWMXRVUEXRUWQUWSZYJZVXCVXGVWMVWNVXRAVWOVXBVWRXAZYKXQVXCVXA
+      VUCVRZVFVWMVXGVFVQZVWPVKZWEZYLZTYMZVFVWNVXDVYBPYCVRZVKZWEZYLZTYMVXCVYAUYO
+      UYJVXFWAVKZWBZVHVUAWDZVYFVXCVGVXAVUBVYMVPVUCYBVUCXRVXHUYTVYLVHVUAVXHUYSVY
+      KUYOVXHUYRVXFUYJWAVXIYNUWTUXAVXJVXCVYLVHVUAVYMYBVYMXRAVUAYBWFVXBAKWCYDXAU
+      XFYJZVXCVYFVYMVXCVFVWMVXECVUEVKVYBVWPVKWETYMVYMWBVYFVYMWBVXCBCFGHVFIJKLMN
+      ORSVXETUAUDVHUEUFUGUHAVVJVXBUIXAAVVKVXBUJXAAVVLVXBUKXAULUMACVUAWFVXBUNXAA
+      CUAVRUYJVSVMWAVKWBVXBUOXAVXPUXBUXGYEYPVXCVYEVYJTVXCVYDVYIVXCVFVWMVYCVWNVY
+      HVXTVXCVXGVXDVYBVYBVWPVYGAVWPVYGWBZVXBAVWPYBWFVYOAVUDYCYDVWMVWPVWQPYBUPUX
+      CXEXAVXCVXDVXGVXSYEAVYBVYBWBVXBAVYBUXHXAUXDUXEUXIUXJYPAVEVQZVUMWFZXLZVYPU
+      BVRZWGXBZVYPVYAWFZVIVPYQZVYRVYTXLZWUBVYPUAVRZVYKWBZVIVPYQZWUCBFGHVYPIJKLV
+      IRSUAUCUEUFUGUHVYRVVJVYTAVVJVYQUIXAZXAVYRVVKVYTAVVKVYQUJXAZXAVYRVVLVYTAVV
+      LVYQUKXAZXAVYRVYPVUAWFZVYTVYRVYPVUMVUAAVYQXIAVUMVUAWBVYQVWTXAYKZXAWUCDVYP
+      OVRZVMZWAVKZWUDVSWSWNZWUDUCVNVKZWGWTZVYRWUNWQWFVYTVYRDWUMAVVEVYQVCXAZAVVF
+      VYQVVIXAVYRWULVYRWULVJWFWUDUYJWULWAVKWBVYRBFGHIJKLMNORSUAVYPUEUFUGUHWUGWU
+      HWUIULWUKXJXKXMXNZXAVYRWUQWQWFVYTVYRWUOWUPWGWQVYRWUDUCVYRWUDVYRVVOVYPVVPW
+      FZWUDXOWFAVVOVYQVVRXAVYRWUTVYPVVSXBZVYRWUJWUTWVAXLZWUKAWUJWVBYOZVYQAVWCWV
+      CVWEVVPKVUAVYPVVSVWFVWGVWHXSXEXAWPXKVVNVVPKUAVYPVWIVWFXTWIWJAVWJVYQVAXAZW
+      KAVWKVYQVWLXAYAZXAWUCVYTWUNWUQVOVKZWGXBZVYRVYTXIVYRVYTWVGYOVYTVYRVYSWVFWG
+      VYREVYPVVBWVFVUAUBWQUQVUNVYPWBZVUQWUNVVAWUQVOWVHVUPWUMDWAWVHVUOWULVUNVYPO
+      XDYGYNWVHVUSWUOVUTWUPWGWVHVURWUDVSWSVUNVYPUAXDZUXKWVHVURWUDUCVNWVIYHUXLYR
+      WUKVYRWUNWUQWUSWVEWLYJZUXMXAWPUXOUXNVYRWUBWUFYOVYTVYRWUAWUEVIVPVYRVXBXLZW
+      UAWUJWUEXLZWUEWVKWUAVYPVYMWFWVLWVKVYAVYMVYPAVXBVYAVYMWBVYQVYNYSUXPVYLWUEV
+      HVYPVUAUYNVYPWBUYOWUDVYKUYNVYPUAXDUXQUYDUXRVYRWUEWVLYOVXBVYRWUJWUEWUKUXSX
+      AUXTZUYAXAYFYTWVKWUAUYMVXEWAVKZVYSWBWVKWUAXLZVYSWVNWVOVYSDVXEWAVKZUYLVXEW
+      AVKZVOVKZWVNWVOVYSWVFWVRWVKVYSWVFWBZWUAVYRWVSVXBWVJXAXAWVOWUNWVPWUQWVQVOW
+      VOWUMVXEDWAWVOWUMVXFVMZVXEWVOWULVXFWVOJKMNOSVXFUAVYPWVKVVJWUAVYRVVJVXBWUG
+      XAXAZWVKVVKWUAVYRVVKVXBWUHXAXAZULWVKWUJWUAVYRWUJVXBWUKXAXAWVKVXLWUAAVXBVX
+      LVYQVXQYSXAWVOWUAWUEWVKWUAXIWVKWUAWUEYOWUAWVMXAWPZUYBYGWVKWVTVXEWBZWUAAVX
+      BWWDVYQVXCVXEVXCVXEVXOUYCUYEYSXAYPYNWVOVYPJSVXEUAUCWVKVWJWUAVYRVWJVXBWVDX
+      AXAWVKVXNWUAAVXBVXNVYQVXOYSXAZWWCWWAWWBUYFYRYPWVOWVNWVRWVODUYLVXEWVKVVEWU
+      AVYRVVEVXBWURXAXAWVKUYLWQWFZWUAVYRWWFVXBAWWFVYQVULXAXAXAWWEUYGYEYPYEYTUYH
+      $.
+  $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Mellin integrals and changes of scale
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d x y ph $.
+    $d x y M $.
+    $d x y G $.
+    $d x y A $.
+    $d x y F $.
+    $d x y B $.
+    $d x y D $.
+    $d x y W $.
+    mellindilate.1 $e |- ( ph -> M LHaar G ) $.
+    mellindilate.2 $e |- ( ph -> A e. ( Base ` G ) ) $.
+    mellindilate.3 $e |- ( ph -> F : U. dom M --> CC ) $.
+    mellindilate.4 $e |- ( ph -> ( Re o. F ) e. ( SMblFn ` dom M ) ) $.
+    mellindilate.5 $e |- ( ph -> ( Im o. F ) e. ( SMblFn ` dom M ) ) $.
+    mellindilate.6 $e |- ( ph -> B : U. dom M --> CC ) $.
+    mellindilate.7 $e |- ( ph -> ( Re o. B ) e. ( SMblFn ` dom M ) ) $.
+    mellindilate.8 $e |- ( ph -> ( Im o. B ) e. ( SMblFn ` dom M ) ) $.
+    mellindilate.9 $e |- ( ph -> ( M itg2m ( abs o. B ) ) e. RR ) $.
+    mellindilate.10 $e |- ( ph -> D : ( Base ` G ) --> CC ) $.
+    mellindilate.11 $e |- ( ph -> W : ( Base ` G ) --> CC ) $.
+    mellindilate.12 $e |- ( ( ph /\ x e. U. dom M ) -> ( W ` ( ( ( invg `
+      G ) ` A ) ( +g ` G ) x ) ) = ( ( W ` ( ( invg ` G ) ` A ) ) x. ( W `
+      x ) ) ) $.
+    mellindilate.13 $e |- ( ( ph /\ x e. U. dom M ) -> ( B ` x ) = ( ( D `
+      x ) x. ( W ` x ) ) ) $.
+    mellindilate.14 $e |- ( ( ph /\ y e. U. dom M ) -> ( F ` y ) = ( ( D `
+      ( A ( +g ` G ) y ) ) x. ( W ` y ) ) ) $.
+    $( Dilation of a Mellin integral.  Write the group operation
+      additively.  Translating the test function by ` A ` multiplies the
+      integral by the weight at the inverse of ` A ` .  Only the indicated
+      translation law for the weight is needed.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    mellindilate $p |- ( ph -> ( M itgCm F ) = ( ( W ` ( ( invg ` G ) ` A
+      ) ) x. ( M itgCm B ) ) ) $=
+      ( citgcm co wcel cminusg cfv cmul wceq cbs eqid ctgp cgrp lhaartgp tgpgrp
+      cc syl grpinvcld ffvelcdmd cv cdm cuni wa cplusg id fveq2d oveq2d oveq12d
+      eqeq12d ralrimiva adantr simpr lhaarspace eleqtrd grpcld eleqtrrd rspcdva
+      wral grpasscan1 syl3anc eqtrd wf mul12d eqcomd lhaartrmul simprd ) AIDUEU
+      FZURUGIGUEUFCHUHUIZUIZJUIZWIUJUFUKABWKDWLGHIKAHULUIZHWJCWMUMZWJUMZAHUNUGH
+      UOUGZAHIKUPHUQUSZLUTZMNOPQRSAWMURWKJUAWRVAZABVBZIVCVDZUGZVEZWKWTHVFUIZUFZ
+      GUIZWLWTFUIZWTJUIZUJUFZUJUFZWLWTDUIZUJUFXCXFXGWLXHUJUFZUJUFZXJXCXFCXEXDUF
+      ZFUIZXEJUIZUJUFZXMXCEVBZGUIZCXRXDUFZFUIZXRJUIZUJUFZUKZXFXQUKEXAXEXRXEUKZX
+      SXFYCXQYEXRXEGYEVGZVHYEYAXOYBXPUJYEXTXNFYEXRXECXDYFVIVHYEXRXEJYFVHVJVKAYD
+      EXAVTXBAYDEXAUDVLVMXCXEWMXAXCWMXDHWKWTWNXDUMZAWPXBWQVMZAWKWMUGXBWRVMXCWTX
+      AWMAXBVNAXAWMUKXBAHIKVOVMZVPZVQYIVRVSXCXOXGXPXLUJXCXNWTFXCWPCWMUGZWTWMUGX
+      NWTUKYHAYKXBLVMYJWMXDHWJCWTWNYGWOWAWBVHUBVJWCXCXGWLXHXCWMURWTFAWMURFWDXBT
+      VMYJVAAWLURUGXBWSVMXCWMURWTJAWMURJWDXBUAVMYJVAWEWCXCXIXKWLUJXCXKXIUCWFVIW
+      CWGWH $.
+  $}
+  ${
+    $d i z ph $.
+    $d i z A $.
+    $d i z C $.
+    $d i z T $.
+    mellinkern.1 $e |- ( ph -> T e. RR+ ) $.
+    mellinkern.2 $e |- ( ph -> C e. CC ) $.
+    mellinkern.3 $e |- ( ph -> A e. CC ) $.
+    $( A constant times a positive base raised to a complex parameter is
+      entire.  Its derivative introduces the real logarithm of the base.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    mellinkern $p |- ( ph -> ( ( i e. CC |-> ( C x. ( T ^c i ) ) ) e. (
+      Holo ` CC ) /\ ( ( CC _D ( i e. CC |-> ( C x. ( T ^c i ) ) ) ) ` A )
+      = ( C x. ( ( log ` T ) x. ( T ^c A ) ) ) ) ) $=
+      ( vz cc cv ccxp co cmul cmpt cfv wcel wceq adantr mulcld cholo cdv cdm wa
+      clog wral simpr cr cpr cnelprrecn a1i cxpcld rpne0d logcld crp dvcxp2 syl
+      rpcnd dvmptcmul dmeqd fmpttd ffnd fndmd eqtrd eleqtrrd ralrimiva ctopn wf
+      ccnfld cnopn holodiff syl2anc mpbird fveq1d eqid oveq2 oveq2d fvmptd3 jca
+      wb ) AEJCDEKZLMZNMZOZJUAPQZBJWDUBMZPZCDUEPZDBLMZNMZNMZRAWEIKZWFUCZQZIJUFZ
+      AWNIJAWLJQZUDWLJWMAWPUGAWMJRWPAWMEJCWHWBNMZNMZOZUCJAWFWSAEWBWQCJJJJUHJUIQ
+      AUJUKAWAJQZUDZDWAADJQWTADFURZSAWTUGULZXAWHWBAWHJQWTADXBADFUMUNZSXCTZADUOQ
+      JEJWBOUBMEJWQORFEDUPUQGUSZUTAJWSAJJWSAEJWRJXACWQACJQWTGSZXETVAVBVCVDSVEVF
+      AJVIVGPQZJJWDVHWEWOVTXHAVJUKAEJWCJXACWBXGXCTVAIJWDVKVLVMAWGBWSPWKABWFWSXF
+      VNAEBWRWKJWSJWSVOWABRZWQWJCNXIWBWIWHNWABDLVPVQVQHACWJGAWHWIXDADBXBHULTTVR
+      VDVS $.
+  $}
+
+  ${
+    $d x y z t u w i ph $.
+    $d x y z t u w i P $.
+    $d x y z t u w i T $.
+    $d x y z t u w i D $.
+    $d x y z t u w i F $.
+    $d x y z t u w i M $.
+    $d x y z t u w i H $.
+    $d x y z t u w i K $.
+    $d x y z t u w i A $.
+    $d x y z t u w i R $.
+    mellinintdv.1 $e |- ( ph -> M e. U. ran measures ) $.
+    mellinintdv.2 $e |- ( ph -> H : U. dom M --> ( 0 [,) +oo ) ) $.
+    mellinintdv.3 $e |- ( ph -> ( M itg2m H ) e. RR ) $.
+    mellinintdv.4 $e |- ( ph -> R e. RR+ ) $.
+    mellinintdv.5 $e |- ( ph -> { u e. CC | ( abs ` ( u - A ) ) <_ R } C_
+      D ) $.
+    mellinintdv.6 $e |- ( ph -> K : U. dom M --> CC ) $.
+    mellinintdv.7 $e |- ( ph -> ( Re o. K ) e. ( SMblFn ` dom M ) ) $.
+    mellinintdv.8 $e |- ( ph -> ( Im o. K ) e. ( SMblFn ` dom M ) ) $.
+    mellinintdv.9 $e |- ( ph -> D e. ( TopOpen ` CCfld ) ) $.
+    mellinintdv.10 $e |- ( ph -> A e. D ) $.
+    mellinintdv.11 $e |- ( ( ph /\ z e. D ) -> ( F ` z ) : U. dom M --> CC
+      ) $.
+    mellinintdv.12 $e |- ( ( ph /\ z e. D ) -> ( Re o. ( F ` z ) ) e. (
+      SMblFn ` dom M ) ) $.
+    mellinintdv.13 $e |- ( ( ph /\ z e. D ) -> ( Im o. ( F ` z ) ) e. (
+      SMblFn ` dom M ) ) $.
+    mellinintdv.14 $e |- ( ( ph /\ x e. U. dom M ) -> ( T ` x ) e. RR+ ) $.
+    mellinintdv.15 $e |- ( ( ph /\ x e. U. dom M ) -> ( P ` x ) e. CC ) $.
+    mellinintdv.16 $e |- ( ( ( ph /\ x e. U. dom M ) /\ w e. D ) -> ( abs
+      ` ( ( P ` x ) x. ( ( T ` x ) ^c w ) ) ) <_ ( H ` x ) ) $.
+    mellinintdv.17 $e |- ( ( ph /\ x e. U. dom M ) -> ( K ` x ) = ( ( P `
+      x ) x. ( ( log ` ( T ` x ) ) x. ( ( T ` x ) ^c A ) ) ) ) $.
+    mellinintdv.18 $e |- ( ( ( ph /\ z e. D ) /\ x e. U. dom M ) -> ( ( F
+      ` z ) ` x ) = ( ( P ` x ) x. ( ( T ` x ) ^c z ) ) ) $.
+    $( Differentiate the Mellin integral of P with respect to a positive
+      function T.  An integrable majorant on an open set containing a disk
+      about A suffices.  Differentiation multiplies the integrand by the
+      logarithm of T.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    mellinintdv $p |- ( ph -> ( ( t e. D |-> ( M itgCm ( F ` t ) ) ) : D
+      --> CC /\ A ( CC _D ( t e. D |-> ( M itgCm ( F ` t ) ) ) ) ( M itgCm
+      K ) ) ) $=
+      ( vy.tru vi cdm cuni cc cv cfv ccxp co cmul cmpt wcel wa cholo eqid fveq2
+      oveq1d oveq12d mpteq2dv simpr cdv cnopnss sseldd adantr mellinkern simpld
+      wceq clog fvmptd3 eqeltrd fveq1d oveq2 oveq2d sselda adantlr rpcnd cxpcld
+      cabs cle mulcld eqtrd fveq2d eqbrtrd simprd eqcomd an32s itgcmpardv ) ABC
+      DEFGHJUNOUPUQZUOURUNUSZIUTZXBKUTZUOUSZVAVBZVCVBZVDZVDZLMNOPQRSTUAUBUCABUS
+      ZXAVEZVFZXJXIUTZUOURXJIUTZXJKUTZXEVAVBZVCVBZVDZURVGUTZXLUNXJXHXRXAXIXSXIV
+      HXBXJVTZUOURXGXQXTXCXNXFXPVCXBXJIVIXTXDXOXEVAXBXJKVIVJVKVLAXKVMXLXRXSVEZC
+      URXRVNVBZUTZXNXOWAUTXOCVAVBVCVBVCVBZVTZXLCXNXOUOUIUJACURVEXKAHURCAHUDVOZU
+      EVPVQVRZVSZWBZYHWCXLEUSZHVEZVFZYJXMUTZWKUTXNXOYJVAVBZVCVBZWKUTXJMUTWLYLYM
+      YOWKYLYMYJXRUTYOYLYJXMXRXLXMXRVTZYKYIVQWDYLUOYJXQYOURXRURXRVHZXEYJVTXPYNX
+      NVCXEYJXOVAWEWFAYKYJURVEXKAHURYJYFWGWHZYLXNYNXLXNURVEZYKUJVQYLXOYJXLXOURV
+      EZYKXLXOUIWIZVQYRWJWMWBWNWOUKWPXLXJNUTZYCCURXMVNVBZUTZXLUUBYDYCULXLYCYDXL
+      YAYEYGWQWRWNXLUUDYCXLCUUCYBXLXMXRURVNYIWFWDWRWNUDUEUFUGUHADUSZHVEZVFXKVFZ
+      XJUUELUTUTXNXOUUEVAVBZVCVBZUUEXMUTZUMUUGUUJUUIAXKUUFUUJUUIVTXLUUFVFZUUJUU
+      EXRUTUUIUUKUUEXMXRXLYPUUFYIVQWDUUKUOUUEXQUUIURXRURYQXEUUEVTXPUUHXNVCXEUUE
+      XOVAWEWFAUUFUUEURVEXKAHURUUEYFWGWHZUUKXNUUHXLYSUUFUJVQUUKXOUUEXLYTUUFUUAV
+      QUULWJWMWBWNWSWRWNWT $.
+  $}
+
+  ${
+    mellinstripbd.1 $e |- ( ph -> B e. RR ) $.
+    mellinstripbd.2 $e |- ( ph -> C e. RR ) $.
+    mellinstripbd.3 $e |- ( ph -> P e. CC ) $.
+    mellinstripbd.4 $e |- ( ph -> T e. RR+ ) $.
+    mellinstripbd.5 $e |- ( ph -> Z e. ( `' Re " ( B (,) C ) ) ) $.
+    $( Dominate the Mellin kernel on a vertical strip by the sum of its
+      absolute values at the two real endpoints.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    mellinstripbd $p |- ( ph -> ( abs ` ( P x. ( T ^c Z ) ) ) <_ ( ( abs `
+      ( P x. ( T ^c B ) ) ) + ( abs ` ( P x. ( T ^c C ) ) ) ) ) $=
+      ( ccxp co cmul cabs cfv caddc cle wcel recnd rpcnd cc cioo ccnv elrestrip
+      cre wa sylib simpld cxpcld absmuld abscld rpcxpcld rpred readdcld absge0d
+      cima clog ce crp abscxp syl2anc rpne0d cr clt wbr w3a simprd cxr wb rexrd
+      elioo2 mpbid simp1d cxpefd eqtrd relogcld simp2d ltled simp3d efmulivlbnd
+      wceq oveq12d breqtrrd eqbrtrd lemul2ad rpge0d absidd oveq2d adddid eqcomd
+      ) ADEFLMZNMOPDOPZWLOPZNMZDEBLMZNMOPZDECLMZNMOPZQMZRADWLIAEFAEJUAZAFUBSZFU
+      FPZBCUCMZSZAFUFUDXDUQSXBXEUGKBCFUEUHZUIZUJZUKAWOWMWPWRQMZNMZWTRAWNXIWMAWL
+      XHULAWPWRAWPAEBJGUMZUNZAWRAECJHUMZUNZUOADIULZADIUPAWNXCEURPZNMUSPZXIRAWNE
+      XCLMZXQAEUTSXBWNXRWBJXGEFVAVBAEXCXAAEJVCZAXCAXCVDSZBXCVEVFZXCCVEVFZAXEXTY
+      AYBVGZAXBXEXFVHABVISCVISXEYCVJABGVKACHVKBCXCVLVBVMZVNZTVOVPAXQBXPNMUSPZCX
+      PNMUSPZQMXIRABCXCXPGHYEAEJVQABXCGYEAXTYAYBYDVRVSAXCCYEHAXTYAYBYDVTVSWAAWP
+      YFWRYGQAEBXAXSABGTVOAECXAXSACHTVOWCWDWEWFAWTWMWPNMZWMWRNMZQMZXJAWQYHWSYIQ
+      AWQWMWPOPZNMYHADWPIAWPXKUAUKAYKWPWMNAWPXLAWPXKWGWHWIVPAWSWMWROPZNMYIADWRI
+      AWRXMUAUKAYLWRWMNAWRXNAWRXMWGWHWIVPWCAXJYJAWMWPWRAWMXOTAWPXLTAWRXNTWJWKVP
+      WDWE $.
+  $}
+
+  ${
+    $d x z t u w v r ph $.
+    $d x z t u w v r P $.
+    $d x z t u w v r T $.
+    $d x z t u w v r D $.
+    $d x z t u w v r F $.
+    $d x z t u w v r M $.
+    $d x z t u w v r H $.
+    $d x z t u w v r K $.
+    $d x z t u w v r A $.
+    mellinopndv.1 $e |- ( ph -> M e. U. ran measures ) $.
+    mellinopndv.2 $e |- ( ph -> H : U. dom M --> ( 0 [,) +oo ) ) $.
+    mellinopndv.3 $e |- ( ph -> ( M itg2m H ) e. RR ) $.
+    mellinopndv.4 $e |- ( ph -> K : U. dom M --> CC ) $.
+    mellinopndv.5 $e |- ( ph -> ( Re o. K ) e. ( SMblFn ` dom M ) ) $.
+    mellinopndv.6 $e |- ( ph -> ( Im o. K ) e. ( SMblFn ` dom M ) ) $.
+    mellinopndv.7 $e |- ( ph -> D e. ( TopOpen ` CCfld ) ) $.
+    mellinopndv.8 $e |- ( ph -> A e. D ) $.
+    mellinopndv.9 $e |- ( ( ph /\ z e. D ) -> ( F ` z ) : U. dom M --> CC
+      ) $.
+    mellinopndv.10 $e |- ( ( ph /\ z e. D ) -> ( Re o. ( F ` z ) ) e. (
+      SMblFn ` dom M ) ) $.
+    mellinopndv.11 $e |- ( ( ph /\ z e. D ) -> ( Im o. ( F ` z ) ) e. (
+      SMblFn ` dom M ) ) $.
+    mellinopndv.12 $e |- ( ( ph /\ x e. U. dom M ) -> ( T ` x ) e. RR+ ) $.
+    mellinopndv.13 $e |- ( ( ph /\ x e. U. dom M ) -> ( P ` x ) e. CC ) $.
+    mellinopndv.14 $e |- ( ( ( ph /\ x e. U. dom M ) /\ w e. D ) -> ( abs
+      ` ( ( P ` x ) x. ( ( T ` x ) ^c w ) ) ) <_ ( H ` x ) ) $.
+    mellinopndv.15 $e |- ( ( ph /\ x e. U. dom M ) -> ( K ` x ) = ( ( P `
+      x ) x. ( ( log ` ( T ` x ) ) x. ( ( T ` x ) ^c A ) ) ) ) $.
+    mellinopndv.16 $e |- ( ( ( ph /\ z e. D ) /\ x e. U. dom M ) -> ( ( F
+      ` z ) ` x ) = ( ( P ` x ) x. ( ( T ` x ) ^c z ) ) ) $.
+    $( Differentiate the Mellin integral at any point of an open set
+      admitting a common integrable bound.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    mellinopndv $p |- ( ph -> ( ( t e. D |-> ( M itgCm ( F ` t ) ) ) : D
+      --> CC /\ A ( CC _D ( t e. D |-> ( M itgCm ( F ` t ) ) ) ) ( M itgCm
+      K ) ) ) $=
+      ( vv vr vu cv cmin co cabs cfv cle wbr cc crab wss citgcm cmpt wf cdv crp
+      wa cnopncloseddisk wcel cmeas crn cuni adantr cdm cc0 cpnf cico citg2m cr
+      simpr simpld wceq oveq1 fveq2d breq1d cbvrabv a1i simprd eqsstrd cre ccom
+      csmblfn cim ccnfld ctopn adantlr ccxp cmul adantllr mellinintdv rexlimddv
+      clog ) AUJUMZCUNUOZUPUQZUKUMZURUSZUJUTVAZGVBZGUTFGMFUMJUQVCUOVDZVECMLVCUO
+      UTXKVFUOUSVHUKVGACUJGUKTUAVIAXGVGVJZXJVHZVHZBCDEULFGHXGIJKLMAMVKVLVMVJXMN
+      VNAMVOZVMZVPVQVRUOKVEXMOVNAMKVSUOVTVJXMPVNXNXLXJAXMWAZWBXNULUMZCUNUOZUPUQ
+      ZXGURUSZULUTVAZXIGYBXIWCXNYAXHULUTUJXRXDWCZXTXFXGURYCXSXEUPXRXDCUNWDWEWFW
+      GWHXNXLXJXQWIWJAXPUTLVEXMQVNAWKLWLXOWMUQZVJXMRVNAWNLWLYDVJXMSVNAGWOWPUQVJ
+      XMTVNACGVJXMUAVNADUMZGVJZXPUTYEJUQZVEXMUBWQAYFWKYGWLYDVJXMUCWQAYFWNYGWLYD
+      VJXMUDWQABUMZXPVJZYHIUQZVGVJXMUEWQAYIYHHUQZUTVJXMUFWQAYIEUMZGVJYKYJYLWRUO
+      WSUOUPUQYHKUQURUSXMUGWTAYIYHLUQYKYJXCUQYJCWRUOWSUOWSUOWCXMUHWQAYFYIYHYGUQ
+      YKYJYEWRUOWSUOWCXMUIWTXAXB $.
+  $}
+
+  ${
+    $d x y z t w ph $.
+    $d x y z t w P $.
+    $d x y z t w T $.
+    $d x y z t w F $.
+    $d x y z t w M $.
+    $d x y z t w K $.
+    $d x y z t w A $.
+    $d x y z t w B $.
+    $d x y z t w C $.
+    $d x y z t w U $.
+    $d x y z t w V $.
+    mellinstripdv.1 $e |- ( ph -> B e. RR ) $.
+    mellinstripdv.2 $e |- ( ph -> C e. RR ) $.
+    mellinstripdv.3 $e |- ( ph -> M e. U. ran measures ) $.
+    mellinstripdv.4 $e |- ( ph -> K : U. dom M --> CC ) $.
+    mellinstripdv.5 $e |- ( ph -> ( Re o. K ) e. ( SMblFn ` dom M ) ) $.
+    mellinstripdv.6 $e |- ( ph -> ( Im o. K ) e. ( SMblFn ` dom M ) ) $.
+    mellinstripdv.7 $e |- ( ph -> A e. ( `' Re " ( B (,) C ) ) ) $.
+    mellinstripdv.8 $e |- ( ( ph /\ z e. ( `' Re " ( B (,) C ) ) ) -> ( F
+      ` z ) : U. dom M --> CC ) $.
+    mellinstripdv.9 $e |- ( ( ph /\ z e. ( `' Re " ( B (,) C ) ) ) -> ( Re
+      o. ( F ` z ) ) e. ( SMblFn ` dom M ) ) $.
+    mellinstripdv.10 $e |- ( ( ph /\ z e. ( `' Re " ( B (,) C ) ) ) -> (
+      Im o. ( F ` z ) ) e. ( SMblFn ` dom M ) ) $.
+    mellinstripdv.11 $e |- ( ( ph /\ x e. U. dom M ) -> ( T ` x ) e. RR+ ) $.
+    mellinstripdv.12 $e |- ( ( ph /\ x e. U. dom M ) -> ( P ` x ) e. CC ) $.
+    mellinstripdv.13 $e |- ( ( ph /\ x e. U. dom M ) -> ( K ` x ) = ( ( P
+      ` x ) x. ( ( log ` ( T ` x ) ) x. ( ( T ` x ) ^c A ) ) ) ) $.
+    mellinstripdv.14 $e |- ( ( ( ph /\ z e. ( `' Re " ( B (,) C ) ) ) /\ x
+      e. U. dom M ) -> ( ( F ` z ) ` x ) = ( ( P ` x ) x. ( ( T ` x ) ^c z
+      ) ) ) $.
+    mellinstripdv.15 $e |- ( ph -> U : U. dom M --> ( 0 [,) +oo ) ) $.
+    mellinstripdv.16 $e |- ( ph -> U e. ( SMblFn ` dom M ) ) $.
+    mellinstripdv.17 $e |- ( ph -> ( M itg2m U ) e. RR ) $.
+    mellinstripdv.18 $e |- ( ( ph /\ x e. U. dom M ) -> ( U ` x ) = ( abs
+      ` ( ( P ` x ) x. ( ( T ` x ) ^c B ) ) ) ) $.
+    mellinstripdv.19 $e |- ( ph -> V : U. dom M --> ( 0 [,) +oo ) ) $.
+    mellinstripdv.20 $e |- ( ph -> V e. ( SMblFn ` dom M ) ) $.
+    mellinstripdv.21 $e |- ( ph -> ( M itg2m V ) e. RR ) $.
+    mellinstripdv.22 $e |- ( ( ph /\ x e. U. dom M ) -> ( V ` x ) = ( abs
+      ` ( ( P ` x ) x. ( ( T ` x ) ^c C ) ) ) ) $.
+    $( Differentiation of the Mellin integral on an open vertical strip.
+      Absolute integrability at the two real endpoints supplies a common
+      bound.  The derivative at A is the integral with an extra logarithm
+      factor.  Assume measurable components of the sections and of the
+      derivative integrand.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    mellinstripdv $p |- ( ph -> ( ( t e. ( `' Re " ( B (,) C ) ) |-> ( M
+      itgCm ( F ` t ) ) ) : ( `' Re " ( B (,) C ) ) --> CC /\ A ( CC _D (
+      t e. ( `' Re " ( B (,) C ) ) |-> ( M itgCm ( F ` t ) ) ) ) ( M itgCm
+      K ) ) ) $=
+      ( vw vy.tru cre ccnv cioo co cima cdm cuni cv cfv caddc cmpt cpnf cico wf
+      cc0 csmblfn wcel citg2m cr wceq oveq12d cbvmptv itg2maddfin simp1d simp3d
+      wa fveq2 simpld ccnfld ctopn restripopn a1i ccxp cmul cabs cle adantr crp
+      cc simpr mellinstripbd ffvelcdmda elrege0 sylib readdcld fvmpt2d breqtrrd
+      wbr eqtrd mellinopndv ) ABCEUQFUSUTDGVAVBVCZHIKURMVDZVEZURVFZJVGZXLNVGZVH
+      VBZVIZLMQAXKVMVJVKVBZXPVLZXPXJVNVGVOZMXPVPVBZVQVOZXTMJVPVBMNVPVBVHVBVRZWD
+      ZABJNXPMURXKXOBBVFZJVGZYDNVGZVHVBZXLYDVRXMYEXNYFVHXLYDJWEXLYDNWEVSVTZQUIU
+      MUJUNUKUOWAZWBAYAYBAXRXSYCYIWCWFRSTXIWGWHVGVOADGWIWJUAUBUCUDUEUFAYDXKVOZW
+      DZUQVFZXIVOZWDZYDHVGZYDIVGZYLWKVBWLVBWMVGYOYPDWKVBWLVBWMVGZYOYPGWKVBWLVBW
+      MVGZVHVBZYDXPVGZWNYNDGYOYPYLYKDVQVOZYMAUUAYJOWOWOYKGVQVOZYMAUUBYJPWOWOYKY
+      OWQVOYMUFWOYKYPWPVOYMUEWOYKYMWRWSYKYTYSVRYMYKYTYGYSABXKYGXPVQXPBXKYGVIVRA
+      YHWJYKYEYFYKYEVQVOZVMYEWNXFZYKYEXQVOUUCUUDWDAXKXQYDJUIWTYEXAXBWFYKYFVQVOZ
+      VMYFWNXFZYKYFXQVOUUEUUFWDAXKXQYDNUMWTYFXAXBWFXCXDYKYEYQYFYRVHULUPVSXGWOXE
+      UGUHXH $.
+  $}
+
+  ${
+    $d x z t q ph $.
+    $d x z t q P $.
+    $d x z t q T $.
+    $d x z t q F $.
+    $d x z t q M $.
+    $d x z t q K $.
+    $d x z t q B $.
+    $d x z t q C $.
+    $d x z t q U $.
+    $d x z t q V $.
+    mellinstripholo.1 $e |- ( ph -> B e. RR ) $.
+    mellinstripholo.2 $e |- ( ph -> C e. RR ) $.
+    mellinstripholo.3 $e |- ( ph -> M e. U. ran measures ) $.
+    mellinstripholo.4 $e |- ( ( ph /\ z e. ( `' Re " ( B (,) C ) ) ) -> (
+      F ` z ) : U. dom M --> CC ) $.
+    mellinstripholo.5 $e |- ( ( ph /\ z e. ( `' Re " ( B (,) C ) ) ) -> (
+      Re o. ( F ` z ) ) e. ( SMblFn ` dom M ) ) $.
+    mellinstripholo.6 $e |- ( ( ph /\ z e. ( `' Re " ( B (,) C ) ) ) -> (
+      Im o. ( F ` z ) ) e. ( SMblFn ` dom M ) ) $.
+    mellinstripholo.7 $e |- ( ( ph /\ x e. U. dom M ) -> ( T ` x ) e. RR+
+      ) $.
+    mellinstripholo.8 $e |- ( ( ph /\ x e. U. dom M ) -> ( P ` x ) e. CC ) $.
+    mellinstripholo.9 $e |- ( ( ( ph /\ z e. ( `' Re " ( B (,) C ) ) ) /\
+      x e. U. dom M ) -> ( ( F ` z ) ` x ) = ( ( P ` x ) x. ( ( T ` x ) ^c
+      z ) ) ) $.
+    mellinstripholo.10 $e |- ( ph -> U : U. dom M --> ( 0 [,) +oo ) ) $.
+    mellinstripholo.11 $e |- ( ph -> U e. ( SMblFn ` dom M ) ) $.
+    mellinstripholo.12 $e |- ( ph -> ( M itg2m U ) e. RR ) $.
+    mellinstripholo.13 $e |- ( ( ph /\ x e. U. dom M ) -> ( U ` x ) = (
+      abs ` ( ( P ` x ) x. ( ( T ` x ) ^c B ) ) ) ) $.
+    mellinstripholo.14 $e |- ( ph -> V : U. dom M --> ( 0 [,) +oo ) ) $.
+    mellinstripholo.15 $e |- ( ph -> V e. ( SMblFn ` dom M ) ) $.
+    mellinstripholo.16 $e |- ( ph -> ( M itg2m V ) e. RR ) $.
+    mellinstripholo.17 $e |- ( ( ph /\ x e. U. dom M ) -> ( V ` x ) = (
+      abs ` ( ( P ` x ) x. ( ( T ` x ) ^c C ) ) ) ) $.
+    mellinstripholo.18 $e |- ( ( ph /\ q e. ( `' Re " ( B (,) C ) ) ) -> (
+      K ` q ) : U. dom M --> CC ) $.
+    mellinstripholo.19 $e |- ( ( ph /\ q e. ( `' Re " ( B (,) C ) ) ) -> (
+      Re o. ( K ` q ) ) e. ( SMblFn ` dom M ) ) $.
+    mellinstripholo.20 $e |- ( ( ph /\ q e. ( `' Re " ( B (,) C ) ) ) -> (
+      Im o. ( K ` q ) ) e. ( SMblFn ` dom M ) ) $.
+    mellinstripholo.21 $e |- ( ( ( ph /\ q e. ( `' Re " ( B (,) C ) ) ) /\
+      x e. U. dom M ) -> ( ( K ` q ) ` x ) = ( ( P ` x ) x. ( ( log ` ( T
+      ` x ) ) x. ( ( T ` x ) ^c q ) ) ) ) $.
+    $( Holomorphy of a Mellin integral between two lines of absolute
+      convergence.  Assume measurability of the real and imaginary parts
+      of each kernel and of its pointwise derivative.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    mellinstripholo $p |- ( ph -> ( t e. ( `' Re " ( B (,) C ) ) |-> ( M
+      itgCm ( F ` t ) ) ) e. ( Holo ` ( `' Re " ( B (,) C ) ) ) ) $=
+      ( cre ccnv cioo co cima cv cfv citgcm cmpt cholo wcel cc cdv cdm wral cvv
+      wa simpr ovexd wf wbr adantr cmeas crn cuni adantlr ccom csmblfn cim ccxp
+      cr crp cmul wceq adantllr cc0 cpnf cico citg2m cabs mellinstripdv breldmd
+      simprd ralrimiva ccnfld ctopn wb restripopn a1i eqid fveq2 oveq2d fvmptd3
+      simpld ffvelcdmd eqeltrrd fmpttd cbvmptv feq1d mpbird holodiff syl2anc )
+      AEUPUQCFURUSUTZLEVAZJVBZVCUSZVDZXRVEVBVFZNVAZVGYBVHUSZVIVFZNXRVJZAYFNXRAY
+      DXRVFZVLZYDLYDKVBZVCUSZXRVKYEAYHVMZYILYJVCVNYIXRVGYBVOZYDYKYEVPZYIBYDCDEF
+      GHIJYJLMACWFVFYHOVQAFWFVFYHPVQALVRVSVTVFYHQVQULUMUNYLADVAZXRVFZLVIZVTZVGY
+      OJVBZVOYHRWAAYPUPYSWBYQWCVBZVFYHSWAAYPWDYSWBYTVFYHTWAABVAZYRVFZUUAHVBZWGV
+      FYHUAWAAUUBUUAGVBZVGVFYHUBWAUOAYPUUBUUAYSVBUUDUUCYOWEUSWHUSWIYHUCWJAYRWKW
+      LWMUSZIVOYHUDVQAIYTVFYHUEVQALIWNUSWFVFYHUFVQAUUBUUAIVBUUDUUCCWEUSWHUSWOVB
+      WIYHUGWAAYRUUEMVOYHUHVQAMYTVFYHUIVQALMWNUSWFVFYHUJVQAUUBUUAMVBUUDUUCFWEUS
+      WHUSWOVBWIYHUKWAWPZWRWQWSAXRWTXAVBVFZYMYCYGXBUUGACFXCXDAYMXRVGNXRLYDJVBZV
+      CUSZVDZVOANXRUUIVGYIYDYBVBUUIVGYIEYDYAUUIXRYBVKYBXEXSYDWIXTUUHLVCXSYDJXFX
+      GZYLYILUUHVCVNXHYIXRVGYDYBYIYMYNUUFXIYLXJXKXLAXRVGYBUUJYBUUJWIAEXRYANUUIU
+      UKXMXDXNXONXRYBXPXQXO $.
+  $}
+
+
+$(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
   Finite blocks and integration on restricted products
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
@@ -232462,6 +233044,286 @@ $)
 
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Gaussian Fourier integrals on finite real blocks
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d i j k x f g r ph $.
+    $d i j k x f g r B $.
+    $d i j k x f g r W $.
+    $d i j k x f g r V $.
+    $d i j k x f g r F $.
+    $d i j k x f g r G $.
+    $d i j k x f g r S $.
+    $d i j k x f g r M $.
+    $d i j k x f g r D $.
+    $d i j k x f g r A $.
+    $d i j k x f g r Y $.
+    fblockgauss.1 $e |- ( ph -> A. f A. g ( ( g = ( r e. X_ j e. B ( W ` j
+      ) |-> prod_ k e. B ( ( f ` k ) ` ( r ` k ) ) ) /\ A. i e. B ( ( f `
+      i ) : ( W ` i ) --> CC /\ ( ( Re o. ( f ` i ) ) e. ( SMblFn ` dom (
+      V ` i ) ) /\ ( Im o. ( f ` i ) ) e. ( SMblFn ` dom ( V ` i ) ) /\ (
+      abs o. ( f ` i ) ) e. ( SMblFn ` dom ( V ` i ) ) ) /\ ( ( V ` i )
+      itg2m ( abs o. ( f ` i ) ) ) e. RR ) ) -> ( ( ( Re o. g ) e. (
+      SMblFn ` S ) /\ ( Im o. g ) e. ( SMblFn ` S ) /\ ( abs o. g ) e. (
+      SMblFn ` S ) ) /\ ( ( M itg2m ( abs o. g ) ) e. RR /\ ( M itg2m (
+      abs o. g ) ) = prod_ i e. B ( ( V ` i ) itg2m ( abs o. ( f ` i ) ) )
+      ) /\ ( M itgCm g ) = prod_ i e. B ( ( V ` i ) itgCm ( f ` i ) ) ) )
+      ) $.
+    fblockgauss.2 $e |- ( ph -> F e. D ) $.
+    fblockgauss.3 $e |- ( ph -> G = ( r e. X_ j e. B ( W ` j ) |-> prod_ k
+      e. B ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    fblockgauss.4 $e |- ( ( ph /\ i e. B ) -> ( A ` i ) e. RR+ ) $.
+    fblockgauss.5 $e |- ( ( ph /\ i e. B ) -> ( Y ` i ) e. RR ) $.
+    fblockgauss.6 $e |- ( ( ph /\ i e. B ) -> ( W ` i ) = RR ) $.
+    fblockgauss.7 $e |- ( ( ph /\ i e. B ) -> ( V ` i ) = ( vol |` BrSiga
+      ) ) $.
+    fblockgauss.8 $e |- ( ( ph /\ i e. B ) -> ( F ` i ) = ( x e. RR |-> (
+      ( exp ` -u ( _pi x. ( ( ( A ` i ) x. x ) ^ 2 ) ) ) x. ( exp ` ( _i
+      x. ( ( 2 x. ( _pi x. ( Y ` i ) ) ) x. x ) ) ) ) ) ) $.
+    $( Fourier integral of a diagonal Gaussian on a finite block of real
+      places.  Each factor includes its own additive character.  The
+      product measure has the integration property of ~ fblockcanonical .
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    fblockgauss $p |- ( ph -> ( ( ( Re o. G ) e. ( SMblFn ` S ) /\ ( Im o.
+      G ) e. ( SMblFn ` S ) /\ ( abs o. G ) e. ( SMblFn ` S ) ) /\ ( M
+      itg2m ( abs o. G ) ) e. RR /\ ( M itgCm G ) = prod_ i e. B ( ( 1 / (
+      A ` i ) ) x. ( exp ` -u ( _pi x. ( ( ( Y ` i ) / ( A ` i ) ) ^ 2 ) )
+      ) ) ) ) $=
+      ( cre ccom csmblfn cfv wcel cim cabs w3a citg2m co cr citgcm c1 cv cpi c2
+      cdiv cexp cmul cneg ce cprod wceq wa cc wf cdm gausshaarfourier ralrimiva
+      simpld fblockapplycl simp1d simp2d simp3d simprd prodeq2dv eqtrd 3jca ) A
+      UGMUHHUIUJZUKULMUHWEUKUMMUHZWEUKUNZNWFUOUPZUQUKZNMURUPZDUSIUTZCUJZVCUPVAW
+      KQUJZWLVCUPVBVDUPVEUPVFVGUJVEUPZIVHZVIAWGWIWHDWKOUJZUMWKLUJZUHZUOUPZIVHVI
+      ZVJZWJDWPWQURUPZIVHZVIZADEFGHIJKLMNOPRSTAWKPUJZVKWQVLUGWQUHWPVMUIUJZUKULW
+      QUHXFUKWRXFUKUNWSUQUKUNZIDAWKDUKVJZXGXBWNVIZXHBWLWQWPXEWMUBUCUDUEUFVNZVPV
+      OUAVQZVRAWIWTAWGXAXDXKVSVPAWJXCWOAWGXAXDXKVTADXBWNIXHXGXIXJWAWBWCWD $.
+  $}
+
+  ${
+    $d x i j r ph $.
+    $d x i j r H $.
+    $d x i j r P $.
+    $d x i j r F $.
+    $d x i j r W $.
+    $d x i j r B $.
+    $d x i j r Y $.
+    $d x i j r A $.
+    fblockgaussphase.1 $e |- ( ph -> B e. Fin ) $.
+    fblockgaussphase.2 $e |- ( ph -> H = ( r e. X_ j e. B ( W ` j ) |->
+      prod_ i e. B ( exp ` -u ( _pi x. ( ( ( A ` i ) x. ( r ` i ) ) ^ 2 )
+      ) ) ) ) $.
+    fblockgaussphase.3 $e |- ( ph -> P = ( r e. X_ j e. B ( W ` j ) |->
+      prod_ i e. B ( exp ` ( _i x. ( ( 2 x. ( _pi x. ( Y ` i ) ) ) x. ( r
+      ` i ) ) ) ) ) ) $.
+    fblockgaussphase.4 $e |- ( ( ph /\ i e. B ) -> ( A ` i ) e. RR+ ) $.
+    fblockgaussphase.5 $e |- ( ( ph /\ i e. B ) -> ( Y ` i ) e. RR ) $.
+    fblockgaussphase.6 $e |- ( ( ph /\ i e. B ) -> ( W ` i ) = RR ) $.
+    fblockgaussphase.7 $e |- ( ( ph /\ i e. B ) -> ( F ` i ) = ( x e. RR
+      |-> ( ( exp ` -u ( _pi x. ( ( ( A ` i ) x. x ) ^ 2 ) ) ) x. ( exp `
+      ( _i x. ( ( 2 x. ( _pi x. ( Y ` i ) ) ) x. x ) ) ) ) ) ) $.
+    $( The product of a diagonal Gaussian and a character on a finite real
+      block is the tensor of their pointwise products.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    fblockgaussphase $p |- ( ph -> ( H oF x. P ) = ( r e. X_ j e. B ( W `
+      j ) |-> prod_ i e. B ( ( F ` i ) ` ( r ` i ) ) ) ) $=
+      ( co cmul cof cv cfv cixp cpi c2 cexp cneg ce cprod ci cmpt cvv wcel wral
+      cc wa fvex a1i ralrimiva ixpexg syl cfn adantr crp adantlr cr simpr fveq2
+      wceq fvixp syl2anc eleqtrd gaussphaseval simp1d fprodcl offval2 prodeq2dv
+      simp2d simp3d fprodmul eqtrd mpteq2dva eqcomd ) AIEUAUBTLGDGUCZJUDZUEZDUF
+      FUCZCUDZWILUCZUDZUATUGUHTUATUIUJUDZFUKZDULUGUFWIKUDZUATUATZWLUATUATUJUDZF
+      UKZUATZUMZLWHDWLWIHUDZUDZFUKZUMZALWHWNWRUAIEUNUQUQAWGUNUOZGDUPWHUNUOAXEGD
+      XEAWFDUOURWFJUSUTVAGDWGUNVBVCAWKWHUOZURZDWMFADVDUOXFMVEZXGWIDUOZURZWMUQUO
+      ZWQUQUOZXBWMWQUATZVKZXJBWJXAWOWLAXIWJVFUOXFPVGAXIWOVHUOXFQVGXJWLWIJUDZVHX
+      JXFXIWLXOUOXGXFXIAXFVIVEXGXIVIGDWGWIXOWKWFWIJVJVLVMAXIXOVHVKXFRVGVNAXIXAB
+      VHUFWJBUCZUATUGUHTUATUIUJUDULWPXPUATUATUJUDUATUMVKXFSVGVOZVPZVQXGDWQFXHXJ
+      XKXLXNXQVTZVQNOVRAXDWTALWHXCWSXGXCDXMFUKWSXGDXBXMFXJXKXLXNXQWAVSXGDWMWQFX
+      HXRXSWBWCWDWEWC $.
+  $}
+
+  ${
+    $d w z f g i j k x r ph $.
+    $d w z f g i j k x r B $.
+    $d w z f g i j k x r H $.
+    $d w z f g i j k x r P $.
+    $d w z f g i j k x r W $.
+    $d w z f g i j k x r V $.
+    $d w z f g i j k x r S $.
+    $d w z f g i j k x r M $.
+    $d w z f g i j k x r A $.
+    $d w z f g i j k x r Y $.
+    fblockgaussft.1 $e |- ( ph -> B e. Fin ) $.
+    fblockgaussft.2 $e |- ( ph -> H = ( r e. X_ j e. B ( W ` j ) |-> prod_
+      i e. B ( exp ` -u ( _pi x. ( ( ( A ` i ) x. ( r ` i ) ) ^ 2 ) ) ) )
+      ) $.
+    fblockgaussft.3 $e |- ( ph -> P = ( r e. X_ j e. B ( W ` j ) |-> prod_
+      i e. B ( exp ` ( _i x. ( ( 2 x. ( _pi x. ( Y ` i ) ) ) x. ( r ` i )
+      ) ) ) ) ) $.
+    fblockgaussft.4 $e |- ( ( ph /\ i e. B ) -> ( A ` i ) e. RR+ ) $.
+    fblockgaussft.5 $e |- ( ( ph /\ i e. B ) -> ( Y ` i ) e. RR ) $.
+    fblockgaussft.6 $e |- ( ( ph /\ i e. B ) -> ( W ` i ) = RR ) $.
+    fblockgaussft.7 $e |- ( ph -> A. f A. g ( ( g = ( r e. X_ j e. B ( W `
+      j ) |-> prod_ k e. B ( ( f ` k ) ` ( r ` k ) ) ) /\ A. i e. B ( ( f
+      ` i ) : ( W ` i ) --> CC /\ ( ( Re o. ( f ` i ) ) e. ( SMblFn ` dom
+      ( V ` i ) ) /\ ( Im o. ( f ` i ) ) e. ( SMblFn ` dom ( V ` i ) ) /\
+      ( abs o. ( f ` i ) ) e. ( SMblFn ` dom ( V ` i ) ) ) /\ ( ( V ` i )
+      itg2m ( abs o. ( f ` i ) ) ) e. RR ) ) -> ( ( ( Re o. g ) e. (
+      SMblFn ` S ) /\ ( Im o. g ) e. ( SMblFn ` S ) /\ ( abs o. g ) e. (
+      SMblFn ` S ) ) /\ ( ( M itg2m ( abs o. g ) ) e. RR /\ ( M itg2m (
+      abs o. g ) ) = prod_ i e. B ( ( V ` i ) itg2m ( abs o. ( f ` i ) ) )
+      ) /\ ( M itgCm g ) = prod_ i e. B ( ( V ` i ) itgCm ( f ` i ) ) ) )
+      ) $.
+    fblockgaussft.8 $e |- ( ( ph /\ i e. B ) -> ( V ` i ) = ( vol |`
+      BrSiga ) ) $.
+    $( Fourier transform of a diagonal Gaussian on a finite real block for
+      a product measure.  H is the Gaussian and P is the positive phase at
+      the frequency vector Y.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    fblockgaussft $p |- ( ph -> ( ( ( Re o. ( H oF x. P ) ) e. ( SMblFn `
+      S ) /\ ( Im o. ( H oF x. P ) ) e. ( SMblFn ` S ) /\ ( abs o. ( H oF
+      x. P ) ) e. ( SMblFn ` S ) ) /\ ( M itg2m ( abs o. ( H oF x. P ) ) )
+      e. RR /\ ( M itgCm ( H oF x. P ) ) = prod_ i e. B ( ( 1 / ( A ` i )
+      ) x. ( exp ` -u ( _pi x. ( ( ( Y ` i ) / ( A ` i ) ) ^ 2 ) ) ) ) ) ) $=
+      ( vx.wal vw vz cvv cr cpi cv cfv cmul co c2 cexp cneg ce ci cmpt cof wcel
+      cfn mptexg cixp cprod wa eqid wceq id fveq2d oveq1d oveq2d negeqd oveq12d
+      syl mpteq2dv oveq2 cbvmptv eqtrdi simpr reex a1i fvmptd3 fblockgaussphase
+      adantr fveq2 fveq12d cbvprodv mpteq2i eqtrd fblockgauss ) AUEBCDEUHGHIJUF
+      CUGUIUJUFUKZBULZUGUKZUMUNZUOUPUNZUMUNZUQZURULZUSUOUJWMOULZUMUNZUMUNZWOUMU
+      NZUMUNZURULZUMUNZUTZUTZKFUMVAUNZLMNOPUCACVCVBXIUHVBQUFCXHVCVDVPAXJPICIUKN
+      ULVEZCHUKZPUKZULZXLXIULZULZHVFZUTZPXKCJUKZXMULZXSXIULZULZJVFZUTZAUEBCFHIX
+      IKNOPQRSTUAUBAXLCVBZVGZUFXLXHUEUIUJXLBULZUEUKZUMUNZUOUPUNZUMUNZUQZURULZUS
+      UOUJXLOULZUMUNZUMUNZYHUMUNZUMUNZURULZUMUNZUTZCXIUHXIVHWMXLVIZXHUGUIUJYGWO
+      UMUNZUOUPUNZUMUNZUQZURULZUSYPWOUMUNZUMUNZURULZUMUNZUTUUAUUBUGUIXGUUKUUBWT
+      UUGXFUUJUMUUBWSUUFURUUBWRUUEUUBWQUUDUJUMUUBWPUUCUOUPUUBWNYGWOUMUUBWMXLBUU
+      BVJZVKVLVLVMVNVKUUBXEUUIURUUBXDUUHUSUMUUBXCYPWOUMUUBXBYOUOUMUUBXAYNUJUMUU
+      BWMXLOUULVKVMVMVLVMVKVOVQUGUIUUKUEYTWOYHVIZUUGYMUUJYSUMUUMUUFYLURUUMUUEYK
+      UUMUUDYJUJUMUUMUUCYIUOUPWOYHYGUMVRVLVMVNVKUUMUUIYRURUUMUUHYQUSUMWOYHYPUMV
+      RVMVKVOVSVTAYEWAYFUIUHVBZUUAUHVBAUUNYEUUNAWBWCWFUEUIYTUHVDVPWDZWEXRYDVIAP
+      XKXQYCCXPYBHJXLXSVIXNXTXOYAXLXSXIWGXLXSXMWGWHWIWJWCWKTUAUBUDUUOWL $.
+  $}
+
+  ${
+    $d m f g i j k x r n v e h a b d l t z ph $.
+    $d m f g i j k x r n v e h a b d l t z C $.
+    $d m f g i j k x r n v e h a b d l t z P $.
+    $d m f g i j k x r n v e h a b d l t z U $.
+    $d m f g i j k x r n v e h a b d l t z E $.
+    $d m f g i j k x r n v e h a b d l t z F $.
+    $d m f g i j k x r n v e h a b d l t z G $.
+    $d m f g i j k x r n v e h a b d l t z H $.
+    $d m f g i j k x r n v e h a b d l t z I $.
+    $d m f g i j k x r n v e h a b d l t z J $.
+    $d m f g i j k x r n v e h a b d l t z L $.
+    $d m f g i j k x r n v e h a b d l t z M $.
+    $d m f g i j k x r n v e h a b d l t z N $.
+    $d m f g i j k x r n v e h a b d l t z W $.
+    $d m f g i j k x r n v e h a b d l t z B $.
+    $d m f g i j k x r n v e h a b d l t z D $.
+    $d m f g i j k x r n v e h a b d l t z V $.
+    $d m f g i j k x r n v e h a b d l t z Y $.
+    $d m f g i j k x r n v e h a b d l t z A $.
+    fblockgausspoisson.1 $e |- ( ph -> ( J ` ( 0g ` G ) ) = ( 0g ` H ) ) $.
+    fblockgausspoisson.2 $e |- ( ph -> E : NN -1-1-onto-> L ) $.
+    fblockgausspoisson.3 $e |- ( ph -> N LHaar H ) $.
+    fblockgausspoisson.4 $e |- ( ph -> J e. ( ( TopOpen ` G ) Cn ( TopOpen
+      ` H ) ) ) $.
+    fblockgausspoisson.5 $e |- ( ph -> P e. ( ( TopOpen ` H ) Cn ( TopOpen
+      ` CCfld ) ) ) $.
+    fblockgausspoisson.6 $e |- ( ( ( ph /\ x e. U. dom M ) /\ l e. L ) ->
+      ( J ` ( l ( +g ` G ) x ) ) = ( J ` x ) ) $.
+    fblockgausspoisson.7 $e |- ( ph -> F e. ( ( TopOpen ` G ) Cn ( TopOpen
+      ` CCfld ) ) ) $.
+    fblockgausspoisson.8 $e |- ( ph -> ( M itg2m ( abs o. F ) ) e. RR ) $.
+    fblockgausspoisson.9 $e |- ( ph -> M LHaar G ) $.
+    fblockgausspoisson.10 $e |- ( ph -> L e. ( SubGrp ` G ) ) $.
+    fblockgausspoisson.11 $e |- ( ph -> U e. dom M ) $.
+    fblockgausspoisson.12 $e |- ( ( ph /\ x e. U. dom M ) -> E! z e. L ( z
+      ( +g ` G ) x ) e. U ) $.
+    fblockgausspoisson.13 $e |- ( ( ph /\ a e. dom N ) -> ( M ` ( `' ( J
+      |` U ) " a ) ) = ( N ` a ) ) $.
+    fblockgausspoisson.14 $e |- ( ph -> ( TopOpen ` H ) e. Comp ) $.
+    fblockgausspoisson.15 $e |- ( ph -> W : NN -1-1-onto-> I ) $.
+    fblockgausspoisson.16 $e |- ( ph -> C : NN --> CC ) $.
+    fblockgausspoisson.17 $e |- ( ph -> seq 1 ( + , ( abs o. C ) ) e. dom
+      ~~> ) $.
+    fblockgausspoisson.18 $e |- ( ph -> I C_ ( ( TopOpen ` H ) Cn (
+      TopOpen ` CCfld ) ) ) $.
+    fblockgausspoisson.19 $e |- ( ph -> ( v e. U. ( TopOpen ` H ) |-> 1 )
+      e. I ) $.
+    fblockgausspoisson.20 $e |- ( ( ph /\ d e. I /\ e e. I ) -> ( k e. U.
+      ( TopOpen ` H ) |-> ( ( d ` k ) x. ( e ` k ) ) ) e. I ) $.
+    fblockgausspoisson.21 $e |- ( ( ph /\ j e. I ) -> ( * o. j ) e. I ) $.
+    fblockgausspoisson.22 $e |- ( ( ph /\ ( r e. U. ( TopOpen ` H ) /\ h
+      e. U. ( TopOpen ` H ) /\ r =/= h ) ) -> E. j e. I ( j ` r ) =/= ( j
+      ` h ) ) $.
+    fblockgausspoisson.23 $e |- ( ( ( ph /\ b e. I ) /\ x e. ( Base ` H )
+      ) -> ( abs ` ( b ` x ) ) = 1 ) $.
+    fblockgausspoisson.24 $e |- ( ( ( ( ph /\ b e. I ) /\ a e. ( Base ` H
+      ) ) /\ x e. ( Base ` H ) ) -> ( b ` ( a ( +g ` H ) x ) ) = ( ( b ` a
+      ) x. ( b ` x ) ) ) $.
+    fblockgausspoisson.25 $e |- ( ( ph /\ x e. U. dom M ) -> ( P ` ( J ` x
+      ) ) = sum_ t e. NN ( F ` ( ( E ` t ) ( +g ` G ) x ) ) ) $.
+    fblockgausspoisson.26 $e |- ( ph -> B e. Fin ) $.
+    fblockgausspoisson.27 $e |- ( ph -> F = ( r e. X_ j e. B ( D ` j ) |->
+      prod_ i e. B ( exp ` -u ( _pi x. ( ( ( A ` i ) x. ( r ` i ) ) ^ 2 )
+      ) ) ) ) $.
+    fblockgausspoisson.28 $e |- ( ( ph /\ i e. B ) -> ( A ` i ) e. RR+ ) $.
+    fblockgausspoisson.29 $e |- ( ( ph /\ i e. B ) -> ( D ` i ) = RR ) $.
+    fblockgausspoisson.30 $e |- ( ph -> A. f A. g ( ( g = ( r e. X_ j e. B
+      ( D ` j ) |-> prod_ k e. B ( ( f ` k ) ` ( r ` k ) ) ) /\ A. i e. B
+      ( ( f ` i ) : ( D ` i ) --> CC /\ ( ( Re o. ( f ` i ) ) e. ( SMblFn
+      ` dom ( V ` i ) ) /\ ( Im o. ( f ` i ) ) e. ( SMblFn ` dom ( V ` i )
+      ) /\ ( abs o. ( f ` i ) ) e. ( SMblFn ` dom ( V ` i ) ) ) /\ ( ( V `
+      i ) itg2m ( abs o. ( f ` i ) ) ) e. RR ) ) -> ( ( ( Re o. g ) e. (
+      SMblFn ` dom M ) /\ ( Im o. g ) e. ( SMblFn ` dom M ) /\ ( abs o. g
+      ) e. ( SMblFn ` dom M ) ) /\ ( ( M itg2m ( abs o. g ) ) e. RR /\ ( M
+      itg2m ( abs o. g ) ) = prod_ i e. B ( ( V ` i ) itg2m ( abs o. ( f `
+      i ) ) ) ) /\ ( M itgCm g ) = prod_ i e. B ( ( V ` i ) itgCm ( f ` i
+      ) ) ) ) ) $.
+    fblockgausspoisson.31 $e |- ( ( ph /\ i e. B ) -> ( V ` i ) = ( vol |`
+      BrSiga ) ) $.
+    fblockgausspoisson.32 $e |- ( ( ph /\ n e. NN ) -> ( ( * o. ( W ` n )
+      ) o. J ) = ( r e. X_ j e. B ( D ` j ) |-> prod_ i e. B ( exp ` ( _i
+      x. ( ( 2 x. ( _pi x. ( ( Y ` n ) ` i ) ) ) x. ( r ` i ) ) ) ) ) ) $.
+    fblockgausspoisson.33 $e |- ( ( ( ph /\ n e. NN ) /\ i e. B ) -> ( ( Y
+      ` n ) ` i ) e. RR ) $.
+    fblockgausspoisson.34 $e |- ( ( ph /\ n e. NN ) -> ( C ` n ) = prod_ i
+      e. B ( ( 1 / ( A ` i ) ) x. ( exp ` -u ( _pi x. ( ( ( ( Y ` n ) ` i
+      ) / ( A ` i ) ) ^ 2 ) ) ) ) ) $.
+    $( Gaussian lattice summation with covolume.  E enumerates the lattice
+      and Y lists the frequency vectors for the conjugate characters
+      pulled back from the compact quotient.  For a continuous
+      periodization and absolutely summable dual values, the reciprocal
+      scales and covolume appear on opposite sides of the identity.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    fblockgausspoisson $p |- ( ph -> sum_ n e. NN prod_ i e. B ( ( 1 / ( A
+      ` i ) ) x. ( exp ` -u ( _pi x. ( ( ( ( Y ` n ) ` i ) / ( A ` i ) ) ^
+      2 ) ) ) ) = ( ( M ` U ) x. sum_ t e. NN ( F ` ( E ` t ) ) ) ) $=
+      ( vm cn c1 cv cfv cdiv co cpi c2 cexp cmul cneg cprod csu sumeq2dv eqcomd
+      wceq fveq2 cbvsumv a1i eqtrd wcel ccj ccom cof citgcm cre cdm csmblfn cim
+      ce wa cabs w3a citg2m cr cfn adantr cixp cmpt crp adantlr cc wf wral cvol
+      wi wal cbrsiga cres fblockgaussft simp3d lhaarpoisson ) AWLDWMPWNZCWOZWPW
+      QWRUUDSWNZUKWOZWOUUEWPWQWSWTWQXAWQXBYAWOXAWQPXCZSXDZWLWKWNZJWOZWKXDZMUGWO
+      WLGWNTWOUAWOGXDXAWQAUUIWLUUFJWOZSXDZUULAUUNUUIAWLUUMUUHSWJXEXFUUNUULXGAWL
+      UUMUUKSWKUUFUUJJXHXIXJXKABEFGJLMNOQRWKSTUAUBUCUDUEUFUGUHUJULUMUNUOUPUQURU
+      SUTVAVBVCVDVEVFVGVHVIVJVKVLVMVNVOVPVQVRVSVTWAAUUFWLXLZYBZUGUAXMUUFUJWOXNU
+      EXNZXAXOWQZXPWQZUUHUUMUUPXQUURXNUGXRZXSWOZXLXTUURXNUVAXLYCUURXNZUVAXLYDUG
+      UVBYEWQYFXLUUSUUHXGUUPCDHIUUQUUTPQRUAUGUIKUUGULADYGXLUUOWBYHAUAULQDQWNKWO
+      YIZDWRUUEUUDULWNZWOXAWQWSWTWQXAWQXBYAWOPXCYJXGUUOWCYHWHAUUDDXLZUUEYKXLUUO
+      WDYLWIAUVEUUDKWOZYFXGUUOWEYLAIWNZULUVCDRWNZUVDWOUVHHWNZWOWORXCYJXGUVFYMUU
+      DUVIWOZYNXQUVJXNUUDUIWOZXRXSWOZXLXTUVJXNUVLXLYCUVJXNZUVLXLYDUVKUVMYEWQZYF
+      XLYDPDYOYBXQUVGXNUVAXLXTUVGXNUVAXLYCUVGXNZUVAXLYDUGUVOYEWQZYFXLUVPDUVNPXC
+      XGYBUGUVGXPWQDUVKUVJXPWQPXCXGYDYQIYRHYRUUOWFYHAUVEUVKYPYSYTXGUUOWGYLUUAUU
+      BUUPUUMUUHWJXFXKUUCXK $.
+  $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
   Integration over increasing finite blocks
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
 $)
@@ -234556,6 +235418,612 @@ $)
 
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Absolute convergence of the finite-place Euler product
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d q x ph $.
+    $d q x K $.
+    $d q x A $.
+    $d q x S $.
+    nfprmpowsum.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfprmpowsum.2 $e |- ( ph -> A e. Prime ) $.
+    nfprmpowsum.3 $e |- ( ph -> S e. RR+ ) $.
+    $( Bound the sum of reciprocal norm powers over all primes above one
+      rational prime by using the sum of the products of ramification
+      indices and residue degrees.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    nfprmpowsum $p |- ( ph -> sum_ q e. { x e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) | A e. x } ( ( ( K |`s ( K IntgRing
+      ZZ ) ) IdlNm q ) ^c -u S ) <_ ( ( K [:] ( CCfld |`s QQ ) ) x. ( A ^c
+      -u S ) ) ) $=
+      ( wcel cz co cfv csu cmul cle cn wbr adantr c1 cv cirng cress cprmidl cc0
+      csn cdif crab cidlnm cneg cnfvalop cpc ccnfld cq cextdg numfldints simpld
+      ccxp wss cbs cprime syl nnzd sseldd nnne0d numfldprmoverfi wa cfinext crg
+      prmnn clidl numfldintcrng crngringd simpr eleq2 eldifad prmidlidl syl2anc
+      elrab sylib numfldidlnmcl nnrpd cr rpred renegcld rpcxpcld nfvalram nnred
+      eldifsnbd simprd remulcld crp nfprmnormlb cxpnegle wceq rpcnd mullidd 1re
+      nnge1d a1i lemul1d mpbid eqbrtrrd fsumle fsummulc1 eqcomd nfvalsum oveq1d
+      letrd nncnd eqtrd breqtrd ) ACBUAZJZBEEKUBLZUCLZUDMZUEUFZUFZUGZUHZXPFUAZU
+      ILZDUJZURLZFNYAYBECUKZCYCULLOLZCYDURLZOLZFNZEUMUNUCLZUOLZYHOLZPAYAYEYIFAB
+      CEGAKXOCAKXOUSXOEUTMUSAEGUPUQACACVAJZCQJHCVJVBZVCVDACYOVEVFZAYBYAJZVGZYEY
+      RYCYDYRYCYRYBEAEYKVHRYQGSZYRXPVIJYBXQJYBXPVKMJYRXPYREYSVLVMYRYBXQXSYRYBXT
+      JZCYBJZYRYQYTUUAVGAYQVNXNUUABYBXTXMYBCVOVSVTZUQZVPYBXPVQVRYRYBXQXRUUCWIWA
+      WBZYRDADWCJYQADIWDZSWEWFWDZYRYGYHYRYGYRYFQJYGQJYRCYBEYSUUCAYNYQHSZYRYTUUA
+      UUBWJZWGWJZWHZAYHWCJYQAYHACYDACYOWBZADUUEWEWFZWDSZWKZYRYEYHYIUUFUUMUUNYRC
+      YCDACWLJYQUUKSUUDYRCYBEYSUUCUUGUUHWMADWLJYQISWNYRTYHOLZYHYIPAUUOYHWOYQAYH
+      AYHUULWPZWQSYRTYGPRUUOYIPRYRYGUUIWSYRTYGYHATWCJZYQUUQAWRWTSUUJAYHWLJYQUUL
+      SXAXBXCXIXDAYJYAYGFNZYHOLZYMAUUSYJAYAYGYHFYPUUPYRYGUUIXJXEXFAUURYLYHOABCE
+      FGHXGXHXKXL $.
+  $}
+
+  ${
+    $d q a x ph $.
+    $d q a x J $.
+    $d q a x T $.
+    $d q a x K $.
+    $d q a x S $.
+    nfprmpowcover.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfprmpowcover.2 $e |- ( ph -> J C_ Prime ) $.
+    nfprmpowcover.3 $e |- ( ph -> J e. Fin ) $.
+    nfprmpowcover.4 $e |- ( ph -> S e. RR+ ) $.
+    nfprmpowcover.5 $e |- ( ph -> T C_ U_ a e. J { x e. ( ( PrmIdeal ` ( K
+      |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) | a e. x } ) $.
+    $( Bound any subsum of reciprocal norm powers over the primes above a
+      finite set of rational primes.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    nfprmpowcover $p |- ( ph -> sum_ q e. T ( ( ( K |`s ( K IntgRing ZZ )
+      ) IdlNm q ) ^c -u S ) <_ ( ( K [:] ( CCfld |`s QQ ) ) x. sum_ a e. J
+      ( a ^c -u S ) ) ) $=
+      ( co csu wcel adantr syl2anc rpred fsumrecl cz cirng cress cv cidlnm cneg
+      ccxp ccnfld cq cextdg cmul cle cprmidl cfv cc0 csn cdif crab ciun cfn wss
+      wral wa cfinext wbr cbs numfldints simpld cprime cn sselda prmnn syl nnzd
+      sseldd nnne0d numfldprmoverfi ralrimiva iunfi crg numfldintcrng crngringd
+      clidl ssrab2 iunssd sstrd eldifad prmidlidl eldifsnbd numfldidlnmcl nnrpd
+      a1i crp renegcld rpcxpcld finextdgnn nnred remulcld rpge0d fsumless simpr
+      ssfi cr elrabi fsumiunle nfprmpowsum letrd recnd rpcnd fsummulc2 breqtrrd
+      fsumle ) ADFFUAUBNZUCNZGUDZUENZCUFZUGNZGOZEFUHUIUCNZUJNZHUDZXQUGNZUKNZHOZ
+      YAEYCHOUKNULAXSHEYBBUDPZBXNUMUNZUOUPZUPZUQZURZUSZXRGOZYEADXRGAYLUTPZDYLVA
+      DUTPAEUTPYKUTPZHEVBYNKAYOHEAYBEPZVCZBYBFAFXTVDVEZYPIQZYQUAXMYBYQUAXMVAXMF
+      VFUNVAYQFYSVGVHYQYBYQYBVIPYBVJPAEVIYBJVKZYBVLVMZVNVOYQYBUUAVPVQZVRHEYKVSR
+      ZMYLDXBRAXODPZVCZXRUUEXPXQUUEXPUUEXOFAYRUUDIQZUUEXNVTPZXOYGPZXOXNWCUNPZUU
+      EXNUUEFUUFWAWBUUEXOYGYIADYJXOADYLYJMAHEYKYJAYKYJVAZYPUUJAYFBYJWDWLQWEZWFV
+      KZWGXOXNWHZRUUEXOYGYHUULWIWJWKUUECUUECACWMPZUUDLQSWNWOSTAYLXRGUUCAXOYLPZV
+      CZXRUUPXPXQUUPXPUUPXOFAYRUUOIQZUUPUUGUUHUUIUUPXNUUPFUUQWAWBUUPXOYGYIAYLYJ
+      XOUUKVKZWGUUMRUUPXOYGYHUURWIWJWKUUPCUUPCAUUNUUOLQSWNWOZSZTZAEYDHKYQYAYCAY
+      AXCPYPAYAAYRYAVJPIFXTWPVMWQZQYQYCYQYBXQYQYBUUAWKYQCYQCAUUNYPLQZSWNWOZSWRZ
+      TZAYLXRDGUUCUUTUUPXRUUSWSMWTAYMEYKXRGOZHOYEUVAAEUVGHKYQYKXRGUUBYQXOYKPZVC
+      ZXRUVIXPXQUVIXPUVIXOFYQYRUVHYSQZUVIUUGUUHUUIUVIXNUVIFUVJWAWBUVIXOYGYIUVIU
+      VHXOYJPYQUVHXAYFBXOYJXDVMZWGUUMRUVIXOYGYHUVKWIWJWKUVICUVICYQUUNUVHUVCQSWN
+      WOZSZTZTUVFAHEYKXRGKUUBUVMUVIXRUVLWSXEAEUVGYDHKUVNUVEYQBYBCFGYSYTUVCXFXLX
+      GXGAEYCYAHKAYAUVBXHYQYCUVDXIXJXK $.
+  $}
+
+  ${
+    $d a q x ph $.
+    $d a q x K $.
+    $d a q x T $.
+    $d a q x J $.
+    $d a q x d $.
+    $d d ph $.
+    $d d K $.
+    $d d T $.
+    nfprmcoverfi.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfprmcoverfi.2 $e |- ( ph -> T C_ ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfprmcoverfi.3 $e |- ( ph -> T e. Fin ) $.
+    nfprmcoverfi.4 $e |- J = ran ( d e. T |-> ( chr ` ( ( K |`s ( K
+      IntgRing ZZ ) ) /s ( ( K |`s ( K IntgRing ZZ ) ) ~QG d ) ) ) ) $.
+    $( The residue characteristics of a finite set of nonzero prime ideals
+      form a finite set of rational primes whose fibers cover the given
+      set.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 31-Dec-2026.) $)
+    nfprmcoverfi $p |- ( ph -> ( J C_ Prime /\ J e. Fin /\ T C_ U_ a e. J
+      { x e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) |
+      a e. x } ) ) $=
+      ( cprime cfn wcel cv co cfv cqg cqus adantr vq wss cz cirng cress cprmidl
+      cc0 csn cdif crab ciun cchr cmpt crn wa ccnfld cfinext wbr sselda eldifad
+      cq eldifsnbd numfldprmchr eqid frnd eqsstrid wceq a1i rnmptfi syl eqeltrd
+      fmptd wrex eleq2 numfldprmchrel elrabd oveq2 oveq2d fveq2d simpr wfn ffnd
+      fvmptd3 fnfvelrn syl2anc eqeltrrd eleqtrrd wb eleq1 rabbidv eleq2d adantl
+      rspcedv mpd eliun sylibr ex ssrdv 3jca ) ADLUBDMNCFDFOZBOZNZBEEUCUDPUEPZU
+      FQZUGUHZUHZUIZUJZUKZUBADGCXCXCGOZRPZSPZULQZUMZUNZLKACLXNAGCXMLXNAXJCNZUOZ
+      XJEAEUPVAUEPUQURZXPHTXQXJXDXFACXGXJIUSZUTXQXJXDXEXSVBVCXNVDZVLZVEVFADXOMD
+      XOVGZAKVHZACMNXOMNJGXNCXMXTVIVJVKAUACXIAUAOZCNZYDXINZAYEUOZYDXHNZFDVMZYFY
+      GYDXCXCYDRPZSPZULQZXANZBXGUJZNZYIYGYMYLYDNBYDXGXAYDYLVNACXGYDIUSZYGYDEAXR
+      YEHTZYGYDXDXFYPUTZYGYDXDXEYPVBZVOVPYGYHYOFYLDYGYLXODYGYDXNQZYLXOYGGYDXMYL
+      CXNLXTXJYDVGZXLYKULUUAXKYJXCSXJYDXCRVQVRVSAYEVTZYGYDEYQYRYSVCWCYGXNCWAZYE
+      YTXONAUUCYEACLXNYAWBTUUBCYDXNWDWEWFAYBYEYCTWGWTYLVGZYHYOWHYGUUDXHYNYDUUDX
+      BYMBXGWTYLXAWIWJWKWLWMWNFYDDXHWOWPWQWRWS $.
+  $}
+
+  ${
+    $d a x q d ph $.
+    $d a x q d K $.
+    $d a x q d T $.
+    $d a x q d S $.
+    nfprmpowub.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfprmpowub.2 $e |- ( ph -> T C_ ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) ) $.
+    nfprmpowub.3 $e |- ( ph -> T e. Fin ) $.
+    nfprmpowub.4 $e |- ( ph -> S e. RR ) $.
+    nfprmpowub.5 $e |- ( ph -> 1 < S ) $.
+    $( For a real exponent above one, every finite sum of reciprocal prime
+      ideal norm powers is bounded by the field degree times the ordinary
+      zeta series.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    nfprmpowub $p |- ( ph -> sum_ q e. T ( ( ( K |`s ( K IntgRing ZZ ) )
+      IdlNm q ) ^c -u S ) <_ ( ( K [:] ( CCfld |`s QQ ) ) x. sum_ a e. NN
+      ( a ^c -u S ) ) ) $=
+      ( vd vx.wal co cv cn wcel wbr cc0 rpred cz cirng cress cidlnm cneg ccnfld
+      ccxp csu cq cextdg cqg cqus cchr cfv cmpt crn cmul cfinext adantr cprmidl
+      wa crg clidl numfldintcrng crngringd csn sselda eldifad prmidlidl syl2anc
+      cdif eldifsnbd numfldidlnmcl nnrpd crp c1 cr 0re a1i 1re 0lt1 lttrd elrpd
+      clt renegcld rpcxpcld fsumrecl finextdgnn syl cprime wss cfn nfprmcoverfi
+      crab ciun eqid simp2d simp1d sstrdi remulcld cle zetafinsum simpld simp3d
+      prmssnn nfprmpowcover simprd lemul2d mpbid letrd ) ACDDUAUBNUCNZEOZUDNZBU
+      EZUGNZEUHDUFUIUCNZUJNZLCXKXKLOUKNULNUMUNUOUPZFOZXNUGNZFUHZUQNZXQPXTFUHZUQ
+      NZACXOEIAXLCQZVAZXOYFXMXNYFXMYFXLDADXPURRZYEGUSZYFXKVBQXLXKUTUNZQXLXKVCUN
+      QYFXKYFDYHVDVEYFXLYISVFZVFZACYIYKVKZXLHVGZVHXLXKVIVJYFXLYIYJYMVLVMVNYFBYF
+      BABVOQYEABJASVPBSVQQAVRVSVPVQQAVTVSJSVPWDRAWAVSKWBWCZUSTWEWFTWGAXQYAAXQAX
+      QAYGXQPQGDXPWHWIVNZTZAXRXTFAXRWJWKZXRWLQZCFXRXSMOQMYLWNWOWKZAMCXRDFLGHIXR
+      WPWMZWQZAXSXRQZVAZXTUUCXSXNUUCXSAXRPXSAXRWJPAYQYRYSYTWRZXEWSZVGVNUUCBABVQ
+      QUUBJUSWEWFTWGZWTAXQYCYPAYCAYCVOQZYAYCXARZABXRFJKUUAUUEXBZXCTZWTAMBCXRDEF
+      GUUDUUAYNAYQYRYSYTXDXFAUUHYBYDXARAUUGUUHUUIXGAYAYCXQUUFUUJYOXHXIXJ $.
+  $}
+
+  ${
+    $d p ph $.
+    $d p P $.
+    $d p T $.
+    $d p K $.
+    nfeulerabsval.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfeulerabsval.2 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfeulerabsval.3 $e |- ( ph -> T e. CC ) $.
+    nfeulerabsval.4 $e |- ( ph -> 1 < ( Re ` T ) ) $.
+    nfeulerabsval.5 $e |- U = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) |-> ( 1 / ( 1 - ( abs ` ( ( ( K |`s ( K
+      IntgRing ZZ ) ) IdlNm p ) ^c -u T ) ) ) ) ) $.
+    $( The absolute local Euler factor is at least one.  Bound its
+      logarithm by twice the reciprocal norm power.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    nfeulerabsval $p |- ( ph -> ( ( U ` P ) e. RR+ /\ 1 <_ ( U ` P ) /\ (
+      log ` ( U ` P ) ) <_ ( 2 x. ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P
+      ) ^c -u ( Re ` T ) ) ) ) ) $=
+      ( cfv crp wcel c1 cle wbr co ccxp cmin clog c2 cz cirng cress cidlnm cneg
+      cre cmul cdiv cabs cv cprmidl cc0 cdif wceq oveq2 oveq1d fveq2d oveq2d cc
+      csn crg clidl numfldintcrng crngringd eldifad prmidlidl syl2anc eldifsnbd
+      numfldidlnmcl nnrpd negcld abscxp renegd eqtrd recld renegcld rpcxpcld cn
+      nnred wne clt 1re a1i numfldprmnmgt1 nnne1ge2 cxpneghalf loggeomub simp1d
+      cr ltne eqeltrd fvmptd3 simp2d breqtrrd simp3d eqbrtrd 3jca ) ABDLZMNOWTP
+      QWTUALZUBEEUCUDRUERZBUFRZCUHLZUGZSRZUIRZPQAWTOOXFTRZUJRZMAWTOOXCCUGZSRZUK
+      LZTRZUJRZXIAFBOOXBFULZUFRZXJSRZUKLZTRZUJRXNXBUMLZUNVBZVBZUODMKXOBUPZXSXMO
+      UJYCXRXLOTYCXQXKUKYCXPXCXJSXOBXBUFUQURUSUTUTHAXNXIMAXMXHOUJAXLXFOTAXLXCXJ
+      UHLZSRZXFAXCMNXJVANXLYEUPAXCABEGAXBVCNBXTNBXBVDLNAXBAEGVEVFABXTYBHVGBXBVH
+      VIABXTYAHVJVKZVLZACIVMXCXJVNVIAYDXEXCSACIVOUTVPUTUTZAXIMNZOXIPQZXIUALZXGP
+      QZAXFAXCXEYGAXDACIVQZVRVSAXCXDAXCYFWAAXCVTNXCOWBZUBXCPQYFAOWKNZOXCWCQYNYO
+      AWDWEABEGHWFOXCWLVIXCWGVIYMJWHWIZWJZWMWNYHVPZYQWMAOXIWTPAYIYJYLYPWOYRWPAX
+      AYKXGPAWTXIUAYRUSAYIYJYLYPWQWRWS $.
+  $}
+
+  ${
+    $d a p h ph $.
+    $d a p h K $.
+    $d a p h T $.
+    $d a p h U $.
+    $d a p h C $.
+    nfeulerabsbd.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfeulerabsbd.2 $e |- ( ph -> C C_ ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfeulerabsbd.3 $e |- ( ph -> C e. Fin ) $.
+    nfeulerabsbd.4 $e |- ( ph -> T e. CC ) $.
+    nfeulerabsbd.5 $e |- ( ph -> 1 < ( Re ` T ) ) $.
+    nfeulerabsbd.6 $e |- U = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) |-> ( 1 / ( 1 - ( abs ` ( ( ( K |`s ( K IntgRing
+      ZZ ) ) IdlNm p ) ^c -u T ) ) ) ) ) $.
+    $( A uniform bound for all finite products of the absolute local
+      integrals in the half-plane of absolute convergence.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    nfeulerabsbd $p |- ( ph -> ( prod_ h e. C ( U ` h ) e. RR+ /\ ( exp `
+      ( 2 x. ( ( K [:] ( CCfld |`s QQ ) ) x. sum_ a e. NN ( a ^c -u ( Re `
+      T ) ) ) ) ) e. RR+ /\ prod_ h e. C ( U ` h ) <_ ( exp ` ( 2 x. ( ( K
+      [:] ( CCfld |`s QQ ) ) x. sum_ a e. NN ( a ^c -u ( Re ` T ) ) ) ) )
+      ) ) $=
+      ( cfv wcel c2 co cle wbr cv cprod crp ccnfld cq cress cextdg cn cneg ccxp
+      cre csu cmul ce wa c1 clog cz cirng cidlnm cfinext adantr cprmidl cc0 csn
+      cdif sselda cc clt nfeulerabsval simp1d fprodrpcl cr 2re finextdgnn nnred
+      a1i syl c0 recld cfn 0fi wss 0ss zetafinsum simpld rpred remulcld rpefcld
+      wne rpcnd rpne0d eflog syl2anc relogcld crg clidl numfldintcrng crngringd
+      wceq eldifad prmidlidl eldifsnbd numfldidlnmcl nnrpd 0re 0lt1 lttrd elrpd
+      1re renegcld rpcxpcld fsumrecl relogfprodd simp3d fsumle breqtrrd eqbrtrd
+      2rp fsummulc2 nfprmpowub lemul2d mpbid letrd wb efle eqbrtrrd 3jca ) ABEU
+      AZDOZEUBZUCPQFUDUEUFRZUGRZUHHUACUKOZUIZUJRZHULZUMRZUMRZUNOZUCPYKYTSTABYJE
+      KAYIBPZUOZYJUCPZUPYJSTZYJUQOZQFFURUSRUFRZYIUTRZYOUJRZUMRZSTZUUBYICDFGAFYL
+      VATZUUAIVBZABUUFVCOZVDVEZVEZVFYIJVGZACVHPUUALVBAUPYNVITUUAMVBNVJZVKZVLZAY
+      SAQYRQVMPZAVNVQZAYMYQAYMAUUKYMUHPIFYLVOVRVPAYQAYQUCPVSYPHULYQSTAYNVSHACLV
+      TZMVSWAPAWBVQVSUHWCAUHWDVQWEWFWGWHZWHZWIAYKUQOZUNOZYKYTSAYKVHPYKVDWJUVFYK
+      WTAYKUUSWKAYKUUSWLYKWMWNAUVEYSSTZUVFYTSTZAUVEQBUUHEULZUMRZYSAYKUUSWOZAQUV
+      IUVAABUUHEKUUBUUHUUBUUGYOUUBUUGUUBYIFUULUUBUUFWPPYIUUMPYIUUFWQOPUUBUUFUUB
+      FUULWRWSUUBYIUUMUUOUUPXAYIUUFXBWNUUBYIUUMUUNUUPXCXDXEUUBYNUUBYNAYNUCPUUAA
+      YNUVBAVDUPYNVDVMPAXFVQUPVMPAXJVQUVBVDUPVITAXGVQMXHXIVBWGXKXLZWGZXMZWHUVDA
+      UVEBUUEEULZUVJSABYJEKUURXNAUVOBUUIEULUVJSABUUEUUIEKUUBYJUURWOUUBQUUHAUUTU
+      UAUVAVBUVMWHUUBUUCUUDUUJUUQXOXPABUUHQEKAQQUCPAXSVQZWKUUBUUHUVLWKXTXQXRAUV
+      IYRSTUVJYSSTAYNBFEHIJKUVBMYAAUVIYRQUVNUVCUVPYBYCYDAUVEVMPYSVMPUVGUVHYEUVK
+      UVDUVEYSYFWNYCYGYH $.
+  $}
+
+  ${
+    $d a p h b c d e ph $.
+    $d a p h b c d e K $.
+    $d a p h b c d e T $.
+    $d a p h b c d e U $.
+    $d a p h b c d e R $.
+    nfeulerabsconv.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfeulerabsconv.2 $e |- ( ph -> T e. CC ) $.
+    nfeulerabsconv.3 $e |- ( ph -> 1 < ( Re ` T ) ) $.
+    nfeulerabsconv.4 $e |- ( ph -> R e. RR+ ) $.
+    nfeulerabsconv.5 $e |- U = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) |-> ( 1 / ( 1 - ( abs ` ( ( ( K |`s ( K
+      IntgRing ZZ ) ) IdlNm p ) ^c -u T ) ) ) ) ) $.
+    $( Absolute convergence of the Euler product over the finite places of
+      a number field for real part greater than one.  The finite products
+      approach their real supremum in the order of inclusion.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    nfeulerabsconv $p |- ( ph -> ( sup ( ran ( d e. ( ~P ( ( PrmIdeal ` (
+      K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) i^i Fin ) |-> prod_ e e. d
+      ( U ` e ) ) , RR , < ) e. RR /\ E. b e. ( ~P ( ( PrmIdeal ` ( K |`s
+      ( K IntgRing ZZ ) ) ) \ { { 0 } } ) i^i Fin ) A. c e. ( ~P ( (
+      PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) i^i Fin ) ( b
+      C_ c -> ( abs ` ( prod_ h e. c ( U ` h ) - sup ( ran ( d e. ( ~P ( (
+      PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) i^i Fin ) |->
+      prod_ e e. d ( U ` e ) ) , RR , < ) ) ) < R ) ) ) $=
+      ( co cfv wcel wbr va cz cirng cress cprmidl cc0 csn cdif cpw cfn cv cprod
+      cin cmpt crn cr clt csup wss cmin cabs wral wrex wceq nfcv fveq2 cbvprodi
+      wi mpteq2i rneqi supeq1i a1i c2 ccnfld cq cextdg cn cre cneg ccxp cmul ce
+      csu c0 crp cle 0ss 0fi nfeulerabsbd simp2d rpred wa c1 clog cidlnm adantr
+      cfinext simpr cc nfeulerabsval simp1d elin1d elpwid elin2d simp3d eqeltrd
+      fprodmonolim simpld simprd oveq2d fveq2d breq1d imbi2d ralbidv mpbird jca
+      rexbidv ) AKGGUBUCQUDQZUERUFUGUGUHZUIZUJUMZKUKZEUKZDRZEULZUNZUOZUPUQURZUP
+      SIUKZJUKZUSZYJFUKZDRZFULZYHUTQZVARZBUQTZVHZJYAVBZIYAVCZAYHKYAYBYMFULZUNZU
+      OZUPUQURZUPYHUUDVDAUPYGUUCUQYFUUBKYAYEUUAYBYDYMEFFYDVEEYMVEYCYLDVFVGVIVJV
+      KVLZAUUDUPSZYKYNUUDUTQZVARZBUQTZVHZJYAVBZIYAVCZAXSBDFVMGVNVOUDQZVPQVQUAUK
+      CVRRZVSZVTQUAWCWAQWAQWBRZIJKAUUPAWDYMFULZWESUUPWESZUUQUUPWFTAWDCDFGHUALWD
+      XSUSAXSWGVLWDUJSAWHVLMNPWIWJWKOAYLXSSZWLZYMWESZWMYMWFTZYMWNRVMXRYLWOQUUOV
+      TQWAQWFTZUUTYLCDGHAGUUMWQTZUUSLWPAUUSWRACWSSZUUSMWPAWMUUNUQTZUUSNWPPWTZXA
+      UUTUVAUVBUVCUVGWJAYIYASZWLZYIYMFULZWESUURUVJUUPWFTUVIYICDFGHUAAUVDUVHLWPU
+      VIYIXSUVIXTUJYIAUVHWRZXBXCUVIXTUJYIUVKXDAUVEUVHMWPAUVFUVHNWPPWIXEXGZXHXFA
+      YTUULAUUFUULUVLXIAYSUUKIYAAYRUUJJYAAYQUUIYKAYPUUHBUQAYOUUGVAAYHUUDYNUTUUE
+      XJXKXLXMXNXQXOXP $.
+  $}
+
+  ${
+    $d x i j k b l p u c r h t f g y d e ph $.
+    $d x i j k b l p u c r h t f g y d e K $.
+    $d x i j k b l p u c r h t f g y d e T $.
+    $d x i j k b l p u c r h t f g y d e D $.
+    $d x i j k b l p u c r h t f g y d e C $.
+    $d x i j k b l p u c r h t f g y d e L $.
+    $d x i j k b l p u c r h t f g y d e Q $.
+    $d x i j k b l p u c r h t f g y d e Z $.
+    $d x i j k b l p u c r h t f g y d e A $.
+    $d x i j k b l p u c r h t f g y d e R $.
+    $d x i j k b l p u c r h t f g y d e Y $.
+    $d x i j k b l p u c r h t f g y d e W $.
+    $d x i j k b l p u c r h t f g y d e X $.
+    $d x i j k b l p u c r h t f g y d e P $.
+    $d x i j k b l p u c r h t f g y d e S $.
+    $d x i j k b l p u c r h t f g y d e G $.
+    $d x i j k b l p u c r h t f g y d e J $.
+    $d x i j k b l p u c r h t f g y d e H $.
+    $d x i j k b l p u c r h t f g y d e N $.
+    $d x i j k b l p u c r h t f g y d e F $.
+    $d x i j k b l p u c r h t f g y d e U $.
+    $d x i j k b l p u c r h t f g y d e B $.
+    $d x i j k b l p u c r h t f g y d e V $.
+    nfideleulerconv.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfideleulerconv.2 $e |- ( ph -> T e. CC ) $.
+    nfideleulerconv.3 $e |- ( ph -> 1 < ( Re ` T ) ) $.
+    nfideleulerconv.4 $e |- D = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) |-> ( ( t e. ( Base ` K ) |-> NFAbs ( K , p ,
+      t ) ) o. ( -g ` K ) ) ) $.
+    nfideleulerconv.5 $e |- C = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) |-> ( ( K ^s NN ) |`s ( ( Base ` ( K ^s NN )
+      ) i^i ( Cau ` ( D ` p ) ) ) ) ) $.
+    nfideleulerconv.6 $e |- L = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) |-> { f e. ( ( Base ` ( K ^s NN ) ) i^i ( Cau
+      ` ( D ` p ) ) ) | NFSeqAbs ( K , p , f ) = 0 } ) $.
+    nfideleulerconv.7 $e |- Q = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) |-> ( ( C ` p ) /s ( ( C ` p ) ~QG ( L ` p )
+      ) ) ) $.
+    nfideleulerconv.8 $e |- Z = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) |-> ( x e. ( Base ` ( Q ` p ) ) |-> U_ g e. x
+      NFSeqAbs ( K , p , g ) ) ) $.
+    nfideleulerconv.9 $e |- A = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) |-> { b e. ( Base ` ( Q ` p ) ) | ( ( Z ` p )
+      ` b ) = 1 } ) $.
+    nfideleulerconv.10 $e |- R = ( p e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) |-> { <. ( Base ` ndx ) , ( Base ` (
+      ( mulGrp ` ( Q ` p ) ) |`s ( Unit ` ( Q ` p ) ) ) ) >. , <. ( +g `
+      ndx ) , ( +g ` ( ( mulGrp ` ( Q ` p ) ) |`s ( Unit ` ( Q ` p ) ) ) )
+      >. , <. ( TopSet ` ndx ) , ( ( MetOpen ` ( ( Z ` p ) o. ( -g ` ( Q `
+      p ) ) ) ) |`t ( Unit ` ( Q ` p ) ) ) >. } ) $.
+    nfideleulerconv.11 $e |- Y = ( p e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) |-> ( y e. ( Unit ` ( Q ` p ) ) |->
+      if ( ( ( Z ` p ) ` y ) <_ 1 , ( ( ( Z ` p ) ` y ) ^c T ) , 0 ) ) ) $.
+    nfideleulerconv.12 $e |- W = ( p e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) |-> ( Base ` ( R ` p ) ) ) $.
+    nfideleulerconv.13 $e |- X = { x e. X_ j e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ( W ` j ) | { i e. ( ( PrmIdeal ` (
+      K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) | -. ( x ` i ) e. ( A ` i
+      ) } e. Fin } $.
+    nfideleulerconv.14 $e |- P = ( S Xs_ R ) $.
+    nfideleulerconv.15 $e |- G = ( P |`s X ) $.
+    nfideleulerconv.16 $e |- J = ( topGen ` ( fi ` ( ( ( Xt_ ` ( TopOpen
+      o. R ) ) |`t X ) u. ran ( b e. ( ~P ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) i^i Fin ) |-> { x e. X | { i e. ( (
+      PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) | -. ( x ` i
+      ) e. ( A ` i ) } C_ b } ) ) ) ) $.
+    nfideleulerconv.17 $e |- H = { <. ( Base ` ndx ) , X >. , <. ( +g `
+      ndx ) , ( +g ` G ) >. , <. ( TopSet ` ndx ) , J >. } $.
+    nfideleulerconv.18 $e |- ( ph -> S e. _V ) $.
+    nfideleulerconv.19 $e |- ( ph -> N LHaar H ) $.
+    nfideleulerconv.20 $e |- ( ph -> ( N ` X_ j e. ( ( PrmIdeal ` ( K |`s
+      ( K IntgRing ZZ ) ) ) \ { { 0 } } ) ( A ` j ) ) = 1 ) $.
+    nfideleulerconv.21 $e |- F = ( u e. X |-> prod_ k e. { l e. ( (
+      PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) | ( ( Y ` l )
+      ` ( u ` l ) ) =/= 1 } ( ( Y ` k ) ` ( u ` k ) ) ) $.
+    nfideleulerconv.22 $e |- U = ( p e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) |-> ( 1 / ( 1 - ( abs ` ( ( ( K |`s
+      ( K IntgRing ZZ ) ) IdlNm p ) ^c -u T ) ) ) ) ) $.
+    nfideleulerconv.23 $e |- B = ( p e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) |-> ( 1 / ( 1 - ( ( ( K |`s ( K
+      IntgRing ZZ ) ) IdlNm p ) ^c -u T ) ) ) ) $.
+    nfideleulerconv.24 $e |- ( ph -> V e. RR+ ) $.
+    $( The zeta integral on the finite ideles converges absolutely for
+      real part greater than one.  Give the product of local unit groups
+      mass one.  For every positive tolerance, all sufficiently large
+      finite Euler products approximate the integral within that
+      tolerance.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    nfideleulerconv $p |- ( ph -> ( ( ( ( Re o. F ) e. ( SMblFn ` dom N )
+      /\ ( Im o. F ) e. ( SMblFn ` dom N ) ) /\ ( abs o. F ) e. ( SMblFn `
+      dom N ) ) /\ ( ( N itg2m ( abs o. F ) ) e. RR /\ ( N itgCm F ) e. CC
+      ) /\ E. b e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { {
+      0 } } ) i^i Fin ) A. c e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c
+      ( B ` h ) - ( N itgCm F ) ) ) < V ) ) ) $=
+      ( vd ve vr cre ccom cdm csmblfn cfv wcel cim wa citg2m co cr citgcm cc cv
+      cabs wss cprod cmin clt wbr wi cz cirng cress cprmidl cc0 csn cpw cfn cin
+      cdif wral wrex cmpt crn csup wceq c1 0re a1i 1re recld 0lt1 lttrd crp 1rp
+      nfeulerabsconv simpld ccnfld cfinext adantr simprd nfideleulerprod simp1d
+      cq simpr simp2d eqeltrd jca simp3d 3jca ) AWEUBWFUHWGWHWIZWJWKUBWFUUFWJWL
+      WSUBWFZUUFWJWLZUHUUGWMWNZWOWJZUHUBWPWNZWQWJZWLUOWRUPWRZWTZUUMRWRZDWIRXAUU
+      KXBWNWSWIUIXCXDXEUPUFUFXFXGWNXHWNXIWIXJXKXKXOXLXMXNZXPUOUUPXQZAUUHUUIWBUU
+      PWBWRWCWRQWIWCXAXRXSWOXCXTZYAZUULWLZUUQABCDEFGHIJKLMNOPQRSTUAUBUCUDUEUFUG
+      UHUURUIUJUKULUMWDUNUOUPUQURUSAXJYBPWEWIZXJWOWJAYCYDYBWOWJAYEYDAPUSYFXJYBX
+      CXDAYGYDUTYHVAVBVCVDVEVFVGVHVIVJVKVLVMVNVOVPVQVRVSVTWAAUURWOWJZUUNUUMUUOQ
+      WIRXAUURXBWNWSWIZYBXCXDXEUPUUPXPUOUUPXQAYBPQWCRUFUNUOUPWBURUSUTYBYIWJAYJY
+      DVSYKYLZAWDWRZYIWJZWLZUVBUUNUVCUVEXCXDXEUPUUPXPUOUUPXQUVGUVEPQWCRUFUNUOUP
+      WBAUFYMYSXHWNYNXDUVFURYOAPWQWJUVFUSYOAYBUVAXCXDUVFUTYOAUVFYTVSYKYPYQZYRAU
+      UJUULAUUIUURWOAUUSUULAUUHUUTUUQUVHUUAZYLUVDUUBAUUSUULUVIYPUUCAUUHUUTUUQUV
+      HUUDUUE $.
+  $}
+  ${
+    $d a p h b c d e i j m ph $.
+    $d a p h b c d e i j m K $.
+    $d a p h b c d e i j m T $.
+    $d a p h b c d e i j m U $.
+    $d a p h b c d e i j m R $.
+    $d a p h b c d e i j m Y $.
+    $d a p h b c d e i j m B $.
+    nfeulermodfin.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfeulermodfin.2 $e |- ( ph -> T e. CC ) $.
+    nfeulermodfin.3 $e |- ( ph -> 1 < ( Re ` T ) ) $.
+    nfeulermodfin.4 $e |- ( ph -> B C_ ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfeulermodfin.5 $e |- ( ph -> B e. Fin ) $.
+    nfeulermodfin.6 $e |- ( ph -> R e. RR+ ) $.
+    nfeulermodfin.7 $e |- U = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) |-> ( 1 / ( 1 - ( abs ` ( ( ( K |`s ( K
+      IntgRing ZZ ) ) IdlNm p ) ^c -u T ) ) ) ) ) $.
+    nfeulermodfin.8 $e |- ( ( ph /\ h e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( Y ` h ) e. RR ) $.
+    nfeulermodfin.9 $e |- ( ( ph /\ h e. ( ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) ) -> ( Y ` h ) = ( U ` h ) ) $.
+    $( Convergence of the product of absolute local integrals with any
+      finite set of exceptional places.  Away from this set a unitary
+      twist preserves the absolute integral.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    nfeulermodfin $p |- ( ph -> ( ( sup ( ran ( d e. ( ~P ( ( ( PrmIdeal `
+      ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) i^i Fin ) |->
+      prod_ e e. d ( U ` e ) ) , RR , < ) x. prod_ h e. B ( Y ` h ) ) e.
+      RR /\ E. b e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ {
+      { 0 } } ) i^i Fin ) A. c e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c
+      ( Y ` h ) - ( sup ( ran ( d e. ( ~P ( ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) i^i Fin ) |-> prod_ e e. d ( U
+      ` e ) ) , RR , < ) x. prod_ h e. B ( Y ` h ) ) ) ) < R ) ) ) $=
+      ( vi vj vm va cz cirng co cress cprmidl cfv cc0 csn cdif cpw cfn cv cprod
+      cin cmpt crn clt csup wceq nfcv fveq2 cbvprodi mpteq2i rneqi supeq1i wcel
+      cr a1i wss cmin cabs c1 caddc cdiv wbr wi wral c2 ccnfld cq cextdg cn cre
+      wrex cneg ccxp csu ce c0 crp cle 0ss 0fi nfeulerabsbd simp2d rpred fveq2d
+      cmul oveq1d oveq2d sselda syldan fprodrecl recnd 1re readdcld 0re absge0d
+      abscld ltp1d lelttrd elrpd rpdivcld eqeltrrd wa clog cidlnm cfinext simpr
+      adantr eldifad cc nfeulerabsval simp1d elin1d elpwid difss2 elin2d simp3d
+      syl fprodmonolim simpld eqeltrd simprd breq12d imbi2d ralbidv fprodlimfin
+      rexbidv mpbird ) AHHUGUHUIUJUIZUKULUMUNUNUOZBCEGUCUDMUUHBUOZUPZUQUTZMURZF
+      URZEULZFUSZVAZVBZVMVCVDZIKLQRSAUURMUUKUULGURZEULZGUSZVAZVBZVMVCVDZVMUURUV
+      DVEAVMUUQUVCVCUUPUVBMUUKUUOUVAUULUUNUUTFGGUUNVFFUUTVFUUMUUSEVGVHVIVJVKVNZ
+      AUVDVMVLZUCURZUDURZVOZUVHUUTGUSZUVDVPUIZVQULZCBUEURZIULZUEUSZVQULZVRVSUIZ
+      VTUIZVCWAZWBZUDUUKWCZUCUUKWJZAUUIUVREGWDHWEWFUJUIZWGUIWHUFURDWIULZWKZWLUI
+      UFWMXDUIXDUIWNULZUCUDMAUWFAWOUUTGUSZWPVLUWFWPVLZUWGUWFWQWAAWODEGHJUFNWOUU
+      HVOAUUHWRVNWOUQVLAWSVNOPTWTXAXBACBUUSIULZGUSZVQULZVRVSUIZVTUIZUVRWPAUWLUV
+      QCVTAUWKUVPVRVSAUWJUVOVQUWJUVOVEABUWIUVNGUEUEUWIVFGUVNVFUUSUVMIVGVHVNXCXE
+      XFZACUWLSAUWLAUWKVRAUWJAUWJABUWIGRAUUSBVLUUSUUHVLUWIVMVLABUUHUUSQXGUAXHXI
+      XJZXOZVRVMVLAXKVNXLZAUMUWKUWLUMVMVLAXMVNUWPUWQAUWJUWOXNAUWKUWPXPXQXRXSXTA
+      UUSUUIVLZYAZUUTWPVLZVRUUTWQWAZUUTYBULWDUUGUUSYCUIUWEWLUIXDUIWQWAZUWSUUSDE
+      HJAHUWCYDWAZUWRNYFUWSUUSUUHBAUWRYEYGADYHVLZUWROYFAVRUWDVCWAZUWRPYFTYIZYJU
+      WSUWTUXAUXBUXFXAAUVGUUKVLZYAZUVGUUTGUSZWPVLUWHUXIUWFWQWAUXHUVGDEGHJUFAUXC
+      UXGNYFUXHUVGUUIVOUVGUUHVOUXHUVGUUIUXHUUJUQUVGAUXGYEZYKYLUVGUUHBYMYPUXHUUJ
+      UQUVGUXJYNAUXDUXGOYFAUXEUXGPYFTWTYOYQZYRYSUAUBAUVIUVJUURVPUIZVQULZUWMVCWA
+      ZWBZUDUUKWCZUCUUKWJUWBAUVFUWBUXKYTAUXPUWAUCUUKAUXOUVTUDUUKAUXNUVSUVIAUXMU
+      VLUWMUVRVCAUXLUVKVQAUURUVDUVJVPUVEXFXCUWNUUAUUBUUCUUEUUFUUD $.
+  $}
+
+  ${
+    $d x z u f h i j k o r q b c d l p n e m ph $.
+    $d x z u f h i j k o r q b c d l p n e m K $.
+    $d x z u f h i j k o r q b c d l p n e m T $.
+    $d x z u f h i j k o r q b c d l p n e m U $.
+    $d x z u f h i j k o r q b c d l p n e m A $.
+    $d x z u f h i j k o r q b c d l p n e m B $.
+    $d x z u f h i j k o r q b c d l p n e m C $.
+    $d x z u f h i j k o r q b c d l p n e m P $.
+    $d x z u f h i j k o r q b c d l p n e m Q $.
+    $d x z u f h i j k o r q b c d l p n e m R $.
+    $d x z u f h i j k o r q b c d l p n e m S $.
+    $d x z u f h i j k o r q b c d l p n e m E $.
+    $d x z u f h i j k o r q b c d l p n e m F $.
+    $d x z u f h i j k o r q b c d l p n e m G $.
+    $d x z u f h i j k o r q b c d l p n e m H $.
+    $d x z u f h i j k o r q b c d l p n e m J $.
+    $d x z u f h i j k o r q b c d l p n e m M $.
+    $d x z u f h i j k o r q b c d l p n e m N $.
+    $d x z u f h i j k o r q b c d l p n e m W $.
+    $d x z u f h i j k o r q b c d l p n e m X $.
+    $d x z u f h i j k o r q b c d l p n e m Y $.
+    $d x z u f h i j k o r q b c d l p n e m Z $.
+    nfidelemodfin.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfidelemodfin.2 $e |- ( ph -> T e. CC ) $.
+    nfidelemodfin.3 $e |- ( ph -> 1 < ( Re ` T ) ) $.
+    nfidelemodfin.4 $e |- U = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) |-> ( 1 / ( 1 - ( abs ` ( ( ( K |`s ( K
+      IntgRing ZZ ) ) IdlNm p ) ^c -u T ) ) ) ) ) $.
+    nfidelemodfin.5 $e |- X = { x e. X_ j e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ( W ` j ) | { i e. ( ( PrmIdeal ` (
+      K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) | -. ( x ` i ) e. ( A ` i
+      ) } e. Fin } $.
+    nfidelemodfin.6 $e |- P = ( S Xs_ R ) $.
+    nfidelemodfin.7 $e |- G = ( P |`s X ) $.
+    nfidelemodfin.8 $e |- J = ( topGen ` ( fi ` ( ( ( Xt_ ` ( TopOpen o. R
+      ) ) |`t X ) u. ran ( b e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) i^i Fin ) |-> { x e. X | { i e. ( ( PrmIdeal
+      ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) | -. ( x ` i ) e. ( A
+      ` i ) } C_ b } ) ) ) ) $.
+    nfidelemodfin.9 $e |- H = { <. ( Base ` ndx ) , X >. , <. ( +g ` ndx )
+      , ( +g ` G ) >. , <. ( TopSet ` ndx ) , J >. } $.
+    nfidelemodfin.10 $e |- ( ph -> ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) e. _V ) $.
+    nfidelemodfin.11 $e |- ( ph -> S e. _V ) $.
+    nfidelemodfin.12 $e |- ( ph -> R : ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) --> TopGrp ) $.
+    nfidelemodfin.13 $e |- ( ( ph /\ k e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( A ` k ) e. ( SubGrp ` ( R ` k
+      ) ) ) $.
+    nfidelemodfin.14 $e |- ( ( ph /\ k e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( Base ` ( R ` k ) ) = ( W ` k
+      ) ) $.
+    nfidelemodfin.15 $e |- ( ( ph /\ k e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( A ` k ) e. ( TopOpen ` ( R `
+      k ) ) ) $.
+    nfidelemodfin.16 $e |- ( ph -> B C_ ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfidelemodfin.17 $e |- ( ph -> B e. Fin ) $.
+    nfidelemodfin.18 $e |- ( ph -> N LHaar H ) $.
+    nfidelemodfin.19 $e |- ( ph -> ( N ` X_ j e. ( ( PrmIdeal ` ( K |`s (
+      K IntgRing ZZ ) ) ) \ { { 0 } } ) ( A ` j ) ) = prod_ r e. B ( ( M `
+      r ) ` ( A ` r ) ) ) $.
+    nfidelemodfin.20 $e |- ( ( ph /\ f e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( M ` f ) LHaar ( R ` f ) ) $.
+    nfidelemodfin.21 $e |- ( ( ph /\ f e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( TopOpen ` ( R ` f ) ) e. Haus
+      ) $.
+    nfidelemodfin.22 $e |- ( ( ph /\ f e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( TopOpen ` ( R ` f ) ) e. 2ndc
+      ) $.
+    nfidelemodfin.23 $e |- ( ( ph /\ f e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( A ` f ) e. ( { d e. ( TopOpen
+      ` ( R ` f ) ) | ( ( TopOpen ` ( R ` f ) ) |`t d ) e. Comp } i^i (
+      NrmSGrp ` ( R ` f ) ) ) ) $.
+    nfidelemodfin.24 $e |- ( ( ph /\ f e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> A. o e. ( TopOpen ` ( R ` f ) )
+      ( ( 0g ` ( R ` f ) ) e. o -> E. q e. ( { d e. ( TopOpen ` ( R ` f )
+      ) | ( ( TopOpen ` ( R ` f ) ) |`t d ) e. Comp } i^i ( NrmSGrp ` ( R
+      ` f ) ) ) q C_ o ) ) $.
+    nfidelemodfin.25 $e |- Z = ( u e. X |-> prod_ k e. { l e. ( ( PrmIdeal
+      ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) | ( ( F ` l ) ` ( u `
+      l ) ) =/= 1 } ( ( F ` k ) ` ( u ` k ) ) ) $.
+    nfidelemodfin.26 $e |- ( ph -> F e. _V ) $.
+    nfidelemodfin.27 $e |- ( ph -> A. i e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ( ( F ` i ) : ( W ` i ) --> CC /\ (
+      ( Re o. ( F ` i ) ) e. ( SMblFn ` dom ( M ` i ) ) /\ ( Im o. ( F ` i
+      ) ) e. ( SMblFn ` dom ( M ` i ) ) /\ ( abs o. ( F ` i ) ) e. (
+      SMblFn ` dom ( M ` i ) ) ) /\ ( ( M ` i ) itg2m ( abs o. ( F ` i ) )
+      ) e. RR ) ) $.
+    nfidelemodfin.28 $e |- ( ( ph /\ k e. ( ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) ) -> A. z e. ( A ` k ) ( ( F `
+      k ) ` z ) = 1 ) $.
+    nfidelemodfin.29 $e |- ( ( ph /\ r e. ( ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) ) -> ( ( M ` r ) ` ( A ` r ) )
+      = 1 ) $.
+    nfidelemodfin.30 $e |- ( ph -> E : ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) -1-1-> NN0 ) $.
+    nfidelemodfin.31 $e |- ( ph -> C e. RR+ ) $.
+    nfidelemodfin.32 $e |- ( ( ph /\ i e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( ( M ` i ) itg2m ( abs o. ( F
+      ` i ) ) ) = ( Y ` i ) ) $.
+    nfidelemodfin.33 $e |- ( ( ph /\ i e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( ( M ` i ) itgCm ( F ` i ) ) =
+      ( Q ` i ) ) $.
+    nfidelemodfin.34 $e |- ( ( ph /\ i e. ( ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) ) -> ( Y ` i ) = ( U ` i ) ) $.
+    $( Euler integral on a restricted product indexed by the finite places
+      of a number field.  Outside a finite block assume the usual absolute
+      local integrals and normalization on units.  For real part greater
+      than one the integral is absolutely convergent and is the limit of
+      finite products of the complex local integrals.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    nfidelemodfin $p |- ( ph -> ( ( ( ( Re o. Z ) e. ( SMblFn ` dom N ) /\
+      ( Im o. Z ) e. ( SMblFn ` dom N ) ) /\ ( abs o. Z ) e. ( SMblFn `
+      dom N ) ) /\ ( ( N itg2m ( abs o. Z ) ) e. RR /\ ( N itgCm Z ) e. CC
+      ) /\ E. b e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { {
+      0 } } ) i^i Fin ) A. c e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c
+      ( Q ` h ) - ( N itgCm Z ) ) ) < C ) ) ) $=
+      ( vn ve vm cre ccom cdm csmblfn cfv wcel wa cabs citg2m co cr cc cv cprod
+      cim wss cmin clt wbr wi csn cdif cpw cfn cin wral wrex cmul wceq cvv nfcv
+      cress cbvprodi a1i c1 crp w3a simp3d eqeltrrd nfeulermodfin simpld adantr
+      fveq2 adantlr simprd citgcm cz cirng cprmidl cc0 cmpt crn csup oveq2i 1rp
+      wf r19.21bi ccnfld cq cfinext simpr oveq12d fveq2d breq1d ralbidv rexbidv
+      imbi2d mpbid rprodhaarint simp1d simp2d eqeltrd jca 3jca ) AWPUKWQUGWRWSW
+      TZXAXJUKWQUVJXAXBXCUKWQZUVJXAXBZUGUVKXDXEZXFXAZUGUKUUAXEZXGXAZXBUOXHUPXHZ
+      XKZUVQOXHZJWTOXIUVOXLXEXCWTHXMXNXOUPUEUEUUBUUCXEYGXEUUDWTUUEXPXPXQZXRXSXT
+      ZYAUOUWAYBZAUVLUVMWMUVTDXQZXRXSXTWMXHWNXHNWTWNXIUUFUUGXFXMUUHZDWOXHZUJWTZ
+      WOXIZYCXEZYDZUVPXBZUWBABCDEFGHYEIJKLYEOPQRSTUAUBUCUVTUDUWHUFUGYEUHUIUJUKU
+      LUMUOUPUQURVCVDVEVFVGVHVIVJVKVLVMVNVOVPVQVRVSVTWAWBWCWDWEWFWGWHWIAUWDDPXH
+      ZUJWTZPXIZYCXEZUWHXFUWNUWHYDZAUWMUWGUWDYCDUWLUWFPWOWOUWLYFPUWFYFUWKUWEUJY
+      RYHUUIYIZAUWNXFXAZUVRUVQUWLPXIZUWNXLXEZXCWTZYJXMXNXOUPUWAYAUOUWAYBADYJMNW
+      NPUEUJUNUOUPWMUSUTVAVNVOYJYKXAAUUJYIVBAUWKUVTXAZXBZUWKUFWTZXCUWKUAWTZWQZX
+      DXEZUWLXFWJUXBUWKUHWTXGUXDUUKZWPUXDWQUXCWRWSWTZXAXJUXDWQUXHXAUXEUXHXAYLZU
+      XFXFXAZAUXGUXIUXJYLPUVTWEUULYMYNZWLYOYPYNZWJWKAULXHZYKXAZXBZUVRUWTUXMXMXN
+      ZXOZUPUWAYAZUOUWAYBZUVRUVQUVSUJWTZOXIZUWHXLXEZXCWTZUXMXMXNZXOZUPUWAYAZUOU
+      WAYBUXOUWQUXSUXODUXMMNWNPUEUJUNUOUPWMAUEUUMUUNYGXEUUOXNUXNUSYQAMXGXAUXNUT
+      YQAYJMWPWTXMXNUXNVAYQADUVTXKUXNVNYQADXSXAUXNVOYQAUXNUUPVBAUXAUWLXFXAUXNUX
+      KYSAUWKUWCXAUWLUWKNWTYDUXNWLYSYOYTUXOUXRUYFUOUWAUXOUXQUYEUPUWAUXOUXPUYDUV
+      RUXOUWTUYCUXMXMUXOUWSUYBXCUXOUWRUYAUWNUWHXLUWRUYAYDUXOUVQUWLUXTPOOUWLYFPU
+      XTYFUWKUVSUJYRYHYIAUWOUXNUWPYQUUQUURUUSUVBUUTUVAUVCUVDZUVEAUVNUVPAUVMUWHX
+      FAUWIUVPAUVLUWJUWBUYGUVFZYPUXLUVGAUWIUVPUYHYTUVHAUVLUWJUWBUYGYMUVI $.
+  $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
   Adjoining another factor to a restricted product
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
 $)
@@ -235463,5 +236931,460 @@ $)
       VAUULVVTWRYTAVWLTQYBVVTWSYRAUNUTUAQVUNUPXDXEQVVJVWCXDVWNXDUBXFUVAXGVVTWTY
       RUWTUXAUXBUXEUXCUXD $.
   $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Factorization of global zeta integrals
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d x z v u f g s h i j k o r q p b c d l n e m ph $.
+    $d x z v u f g s h i j k o r q p b c d l n e m A $.
+    $d x z v u f g s h i j k o r q p b c d l n e m B $.
+    $d x z v u f g s h i j k o r q p b c d l n e m C $.
+    $d x z v u f g s h i j k o r q p b c d l n e m D $.
+    $d x z v u f g s h i j k o r q p b c d l n e m E $.
+    $d x z v u f g s h i j k o r q p b c d l n e m F $.
+    $d x z v u f g s h i j k o r q p b c d l n e m G $.
+    $d x z v u f g s h i j k o r q p b c d l n e m H $.
+    $d x z v u f g s h i j k o r q p b c d l n e m I $.
+    $d x z v u f g s h i j k o r q p b c d l n e m J $.
+    $d x z v u f g s h i j k o r q p b c d l n e m K $.
+    $d x z v u f g s h i j k o r q p b c d l n e m L $.
+    $d x z v u f g s h i j k o r q p b c d l n e m M $.
+    $d x z v u f g s h i j k o r q p b c d l n e m N $.
+    $d x z v u f g s h i j k o r q p b c d l n e m O $.
+    $d x z v u f g s h i j k o r q p b c d l n e m P $.
+    $d x z v u f g s h i j k o r q p b c d l n e m Q $.
+    $d x z v u f g s h i j k o r q p b c d l n e m R $.
+    $d x z v u f g s h i j k o r q p b c d l n e m S $.
+    $d x z v u f g s h i j k o r q p b c d l n e m T $.
+    $d x z v u f g s h i j k o r q p b c d l n e m U $.
+    $d x z v u f g s h i j k o r q p b c d l n e m V $.
+    $d x z v u f g s h i j k o r q p b c d l n e m W $.
+    $d x z v u f g s h i j k o r q p b c d l n e m X $.
+    $d x z v u f g s h i j k o r q p b c d l n e m Y $.
+    $d x z v u f g s h i j k o r q p b c d l n e m Z $.
+    nfglobalprod.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfglobalprod.2 $e |- ( ph -> T e. CC ) $.
+    nfglobalprod.3 $e |- ( ph -> 1 < ( Re ` T ) ) $.
+    nfglobalprod.4 $e |- U = ( p e. ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ
+      ) ) ) \ { { 0 } } ) |-> ( 1 / ( 1 - ( abs ` ( ( ( K |`s ( K IntgRing
+      ZZ ) ) IdlNm p ) ^c -u T ) ) ) ) ) $.
+    nfglobalprod.5 $e |- X = { x e. X_ j e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ( W ` j ) | { i e. ( ( PrmIdeal ` (
+      K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) | -. ( x ` i ) e. ( A ` i
+      ) } e. Fin } $.
+    nfglobalprod.6 $e |- P = ( S Xs_ R ) $.
+    nfglobalprod.7 $e |- G = ( P |`s X ) $.
+    nfglobalprod.8 $e |- J = ( topGen ` ( fi ` ( ( ( Xt_ ` ( TopOpen o. R
+      ) ) |`t X ) u. ran ( b e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) i^i Fin ) |-> { x e. X | { i e. ( ( PrmIdeal
+      ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) | -. ( x ` i ) e. ( A
+      ` i ) } C_ b } ) ) ) ) $.
+    nfglobalprod.9 $e |- H = { <. ( Base ` ndx ) , X >. , <. ( +g ` ndx )
+      , ( +g ` G ) >. , <. ( TopSet ` ndx ) , J >. } $.
+    nfglobalprod.10 $e |- ( ph -> ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ )
+      ) ) \ { { 0 } } ) e. _V ) $.
+    nfglobalprod.11 $e |- ( ph -> S e. _V ) $.
+    nfglobalprod.12 $e |- ( ph -> R : ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) --> TopGrp ) $.
+    nfglobalprod.13 $e |- ( ( ph /\ k e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( Base ` ( R ` k ) ) = ( W ` k
+      ) ) $.
+    nfglobalprod.14 $e |- ( ph -> B C_ ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfglobalprod.15 $e |- ( ph -> B e. Fin ) $.
+    nfglobalprod.16 $e |- ( ph -> N LHaar H ) $.
+    nfglobalprod.17 $e |- ( ph -> ( N ` X_ j e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ( A ` j ) ) = prod_ r e. B ( ( M ` r
+      ) ` ( A ` r ) ) ) $.
+    nfglobalprod.18 $e |- ( ( ph /\ f e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( M ` f ) LHaar ( R ` f ) ) $.
+    nfglobalprod.19 $e |- ( ( ph /\ f e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( TopOpen ` ( R ` f ) ) e. Haus
+      ) $.
+    nfglobalprod.20 $e |- ( ( ph /\ f e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( TopOpen ` ( R ` f ) ) e. 2ndc
+      ) $.
+    nfglobalprod.21 $e |- ( ( ph /\ f e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( A ` f ) e. ( { d e. ( TopOpen
+      ` ( R ` f ) ) | ( ( TopOpen ` ( R ` f ) ) |`t d ) e. Comp } i^i (
+      NrmSGrp ` ( R ` f ) ) ) ) $.
+    nfglobalprod.22 $e |- ( ( ph /\ f e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> A. o e. ( TopOpen ` ( R ` f ) )
+      ( ( 0g ` ( R ` f ) ) e. o -> E. q e. ( { d e. ( TopOpen ` ( R ` f )
+      ) | ( ( TopOpen ` ( R ` f ) ) |`t d ) e. Comp } i^i ( NrmSGrp ` ( R
+      ` f ) ) ) q C_ o ) ) $.
+    nfglobalprod.23 $e |- Z = ( u e. X |-> prod_ k e. { l e. ( ( PrmIdeal
+      ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) | ( ( F ` l ) ` ( u `
+      l ) ) =/= 1 } ( ( F ` k ) ` ( u ` k ) ) ) $.
+    nfglobalprod.24 $e |- ( ph -> F e. _V ) $.
+    nfglobalprod.25 $e |- ( ph -> A. i e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ( ( F ` i ) : ( W ` i ) --> CC /\ (
+      ( Re o. ( F ` i ) ) e. ( SMblFn ` dom ( M ` i ) ) /\ ( Im o. ( F ` i
+      ) ) e. ( SMblFn ` dom ( M ` i ) ) /\ ( abs o. ( F ` i ) ) e. (
+      SMblFn ` dom ( M ` i ) ) ) /\ ( ( M ` i ) itg2m ( abs o. ( F ` i ) )
+      ) e. RR ) ) $.
+    nfglobalprod.26 $e |- ( ( ph /\ k e. ( ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) ) -> A. z e. ( A ` k ) ( ( F `
+      k ) ` z ) = 1 ) $.
+    nfglobalprod.27 $e |- ( ( ph /\ r e. ( ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) ) -> ( ( M ` r ) ` ( A ` r ) )
+      = 1 ) $.
+    nfglobalprod.28 $e |- ( ph -> E : ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) -1-1-> NN0 ) $.
+    nfglobalprod.29 $e |- ( ph -> C e. RR+ ) $.
+    nfglobalprod.30 $e |- ( ( ph /\ i e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( ( M ` i ) itg2m ( abs o. ( F
+      ` i ) ) ) = ( Y ` i ) ) $.
+    nfglobalprod.31 $e |- ( ( ph /\ i e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( ( M ` i ) itgCm ( F ` i ) ) =
+      ( Q ` i ) ) $.
+    nfglobalprod.32 $e |- ( ph -> R : ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) --> Abel ) $.
+    nfglobalprod.33 $e |- D = ( u e. U. ( dom L sX dom N ) |-> ( ( O ` (
+      1st ` u ) ) x. ( Z ` ( 2nd ` u ) ) ) ) $.
+    nfglobalprod.34 $e |- V = { z | E. s ( A. l e. I ( ( s ` l ) e. dom (
+      M ` l ) /\ ( ( M ` l ) ` ( s ` l ) ) e. RR ) /\ z = X_ l e. I ( s `
+      l ) ) } $.
+    nfglobalprod.35 $e |- ( ph -> I e. Fin ) $.
+    nfglobalprod.36 $e |- ( ph -> A. h e. I ( ( M ` h ) e. U. ran measures
+      /\ U. dom ( M ` h ) = ( W ` h ) ) ) $.
+    nfglobalprod.37 $e |- ( ph -> ( U. dom L = X_ j e. I ( W ` j ) /\ L e.
+      ( measures ` dom L ) ) ) $.
+    nfglobalprod.38 $e |- ( ph -> A. f A. g ( ( g = ( r e. X_ j e. I ( W `
+      j ) |-> prod_ k e. I ( ( f ` k ) ` ( r ` k ) ) ) /\ A. i e. I ( ( f
+      ` i ) : ( W ` i ) --> CC /\ ( ( Re o. ( f ` i ) ) e. ( SMblFn ` dom
+      ( M ` i ) ) /\ ( Im o. ( f ` i ) ) e. ( SMblFn ` dom ( M ` i ) ) /\
+      ( abs o. ( f ` i ) ) e. ( SMblFn ` dom ( M ` i ) ) ) /\ ( ( M ` i )
+      itg2m ( abs o. ( f ` i ) ) ) e. RR ) ) -> ( ( ( Re o. g ) e. (
+      SMblFn ` dom L ) /\ ( Im o. g ) e. ( SMblFn ` dom L ) /\ ( abs o. g
+      ) e. ( SMblFn ` dom L ) ) /\ ( ( L itg2m ( abs o. g ) ) e. RR /\ ( L
+      itg2m ( abs o. g ) ) = prod_ i e. I ( ( M ` i ) itg2m ( abs o. ( f `
+      i ) ) ) ) /\ ( L itgCm g ) = prod_ i e. I ( ( M ` i ) itgCm ( f ` i
+      ) ) ) ) ) $.
+    nfglobalprod.39 $e |- ( ( ph /\ v e. I ) -> E. q ( q : NN --> dom ( M
+      ` v ) /\ A. l e. NN ( ( M ` v ) ` ( q ` l ) ) e. RR /\ U. ran q = U.
+      dom ( M ` v ) ) ) $.
+    nfglobalprod.40 $e |- ( ph -> A. i e. I ( ( F ` i ) : ( W ` i ) --> CC
+      /\ ( ( Re o. ( F ` i ) ) e. ( SMblFn ` dom ( M ` i ) ) /\ ( Im o. (
+      F ` i ) ) e. ( SMblFn ` dom ( M ` i ) ) /\ ( abs o. ( F ` i ) ) e. (
+      SMblFn ` dom ( M ` i ) ) ) /\ ( ( M ` i ) itg2m ( abs o. ( F ` i ) )
+      ) e. RR ) ) $.
+    nfglobalprod.41 $e |- ( ph -> O = ( r e. X_ j e. I ( W ` j ) |-> prod_
+      k e. I ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    nfglobalprod.42 $e |- ( ( ph /\ i e. ( ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) ) -> ( Y ` i ) = ( U ` i ) ) $.
+    $( Global integral of a product of local test functions.  Combine a
+      finite block I with the restricted product over the finite places.
+      The usual absolute factors are required only outside B.  For real
+      part greater than one the global integral factors as a finite
+      product times the limit of the finite-place products, for a measure
+      with the indicated rectangle values.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    nfglobalprod $p |- ( ph -> ( ( L itg2m ( abs o. O ) ) = prod_ i e. I (
+      ( M ` i ) itg2m ( abs o. ( F ` i ) ) ) /\ ( L itgCm O ) = prod_ i e.
+      I ( ( M ` i ) itgCm ( F ` i ) ) /\ ( ( ( N itg2m ( abs o. Z ) ) = (
+      sup ( ran ( n e. ( ~P ( ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) )
+      \ { { 0 } } ) \ B ) i^i Fin ) |-> prod_ e e. n ( U ` e ) ) , RR , <
+      ) x. prod_ m e. B ( Y ` m ) ) /\ ( N itgCm Z ) e. CC ) /\ E. b e. (
+      ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) i^i
+      Fin ) A. c e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ {
+      { 0 } } ) i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( Q ` h ) - (
+      N itgCm Z ) ) ) < C ) /\ E. p e. ( measures ` ( dom L sX dom N ) ) (
+      A. b e. dom L A. c e. dom N ( p ` ( b X. c ) ) = ( ( L ` b ) *e ( N
+      ` c ) ) /\ ( ( ( Re o. D ) e. ( SMblFn ` ( dom L sX dom N ) ) /\ (
+      Im o. D ) e. ( SMblFn ` ( dom L sX dom N ) ) /\ ( abs o. D ) e. (
+      SMblFn ` ( dom L sX dom N ) ) ) /\ ( ( p itg2m ( abs o. D ) ) e. RR
+      /\ ( p itg2m ( abs o. D ) ) = ( ( L itg2m ( abs o. O ) ) x. ( N
+      itg2m ( abs o. Z ) ) ) ) /\ ( p itgCm D ) = ( ( L itgCm O ) x. ( N
+      itgCm Z ) ) ) ) ) ) ) $=
+      ( cdm co cress cfv csn cdif cpw cfn cin cv cprod clt cmul wceq nfcv fveq2
+      cr cbvprodi a1i wcel cmin cabs c1 wbr wi wral wrex ccom adantr cz cprmidl
+      cirng cc0 cmpt crn oveq2i wss crp 1rp wa citg2m cc wf cre csmblfn cim w3a
+      csup r19.21bi simp3d eqeltrrd nfeulermodfin simpld ccnfld cfinext adantlr
+      cq simpr simprd oveq12d fveq2d breq1d ralbidv rexbidv mpbid rprodblockint
+      imbi2d ) ABCDEFGHIJKLMNOPUNXLUKTUAUBUCUFUGUHUIUJUMUMUUAUUCXMXNXMUUBXOUUDX
+      PXPXQZULUNUEUVSDXQZXRXSXTUEYASYARXOSYBUUEUUFYHYCUUSZDUDYAZVAXOZUDYBZYDXMZ
+      UOUPUQURUSUTVAVBVCVDVEVFVGVHVIVNVOVPVQVRVSVTWAWBWCWDWEWFWGWHWIWJWKWLWMWNW
+      OWPWQWRAUWADUAYAZVAXOZUAYBZYDXMZUWEYHUWIUWEYEZAUWHUWDUWAYDDUWGUWCUAUDUDUW
+      GYFUAUWCYFUWFUWBVAYGYIUUGYJZAUWIYHYKZVFYAVGYAZUUHZUWMUWGUAYBZUWIYLXMZYMXO
+      ZYNYCYOYPVGUVSXRXSXTZYQVFUWRYRADYNQRSUAUMVAVEVFVGUEVJVKVLWCWDYNUUIYKAUUJY
+      JVMAUWFUVSYKZUUKZUWFUOXOZYMUWFUHXOZYSZUULXMZUWGYHWSUWTUWFUSXOUUMUXBUUNZUU
+      OUXBYSUXAXLUUPXOZYKUUQUXBYSUXFYKUXCUXFYKUURZUXDYHYKZAUXEUXGUXHUURUAUVSWNU
+      UTUVAUVBZXKUVCUVDUVBWSWTAVCYAZUUIYKZUUKZUWNUWQUXJYCYOZYPZVGUWRYQZVFUWRYRZ
+      UWNUWMTYAZVAXOZTYBZUWEYLXMZYMXOZUXJYCYOZYPZVGUWRYQZVFUWRYRUXLUWLUXPUXLDUX
+      JQRSUAUMVAVEVFVGUEAUMUVEUVHXNXMUVFYOUXKVJYTAQUUMYKUXKVKYTAYNQUUOXOYCYOUXK
+      VLYTADUVSUUHUXKWCYTADXSYKUXKWDYTAUXKUVIVMAUWSUWGYHYKUXKUXIUVGAUWFUVTYKUWG
+      UWFRXOYEUXKXKUVGUVCUVJUXLUXOUYDVFUWRUXLUXNUYCVGUWRUXLUXMUYBUWNUXLUWQUYAUX
+      JYCUXLUWPUXTYMUXLUWOUXSUWIUWEYLUWOUXSYEUXLUWMUWGUXRUATTUWGYFUAUXRYFUWFUXQ
+      VAYGYIYJAUWJUXKUWKYTUVKUVLUVMUVRUVNUVOUVPXAXBXCXDXEXFXGXHXIXJUVQ $.
+  $}
+  ${
+    $d u v b c n p x t l i z a ph $.
+    $d u v b c n p x t l i z a Q $.
+    $d u v b c n p x t l i z a J $.
+    $d u v b c n p x t l i z a N $.
+    $d u v b c n p x t l i z a S $.
+    $d u v b c n p x t l i z a M $.
+    $d u v b c n p x t l i z a V $.
+    $d u v b c n p x t l i z a G $.
+    $d u v b c n p x t l i z a L $.
+    $d u v b c n p x t l i z a K $.
+    $d u v b c n p x t l i z a W $.
+    $d u v b c n p x t l i z a U $.
+    $d u v b c n p x t l i z a F $.
+    $d u v b c n p x t l i z a A $.
+    $d u v b c n p x t l i z a T $.
+    $d u v b c n p x t l i z a C $.
+    $d u v b c n p x t l i z a D $.
+    $d u v b c n p x t l i z a Z $.
+    $d u v b c n p x t l i z a P $.
+    $d u v b c n p x t l i z a E $.
+    $d u v b c n p x t l i z a I $.
+    $d u v b c n p x t l i z a X $.
+    $d u v b c n p x t l i z a O $.
+    $d u v b c n p x t l i z a Y $.
+    mellinthetaprod.1 $e |- ( ph -> M LHaar G ) $.
+    mellinthetaprod.2 $e |- ( ph -> A : U. dom M --> CC ) $.
+    mellinthetaprod.3 $e |- ( ph -> L e. ( SubGrp ` G ) ) $.
+    mellinthetaprod.4 $e |- ( ph -> K C_ NN ) $.
+    mellinthetaprod.5 $e |- ( ph -> W : K -1-1-onto-> L ) $.
+    mellinthetaprod.6 $e |- ( ph -> U e. dom M ) $.
+    mellinthetaprod.7 $e |- ( ( ph /\ x e. U. dom M ) -> E! z e. L ( z (
+      +g ` G ) x ) e. U ) $.
+    mellinthetaprod.8 $e |- V = ( i e. NN |-> if ( i e. K , ( ( invg ` G )
+      ` ( W ` i ) ) , ( 0g ` G ) ) ) $.
+    mellinthetaprod.9 $e |- ( ph -> F : U. dom M --> CC ) $.
+    mellinthetaprod.10 $e |- ( ph -> N e. ( measures ` S ) ) $.
+    mellinthetaprod.11 $e |- ( ph -> J e. ( ( dom M |`t U ) MblFnM S ) ) $.
+    mellinthetaprod.12 $e |- ( ph -> Q : U. S --> CC ) $.
+    mellinthetaprod.13 $e |- ( ph -> ( Re o. Q ) e. ( SMblFn ` S ) ) $.
+    mellinthetaprod.14 $e |- ( ph -> ( Im o. Q ) e. ( SMblFn ` S ) ) $.
+    mellinthetaprod.15 $e |- ( ph -> ( abs o. Q ) e. ( SMblFn ` S ) ) $.
+    mellinthetaprod.16 $e |- ( ( ph /\ a e. S ) -> ( M ` ( `' J " a ) ) =
+      ( N ` a ) ) $.
+    mellinthetaprod.17 $e |- T = ( b e. U. dom M |-> ( ( C ` b ) x. ( ( D
+      ` b ) ^c Z ) ) ) $.
+    mellinthetaprod.18 $e |- ( ph -> Z e. CC ) $.
+    mellinthetaprod.19 $e |- ( ( ph /\ x e. U. dom M ) -> ( C ` x ) e. CC
+      ) $.
+    mellinthetaprod.20 $e |- ( ( ph /\ x e. U. dom M ) -> ( C ` x ) =/= 0
+      ) $.
+    mellinthetaprod.21 $e |- ( ( ph /\ x e. U. dom M ) -> ( D ` x ) e. RR+
+      ) $.
+    mellinthetaprod.22 $e |- ( ( ( ph /\ x e. U. dom M ) /\ l e. L ) -> (
+      C ` ( l ( +g ` G ) x ) ) = ( C ` x ) ) $.
+    mellinthetaprod.23 $e |- ( ( ( ph /\ x e. U. dom M ) /\ l e. L ) -> (
+      D ` ( l ( +g ` G ) x ) ) = ( D ` x ) ) $.
+    mellinthetaprod.24 $e |- ( ( ph /\ x e. U. dom M ) -> ( A ` x ) = ( (
+      F ` x ) x. ( ( C ` x ) x. ( ( D ` x ) ^c Z ) ) ) ) $.
+    mellinthetaprod.25 $e |- ( ( ph /\ x e. U ) -> ( Q ` ( J ` x ) ) = (
+      sum_ t e. NN if ( t e. K , ( F ` ( ( V ` t ) ( +g ` G ) x ) ) , 0 )
+      x. ( ( C ` x ) x. ( ( D ` x ) ^c Z ) ) ) ) $.
+    mellinthetaprod.26 $e |- ( ph -> P e. ( measures ` dom P ) ) $.
+    mellinthetaprod.27 $e |- ( ph -> E e. ( measures ` dom E ) ) $.
+    mellinthetaprod.28 $e |- ( ph -> M e. ( measures ` ( dom P sX dom E )
+      ) ) $.
+    mellinthetaprod.29 $e |- ( ph -> A. u e. dom P A. v e. dom E ( M ` ( u
+      X. v ) ) = ( ( P ` u ) *e ( E ` v ) ) ) $.
+    mellinthetaprod.30 $e |- ( ph -> I : NN --> dom P ) $.
+    mellinthetaprod.31 $e |- ( ph -> X : NN --> dom E ) $.
+    mellinthetaprod.32 $e |- ( ( ph /\ n e. NN ) -> ( P ` ( I ` n ) ) e.
+      RR ) $.
+    mellinthetaprod.33 $e |- ( ( ph /\ n e. NN ) -> ( E ` ( X ` n ) ) e.
+      RR ) $.
+    mellinthetaprod.34 $e |- ( ph -> U. ran I = U. dom P ) $.
+    mellinthetaprod.35 $e |- ( ph -> U. ran X = U. dom E ) $.
+    mellinthetaprod.36 $e |- ( ph -> E. p e. ( measures ` ( dom P sX dom E
+      ) ) ( A. b e. dom P A. c e. dom E ( p ` ( b X. c ) ) = ( ( P ` b )
+      *e ( E ` c ) ) /\ ( ( ( Re o. A ) e. ( SMblFn ` ( dom P sX dom E ) )
+      /\ ( Im o. A ) e. ( SMblFn ` ( dom P sX dom E ) ) /\ ( abs o. A ) e.
+      ( SMblFn ` ( dom P sX dom E ) ) ) /\ ( ( p itg2m ( abs o. A ) ) e.
+      RR /\ ( p itg2m ( abs o. A ) ) = ( ( P itg2m ( abs o. O ) ) x. ( E
+      itg2m ( abs o. Y ) ) ) ) /\ ( p itgCm A ) = ( ( P itgCm O ) x. ( E
+      itgCm Y ) ) ) ) ) $.
+    $( Global theta integral for the product decomposition into the
+      archimedean and finite places.  Use the rectangle measure and
+      integral supplied by ~ nfglobalprod .  Sigma finiteness identifies
+      that measure with the chosen Haar measure.  Unfold the weighted
+      periodization on the quotient to obtain the product of the two zeta
+      integrals.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    mellinthetaprod $p |- ( ph -> ( N itgCm Q ) = ( ( P itgCm O ) x. ( E
+      itgCm Y ) ) ) $=
+      ( citgcm co cmul cre ccom cdm csmblfn cfv wcel cim cabs w3a itgcmsxchoice
+      citg2m cr wceq simp1d simp2d simp3d lhaarmellintheta eqtrd ) AUEKWMWNUDCW
+      MWNZJUFWMWNQUJWMWNWOWNZABCDGHIKLMNORSUAUBUCUDUEUGUHUKUMUNUPUQURAWPCWQUDWR
+      WSWTZXAZXBCWQXPXAZXCCWQZXPXAZAXQXRXTXDZUDXSXFWNXGXAZXNXOXHZACEFUDJXCUFWQX
+      FWNQXCUJWQXFWNWOWNJWRQWRPTUIJQXOULUNUOWBWCWDWEWFWGWHWIWJWKWLXEZXIZXIAXQXR
+      XTYEXJAXQXRXTYEXKAYAYBYCYDXJUSUTVAVBVCVDVEVFVGVHVIVJVKVLVMVNVOVPVQVRVSVTW
+      AXLAYAYBYCYDXKXM $.
+  $}
+  ${
+    nfeulerfactor.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfeulerfactor.2 $e |- ( ph -> T e. CC ) $.
+    nfeulerfactor.3 $e |- ( ph -> 1 < ( Re ` T ) ) $.
+    nfeulerfactor.4 $e |- ( ph -> P e. ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfeulerfactor.5 $e |- ( ph -> ( W ` P ) e. CC ) $.
+    nfeulerfactor.6 $e |- ( ph -> ( ( W ` P ) = 0 \/ ( abs ` ( W ` P ) ) =
+      1 ) ) $.
+    $( A finite Euler factor for a zero or unitary coefficient is defined
+      in the half-plane of absolute convergence and equals one at a zero
+      coefficient.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    nfeulerfactor $p |- ( ph -> ( ( 1 - ( ( W ` P ) x. ( ( ( K |`s ( K
+      IntgRing ZZ ) ) IdlNm P ) ^c -u T ) ) ) =/= 0 /\ ( 1 / ( 1 - ( ( W `
+      P ) x. ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm P ) ^c -u T ) ) ) ) e.
+      CC /\ ( ( W ` P ) = 0 -> ( 1 / ( 1 - ( ( W ` P ) x. ( ( ( K |`s ( K
+      IntgRing ZZ ) ) IdlNm P ) ^c -u T ) ) ) ) = 1 ) ) ) $=
+      ( c1 cfv co cmul cmin cc0 cdiv cc wcel cz cirng cidlnm cneg ccxp wne wceq
+      cress crg cprmidl clidl numfldintcrng crngringd eldifad prmidlidl syl2anc
+      wi csn eldifsnbd numfldidlnmcl nnred numfldprmnmgt1 cre clt wbr 0re recld
+      cr a1i 1re 0lt1 lttrd ltne eulertwistne recnd negcld cxpcld mulcld subcld
+      divcld wa simpr oveq1d adantr mul02d eqtrd oveq2d subid1d div1d ex 3jca )
+      ALBEMZDDUAUBNUHNZBUCNZCUDZUENZONZPNZQUFLWRRNZSTWLQUGZWSLUGZUQAWNWLCAWNABD
+      FAWMUITBWMUJMZTBWMUKMTAWMADFULUMABXBQURZURIUNBWMUOUPABXBXCIUSUTVAZABDFIVB
+      GJKAQVHTZQCVCMZVDVEXFQUFXEAVFVIZAQLXFXGLVHTAVJVIZACGVGQLVDVEAVKVIHVLQXFVM
+      UPVNZALWRALXHVOZALWQXJAWLWPJAWNWOAWNXDVOACGVPVQZVRVSXIVTAWTXAAWTWAZWSLLRN
+      LXLWRLLRXLWRLQPNLXLWQQLPXLWQQWPONQXLWLQWPOAWTWBWCXLWPAWPSTWTXKWDWEWFWGXLL
+      ALSTWTXJWDZWHWFWGXLLXMWIWFWJWK $.
+  $}
+
+  ${
+    $d h b c r s ph $.
+    $d h b c r s K $.
+    $d h b c r s T $.
+    $d h b c r s B $.
+    $d h b c r s W $.
+    $d h b c r s X $.
+    $d h b c r s L $.
+    $d h b c r s Y $.
+    $d h b c r s U $.
+    nfeulerreplace.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfeulerreplace.2 $e |- ( ph -> T e. CC ) $.
+    nfeulerreplace.3 $e |- ( ph -> 1 < ( Re ` T ) ) $.
+    nfeulerreplace.4 $e |- ( ph -> B C_ ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfeulerreplace.5 $e |- ( ph -> B e. Fin ) $.
+    nfeulerreplace.6 $e |- ( ph -> X e. CC ) $.
+    nfeulerreplace.7 $e |- ( ph -> L e. CC ) $.
+    nfeulerreplace.8 $e |- ( ( ph /\ h e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( Y ` h ) e. CC ) $.
+    nfeulerreplace.9 $e |- ( ( ph /\ r e. RR+ ) -> E. b e. ( ~P ( (
+      PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) i^i Fin ) A.
+      c e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } )
+      i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( Y ` h ) - X ) ) < r )
+      ) $.
+    nfeulerreplace.10 $e |- ( ( ph /\ s e. RR+ ) -> E. b e. ( ~P ( (
+      PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) i^i Fin ) A.
+      c e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } )
+      i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( U ` h ) - L ) ) < s )
+      ) $.
+    nfeulerreplace.11 $e |- ( ( ph /\ h e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( W ` h ) e. CC ) $.
+    nfeulerreplace.12 $e |- ( ( ph /\ h e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( ( W ` h ) = 0 \/ ( abs ` ( W
+      ` h ) ) = 1 ) ) $.
+    nfeulerreplace.13 $e |- ( ( ph /\ h e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( U ` h ) = ( 1 / ( 1 - ( ( W `
+      h ) x. ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm h ) ^c -u T ) ) ) ) ) $.
+    nfeulerreplace.14 $e |- ( ( ph /\ h e. B ) -> ( W ` h ) = 0 ) $.
+    nfeulerreplace.15 $e |- ( ( ph /\ h e. ( ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) ) -> ( Y ` h ) = ( 1 / ( 1 - (
+      ( W ` h ) x. ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm h ) ^c -u T ) ) )
+      ) ) $.
+    $( Remove the exceptional Euler factors of a number field.  The
+      normalized family U has zero coefficients on B, while Y allows
+      arbitrary local integrals there.  X and L are the respective limits
+      for Y and U.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    nfeulerreplace $p |- ( ph -> X = ( prod_ h e. B ( Y ` h ) x. L ) ) $=
+      ( cz cirng co cress cprmidl cfv cc0 csn cdif cv wcel wa c1 cneg ccxp cmul
+      cidlnm cmin cdiv wceq wss difss a1i sselda syldan eqcomd eqtrd wne ccnfld
+      cc wi cq cfinext wbr adantr cre simpr nfeulerfactor simp2d eqeltrd simp3d
+      clt mpd fprodreplace ) AGGUJUKULUMULZUNUOUPUQUQURZBCEFHJKLMNRSTUAUBAFUSZW
+      OBURZUTZVAZWPKUOVBVBWPIUOZWNWPVFULDVCVDULVEULVGULZVHULZWPEUOZUIWSXCXBAWRW
+      PWOUTZXCXBVIZAWQWOWPWQWOVJAWOBVKVLVMUGVNVOVPUCAXDVAZXCXBVSUGXFXAUPVQZXBVS
+      UTZWTUPVIZXBVBVIZVTZXFWPDGIAGVRWAUMULWBWCXDOWDADVSUTXDPWDAVBDWEUOWKWCXDQW
+      DAXDWFUEUFWGZWHWIAWPBUTZVAZXCXBVBAXMXDXEABWOWPRVMZUGVNXNXIXJUHAXMXDXKXOXF
+      XGXHXKXLWJVNWLVPUDWM $.
+  $}
+
+  ${
+    $d h b c r s i ph $.
+    $d h b c r s i K $.
+    $d h b c r s i T $.
+    $d h b c r s i B $.
+    $d h b c r s i W $.
+    $d h b c r s i N $.
+    $d h b c r s i Z $.
+    $d h b c r s i L $.
+    $d h b c r s i Y $.
+    $d h b c r s i U $.
+    $d h b c r s i M $.
+    $d h b c r s i Q $.
+    $d h b c r s i P $.
+    $d h b c r s i O $.
+    $d h b c r s i I $.
+    $d h b c r s i D $.
+    $d h b c r s i F $.
+    nfthetaeuler.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfthetaeuler.2 $e |- ( ph -> T e. CC ) $.
+    nfthetaeuler.3 $e |- ( ph -> 1 < ( Re ` T ) ) $.
+    nfthetaeuler.4 $e |- ( ph -> B C_ ( ( PrmIdeal ` ( K |`s ( K IntgRing
+      ZZ ) ) ) \ { { 0 } } ) ) $.
+    nfthetaeuler.5 $e |- ( ph -> B e. Fin ) $.
+    nfthetaeuler.6 $e |- ( ph -> ( N itgCm Z ) e. CC ) $.
+    nfthetaeuler.7 $e |- ( ph -> L e. CC ) $.
+    nfthetaeuler.8 $e |- ( ( ph /\ h e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( Y ` h ) e. CC ) $.
+    nfthetaeuler.9 $e |- ( ( ph /\ r e. RR+ ) -> E. b e. ( ~P ( ( PrmIdeal
+      ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) i^i Fin ) A. c e. ( ~P
+      ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) i^i Fin )
+      ( b C_ c -> ( abs ` ( prod_ h e. c ( Y ` h ) - ( N itgCm Z ) ) ) < r
+      ) ) $.
+    nfthetaeuler.10 $e |- ( ( ph /\ s e. RR+ ) -> E. b e. ( ~P ( (
+      PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } ) i^i Fin ) A.
+      c e. ( ~P ( ( PrmIdeal ` ( K |`s ( K IntgRing ZZ ) ) ) \ { { 0 } } )
+      i^i Fin ) ( b C_ c -> ( abs ` ( prod_ h e. c ( U ` h ) - L ) ) < s )
+      ) $.
+    nfthetaeuler.11 $e |- ( ( ph /\ h e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( W ` h ) e. CC ) $.
+    nfthetaeuler.12 $e |- ( ( ph /\ h e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( ( W ` h ) = 0 \/ ( abs ` ( W
+      ` h ) ) = 1 ) ) $.
+    nfthetaeuler.13 $e |- ( ( ph /\ h e. ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) ) -> ( U ` h ) = ( 1 / ( 1 - ( ( W `
+      h ) x. ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm h ) ^c -u T ) ) ) ) ) $.
+    nfthetaeuler.14 $e |- ( ( ph /\ h e. B ) -> ( W ` h ) = 0 ) $.
+    nfthetaeuler.15 $e |- ( ( ph /\ h e. ( ( ( PrmIdeal ` ( K |`s ( K
+      IntgRing ZZ ) ) ) \ { { 0 } } ) \ B ) ) -> ( Y ` h ) = ( 1 / ( 1 - (
+      ( W ` h ) x. ( ( ( K |`s ( K IntgRing ZZ ) ) IdlNm h ) ^c -u T ) ) )
+      ) ) $.
+    nfthetaeuler.16 $e |- ( ph -> ( M itgCm Q ) = ( ( P itgCm O ) x. ( N
+      itgCm Z ) ) ) $.
+    nfthetaeuler.17 $e |- ( ph -> ( P itgCm O ) = prod_ i e. I ( ( D ` i )
+      itgCm ( F ` i ) ) ) $.
+    $( Euler product form of the global theta integral in the half-plane
+      of absolute convergence.  Use the unfolding in ~ mellinthetaprod and
+      the block evaluations and finite-place limits of ~ nfglobalprod for
+      the test and the normalized Euler family.  The factors on the right
+      are the archimedean product, the exceptional integrals and the
+      incomplete Euler product L, in that order.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    nfthetaeuler $p |- ( ph -> ( M itgCm Q ) = ( prod_ i e. I ( ( D ` i )
+      itgCm ( F ` i ) ) x. ( prod_ h e. B ( Y ` h ) x. L ) ) ) $=
+      ( citgcm co cmul cv cfv cprod nfeulerreplace oveq12d eqtrd ) AOFVAVBEQVAV
+      BZPTVAVBZVCVBLJVDZDVEVLKVEVAVBJVFZBIVDSVEIVFNVCVBZVCVBUSAVJVMVKVNVCUTABCG
+      HIMNRVKSUAUBUCUDUEUFUGUHUIUJUKULUMUNUOUPUQURVGVHVI $.
+  $}
+
+
+
 
 

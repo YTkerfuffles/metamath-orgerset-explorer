@@ -33794,6 +33794,55 @@ $)
     YNYOYPYQYRYNYSAUWFLLVDUUFUUGUUTSWEAECOZUUENUWFAFUUEECIAEEUSOZFAUVQEVULN
     HEYTUPGUUAWNBLVUKVGUPLUUDUABLUCUBKDUUBVIUUC $.
   $}
+  ${
+    $d j k z ph $.
+    $d j k z F $.
+    $d j k z G $.
+    $d j k z E $.
+    $d j k z T $.
+    ulmapproxnn.1 $e |- ( ph -> F : NN --> ( CC ^m T ) ) $.
+    ulmapproxnn.2 $e |- ( ph -> F ( ~~>u ` T ) G ) $.
+    ulmapproxnn.3 $e |- ( ph -> E e. RR+ ) $.
+    $( Choose one term of a uniformly convergent sequence within a
+      prescribed positive tolerance everywhere.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    ulmapproxnn $p |- ( ph -> E. j e. NN A. z e. T ( abs ` ( ( ( F ` j ) `
+      z ) - ( G ` z ) ) ) < E ) $=
+      ( vk cv cfv cmin cabs clt wral cn wcel wa co wbr wrex c1 nnuz cz 1z eqidd
+      cuz a1i ulmi simpr nnzd uzid syl wceq fveq1d oveq1d fveq2d breq1d ralbidv
+      wb fveq2 adantl rspcdv reximdva mpd ) ABLZKLZFMZMZVHGMZNUAZOMZEPUBZBCQZKD
+      LZUIMZQZDRUCVHVQFMZMZVLNUAZOMZEPUBZBCQZDRUCAVLVKBECDKFGUDRUEUDUFSAUGUJHAV
+      IRSVHCSZTTVKUHAWFTVLUHIJUKAVSWEDRAVQRSZTZVPWEKVQVRWHVQUFSVQVRSWHVQAWGULUM
+      VQUNUOVIVQUPZVPWEVBWHWIVOWDBCWIVNWCEPWIVMWBOWIVKWAVLNWIVHVJVTVIVQFVCUQURU
+      SUTVAVDVEVFVG $.
+  $}
+
+  ${
+    $d e j z g ph $.
+    $d e j z g J $.
+    $d e j z g F $.
+    $d e j z g G $.
+    $d e j z g T $.
+    ulmcnopn.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    ulmcnopn.2 $e |- ( ph -> F : NN --> ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    ulmcnopn.3 $e |- ( ph -> F ( ~~>u ` T ) G ) $.
+    $( The uniform limit of a sequence of continuous complex functions on
+      an arbitrary topological space is continuous.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    ulmcnopn $p |- ( ph -> G e. ( J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( vz cbvex4vw.vg vj cfv wbr wf cv wcel wa co cn adantr ve culm cc syl crp
+      ulmcl cmin cabs clt wral wrex ctopn ccn cmap wfn ffnd ulmf2 syl2anc simpr
+      ccnfld ulmapproxnn fveq1 oveq1d fveq2d breq1d ralbidv ffvelcdmd rspcedvdw
+      wceq rexlimdva2 mpd cnapproxcc ) AIJBUADEFACDBUBLMZBUCDNHBCDUFUDAUAOZUEPZ
+      QZIOZKOZCLZLZVQDLZUGRZUHLZVNUIMZIBUJZKSUKVQJOZLZWAUGRZUHLZVNUIMZIBUJZJEUT
+      ULLUMRZUKZVPIBKVNCDASUCBUNRCNZVOACSUOVMWNASWLCGUPHBCDSUQURTAVMVOHTAVOUSVA
+      VPWEWMKSVPVRSPZQZWEQWKWEJVSWLWFVSVIZWJWDIBWQWIWCVNUIWQWHWBUHWQWGVTWAUGVQW
+      FVSVBVCVDVEVFWPVSWLPWEWPSWLVRCVPSWLCNZWOAWRVOGTTVPWOUSVGTWPWEUSVHVJVKVL
+      $.
+  $}
+
 
   ${
     $d C k $.  $d C n $.  $d C y $.  $d C z $.  $d F k $.  $d F m $.
@@ -34236,6 +34285,104 @@ $)
     EUWMVFVVFVWHUXPUWLAUXIUXMUXOUVKUVOUWKUXCUWLUVLUVMUVPUVNUVQYTUVRYTUVSAUC
     BCUBUAUWBGHJKLMVVAUVTXI $.
   $}
+  ${
+    $d x y t ph $.
+    $d x y t T $.
+    $d x y t F $.
+    $d x y t J $.
+    cnseqsum.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cnseqsum.2 $e |- ( ph -> F : NN --> ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( Partial sums of continuous complex functions are continuous.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cnseqsum $p |- ( ph -> seq 1 ( oF + , F ) : NN --> ( J Cn ( TopOpen `
+      CCfld ) ) ) $=
+      ( vx.wal vy.tru vt caddc cfv co c1 cn wcel a1i cv wa cvv cc cof ctopn ccn
+      ccnfld nnuz cz 1z ffvelcdmda cmpt cuni ctopon wceq adantr toponuni uniexg
+      eqeltrd wf eqid cnfldtopon simpr simpld cnf2 syl3anc ffnd simprd offvalfv
+      syl cncaddmpt seqf ) AGHJUAZDUDUBKZUCLZCMNUEMUFOAUGPANVLGQZCFUHAVMVLOZHQZ
+      VLOZRZRZVMVOVJLIBIQZVMKVSVOKJLUIVLVRIBJVMVOSVRBDUJZSVRDBUKKZOZBVTULAWBVQE
+      UMZBDUNVGVRWBVTSOWCDWAUOVGUPVRBTVMVRWBVKTUKKOZVNBTVMUQWCWDVRVKVKURUSPZVRV
+      NVPAVQUTZVAZVMDVKBTVBVCVDVRBTVOVRWBWDVPBTVOUQWCWEVRVNVPWFVEZVODVKBTVBVCVD
+      VFVRIBVMVODWCWGWHVHUPVI $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x T $.
+    $d x J $.
+    $d x F $.
+    cnseqmap.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cnseqmap.2 $e |- ( ph -> F : NN --> ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( A sequence of continuous complex functions is a sequence of complex
+      maps on the underlying set.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnseqmap $p |- ( ph -> F : NN --> ( CC ^m T ) ) $=
+      ( vx.wal cn ccnfld ctopn cfv ccn co cc wcel ctopon adantr a1i cvv syl cv
+      cmap wa eqid cnfldtopon simpr cnf2 syl3anc cnex cuni wceq toponuni uniexg
+      wf eqeltrd elmapd mpbird ex ssrdv fssd ) AHDIJKZLMZNBUBMZCFAGVBVCAGUAZVBO
+      ZVDVCOZAVEUCZVFBNVDUNZVGDBPKZOZVANPKOZVEVHAVJVEEQZVKVGVAVAUDUERAVEUFVDDVA
+      BNUGUHVGNBVDSSANSOZVEVMAUIRQVGBDUJZSVGVJBVNUKVLBDULTVGVJVNSOVLDVIUMTUOUPU
+      QURUSUT $.
+  $}
+
+  ${
+    $d k z ph $.
+    $d k z T $.
+    $d k z J $.
+    $d k z F $.
+    $d k z M $.
+    mtestcn.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    mtestcn.2 $e |- ( ph -> F : NN --> ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    mtestcn.3 $e |- ( ph -> M : NN --> RR ) $.
+    mtestcn.4 $e |- ( ph -> seq 1 ( + , M ) e. dom ~~> ) $.
+    mtestcn.5 $e |- ( ( ph /\ ( k e. NN /\ z e. T ) ) -> ( abs ` ( ( F ` k
+      ) ` z ) ) <_ ( M ` k ) ) $.
+    $( The Weierstrass test for continuous complex functions on a
+      topological space.  The series converges uniformly to a continuous
+      function.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    mtestcn $p |- ( ph -> ( seq 1 ( oF + , F ) ( ~~>u ` T ) ( ( ~~>u ` T )
+      ` seq 1 ( oF + , F ) ) /\ ( ( ~~>u ` T ) ` seq 1 ( oF + , F ) ) e. (
+      J Cn ( TopOpen ` CCfld ) ) ) ) $=
+      ( c1 cfv wcel cvv cn a1i syl cr caddc cof cseq culm wbr ccnfld ccn co cdm
+      ctopn nnuz cz cuni ctopon wceq toponuni uniexg eqeltrd cnseqmap nnex fexd
+      1z cv ffvelcdmda mtest ulmdm sylib cnseqsum ulmcnopn jca ) AUAUBEMUCZVKCU
+      DNZNZVLUEZVMFUFUJNUGUHOAVKVLUIOVNABCDEGMPPQUKMULOAVBRACFUMZPAFCUNNZOZCVOU
+      OHCFUPSAVQVOPOHFVPUQSURACEFHIUSAQTPGJQPOAUTRVAAQTDVCGJVDLKVECVKVFVGZACVKV
+      MFHACEFHIVHVRVIVJ $.
+  $}
+
+  ${
+    $d j k i z ph $.
+    $d j k i z F $.
+    $d j k i z G $.
+    $d j k i z E $.
+    $d j k i z T $.
+    $d j k i z K $.
+    ulmapproxtail.1 $e |- ( ph -> F : NN --> ( CC ^m T ) ) $.
+    ulmapproxtail.2 $e |- ( ph -> F ( ~~>u ` T ) G ) $.
+    ulmapproxtail.3 $e |- ( ph -> E e. RR+ ) $.
+    ulmapproxtail.4 $e |- ( ph -> K e. NN ) $.
+    $( A uniform approximation may be chosen from any prescribed tail of a
+      uniformly convergent sequence.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ulmapproxtail $p |- ( ph -> E. i e. ( ZZ>= ` K ) A. z e. T ( abs ` ( (
+      ( F ` i ) ` z ) - ( G ` z ) ) ) < E ) $=
+      ( cfv cmin co cabs clt cn wcel wa vk vj cv wbr wral cuz wrex c1 cz 1z a1i
+      nnuz eqidd ulmi caddc wceq fveq2 fveq1d oveq1d fveq2d ralbidv simpr nncnd
+      breq1d adantr addcomd cn0 nnzd uzid syl nnnn0d uzaddcl syl2anc eqeltrd wb
+      adantl rspcdv imp rspcedvdw ex rexlimdva mpd ) ABUCZUAUCZFMZMZWCGMZNOZPMZ
+      EQUDZBCUEZUAUBUCZUFMZUEZUBRUGWCDUCZFMZMZWGNOZPMZEQUDZBCUEZDHUFMZUGZAWGWFB
+      ECUBUAFGUHRULUHUISAUJUKIAWDRSWCCSZTTWFUMAXDTWGUMJKUNAWNXCUBRAWLRSZTZWNXCX
+      FWNTXAWCWLHUOOZFMZMZWGNOZPMZEQUDZBCUEZDXGXBWOXGUPZWTXLBCXNWSXKEQXNWRXJPXN
+      WQXIWGNXNWCWPXHWOXGFUQURUSUTVDVAXFXGXBSWNXFXGHWLUOOZXBXFWLHXFWLAXEVBZVCXF
+      HAHRSXELVEZVCVFXFHXBSZWLVGSXOXBSXFHUISXRXFHXQVHHVIVJXFWLXPVKWLHHVLVMVNVEX
+      FWNXMXFWKXMUAXGWMXFWLWMSZHVGSXGWMSXFWLUISXSXFWLXPVHWLVIVJXFHXQVKHWLWLVLVM
+      WDXGUPZWKXMVOXFXTWJXLBCXTWIXKEQXTWHXJPXTWFXIWGNXTWCWEXHWDXGFUQURUSUTVDVAV
+      PVQVRVSVTWAWB $.
+  $}
+
 
   ${
     $d ph k $.
@@ -56760,6 +56907,30 @@ $)
       UUSUUFWNUTUUPRRYIWQXOXLYIWQXOXOYIXOWQYIBEUUFUUEOPYIBBXKXKLUULYIXKXKX
       KYIEEUUHUNUUORSRYIXOXOXLYIXONZYIXOXOXLUVQYIBXKUUFUUSUPRRRVBWHXFXCWO $.
   $}
+  ${
+    loggeomub.1 $e |- ( ph -> X e. RR+ ) $.
+    loggeomub.2 $e |- ( ph -> X <_ ( 1 / 2 ) ) $.
+    $( A positive geometric ratio at most one half gives a sum of at least
+      one whose logarithm is at most twice the ratio.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    loggeomub $p |- ( ph -> ( ( 1 / ( 1 - X ) ) e. RR+ /\ 1 <_ ( 1 / ( 1 -
+      X ) ) /\ ( log ` ( 1 / ( 1 - X ) ) ) <_ ( 2 x. X ) ) ) $=
+      ( c1 cmin co cdiv crp wcel cle wbr c2 a1i cr rpred cc0 wceq rpcnd mpbid
+      clog cfv cmul 1rp 1re resubcld 0re halfre clt halfgt0 subhalfhalf lesub2d
+      syl eqbrtrrd ltletrd elrpd rpdivcld rpne0d dividd subid1d breqtrd lediv2d
+      rpge0d relogcld 2rp remulcld loglelinear wne divsub1dir syl3anc subsub23d
+      cc eqidd oveq1d eqtrd eqbrtrd divdiv2d mulcld div1d mulcomd letrd 3jca )
+      AEEBFGZHGZIJEWDKLWDUAUBZMBUCGZKLAEWCEIJAUDNZAWCAEBEOJAUENZABCPZUFZAQEMHGZ
+      WCQOJAUGNZWKOJAUHNZWJQWKUILAUJNAEWKFGZWKWCKAEVLJZWNWKRAEWGSZEUKUMABWKKLWN
+      WCKLDABWKEWIWMWHULTUNZUOUPZUQZAEEHGZEWDKAEWPAEWGURZUSAWCEKLWTWDKLAWCEQFGZ
+      EKAQBKLWCXBKLABCVCAQBEWLWIWHULTAEWPUTVAAWCEEWRWGWGVBTUNAWEWDEFGZWFAWDWSVD
+      AWDEAWDWSPWHUFAMBAMMIJAVENZPWIVFAWDWSVGAXCBWKHGZWFKAXCBWCHGZXEKAXCEWCFGZW
+      CHGZXFAWOWCVLJWCQVHXCXHRWPAWCWRSZAWCWRUREWCVIVJAXGBWCHAWCWCRXGBRAWCVMAEBW
+      CWPABCSZXIVKTVNVOAWKWCKLXFXEKLWQAWKWCBAEMWGXDUQWRCVBTVPAXEBMUCGZWFAXEXKEH
+      GXKABEMXJWPAMXDSZXAAMXDURVQAXKABMXJXLVRVSVOABMXJXLVTVOVAWAWB $.
+  $}
+
 
 
   ${
@@ -59239,6 +59410,23 @@ $)
       UAZUFSAVEVHVFPJAVHVEABUGTVCUHTVHVEUIABDAGPBVLAUJDGPJKAUKULEUMUOVKBVCUNUPU
       QABABDURUSUTS $.
   $}
+  ${
+    abscxptwist.1 $e |- ( ph -> Q e. RR+ ) $.
+    abscxptwist.2 $e |- ( ph -> Z e. CC ) $.
+    abscxptwist.3 $e |- ( ph -> W e. CC ) $.
+    abscxptwist.4 $e |- ( ph -> ( abs ` W ) = 1 ) $.
+    $( A factor of modulus one does not change the absolute value of a
+      complex power of a positive real number.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    abscxptwist $p |- ( ph -> ( abs ` ( W x. ( Q ^c Z ) ) ) = ( Q ^c ( Re
+      ` Z ) ) ) $=
+      ( ccxp co cmul cabs cfv cre c1 rpcnd cxpcld absmuld eqtrd wcel oveq1d crp
+      abscld recnd mullidd cc wceq abscxp syl2anc ) ACBDIJZKJLMZUJLMZBDNMIJZAUK
+      OULKJZULAUKCLMZULKJUNACUJGABDABEPFQZRAUOOULKHUASAULAULAUJUPUCUDUESABUBTDU
+      FTULUMUGEFBDUHUIS $.
+  $}
+
 
   ${
     cxpled.h1 $e |- ( ph -> A e. RR ) $.
@@ -59429,6 +59617,40 @@ $)
     rpcxpcld $p |- ( ph -> ( A ^c B ) e. RR+ ) $=
     ( crp wcel cr ccxp co rpcxpcl syl2anc ) ABFGCHGBCIJFGDEBCKL $.
   $}
+  ${
+    cxpnegle.1 $e |- ( ph -> P e. RR+ ) $.
+    cxpnegle.2 $e |- ( ph -> Q e. RR+ ) $.
+    cxpnegle.3 $e |- ( ph -> P <_ Q ) $.
+    cxpnegle.4 $e |- ( ph -> S e. RR+ ) $.
+    $( Raising positive real numbers to the negative of a positive
+      exponent reverses weak inequalities.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cxpnegle $p |- ( ph -> ( Q ^c -u S ) <_ ( P ^c -u S ) ) $=
+      ( ccxp co c1 cdiv cle rpcnd rpne0d rpred cxpnegd wbr clt mpbid cneg recnd
+      lenltd rpge0d cxplt2d notbid rpcxpcld mpbird crp wcel 1rp lediv2d eqbrtrd
+      wn a1i breqtrrd ) ACDUAZIJZKBDIJZLJZBUQIJMAURKCDIJZLJZUTMACDACFNACFOADADH
+      PZUBZQAUSVAMRZVBUTMRAVEVAUSSRZUNZACBSRZUNZVGABCMRVIGABCABEPZACFPZUCTAVHVF
+      ACBDVKACFUDVJABEUDHUEUFTAUSVAAUSABDEVCUGZPAVAACDFVCUGZPUCUHAUSVAKVLVMKUIU
+      JAUKUOULTUMABDABENABEOVDQUP $.
+  $}
+
+  ${
+    cxpneghalf.1 $e |- ( ph -> Q e. RR ) $.
+    cxpneghalf.2 $e |- ( ph -> 2 <_ Q ) $.
+    cxpneghalf.3 $e |- ( ph -> S e. RR ) $.
+    cxpneghalf.4 $e |- ( ph -> 1 < S ) $.
+    $( A real base at least two raised to an exponent below minus one is
+      at most one half.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cxpneghalf $p |- ( ph -> ( Q ^c -u S ) <_ ( 1 / 2 ) ) $=
+      ( ccxp co c1 cdiv c2 cle cc0 cr wcel a1i clt wbr mpbid cneg 0re 0lt1 1lt2
+      1re 2re ltletrd lttrd elrpd rpcnd rpne0d recnd cxpnegd rpred cxp1d cxpltd
+      rpcxpcld eqbrtrrd lelttrd ltled crp 2rp 1rp lediv2d eqbrtrd ) ABCUAHIJBCH
+      IZKIZJLKIZMABCABABDANJBNOPAUBQJOPAUEQZDNJRSAUCQAJLBVILOPAUFQZDJLRSAUDQEUG
+      ZUHUIZUJZABVLUKACFULUMALVFMSVGVHMSALVFVJAVFABCVLFUQZUNZALBVFVJDVOEABJHIZB
+      VFRABVMUOAJCRSVPVFRSGABJCDVKVIFUPTURUSUTALVFJLVAPAVBQVNJVAPAVCQVDTVE $.
+  $}
+
 
   ${
     logcxpd.h1 $e |- ( ph -> A e. RR+ ) $.
@@ -79094,6 +79316,27 @@ $( Riemann zeta function $)
     WIVWDVWENVWCVWDVXFUVGUVLYSVUMVWCVWGVWEVWDNVWCVXBVWGVWEMVWCVXCVUJVXBYRVX
     AVXDXDUAVWDUVPVWEUCUVQUVMVWDUVOIULUWEVWDUVOIUNUOVMWAUVHUVIXNUVJ $.
   $}
+  ${
+    $d a b ph $.
+    $d a b S $.
+    $d a b J $.
+    zetafinsum.1 $e |- ( ph -> S e. RR ) $.
+    zetafinsum.2 $e |- ( ph -> 1 < S ) $.
+    zetafinsum.3 $e |- ( ph -> J e. Fin ) $.
+    zetafinsum.4 $e |- ( ph -> J C_ NN ) $.
+    $( The real zeta series above one is positive and bounds each of its
+      finite subsums.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    zetafinsum $p |- ( ph -> ( sum_ a e. NN ( a ^c -u S ) e. RR+ /\ sum_ a
+      e. J ( a ^c -u S ) <_ sum_ a e. NN ( a ^c -u S ) ) ) $=
+      ( vb cn cv cneg ccxp co csu crp wcel c1 nnuz a1i cle wbr cmpt 1nn wa eqid
+      oveq1 simpr nnrpd cr adantr renegcld rpcxpcld fvmptd3 recnd cre cfv rered
+      clt breqtrrd zetacvg isumrpcl cz 1z rpred rpge0d isumless jca ) AJDKZBLZM
+      NZDOZPQCVKDOVLUAUBAVKDIJIKZVJMNZUCZRRJJSSRJQAUDTAVIJQZUEZIVIVNVKJVOPVOUFV
+      MVIVJMUGAVPUHZVQVIVJVQVIVRUIVQBABUJQVPEUKULUMZUNZVSABDVOABEUOARBBUPUQUSFA
+      BEURUTVTVAZVBACVKDVORJSRVCQAVDTGHVTVQVKVSVEVQVKVSVFWAVGVH $.
+  $}
+
 
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
@@ -80415,6 +80658,145 @@ $)
     UVRUVNUVOWSUVHUWNIYALUVHXTUVNUVOXAXBSUSVGUSUVHYBBUVHYBUVHIYAIXCMUVHXDXE
     UVHXTUVHXTUVTXKXFXGZXLUVHYBUWOXHUVKXIXJUVHUWJYPYEUVHYPTMYPVRVSUWJYPNUVS
     UWAYPXMWQUVHYDIUVQUVRXNSRSXOXPAUVIBVRVSUULBNUVJUWGBXMWQRSSXP $.
+  $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Bounds for the Gamma function on vertical lines
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    rerdmgm.1 $e |- ( ph -> Z e. CC ) $.
+    rerdmgm.2 $e |- ( ph -> ( Re ` Z ) e. RR+ ) $.
+    $( A complex number with positive real part lies in the domain of the
+      Gamma function.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    rerdmgm $p |- ( ph -> Z e. ( CC \ ( ZZ \ NN ) ) ) $=
+      ( cc wcel cneg cn0 wn wa cz cdif cc0 cre cfv cle wbr clt recld mpbid wceq
+      cn reneg syl rpgt0d lt0neg2d eqbrtrd negcld 0re a1i ltnled nn0ge0d nn0red
+      cr id rered breqtrrd adantl mtand jca eldmgm sylibr ) ABEFZBGZHFZIZJBEKUB
+      LLFAVCVFCAVEMVDNOZPQZAVGMRQVHIAVGBNOZGZMRAVCVGVJUACBUCUDAMVIRQVJMRQAVIDUE
+      AVIABCSUFTUGAVGMAVDABCUHSMUNFAUIUJUKTVEVHAVEMVDVGPVEVDVEUOZULVEVDVEVDVKUM
+      UPUQURUSUTBVAVB $.
+  $}
+
+  ${
+    gamabslem.1 $e |- ( ph -> Z e. CC ) $.
+    gamabslem.2 $e |- ( ph -> ( Re ` Z ) e. RR+ ) $.
+    gamabslem.3 $e |- ( ph -> K e. NN ) $.
+    $( Bound one factor in the product used in the Gamma limit formula by
+      the corresponding factor at the real part of its argument.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    gamabslem $p |- ( ph -> ( ( ( ( ( K + 1 ) / K ) ^c Z ) / ( ( Z / K ) +
+      1 ) ) e. CC /\ ( ( ( ( K + 1 ) / K ) ^c ( Re ` Z ) ) / ( ( ( Re ` Z
+      ) / K ) + 1 ) ) e. RR /\ ( abs ` ( ( ( ( K + 1 ) / K ) ^c Z ) / ( (
+      Z / K ) + 1 ) ) ) <_ ( ( ( ( K + 1 ) / K ) ^c ( Re ` Z ) ) / ( ( (
+      Re ` Z ) / K ) + 1 ) ) ) ) $=
+      ( c1 caddc co cdiv ccxp wcel cre cfv cabs cle wbr rpdivcld rpcnd rpred cc
+      nnrpd crp 1rp a1i rpaddcld cxpcld rpne0d divcld addcld dmgmdivn0 rpcxpcld
+      cr rerdmgm absdivd wceq abscxp syl2anc oveq1d eqtrd readdd redivd oveq12d
+      re1 releabsd eqbrtrrd absrpcld lediv2d mpbid eqbrtrd 3jca ) ABGHIZBJIZCKI
+      ZCBJIZGHIZJIZUALVMCMNZKIZVRBJIZGHIZJIZUMLVQONZWBPQAVNVPAVMCAVMAVLBABGABFU
+      BZGUCLAUDUEZUFWDRZSDUGZAVOGACBDABWDSABWDUHZUIZAGWESZUJZACBACDEUNFUKZUIAWB
+      AVSWAAVMVRWFAVRETULZAVTGAVRBEWDRWEUFZRTAWCVSVPONZJIZWBPAWCVNONZWOJIWPAVNV
+      PWGWKWLUOAWQVSWOJAVMUCLCUALWQVSUPWFDVMCUQURUSUTAWAWOPQWPWBPQAVPMNZWAWOPAW
+      RVOMNZGMNZHIWAAVOGWIWJVAAWSVTWTGHABCABWDTDWHVBWTGUPAVDUEVCUTAVPWKVEVFAWAW
+      OVSWNAVPWKWLVGWMVHVIVJVK $.
+  $}
+
+  ${
+    $d k ph $.
+    $d k Z $.
+    $d m ph $.
+    $d m Z $.
+    $d k m $.
+    gamabsre.1 $e |- ( ph -> Z e. CC ) $.
+    gamabsre.2 $e |- ( ph -> ( Re ` Z ) e. RR+ ) $.
+    $( The absolute value of the Gamma function on a vertical line in the
+      open right half-plane is bounded by its value on the real axis.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    gamabsre $p |- ( ph -> ( abs ` ( _G ` Z ) ) <_ ( _G ` ( Re ` Z ) ) ) $=
+      ( vm cfv cabs cle wbr cmul co cc cn wcel syl c1 caddc cdiv ccxp oveq1d vk
+      cgam cre cz cdif rerdmgm gamcl abscld rpred remulcld crp rpgamcl releabsd
+      cc0 wne gamne0 absrpcld lemul2d mpbid absmuld cv cmpt eqid gamcvg2 rpdmgm
+      wa wceq id oveq12d oveq2d simpr cr adantr gamabslem simp1d fvmptd3 simp2d
+      eqeltrd fveq2d simp3d eqbrtrd breqtrrd prodlimabsle eqbrtrrd letrd mpbird
+      lemul1d ) ABUBFZGFZBUCFZUBFZHIWIWJJKZWKWJJKZHIAWLWIBGFZJKZWMAWIWJAWHABLUD
+      MUEUEZNZWHLNABCDUFZBUGOZUHZAWJDUIZUJAWIWNWTABCUHZUJAWKWJAWKAWJUKNZWKUKNDW
+      JULOUIZXAUJAWJWNHIWLWOHIABCUMAWJWNWIXAXBAWHWSAWQWHUNUOWRBUPOUQURUSAWHBJKZ
+      GFWOWMHAWHBWSCUTAXEWMUAEMEVAZPQKZXFRKZBSKZBXFRKZPQKZRKZVBZEMXHWJSKZWJXFRK
+      ZPQKZRKZVBZABEXMXMVCZWRVDAWJEXRXRVCZAXCWJWPNDWJVEOVDAUAVAZMNZVFZYAXMFZYAP
+      QKZYARKZBSKZBYARKZPQKZRKZLYCEYAXLYJMXMLXSXFYAVGZXIYGXKYIRYKXHYFBSYKXGYEXF
+      YARYKXFYAPQYKVHZTYLVIZTYKXJYHPQYKXFYABRYLVJTVIAYBVKZYCYJLNZYFWJSKZWJYARKZ
+      PQKZRKZVLNZYJGFZYSHIZYCYABABLNYBCVMAXCYBDVMYNVNZVOZVPZUUDVRYCYAXRFZYSVLYC
+      EYAXQYSMXRVLXTYKXNYPXPYRRYKXHYFWJSYMTYKXOYQPQYKXFYAWJRYLVJTVIYNYCYOYTUUBU
+      UCVQZVPZUUGVRYCYDGFZYSUUFHYCUUIUUAYSHYCYDYJGUUEVSYCYOYTUUBUUCVTWAUUHWBWCW
+      DWEAWIWKWJWTXDDWGWF $.
+  $}
+
+  ${
+    $d x ph $.
+    $d y ph $.
+    $d x Z $.
+    $d y Z $.
+    $d x y $.
+    $d x N $.
+    gamabsstep.1 $e |- ( ph -> Z e. ( CC \ ( ZZ \ NN ) ) ) $.
+    gamabsstep.2 $e |- ( ph -> N e. NN0 ) $.
+    $( Iterate the Gamma recurrence, retaining the absolute value of the
+      imaginary part as a lower bound for each factor.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    gamabsstep $p |- ( ph -> ( ( abs ` ( _G ` Z ) ) x. ( ( abs ` ( Im ` Z
+      ) ) ^ N ) ) <_ ( abs ` ( _G ` ( Z + N ) ) ) ) $=
+      ( wcel cgam cfv cabs cexp co cmul caddc cle wbr cc0 oveq2d fveq2d adantr
+      cc vx.wal vy.tru cn0 cv c1 wceq id breq12d cz cn cdif eldifad imcld recnd
+      cim abscld exp0d gamcl mulridd eqtrd leidd eqbrtrd addridd breqtrrd simpr
+      syl wa expp1d reexpcld mulassd eqcomd remulcld dmgmaddnn0 absge0d expge0d
+      cr mulge0d nn0cnd imaddd nn0red reim0d absimle eqbrtrrd lemul12ad absmuld
+      gamp1 1cnd addassd breqtrd nn0indd mpdan ) ABUCFCGHZIHZCUOHZIHZBJKZLKZCBM
+      KZGHZIHZNOZEAWMWOUAUDZJKZLKZCXBMKZGHZIHZNOWMWOPJKZLKZCPMKZGHZIHZNOWMWOUBU
+      DZJKZLKZCXMMKZGHZIHZNOZWMWOXMUEMKZJKZLKZCXTMKZGHZIHZNOXAUABUBXBPUFZXDXIXG
+      XLNYFXCXHWMLYFXBPWOJYFUGZQQYFXFXKIYFXEXJGYFXBPCMYGQRRUHXBXMUFZXDXOXGXRNYH
+      XCXNWMLYHXBXMWOJYHUGZQQYHXFXQIYHXEXPGYHXBXMCMYIQRRUHXBXTUFZXDYBXGYENYJXCY
+      AWMLYJXBXTWOJYJUGZQQYJXFYDIYJXEYCGYJXBXTCMYKQRRUHXBBUFZXDWQXGWTNYLXCWPWML
+      YLXBBWOJYLUGZQQYLXFWSIYLXEWRGYLXBBCMYMQRRUHAXIWMXLNAXIWMWMNAXIWMUELKWMAXH
+      UEWMLAWOAWOAWNAWNACACTUIUJUKZDULZUMUNZUPZUNZUQQAWMAWMAWLACTYNUKZFZWLTFDCU
+      RVFZUPZUNZUSUTAWMUUBVAVBAXKWLIAXJCGACYOVCRRVDAXMUCFZVGZXSVGZYBXRXPIHZLKZY
+      ENUUFYBXOWOLKZUUHNUUEYBUUIUFXSUUEYBWMXNWOLKZLKZUUIUUEYAUUJWMLUUEWOXMAWOTF
+      UUDYRSZAUUDVEZVHQUUEUUIUUKUUEWMXNWOAWMTFUUDUUCSUUEXNUUEWOXMAWOVPFZUUDYQSZ
+      UUMVIZUNUULVJVKUTSUUFXOXRWOUUGUUEXOVPFXSUUEWMXNAWMVPFUUDUUBSZUUPVLSUUEXRV
+      PFXSUUEXQUUEXPYSFZXQTFUUECXMAYTUUDDSUUMVMZXPURVFZUPSUUEUUNXSUUOSUUEUUGVPF
+      XSUUEXPUUEXPTYNUUSULZUPSUUEPXONOXSUUEWMXNUUQUUPAPWMNOUUDAWLUUAVNSUUEWOXMU
+      UOUUMAPWONOZUUDAWNYPVNSZVOVQSUUEUVBXSUVCSUUEXSVEUUEWOUUGNOXSUUEXPUOHZIHZW
+      OUUGNUUEUVDWNIUUEUVDWNPMKZWNUUEUVDWNXMUOHZMKUVFUUECXMACTFUUDYOSZUUEXMUUMV
+      RZVSUUEUVGPWNMUUEXMUUEXMUUMVTWAQUTAUVFWNUFUUDAWNYPVCSUTRUUEXPTFUVEUUGNOUV
+      AXPWBVFWCSWDVBUUEUUHYEUFXSUUEUUHXPUEMKZGHZIHZYEUUEUUHXQXPLKZIHZUVLUUEUVNU
+      UHUUEXQXPUUTUVAWEVKUUEUVMUVKIUUEUVKUVMUUEUURUVKUVMUFUUSXPWFVFVKRUTUUEUVKY
+      DIUUEUVJYCGUUECXMUEUVHUVIAUETFUUDAWGSWHRRUTSWIWJWK $.
+  $}
+
+  ${
+    gamvertdecay.1 $e |- ( ph -> Z e. ( CC \ ( ZZ \ NN ) ) ) $.
+    gamvertdecay.2 $e |- ( ph -> N e. NN0 ) $.
+    gamvertdecay.3 $e |- ( ph -> ( ( Re ` Z ) + N ) e. RR+ ) $.
+    $( Polynomial decay of the Gamma function along vertical lines.  The
+      exponent can be any nonnegative integer that shifts the argument
+      into the open right half-plane.  The bound also applies on the real
+      axis away from the poles.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    gamvertdecay $p |- ( ph -> ( ( abs ` ( _G ` Z ) ) x. ( ( abs ` ( Im `
+      Z ) ) ^ N ) ) <_ ( _G ` ( ( Re ` Z ) + N ) ) ) $=
+      ( cgam cfv cabs cim co caddc cre cc cdif wcel gamcl syl abscld crp cz cle
+      cexp cn eldifad imcld recnd reexpcld remulcld dmgmaddnn0 rpred gamabsstep
+      rpgamcl nn0cnd addcld readdd nn0red rered oveq2d eqeltrd gamabsre breqtrd
+      cmul eqtrd fveq2d letrd ) ACGHZIHZCJHZIHZBUCKZVCKCBLKZGHZIHZCMHZBLKZGHZAV
+      HVKAVGACNUAUDOZOZPVGNPDCQRSAVJBAVIAVIACACNVRDUEZUFUGSEUHUIAVMAVLVSPVMNPAC
+      BDEUJVLQRSAVQAVPTPVQTPFVPUMRUKABCDEULAVNVLMHZGHVQUBAVLACBVTABEUNZUOAWAVPT
+      AWAVOBMHZLKVPACBVTWBUPAWCBVOLABABEUQURUSVDZFUTVAAWAVPGWDVEVBVF $.
   $}
 
 $(

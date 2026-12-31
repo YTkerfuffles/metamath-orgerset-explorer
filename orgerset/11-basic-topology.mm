@@ -61852,6 +61852,243 @@ $)
     WPFMZBFVSAFVSXQFOYCAFFBWNWOVTWAAFFBWPFWQWQUFWBVKWCPFWIWJWKNWFWDVNYBWLCW
     JLXOWEWG $.
   $}
+  ${
+    cnreccval.1 $e |- ( ph -> F e. ( J Cn ( topGen ` ran (,) ) ) ) $.
+    $( View a continuous real-valued function as a continuous
+      complex-valued function.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnreccval $p |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( ccnfld ctopn cfv crest ccn ctop wcel wss eqid cnfldtop a1i cnrest2r syl
+      cr co cioo crn ctg wceq tgioo4 oveq2d eleqtrd sseldd ) ACEFGZRHSZISZCUHIS
+      ZBAUHJKZUJUKLULAUHUHMNORCUHPQABCTUAUBGZISUJDAUMUICIUMUIUCAUDOUEUFUG $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x J $.
+    $d x F $.
+    $d x T $.
+    cnccreval.1 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cnccreval.2 $e |- ( ph -> F : T --> RR ) $.
+    $( A continuous complex-valued function with real range is continuous
+      as a map to the real line.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnccreval $p |- ( ph -> F e. ( J Cn ( topGen ` ran (,) ) ) ) $=
+      ( vx.wal ccnfld ctopn cfv cr crest co ccn cioo crn wcel cc wss a1i ctopon
+      wb eqid cnfldtopon frnd cv recn ssriv cnrest2 syl3anc mpbid tgioo4 oveq2d
+      ctg wceq eleqtrrd ) ACDHIJZKLMZNMZDOPUNJZNMACDUQNMQZCUSQZEAUQRUAJQZCPKSKR
+      SZVAVBUBVCAUQUQUCUDTABKCFUEVDAGKRGUFUGUHTKCDUQRUIUJUKAUTURDNUTURUOAULTUMU
+      P $.
+  $}
+
+  ${
+    $d t ph $.
+    $d t J $.
+    $d t F $.
+    $d t G $.
+    $d t T $.
+    cnraddmpt.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cnraddmpt.2 $e |- ( ph -> F e. ( J Cn ( topGen ` ran (,) ) ) ) $.
+    cnraddmpt.3 $e |- ( ph -> G e. ( J Cn ( topGen ` ran (,) ) ) ) $.
+    $( The pointwise sum of two continuous real functions on a topological
+      space is continuous.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnraddmpt $p |- ( ph -> ( t e. T |-> ( ( F ` t ) + ( G ` t ) ) ) e. (
+      J Cn ( topGen ` ran (,) ) ) ) $=
+      ( cfv caddc co cmpt ccn cr ctopon wcel wf a1i cnf2 cv ccnfld cioo crn ctg
+      ctopn retopon syl3anc feqmptd cnreccval eqeltrrd eqid cnmpt12f ffvelcdmda
+      ctx addcn wa readdcld fmpttd cnccreval ) ACBCBUAZDJZVAEJZKLZMFABVBVCKFUBU
+      FJZVEVECGADBCVBMFVENLZABCODAFCPJQZUCUDUEJZOPJQZDFVHNLZQCODRGVIAUGSZHDFVHC
+      OTUHZUIADFHUJUKAEBCVCMVFABCOEAVGVIEVJQCOERGVKIEFVHCOTUHZUIAEFIUJUKKVEVEUO
+      LVENLQAVEVEULUPSUMABCVDOAVACQUQVBVCACOVADVLUNACOVAEVMUNURUSUT $.
+  $}
+
+  ${
+    $d t y z ph $.
+    $d t y z J $.
+    $d t y z F $.
+    $d t y z G $.
+    $d t y z T $.
+    cnrmulmpt.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cnrmulmpt.2 $e |- ( ph -> F e. ( J Cn ( topGen ` ran (,) ) ) ) $.
+    cnrmulmpt.3 $e |- ( ph -> G e. ( J Cn ( topGen ` ran (,) ) ) ) $.
+    $( The pointwise product of two continuous real functions on a
+      topological space is continuous.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnrmulmpt $p |- ( ph -> ( t e. T |-> ( ( F ` t ) x. ( G ` t ) ) ) e. (
+      J Cn ( topGen ` ran (,) ) ) ) $=
+      ( vy.tru vz cv cfv cmul co cmpt cc ccn cr wcel ccnfld ctopon cioo crn ctg
+      ctopn retopon a1i cnf2 syl3anc feqmptd cnreccval eqeltrrd eqid cnfldtopon
+      wf cmpo ctx mpomulcn oveq12 cnmpt12 ffvelcdmda remulcld fmpttd cnccreval
+      wa ) ACBCBLZDMZVGEMZNOZPFABVHVIJKJLZKLZNOZVJFUAUFMZVNVNCQQGADBCVHPFVNROZA
+      BCSDAFCUBMTZUCUDUEMZSUBMTZDFVQROZTCSDUPGVRAUGUHZHDFVQCSUIUJZUKADFHULUMAEB
+      CVIPVOABCSEAVPVREVSTCSEUPGVTIEFVQCSUIUJZUKAEFIULUMVNQUBMTAVNVNUNZUOUHZWDJ
+      QQKVMUQVNVNUROVNROTAJKVNWCUSUHVKVHVLVINUTVAABCVJSAVGCTVFVHVIACSVGDWAVBACS
+      VGEWBVBVCVDVE $.
+  $}
+  ${
+    $d t ph $.
+    $d t F $.
+    $d t G $.
+    $d t T $.
+    $d t J $.
+    cncaddmpt.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cncaddmpt.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncaddmpt.3 $e |- ( ph -> G e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( The pointwise sum of continuous complex functions is continuous.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cncaddmpt $p |- ( ph -> ( t e. T |-> ( ( F ` t ) + ( G ` t ) ) ) e. (
+      J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( cfv caddc cmpt ccn co cc ctopon wcel wf a1i cnf2 ccnfld eqid cnfldtopon
+      cv ctopn syl3anc feqmptd eqeltrrd ctx addcn cnmpt12f ) ABBUDZDJZULEJZKFUA
+      UEJZUOUOCGADBCUMLFUOMNZABCODAFCPJQZUOOPJQZDUPQCODRGURAUOUOUBZUCSZHDFUOCOT
+      UFUGHUHAEBCUNLUPABCOEAUQUREUPQCOERGUTIEFUOCOTUFUGIUHKUOUOUINUOMNQAUOUSUJS
+      UK $.
+  $}
+
+  ${
+    $d t y z ph $.
+    $d t y z F $.
+    $d t y z G $.
+    $d t y z T $.
+    $d t y z J $.
+    cncmulmpt.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cncmulmpt.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncmulmpt.3 $e |- ( ph -> G e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( The pointwise product of continuous complex functions is
+      continuous.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cncmulmpt $p |- ( ph -> ( t e. T |-> ( ( F ` t ) x. ( G ` t ) ) ) e. (
+      J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( vy.tru vz cv cfv cmul co cc cmpt ccn ctopon wcel ccnfld eqid cnfldtopon
+      ctopn a1i cnf2 syl3anc feqmptd eqeltrrd cmpo ctx mpomulcn oveq12 cnmpt12
+      wf ) ABBLZDMZUPEMZJKJLZKLZNOZUQURNOFUAUDMZVBVBCPPGADBCUQQFVBROZABCPDAFCSM
+      TZVBPSMTZDVCTCPDUOGVEAVBVBUBZUCUEZHDFVBCPUFUGUHHUIAEBCURQVCABCPEAVDVEEVCT
+      CPEUOGVGIEFVBCPUFUGUHIUIVGVGJPPKVAUJVBVBUKOVBROTAJKVBVFULUEUSUQUTURNUMUN
+      $.
+  $}
+
+  ${
+    $d s t ph $.
+    $d s t J $.
+    $d s t T $.
+    $d s t C $.
+    $d s t F $.
+    cncscalempt.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cncscalempt.2 $e |- ( ph -> C e. CC ) $.
+    cncscalempt.3 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( Multiplication by a fixed complex number preserves continuity.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cncscalempt $p |- ( ph -> ( t e. T |-> ( C x. ( F ` t ) ) ) e. ( J Cn
+      ( TopOpen ` CCfld ) ) ) $=
+      ( v.vs cv cmpt cfv cmul co ccnfld ctopn wcel cc eqid ccn wceq eqidd simpr
+      wa adantr fvmptd3 oveq1d mpteq2dva ctopon cnfldtopon a1i cnmptc cncmulmpt
+      eqeltrrd ) ABDBKZJDCLZMZUPEMZNOZLBDCUSNOZLFPQMZUAOABDUTVAAUPDRZUEZURCUSNV
+      DJUPCCDUQSUQTJKUPUBCUCAVCUDACSRVCHUFUGUHUIABDUQEFGAJCFVBDSGVBSUJMRAVBVBTU
+      KULHUMIUNUO $.
+  $}
+  ${
+    $d t ph $.
+    $d t J $.
+    $d t F $.
+    $d t G $.
+    $d t T $.
+    cncofmul.1 $e |- ( ph -> T e. _V ) $.
+    cncofmul.2 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cncofmul.3 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncofmul.4 $e |- ( ph -> G e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( Continuity of the pointwise product of complex functions.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cncofmul $p |- ( ph -> ( F oF x. G ) e. ( J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( vt cmul co cfv cc ctopon wcel wf cnf2 syl3anc ffnd cv cmpt ccnfld ctopn
+      cof ccn cvv eqid cnfldtopon a1i offvalfv cncmulmpt eqeltrd ) ACDKUELJBJUA
+      ZCMUNDMKLUBEUCUDMZUFLZAJBKCDUGFABNCAEBOMPZUONOMPZCUPPBNCQGURAUOUOUHUIUJZH
+      CEUOBNRSTABNDAUQURDUPPBNDQGUSIDEUOBNRSTUKAJBCDEGHIULUM $.
+  $}
+  ${
+    $d x ph $.
+    $d x T $.
+    $d x J $.
+    $d x F $.
+    $d x G $.
+    cncofmulcom.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cncofmulcom.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncofmulcom.3 $e |- ( ph -> G e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( Pointwise multiplication of two continuous complex functions is
+      commutative.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cncofmulcom $p |- ( ph -> ( F oF x. G ) = ( G oF x. F ) ) $=
+      ( vx.wal cmul co cfv cmpt cvv ctopon wcel syl cc wf cnf2 cof cv cuni wceq
+      toponuni uniexg eqeltrd ccnfld ctopn ccn eqid cnfldtopon a1i syl3anc ffnd
+      offvalfv wa ffvelcdmda mulcomd mpteq2dva eqtrd eqcomd ) ACDJUAZKZIBIUBZDL
+      ZVECLZJKZMZDCVCKZAVDIBVGVFJKZMVIAIBJCDNABEUCZNAEBOLZPZBVLUDFBEUEQAVNVLNPF
+      EVMUFQUGZABRCAVNUHUILZROLPZCEVPUJKZPBRCSFVQAVPVPUKULUMZGCEVPBRTUNZUOZABRD
+      AVNVQDVRPBRDSFVSHDEVPBRTUNZUOZUPAIBVKVHAVEBPUQVGVFABRVECVTURABRVEDWBURUSU
+      TVAAVJVIAIBJDCNVOWCWAUPVBVA $.
+  $}
+  ${
+    $d x ph $.
+    $d x T $.
+    $d x J $.
+    $d x F $.
+    $d x V $.
+    cncofmulabs.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cncofmulabs.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncofmulabs.3 $e |- ( ph -> V e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncofmulabs.4 $e |- ( ( ph /\ x e. T ) -> ( abs ` ( V ` x ) ) = 1 ) $.
+    $( Multiplication by a continuous complex function of modulus one
+      preserves the pointwise absolute value.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cncofmulabs $p |- ( ph -> ( abs o. ( F oF x. V ) ) = ( abs o. F ) ) $=
+      ( cabs cmul co cr cc wf cfv wcel adantr eqtrd cof ccom absf ctopon ccnfld
+      a1i ctopn ccn eqid cnfldtopon cuni cvv wceq toponuni syl eqeltrd cncofmul
+      uniexg cnf2 syl3anc fcod ffnd cv wa simpr fvco3d wfn ofsameval ffvelcdmda
+      c1 fveq2d absmuld oveq2d abscld recnd mulridd eqcomd eqfnfvd ) ABCKDFLUAM
+      ZUBZKDUBZACNVTACONKVSONKPAUCUFZAECUDQZRZUEUGQZOUDQRZVSEWEUHMZRCOVSPZGWFAW
+      EWEUIUJUFZACDFEACEUKZULAWDCWJUMGCEUNUOAWDWJULRGEWCURUOUPZGHIUQVSEWECOUSUT
+      ZVAVBACNWAACONKDWBAWDWFDWGRCODPZGWIHDEWECOUSUTZVAVBABVCZCRZVDZWOVTQZWODQZ
+      KQZWOWAQZWQWRWTVJLMZWTWQWRWTWOFQZKQZLMZXBWQWRWSXCLMZKQZXEWQWRWOVSQZKQXGWQ
+      COWOKVSAWHWPWLSAWPVEZVFWQXHXFKWQWOLDFULCACULRWPWKSADCVGWPACODWNVBSAFCVGWP
+      ACOFAWDWFFWGRCOFPGWIIFEWECOUSUTZVBSXIVHVKTWQWSXCACOWODWNVIZACOWOFXJVIVLTW
+      QXDVJWTLJVMTWQWTWQWTWQWSXKVNVOVPTWQXAWTWQCOWOKDAWMWPWNSXIVFVQTVR $.
+  $}
+
+
+  ${
+    $d x s ph $.
+    $d x s T $.
+    $d x s J $.
+    $d x s F $.
+    $d x s G $.
+    cncsubzero.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cncsubzero.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncsubzero.3 $e |- ( ph -> G e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncsubzero.4 $e |- ( ph -> A. x e. T ( ( F oF + ( s e. T |-> ( -u 1 x.
+      ( G ` s ) ) ) ) ` x ) = 0 ) $.
+    $( Two continuous complex functions coincide if their pointwise
+      difference is zero.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cncsubzero $p |- ( ph -> F = G ) $=
+      ( cc cfv wcel co wf caddc adantr eqtrd cvv ctopon ccnfld ctopn cnfldtopon
+      ccn eqid a1i cnf2 syl3anc ffnd cv wa ffvelcdmda cmin c1 cneg cmul cof cc0
+      cmpt negsubd eqcomd wceq fveq2 oveq2d simpr neg1cn mulcld mulm1d toponuni
+      fvmptd3 cuni syl uniexg eqeltrd wfn cncscalempt ofsameval subeq0d eqfnfvd
+      r19.21bi ) ABDEFADLEAGDUAMZNZUBUCMZLUAMNZEGWDUEOZNDLEPHWEAWDWDUFUDUGZIEGW
+      DDLUHUIZUJZADLFAWCWEFWFNDLFPHWGJFGWDDLUHUIZUJABUKZDNZULZWKEMZWKFMZADLWKEW
+      HUMZADLWKFWJUMZWMWNWOUNOZWKECDUOUPZCUKZFMZUQOZUTZQUROMZUSWMWRWNWKXCMZQOZX
+      DWMWRWNWOUPZQOZXFWMXHWRWMWNWOWPWQVAVBWMXFXHWMXEXGWNQWMXEWSWOUQOZXGWMCWKXB
+      XIDXCLXCUFWTWKVCXAWOWSUQWTWKFVDVEAWLVFZWMWSWOAWSLNZWLXKAVGUGZRWQVHVKWMWOW
+      QVISVEVBSWMXDXFWMWKQEXCTDADTNWLADGVLZTAWCDXMVCHDGVJVMAWCXMTNHGWBVNVMVORAE
+      DVPWLWIRAXCDVPWLADLXCAWCWEXCWFNDLXCPHWGACWSDFGHXLJVQXCGWDDLUHUIUJRXJVRVBS
+      AXDUSVCBDKWASVSVT $.
+  $}
+
+
+
+
 
   ${
     $d C w $.  $d C x $.  $d C y $.  $d C z $.  $d ph w $.  $d ph x $.
@@ -63625,6 +63862,102 @@ $)
     ( cc wss ccncf co ccn wceq ssid cnfldtopon toponrestid cncfcn mp2an ) C
     CDZNCCEFAAGFHCIZOCCAAABACABJKZPLM $.
   $}
+  ${
+    $d x t ph $.
+    $d x t J $.
+    $d x t T $.
+    $d x t F $.
+    cncnzopn.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cncnzopn.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( The set where a continuous complex function does not vanish is
+      open.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 31-Dec-2026.) $)
+    cncnzopn $p |- ( ph -> { t e. T | ( F ` t ) =/= 0 } e. J ) $=
+      ( vx.wal ccnv cc cc0 csn cv cfv wne wcel wa ctopon a1i bitr4di wfn ccnfld
+      cdif cima crab wb ctopn ccn co eqid cnfldtopon cnf2 syl3anc ffnd elpreima
+      syl ffvelcdmda biantrurd eldifsn pm5.32da bicomd bitrd fveq2 neeq1d elrab
+      wf wceq eqrdv cnopn 0cn snssd cfn snfi cnopndiffi cnima syl2anc eqeltrrd
+      ) ADIJKLZUCZUDZBMZDNZKOZBCUEZEAHVTWDAHMZVTPZWECPZWEDNZKOZQZWEWDPAWFWGWHVS
+      PZQZWJADCUAWFWLUFACJDAECRNPUBUGNZJRNPZDEWMUHUIPZCJDVFFWNAWMWMUJUKSGDEWMCJ
+      ULUMZUNCWEVSDUOUPAWJWLAWGWIWKAWGQZWIWHJPZWIQWKWQWRWIACJWEDWPUQURWHJKUSTUT
+      VAVBWCWIBWECWAWEVGWBWHKWAWEDVCVDVETVHAWOVSWMPVTEPGAJVRJWMPAVISAKJKJPAVJSV
+      KVRVLPAKVMSVNVSDEWMVOVPVQ $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x J $.
+    $d x F $.
+    cnreimcomp.1 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( Real and imaginary parts of a continuous complex function on an
+      arbitrary space are continuous real functions.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cnreimcomp $p |- ( ph -> ( ( Re o. F ) e. ( J Cn ( topGen ` ran (,) )
+      ) /\ ( Im o. F ) e. ( J Cn ( topGen ` ran (,) ) ) ) ) $=
+      ( vx.wal cre ccom cioo cfv ccn co wcel cim cc cr a1i syl2anc eleqtrd cnco
+      wss crn ccnfld ctopn ccncf recncf wceq ssid cv recn ssriv eqid cnfldtopon
+      ctg toponrestid tgioo4 cncfcn imcncf jca ) AFBGCHUAUMIZJKZLZMBGUTLZABCUBU
+      CIZJKLZFVCUSJKZLVADAFNOUDKZVEFVFLAUEPANNTZONTZVFVEUFVGANUGPVHAEONEUHUIUJP
+      NOVCVCUSVCUKZVCNVCVIULUNUOUPQZRBFCVCUSSQAVDMVELVBDAMVFVEMVFLAUQPVJRBMCVCU
+      SSQUR $.
+  $}
+  ${
+    $d x ph $.
+    $d x J $.
+    $d x F $.
+    cnabscomp.1 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( The modulus of a continuous complex function is a continuous real
+      function.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnabscomp $p |- ( ph -> ( abs o. F ) e. ( J Cn ( topGen ` ran (,) ) )
+      ) $=
+      ( vx.wal ccnfld ctopn cfv ccn co wcel cabs cioo crn ctg cc cr a1i syl2anc
+      wss ccom ccncf abscncf wceq ssid recn ssriv cnfldtopon toponrestid tgioo4
+      cv eqid cncfcn eleqtrd cnco ) ABCFGHZIJKLUPMNOHZIJZKLBUACUQIJKDALPQUBJZUR
+      LUSKAUCRAPPTZQPTZUSURUDUTAPUERVAAEQPEUKUFUGRPQUPUPUQUPULZUPPUPVBUHUIUJUMS
+      UNBLCUPUQUOS $.
+  $}
+
+  ${
+    cncjcomp.1 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    $( The conjugate of a continuous complex function is continuous.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cncjcomp $p |- ( ph -> ( * o. F ) e. ( J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( ccnfld ctopn cfv ccn co wcel ccj ccom cc ccncf cjcncf wceq eqid cncfcn1
+      a1i eleqtrd cnco syl2anc ) ABCEFGZHIZJKUCUCHIZJKBLUDJDAKMMNIZUEKUFJAOSUFU
+      EPAUCUCQRSTBKCUCUCUAUB $.
+  $}
+  ${
+    $d j n ph $.
+    $d j n J $.
+    $d j n T $.
+    $d j n W $.
+    $d j n I $.
+    cncjonto.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cncjonto.2 $e |- ( ph -> I C_ ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncjonto.3 $e |- ( ph -> W : NN -onto-> I ) $.
+    cncjonto.4 $e |- ( ( ph /\ j e. I ) -> ( * o. j ) e. I ) $.
+    $( Conjugating an enumeration of a self-adjoint family of continuous
+      functions gives another enumeration of that family.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cncjonto $p |- ( ph -> ( n e. NN |-> ( * o. ( W ` n ) ) ) : NN -onto->
+      I ) $=
+      ( ccj cfv ccom wcel cn wral wceq wa adantr wrex cmpt wfo eleq1d ralrimiva
+      cv coeq2 wf fof syl ffvelcdmda rspcdva foelrn syl2anc ctopon ccnfld ctopn
+      cc ccn eqid cnfldtopon a1i sselda cnf2 syl3anc cjcjco eqcomd simpr coeq2d
+      co eqtrd ex reximdva mpd jca fompt sylibr ) ALDUFZGMZNZEOZDPQZCUFZVTRZDPU
+      AZCEQZSPEDPVTUBZUCAWBWFAWADPAVRPOZSLWCNZEOZWACEVSWCVSRWIVTEWCVSLUGUDAWJCE
+      QWHAWJCEKUETAPEVRGAPEGUCZPEGUHJPEGUIUJUKULUEAWECEAWCEOZSZWIVSRZDPUAZWEWMW
+      KWJWOAWKWLJTKDPEWIGUMUNWMWNWDDPWMWHSZWNWDWPWNSZWCLWINZVTWPWCWRRZWNWMWSWHW
+      MWRWCWMBWCWMFBUOMOZUPUQMZURUOMOZWCFXAUSVJZOBURWCUHAWTWLHTXBWMXAXAUTVAVBAE
+      XCWCIVCWCFXABURVDVEVFVGTTWQWIVSLWPWNVHVIVKVLVMVNUEVODPECVTWGWGUTVPVQ $.
+  $}
+
+
+
 
   ${
     $( Complex-valued continuous functions on the unit interval are exactly
@@ -67775,6 +68108,88 @@ $)
     BVFDABSUAZVGEUOVMADUPUAZVGFUOUNUMUBAVHUCZVGVFSUAZVJUCZVJVPVHVRAVHULZVH
     VRVDVJCVFSVLUTUSZURVQVJULVPBVFDAVNVHEUOVPVQVHVJVSVTVAAVOVHFUOUNUQTG $.
   $}
+  ${
+    $d t u x v ph $.
+    $d t u x v A $.
+    $d t u x v B $.
+    $d t u x v F $.
+    $d t u x v G $.
+    $d t u x v R $.
+    $d t u x v T $.
+    $d t u x v J $.
+    cnapproxball.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cnapproxball.2 $e |- ( ph -> F : T --> CC ) $.
+    cnapproxball.3 $e |- ( ph -> G e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cnapproxball.4 $e |- ( ph -> A e. T ) $.
+    cnapproxball.5 $e |- ( ph -> R e. RR+ ) $.
+    cnapproxball.6 $e |- ( ph -> ( ( F ` A ) ( ball ` ( abs o. - ) ) R )
+      C_ B ) $.
+    cnapproxball.7 $e |- ( ph -> A. t e. T ( abs ` ( ( G ` t ) - ( F ` t )
+      ) ) < ( R / 2 ) ) $.
+    $( A continuous approximation within half the radius gives an open
+      neighborhood on which the original function takes values in the
+      prescribed set.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnapproxball $p |- ( ph -> E. v e. J ( A e. v /\ v C_ ( `' F " B ) ) ) $=
+      ( wcel cfv cc vu vx.wal cv ccnv cima wss wa c2 cdiv co cabs cmin ccom cbl
+      wceq eleq2 sseq1 anbi12d ccnfld ctopn ccn ffvelcdmd rphalfcld rpred rexrd
+      cnballopn syl2anc ctopon wf eqid cnfldtopon a1i cnf2 syl3anc ffnd clt wbr
+      cnima fveq2 oveq12d fveq2d breq1d rspcdva jca crab cnballrab eleq2d oveq1
+      elrab bitrdi mpbird elpreimad wfn adantr simpr elpreima syl simpld simprd
+      wb mpbid cr abssubd wral eqbrtrd abs3lemd elrabd eleqtrrd sseldd ex ssrdv
+      rspcedvdw ) ABDUCZRZXMHUDCUEZUFZUGBIUDBHSZFUHUIUJZUKULUMUNSZUJZUEZRZYAXOU
+      FZUGDYAJXMYAUOXNYBXPYCXMYABUPXMYAXOUQURAIJUSUTSZVAUJRZXTYDRYAJRMAXQXRAGTB
+      HLNVBZAXRAXRAFOVCZVDVEVFXTIJYDVRVGAYBYCAGBXTIAGTIAJGVHSRYDTVHSRZYEGTIVIKY
+      HAYDYDVJVKVLMIJYDGTVMVNZVOZNABISZXTRZYKTRZYKXQULUJZUKSZXRVPVQZUGZAYMYPAGT
+      BIYINVBAEUCZISZYRHSZULUJZUKSZXRVPVQZYPEGBYRBUOZUUBYOXRVPUUDUUAYNUKUUDYSYK
+      YTXQULYRBIVSYRBHVSVTWAWBQNWCWDAYLYKUAUCZXQULUJZUKSZXRVPVQZUATWEZRYQAXTUUI
+      YKAXQUAXRYFYGWFZWGUUHYPUAYKTUUEYKUOZUUGYOXRVPUUKUUFYNUKUUEYKXQULWHWAWBWIW
+      JWKWLAUBYAXOAUBUCZYARZUULXORAUUMUGZGUULCHAHGWMUUMAGTHLVOWNUUNUULGRZUULISZ
+      XTRZUUNUUMUUOUUQUGZAUUMWOAUUMUURWTZUUMAIGWMUUSYJGUULXTIWPWQWNXAZWRZUUNXQF
+      XSUJZCUULHSZAUVBCUFUUMPWNUUNUVCUUGFVPVQZUATWEZUVBUUNUVDUVCXQULUJZUKSZFVPV
+      QUAUVCTUUEUVCUOZUUGUVGFVPUVHUUFUVFUKUUEUVCXQULWHWAWBUUNGTUULHAGTHVIUUMLWN
+      UVAVBZUUNUVCXQUUPFUVIAXQTRUUMYFWNUUNUUPTRZUUPXQULUJZUKSZXRVPVQZUUNUUQUVJU
+      VMUGZUUNUUOUUQUUTWSAUUQUVNWTUUMAUUQUUPUUIRUVNAXTUUIUUPUUJWGUUHUVMUAUUPTUU
+      EUUPUOZUUGUVLXRVPUVOUUFUVKUKUUEUUPXQULWHWAWBWIWJWNXAZWRZAFXBRUUMAFOVDWNUU
+      NUVCUUPULUJUKSUUPUVCULUJZUKSZXRVPUUNUVCUUPUVIUVQXCUUNUUCUVSXRVPVQEGUULYRU
+      ULUOZUUBUVSXRVPUVTUUAUVRUKUVTYSUUPYTUVCULYRUULIVSYRUULHVSVTWAWBAUUCEGXDUU
+      MQWNUVAWCXEUUNUVJUVMUVPWSXFXGAUVBUVEUOUUMAXQUAFYFOWFWNXHXIWLXJXKWDXL $.
+  $}
+
+  ${
+    $d t v a b z e g r ph $.
+    $d t v a b z e g r F $.
+    $d t v a b z e g r J $.
+    $d t v a b z e g r T $.
+    cnapproxcc.1 $e |- ( ph -> J e. ( TopOn ` T ) ) $.
+    cnapproxcc.2 $e |- ( ph -> F : T --> CC ) $.
+    cnapproxcc.3 $e |- ( ( ph /\ e e. RR+ ) -> E. g e. ( J Cn ( TopOpen `
+      CCfld ) ) A. z e. T ( abs ` ( ( g ` z ) - ( F ` z ) ) ) < e ) $.
+    $( A complex function on a topological space is continuous if it
+      admits arbitrarily close uniform approximations by continuous
+      functions.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnapproxcc $p |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( cfv co wcel cv wral wa adantr crp simpr clt va vb vv vr vt ccnfld ctopn
+      ccn cc wf ccnp ccnv cima wss wrex wi cabs cmin ccom cbl cnopnball c2 cdiv
+      wbr wceq breq2 ralbidv rexbidv ralrimiva rphalfcld rspcdva adantlr ctopon
+      fveq2 oveq12d fveq2d breq1d cbvralvw sylib cnapproxball rexlimdva2 mpd ex
+      jca wb eqid cnfldtopon a1i iscnp3 syl3anc mpbird cncnp syl2anc ) AFGUFUGK
+      ZUHLZMZDUIFUJZFUANZGWNUKLKMZUADOZPZAWQWTIAWSUADAWRDMZPZWSWQWRFKZUBNZMZWRU
+      CNZMXGFULXEUMUNPUCGUOZUPZUBWNOZPZXCWQXJAWQXBIQZXCXIUBWNXCXEWNMZPZXFXHXNXF
+      PZXDUDNZUQURUSUTKLXEUNZUDRUOXHXOXDXEUDXNXMXFXCXMSQXNXFSVAXOXQXHUDRXOXPRMZ
+      PZXQPZBNZCNZKZYAFKZURLZUQKZXPVBVCLZTVDZBDOZCWOUOZXHXSYJXQXNXRYJXFXCXRYJXM
+      AXRYJXBAXRPZYFENZTVDZBDOZCWOUOZYJERYGYLYGVEZYNYICWOYPYMYHBDYLYGYFTVFVGVHA
+      YOEROXRAYOERJVIQYKXPAXRSVJVKVLVLVLQXTYIXHCWOXTYBWOMZPZYIPZWRXEUCUEXPDFYBG
+      YRGDVMKMZYIXTYTYQXSYTXQXOYTXRXNYTXFXCYTXMAYTXBHQZQQQQQQYRWQYIXTWQYQXSWQXQ
+      XOWQXRXNWQXFXCWQXMXLQQQQQQYRYQYIXTYQSQYRXBYIXTXBYQXSXBXQXOXBXRXNXBXFXCXBX
+      MAXBSZQQQQQQYRXRYIXTXRYQXSXRXQXOXRSQQQYRXQYIXTXQYQXSXQSQQYSYIUENZYBKZUUCF
+      KZURLZUQKZYGTVDZUEDOYRYISYHUUHBDUEYAUUCVEZYFUUGYGTUUIYEUUFUQUUIYCUUDYDUUE
+      URYAUUCYBVNYAUUCFVNVOVPVQVRVSVTWAWBWAWBWCVIWDXCYTWNUIVMKMZXBWSXKWEUUAAUUJ
+      XBUUJAWNWNWFWGWHZQUUBUCUBWRFGWNDUIWIWJWKVIWDAYTUUJWPXAWEHUUKUAFGWNDUIWLWM
+      WK $.
+  $}
+
 
   ${
     $d ph z $.

@@ -13062,6 +13062,47 @@ $)
     AJKZLGZGZUIMGZDCGAUFUINHUGDULHUKULHABUIUIOZPUHDAULUFUGSUFAULQUGABUIUMRT
     ZUAULUIUJDULOUJOZUBUCABUICUJDUMEUOUDUNUE $.
   $}
+  ${
+    subginvperm.1 $e |- ( ph -> L e. ( SubGrp ` G ) ) $.
+    $( The inverse map of a subgroup permutes its underlying set.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    subginvperm $p |- ( ph -> ( invg ` ( G |`s L ) ) : L -1-1-onto-> L ) $=
+      ( cress co cminusg cfv wf1o cbs eqid wcel cgrp subggrp syl grpinvf1o wceq
+      csubg wb subgbas f1oeq23 syl2anc mpbird ) ACCBCEFZGHZIZUDJHZUGUEIZAUGUDUE
+      UGKUEKACBRHLZUDMLDCBUDUDKZNOPACUGQZUKUFUHSAUIUKDCBUDUJTOZULCUGCUGUEUAUBUC
+      $.
+  $}
+
+  ${
+    $d i t ph $.
+    $d i t E $.
+    $d i t V $.
+    $d i t G $.
+    $d i t L $.
+    subginvseq.1 $e |- ( ph -> G e. Grp ) $.
+    subginvseq.2 $e |- ( ph -> L e. ( SubGrp ` G ) ) $.
+    subginvseq.3 $e |- ( ph -> E : NN -1-1-onto-> L ) $.
+    subginvseq.4 $e |- V = ( i e. NN |-> if ( i e. NN , ( ( invg ` G ) ` (
+      ( ( invg ` ( G |`s L ) ) o. E ) ` i ) ) , ( 0g ` G ) ) ) $.
+    $( Reindex a countable subgroup by the inverses of a given
+      enumeration.  Inverting each resulting term recovers the original
+      sequence.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    subginvseq $p |- ( ph -> ( ( ( invg ` ( G |`s L ) ) o. E ) : NN
+      -1-1-onto-> L /\ A. t e. NN ( V ` t ) = ( E ` t ) ) ) $=
+      ( cn cminusg cfv wf1o wceq wcel adantr eqid eqtrd cress co cv subginvperm
+      ccom wral f1oco syl2anc c0g cif eleq1 fveq2 fveq2d ifbieq1d simpr iftrued
+      wa wf f1of syl fvco3d csubg ffvelcdmda subginv eqcomd cbs cgrp wss subgss
+      sseldd grpinvinvd eqeltrd fvmptd3 ralrimiva jca ) ALFEFUAUBZMNZDUEZOZBUCZ
+      GNZVTDNZPZBLUFAFFVQOLFDOZVSAEFIUDJLFFVQDUGUHAWCBLAVTLQZUQZWAWEVTVRNZEMNZN
+      ZEUINZUJZWBWFCVTCUCZLQZWLVRNZWHNZWJUJWKLGFKWLVTPZWMWEWOWIWJWLVTLUKWPWNWGW
+      HWLVTVRULUMUNAWEUOZWFWKWBFWFWKWBWHNZWHNZWBWFWKWIWSWFWEWIWJWQUPWFWGWRWHWFW
+      GWBVQNZWRWFLFVTVQDALFDURZWEAWDXAJLFDUSUTZRWQVAWFWRWTWFFEVBNQZWBFQWRWTPAXC
+      WEIRALFVTDXBVCZFEVPWHVQWBVPSWHSZVQSVDUHVETUMTWFEVFNZEWHWBXFSZXEAEVGQWEHRW
+      FFXFWBAFXFVHZWEAXCXHIXFFEXGVIUTRXDVJVKTZXDVLVMXITVNVO $.
+  $}
+
 
   ${
     $d z j t ph $.
@@ -13123,6 +13164,25 @@ $)
     subgcld $p |- ( ph -> ( X .+ Y ) e. S ) $=
     ( csubg cfv wcel co subgcl syl3anc ) ACDKLMECMFCMEFBNCMHIJBCDEFGOP $.
   $}
+  ${
+    subgltrbi.1 $e |- ( ph -> G e. Grp ) $.
+    subgltrbi.2 $e |- ( ph -> D e. ( SubGrp ` G ) ) $.
+    subgltrbi.3 $e |- ( ph -> A e. D ) $.
+    subgltrbi.4 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    $( Translation by a member of a subgroup preserves membership in that
+      subgroup in both directions.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    subgltrbi $p |- ( ph -> ( ( A ( +g ` G ) X ) e. D <-> X e. D ) ) $=
+      ( cplusg cfv co wcel wa eqid eqtrd adantr simpr subgcld ex wceq c0g csubg
+      cminusg cbs wss subgss syl sseldd grpinvcld grpassd eqcomd oveq1d grplidd
+      grplinvd subginvcl syl2anc eqeltrrd impbid ) ABEDJKZLZCMZECMZAVBVCAVBNZBD
+      UDKZKZVAUTLZECAVGEUAVBAVGDUBKZEUTLZEAVGVFBUTLZEUTLZVIAVKVGADUEKZUTDVFBEVL
+      OZUTOZFAVLDVEBVMVEOZFACVLBACDUCKMZCVLUFGVLCDVMUGUHHUIZUJVQIUKULAVJVHEUTAV
+      LUTDVEBVHVMVNVHOZVOFVQUOUMPAVLUTDEVHVMVNVRFIUNPQVDUTCDVFVAVNAVPVBGQAVFCMZ
+      VBAVPBCMZVSGHCDVEBVOUPUQQAVBRSURTAVCVBAVCNUTCDBEVNAVPVCGQAVTVCHQAVCRSTUS
+      $.
+  $}
+
 
   ${
     $d g t x ph $.

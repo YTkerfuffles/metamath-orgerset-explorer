@@ -1,5 +1,5 @@
 {
-  "sha256": "eb6b217296c109a38c506081eab8e9da52eb648a7416714591cc4508289e4e48",
+  "sha256": "88dabacb3fa1b253b3376650bb6c32e752117fd43bff114ed0c80ef124e1b352",
   "parts": [
     {
       "file": "01-classical-first-order-logic-with-equality.mm",
@@ -19,7 +19,7 @@
     {
       "file": "04-real-and-complex-numbers.mm",
       "title": "REAL AND COMPLEX NUMBERS",
-      "sha256": "866bde305ce46042a32b671ac54dbd6c24dd7000e666b1c47a670068b0d00708"
+      "sha256": "1b11b320cc87aae61fc534e4e6ed0a54cab35469ddb4de32878add8b90962ca4"
     },
     {
       "file": "05-elementary-number-theory.mm",
@@ -44,7 +44,7 @@
     {
       "file": "09-basic-algebraic-structures.mm",
       "title": "BASIC ALGEBRAIC STRUCTURES",
-      "sha256": "cb4abcbab890c60ee3b64c55a030e7b5c3ae0f8acf7132cc5fa76e77475a6408"
+      "sha256": "9562119a9e360f9048b66d95d5a527bfbfbb7594e0c148e68b2e8ba9e32c337c"
     },
     {
       "file": "10-basic-linear-algebra.mm",
@@ -54,17 +54,17 @@
     {
       "file": "11-basic-topology.mm",
       "title": "BASIC TOPOLOGY",
-      "sha256": "121dee212b0452269d48120891ac51090a7c60f8870915699c0d2f43f39d80ea"
+      "sha256": "7da209f2776e9c4bcdd50a5fdf04105eb0fc1c94a20c81d6cd0125576691be23"
     },
     {
       "file": "12-real-analysis.mm",
       "title": "REAL ANALYSIS",
-      "sha256": "367115bcaebdf80771c82f8ea1d28f5a03dc7ffa75d6ed2bc401970094d7dc88"
+      "sha256": "df9c2d6c1a1d35e6e851a634db9238618d4912bb86dc68da9c7e405c26c50ce7"
     },
     {
       "file": "13-basic-real-and-complex-functions.mm",
       "title": "BASIC REAL AND COMPLEX FUNCTIONS",
-      "sha256": "390c44632961f00daed8d64fb1e9b088e2b7a64511b22981b7a704330a676738"
+      "sha256": "8d66fc89b6b7aa2aab9aa12a133a3852ea895416cab46c3daf2839e8e7e0b563"
     },
     {
       "file": "14-complex-analysis.mm",
@@ -74,7 +74,7 @@
     {
       "file": "15-measure-theory-and-integration.mm",
       "title": "MEASURE THEORY AND INTEGRATION",
-      "sha256": "f098baa3ab1e7c5001000babd79d30430182506055b33c0021d7665496f20837"
+      "sha256": "e8a9319ab00814827888cb7511efb2f36a82d63573b90caea2e7b9d854be85c5"
     },
     {
       "file": "16-probability.mm",
@@ -124,7 +124,7 @@
     {
       "file": "25-towards-the-extended-riemann-hypothesis.mm",
       "title": "TOWARDS THE EXTENDED RIEMANN HYPOTHESIS",
-      "sha256": "f54c8d737bb861314c9399323d67d14a56be325cb0ae6d07e0915b497fa94174"
+      "sha256": "e8438db0a365a00930fd31d8ee6397c69a43800cc440db9428de3f8d2530f2c3"
     },
     {
       "file": "26-miscellanea.mm",
