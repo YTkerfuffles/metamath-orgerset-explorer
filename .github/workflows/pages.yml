@@ -25,6 +25,10 @@ jobs:
           python-version: '3.12'
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Verify sections and restore the exact audit input
+        run: |
+          test ! -e orgerset.mm
+          python tools/orgerset.py join
       - name: Identify rendering inputs
         id: data
         run: |

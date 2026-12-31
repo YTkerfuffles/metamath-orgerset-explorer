@@ -89,8 +89,10 @@ and [analysis, algebra, number theory and the Pearson limits](checks/theorem-rev
 
 ## Updating the website
 
-1. Add or replace a complete `.mm` database in the repository root. Keep any
-   included files in their relative subfolders.
+1. Edit your complete Orgerset source outside this checkout. From this directory
+   run `python tools/orgerset.py split ../orgerset.mm` and then
+   `python tools/orgerset.py check ../orgerset.mm`. Substitute your source path
+   as needed. Other databases still go in the root with relative includes.
 2. For Orgerset run `python checks/generate_audit.py` to regenerate the compressed
    report with the bundled browser verifier and strict grammar. This also records
    the parsed constructors for a cross-check during publication. To verify the concrete comparison
@@ -98,7 +100,23 @@ and [analysis, algebra, number theory and the Pearson limits](checks/theorem-rev
    Alternatively, generate an audit using the local explorer or the live website and put the
    saved audit JSON in the repository root beside the database. The JSON filename
    does not have to match the database filename: source hashes determine the match.
-3. Commit and push to `main`.
+3. Stage `orgerset/` and `orgerset.mm.definition-audit.json.gz` together.
+   Commit and push to `main`. Never force-add the ignored root `orgerset.mm`.
+
+Git stores one file per top-level TOC heading under `orgerset/`. The first
+file starts with the preamble. Each file continues through its subsections
+up to the next top-level heading or the end of the source. These are exact
+byte ranges, so do not normalize whitespace, insert separators or edit them
+individually. The ordered manifest records titles, filenames and SHA-256
+hashes for the parts and complete source. Splitting refreshes the ignored
+local copy if it still matches the previous manifest.
+
+After cloning, run `python tools/orgerset.py join` before using the Python
+tools. This also runs automatically in the Windows launcher and Pages build.
+If an existing local copy differs, move it aside and reconcile any edits
+before joining again. Pages verifies and joins the files on the runner
+before computing its cache key. Browsers still use the prepared indexes
+and pages. Audits still identify the single reconstructed `orgerset.mm`.
 
 GitHub Actions builds and publishes the website automatically. The build
 reuses checked pages for interface changes. Editing the database, an included
@@ -135,6 +153,7 @@ available as `cc` or selected with `CC`. For a quicker local export with
 on-demand proof rendering, omit `--statements` and `--require-statements`.
 
 ```powershell
+python tools/orgerset.py join
 python build_static_site.py --output _site --compress --statements
 python checks/validate_site.py --require-statements
 python checks/test_published_views.py --site _site

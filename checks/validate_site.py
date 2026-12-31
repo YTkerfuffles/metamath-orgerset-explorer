@@ -1,4 +1,4 @@
-"""Check the deployed bundles, source hashes, runtime hashes and GitHub file limit."""
+"""Check deployed bundles, source hashes, runtime hashes and Pages size."""
 from pathlib import Path
 from base64 import b64decode
 from html import escape
@@ -231,10 +231,14 @@ def main():
     ROOT=args.site.resolve()
     assert (ROOT / 'index.html').is_file()
     assert (ROOT / '.nojekyll').is_file()
+    site_bytes = 0
     for path in ROOT.rglob('*'):
         if path.is_file():
-            assert path.stat().st_size < 100 * 1024**2, f'GitHub file limit: {path}'
+            # Pages receives an artifact. Git's per-blob limit applies to the
+            # tracked sections, not the generated source download in this tree.
+            site_bytes += path.stat().st_size
             assert '__pycache__' not in path.parts and path.suffix != '.pyc', path
+    assert site_bytes <= 1024**3, f'Pages site exceeds 1 GiB: {site_bytes} bytes'
     manifest = json.loads((ROOT / 'databases.json').read_text(encoding='utf-8'))
     if args.require_statements:
         assert any(item['name'] == 'orgerset.mm' for item in manifest['databases']), 'Missing Orgerset database'

@@ -1,0 +1,130 @@
+{
+  "sha256": "13dd1330c501d5eaf897d5e1c63c0a0cbd59cce8f04597d8da1e222e7113445f",
+  "parts": [
+    {
+      "file": "01-classical-first-order-logic-with-equality.mm",
+      "title": "CLASSICAL FIRST-ORDER LOGIC WITH EQUALITY",
+      "sha256": "94285c28f3a4ad8b654c9285fee9d486a98bf120f15dc6c38977088d42982c9a"
+    },
+    {
+      "file": "02-zf-zermelo-fraenkel-set-theory.mm",
+      "title": "ZF (ZERMELO-FRAENKEL) SET THEORY",
+      "sha256": "09b90103b34edeedae2312fbf9ced0e25a83a6bcb16913cb607e3faad627d7a3"
+    },
+    {
+      "file": "03-tg-tarski-grothendieck-set-theory.mm",
+      "title": "TG (TARSKI-GROTHENDIECK) SET THEORY",
+      "sha256": "6bf074d5a42271185aeeddfc17ca0b0faaf078a55dd20057906e7f2ce935c089"
+    },
+    {
+      "file": "04-real-and-complex-numbers.mm",
+      "title": "REAL AND COMPLEX NUMBERS",
+      "sha256": "9ad3ac00d9b74e6b2ca370e43cdcb85247c9bbc48cb0306d0565ea284c1dc762"
+    },
+    {
+      "file": "05-elementary-number-theory.mm",
+      "title": "ELEMENTARY NUMBER THEORY",
+      "sha256": "c42ff3a52ac4804995e7b065abaf41299a9d79288fee41f36cec1c233cddd4b6"
+    },
+    {
+      "file": "06-basic-structures.mm",
+      "title": "BASIC STRUCTURES",
+      "sha256": "9d128ea493c9f3f87b15aa4898f4c70284b270cc0e55a82d348228306c78eb06"
+    },
+    {
+      "file": "07-basic-category-theory.mm",
+      "title": "BASIC CATEGORY THEORY",
+      "sha256": "d0550c045f90923cf01fec7766145d4570e4919eb1f231cbf323232365f8869c"
+    },
+    {
+      "file": "08-basic-order-theory.mm",
+      "title": "BASIC ORDER THEORY",
+      "sha256": "93bf1e4d6d3878662f492ff676de1c6db54b4112cd9fb1f5aa8d6d0de18a5457"
+    },
+    {
+      "file": "09-basic-algebraic-structures.mm",
+      "title": "BASIC ALGEBRAIC STRUCTURES",
+      "sha256": "1264fa7921ddcf09bd4495420521ba3ae40288cf50cd46345afa2d9225de5ce1"
+    },
+    {
+      "file": "10-basic-linear-algebra.mm",
+      "title": "BASIC LINEAR ALGEBRA",
+      "sha256": "5080b4873ac7e003939382ab70bd05d0dacf76be6dccecba4bf1d53f2f9284f4"
+    },
+    {
+      "file": "11-basic-topology.mm",
+      "title": "BASIC TOPOLOGY",
+      "sha256": "18d143aabae7e6f01dd2c3110213fa4f66d0a505d6e4a3cfa01aebf232364868"
+    },
+    {
+      "file": "12-real-analysis.mm",
+      "title": "REAL ANALYSIS",
+      "sha256": "367115bcaebdf80771c82f8ea1d28f5a03dc7ffa75d6ed2bc401970094d7dc88"
+    },
+    {
+      "file": "13-basic-real-and-complex-functions.mm",
+      "title": "BASIC REAL AND COMPLEX FUNCTIONS",
+      "sha256": "b3da5ff3fbeddba7b6dd36f1f3c8817651c7a090fca9397a1e6e745d7ad15f0b"
+    },
+    {
+      "file": "14-complex-analysis.mm",
+      "title": "COMPLEX ANALYSIS",
+      "sha256": "58007fb10edb14a5a2fd0b8013226ee1a3c7deb24638a51018b31b51242857e2"
+    },
+    {
+      "file": "15-measure-theory-and-integration.mm",
+      "title": "MEASURE THEORY AND INTEGRATION",
+      "sha256": "f098baa3ab1e7c5001000babd79d30430182506055b33c0021d7665496f20837"
+    },
+    {
+      "file": "16-probability.mm",
+      "title": "PROBABILITY",
+      "sha256": "a8c0baccbdb2ba695a3dcb601bfd6f3d89a1609cc5367c74cc62b4bede46ecfa"
+    },
+    {
+      "file": "17-formal-systems-and-computability.mm",
+      "title": "FORMAL SYSTEMS AND COMPUTABILITY",
+      "sha256": "cd1f703749505faeb4b196c431cd506f532c8b39137f3086f9a8f1222fe0d241"
+    },
+    {
+      "file": "18-surreal-numbers.mm",
+      "title": "SURREAL NUMBERS",
+      "sha256": "26429b79f58f12b53ca9a4795cd62a7495f1872a03dafbd880ddfc977f7e9f11"
+    },
+    {
+      "file": "19-elementary-geometry.mm",
+      "title": "ELEMENTARY GEOMETRY",
+      "sha256": "988ce4bb33e07d9c4ae19b08a7e8cd49a095a16055941e3d2c6cfb408c7ee182"
+    },
+    {
+      "file": "20-graph-theory.mm",
+      "title": "GRAPH THEORY",
+      "sha256": "d12136e7b6ebf90dbcfccb87358b29d3b95ce8d2fbfd9ee99f0b9595889477d3"
+    },
+    {
+      "file": "21-complex-topological-vector-spaces.mm",
+      "title": "COMPLEX TOPOLOGICAL VECTOR SPACES",
+      "sha256": "487e45f38fc1ef2a0bc8ac840b89e60b71da9668a13645e59426a56c59de2700"
+    },
+    {
+      "file": "22-hilbert-spaces.mm",
+      "title": "HILBERT SPACES",
+      "sha256": "3e8c368d7476de14085ad9b5428f863ef1dad4948f8fce741d638bb2e266d272"
+    },
+    {
+      "file": "23-functional-analysis.mm",
+      "title": "FUNCTIONAL ANALYSIS",
+      "sha256": "578199e90f2525a4e6434d213c8134b927d11afb4b1a49c478dc4bb17a15b075"
+    },
+    {
+      "file": "24-towards-the-extended-riemann-hypothesis.mm",
+      "title": "TOWARDS THE EXTENDED RIEMANN HYPOTHESIS",
+      "sha256": "a32c134a45000125053dc2051351e41f6adc54cf65b855d86f6ea8a52c50f15c"
+    },
+    {
+      "file": "25-miscellanea.mm",
+      "title": "MISCELLANEA",
+      "sha256": "af9f9e35d68f1b958f28d175995bd8db6aa4c9b02afecfeb7f2dc58faf5a2c32"
+    }
+  ]
+}
