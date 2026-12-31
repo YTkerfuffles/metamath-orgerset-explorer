@@ -75723,9 +75723,22 @@ $)
   $}
 
   ${
-    $( Equality theorem for the set of words.  (Contributed by Mario
-       Carneiro, 26-Feb-2016.) $)
+    $d S l w $.  $d T l w $.
+    $( Equality theorem for the set of words.  Apply equality of the
+       codomains directly in ~ df-word .  (Contributed by Mario Carneiro,
+       26-Feb-2016.)  Proof prepared with AI assistance from OpenAI Codex.
+       (Revised by Owen Orger, 31-Dec-2026.) $)
     wrdeq $p |- ( S = T -> Word S = Word T ) $=
+      ( vl vw wceq cc0 cv cfzo co wf cn0 wrex cword feq3 rexbidv abbidv df-word
+      cab 3eqtr4g ) ABEZFCGHIZADGZJZCKLZDRUABUBJZCKLZDRAMBMTUDUFDTUCUECKABUAUBN
+      OPDACQDBCQS $.
+  $}
+
+  ${
+    $( Original proof of ~ wrdeq by inclusion in both directions.
+       (Contributed by Mario Carneiro, 26-Feb-2016.)
+       (New usage is discouraged.)  (Proof modification is discouraged.) $)
+    wrdeq_OLD $p |- ( S = T -> Word S = Word T ) $=
     ( wss wa cword wceq sswrd anim12i eqss 3imtr4i ) ABCZBACZDAEZBEZCZNMCZD
     ABFMNFKOLPABGBAGHABIMNIJ $.
   $}

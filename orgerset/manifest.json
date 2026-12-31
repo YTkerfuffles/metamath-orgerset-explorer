@@ -1,5 +1,5 @@
 {
-  "sha256": "c8733d44c602ea6b063b3a26e22da52b24830d3ddc1cac4b1c1a177438bf9825",
+  "sha256": "eb6b217296c109a38c506081eab8e9da52eb648a7416714591cc4508289e4e48",
   "parts": [
     {
       "file": "01-classical-first-order-logic-with-equality.mm",
@@ -19,7 +19,7 @@
     {
       "file": "04-real-and-complex-numbers.mm",
       "title": "REAL AND COMPLEX NUMBERS",
-      "sha256": "804f73c843166758955ec34c55a3c97049b16b4d17fb723ef92cfe978b5cd51f"
+      "sha256": "866bde305ce46042a32b671ac54dbd6c24dd7000e666b1c47a670068b0d00708"
     },
     {
       "file": "05-elementary-number-theory.mm",
