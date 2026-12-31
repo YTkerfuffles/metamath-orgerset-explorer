@@ -63638,6 +63638,113 @@ $( Introduce new constant symbols. $)
     ACDMLABHBAGIJ $.
   $}
 
+  ${
+    rhmpownn0.h1 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmpownn0.h2 $e |- ( ph -> N e. NN0 ) $.
+    rhmpownn0.h3 $e |- ( ph -> A e. ( Base ` R ) ) $.
+    $( Ring homomorphisms preserve nonnegative integer powers. Proof prepared
+       with AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       29-Nov-2026.) $)
+    rhmpownn0 $p |- ( ph -> ( H ` ( N ( .g ` ( mulGrp ` R ) ) A ) ) = ( N ( .g
+    ` ( mulGrp ` S ) ) ( H ` A ) ) ) $=
+      ( cmgp cfv cmhm co wcel cn0 cbs cmg wceq crh eqid rhmmhm syl mgpbas
+      mhmmulg syl3anc )
+      AECJKZDJKZLMNZFONBCPKZNFBUFQKZMEKFBEKUGQKZMRAECDSMNUHGCDEUFUGUFTZUGTUAUBH
+      IUIUJUKEUFUGFBUICUFULUITUCUJTUKTUDUE
+      $.
+  $}
+
+  ${
+    $d A u $.
+    $d A v $.
+    $d A x $.
+    $d A y $.
+    $d H u $.
+    $d H v $.
+    $d H x $.
+    $d H y $.
+    $d R x $.
+    $d R y $.
+    $d S u $.
+    $d S v $.
+    $d ph u $.
+    $d ph v $.
+    $d u v $.
+    $d u x $.
+    $d u y $.
+    $d v y $.
+    $d x y $.
+    rimirred.h1 $e |- ( ph -> H e. ( R RingIso S ) ) $.
+    rimirred.h2 $e |- ( ph -> A e. ( Irred ` R ) ) $.
+    $( A ring isomorphism preserves irreducibility. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       1-Dec-2026.) $)
+    rimirred $p |- ( ph -> ( H ` A ) e. ( Irred ` S ) ) $=
+      ( cfv cbs wcel cui wn vu cv vv cmulr co wceq wo wi wral w3a cir wf1o wf
+      crs eqid rimf1o syl f1of vx.wal vy.tru isirred2 sylib simp1d ffvelcdmd
+      simp2d ccnv crh rimcnv rimrhm elrhmunit ex f1ocnvfv1 syl2anc eleq1d
+      biimpd syld mtod wa simpr fveq2d ad2antrr adantr rhmmul syl3anc 3eqtr3d
+      oveq2 eqeq1d eqidd id orbi12d imbi12d oveq1 ralbidv simp3d rhmf rspcdva
+      mpd f1ocnvfv2 orim12d ralrimiva 3jca sylibr )
+      ABEHZDIHZJZWODKHZJZLZMNZONZDPHZQZWORZXAWRJZXBWRJZSZTZOWPUAZMWPUAZUBWODUCH
+      ZJAWQWTXKACIHZWPBEAXMWPEUDZXMWPEUEAECDUFQJZXNFXMWPCDEXMUGZWPUGZUHUIZXMWPE
+      UJUIABXMJZBCKHZJZLZUKNZULNZCPHZQZBRZYCXTJZYDXTJZSZTZULXMUAZUKXMUAZABCUCHZ
+      JXSYBYMUBGUKXMULCYEXTYNBXPXTUGYNUGYEUGZUMUNZUOZUPAWSYAAXSYBYMYPUQAWSWOEUR
+      ZHZXTJZYAAYRDCUSQJZWSYTTAYRDCUFQJZUUAAXOUUBFCDEUTUIDCYRVAUIZUUAWSYTWODCYR
+      VBVCUIAYTYAAYSBXTAXNXSYSBRZXRYQXMWPBEVDVEZVFVGVHVIAXJMWPAXAWPJZVJZXIOWPUU
+      GXBWPJZVJZXEXHUUIXEVJZXAYRHZXTJZXBYRHZXTJZSZXHUUJUUKUUMYEQZBRZUUOUUJXDYRH
+      ZYSUUPBUUJXDWOYRUUIXEVKVLUUIUURUUPRZXEUUIUUAUUFUUHUUSAUUAUUFUUHUUCVMUUGUU
+      FUUHAUUFVKVNZUUGUUHVKZXAXBDCXCYEYRWPXQXCUGZYOVOVPVNUUGUUDUUHXEAUUDUUFUUEV
+      NVMVQUUIUUQUUOTZXEUUIUUKYDYEQZBRZUULYISZTZUVCULXMUUMYDUUMRZUVEUUQUVFUUOUV
+      HUVDUUPBYDUUMUUKYEVRVSUVHUULUULYIUUNUVHUUKUUKXTUVHUUKVTVFUVHYDUUMXTUVHWAV
+      FWBWCUUIYLUVGULXMUAUKXMUUKYCUUKRZYKUVGULXMUVIYGUVEYJUVFUVIYFUVDBYCUUKYDYE
+      WDVSUVIYHUULYIYIUVIYCUUKXTUVIWAVFUVIYDYDXTUVIYDVTVFWBWCWEAYMUUFUUHAXSYBYM
+      YPWFVMUUIWPXMXAYRAWPXMYRUEZUUFUUHAUUAUVJUUCWPXMDCYRXQXPWGUIVMZUUTUPWHUUIW
+      PXMXBYRUVKUVAUPWHVNWIUUIUUOXHTXEUUIUULXFUUNXGUUIUULUUKEHZWRJZXFUUIECDUSQJ
+      ZUULUVMTAUVNUUFUUHAXOUVNFCDEVAUIVMZUVNUULUVMUUKCDEVBVCUIUUIUVMXFUUIUVLXAW
+      RUUIXNUUFUVLXARAXNUUFUUHXRVMZUUTXMWPXAEWJVEVFVGVHUUIUUNUUMEHZWRJZXGUUIUVN
+      UUNUVRTUVOUVNUUNUVRUUMCDEVBVCUIUUIUVRXGUUIUVQXBWRUUIXNUUHUVQXBRUVPUVAXMWP
+      XBEWJVEVFVGVHWKVNWIVCWLWLWMMWPODXCWRXLWOXQWRUGXLUGUVBUMWN
+      $.
+  $}
+
+  ${
+    subrginclrhm.h1 $e |- ( ph -> T e. ( SubRing ` R ) ) $.
+    $( The inclusion of a subring into its ambient ring is a ring homomorphism.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 29-Nov-2026.) $)
+    subrginclrhm $p |- ( ph -> ( _I |` T ) e. ( ( R |`s T ) RingHom R ) ) $=
+      ( cid cbs cfv cres cress co crh cin wceq resres a1i wss csubrg wcel eqid
+      subrgss syl sseqin2 sylib reseq2d eqtrd crg subrgrcl idrhm resrhm syl2anc
+      eqeltrrd )
+      AEBFGZHZCHZECHZBCIJZBKJZAUNEULCLZHZUOUNUSMAEULCNOAURCEACULPZURCMACBQGRZUT
+      DCULBULSZTUACULUBUCUDUEAUMBBKJRZVAUNUQRABUFRZVCAVAVDDCBUGUAULBVBUHUADBBUP
+      UMCUPSUIUJUK
+      $.
+  $}
+
+  ${
+    rimresinvar.h1 $e |- ( ph -> H e. ( R RingIso R ) ) $.
+    rimresinvar.h2 $e |- ( ph -> U e. ( SubRing ` R ) ) $.
+    rimresinvar.h3 $e |- ( ph -> ( H " U ) = U ) $.
+    $( An automorphism restricts to an automorphism of any subring it maps onto
+       itself. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    rimresinvar $p |- ( ph -> ( H |` U ) e. ( ( R |`s U ) RingIso ( R |`s U ) )
+    ) $=
+      ( cres cress co crh wcel cbs cfv wf1o crs csubrg rimrhm syl eqid resrhm
+      syl2anc crn wss wb cima wfo wceq wf1 rimf1o f1of1 3syl subrgss f1ores
+      f1ofo forn eqtrd ssid a1i eqsstrd resrhm2b mpbid subrgbas f1oeq3d f1oeq2d
+      isrim sylanbrc )
+      ADCHZBCIJZVIKJLZVIMNZVKVHOZVHVIVIPJLAVHVIBKJLZVJADBBKJLZCBQNLZVMADBBPJLZV
+      NEBBDRSFBBVIDCVITZUAUBAVOVHUCZCUDVMVJUEFAVRCCAVRDCUFZCACVSVHOZCVSVHUGVRVS
+      UHABMNZWADUIZCWAUDZVTAVPWAWADOWBEWAWABBDWATZWDUJWAWADUKULAVOWCFCWABWDUMSW
+      AWACDUNUBZCVSVHUOCVSVHUPULGUQCCUDACURUSUTVIBVIVHCVQVAUBVBACVKVHOZVLAVTWFW
+      EAVSVKCVHAVSCVKGAVOCVKUHFCBVIVQVCSZUQVDVBACVKVKVHWGVEVBVKVKVIVIVHVKTZWHVF
+      VG
+      $.
+  $}
+
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
   Subrings generated by a subset
@@ -70262,6 +70369,41 @@ $)
     wa ) ABCDZAEFZAGFZNBEFZBGFZNAHFBHFOPRQSABIABJKALBLM $.
   $}
 
+  ${
+    drngrhmrnsdrg.h1 $e |- ( ph -> R e. DivRing ) $.
+    drngrhmrnsdrg.h2 $e |- ( ph -> S e. DivRing ) $.
+    drngrhmrnsdrg.h3 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    $( The range of a homomorphism between division rings is a
+       sub-division-ring of its target. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    drngrhmrnsdrg $p |- ( ph -> ran H e. ( SubDRing ` S ) ) $=
+      ( cdr wcel crn csubrg cfv cress co csdrg crh rnrhmsubrg syl c0g eqid cur
+      csn wn wne wceq rhm1 cbs wfn wf rhmf ffnd crg drngring ringidcl 3syl
+      fnfvelrn syl2anc eqeltrrd drngunz nelsn nelne1 rndrhmcl issdrg syl3anbrc
+      )
+      ACHIZDJZCKLIZCVFMNZHIVFCOLIFADBCPNIZVGGDBCQRAVHDBCCSLZVHTVJTZGACUALZVFIVL
+      VJUBZIUCZVFVMUDABUALZDLZVLVFAVIVPVLUEGBCVODVLVOTZVLTZUFRADBUGLZUHVOVSIZVP
+      VFIAVSCUGLZDAVIVSWADUIGVSWABCDVSTZWATUJRUKABHIBULIVTEBUMVSBVOWBVQUNUOVSVO
+      DUPUQURAVEVLVJUDVNFCVLVJVKVRUSVLVJUTUOVLVFVMVAUQEVBCVFVCVD
+      $.
+  $}
+
+  ${
+    drngrhmimasdrg.h1 $e |- ( ph -> T e. ( SubDRing ` R ) ) $.
+    drngrhmimasdrg.h2 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    drngrhmimasdrg.h3 $e |- ( ph -> S e. DivRing ) $.
+    $( The image of a sub-division-ring under a ring homomorphism into a
+       division ring is a sub-division-ring of the target. Proof prepared with
+       AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       29-Nov-2026.) $)
+    drngrhmimasdrg $p |- ( ph -> ( H " T ) e. ( SubDRing ` S ) ) $=
+      ( cima cres crn csdrg cfv df-ima cress co wcel cdr eqid sdrgdrng syl crh
+      csubrg sdrgsubrg resrhm syl2anc drngrhmrnsdrg eqeltrid )
+      AEDIEDJZKCLMEDNABDOPZCUIADBLMQZUJRQFDBUJUJSZTUAHAEBCUBPQDBUCMQZUIUJCUBPQG
+      AUKUMFDBUDUABCUJEDULUEUFUGUH
+      $.
+  $}
+
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
   Generated subfields
@@ -71017,6 +71159,386 @@ $)
     KCVAUAPAUTVDAVCHUTUCUTVDUDAVCHUTAVBUTQZUMDVBVEDVBQZAVEVBCUEJQZVFVECRQVG
     CVBUBPRQCVBUFUGVBCDFUHSUITUJVCHUTUKULUNABVACHEGADBACUOQDBQACGUPBCDEFUQS
     TURUS $.
+  $}
+
+  ${
+    fldgenunb.h1 $e |- ( ph -> E e. DivRing ) $.
+    fldgenunb.h2 $e |- ( ph -> S C_ ( Base ` E ) ) $.
+    fldgenunb.h3 $e |- ( ph -> T C_ ( Base ` E ) ) $.
+    $( Adjoining a union of sets is equivalent to adjoining the sets
+       successively. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 24-Nov-2026.) $)
+    fldgenunb $p |- ( ph -> ( E fldGen ( ( E fldGen S ) u. T ) ) = ( E fldGen (
+    S u. T ) ) ) $=
+      ( cfldgen co cun cbs cfv eqid unssd fldgensdrg wss ssun1 a1i fldgenssid
+      sstrd fldgenssp ssun2 fldgenssv fldgenss eqssd )
+      ADDBHIZCJZHIDBCJZHIZADKLZUIUGDUJMZEAUJUHDUKEABCUJFGNZOZAUFCUIAUJUIBDUKEUM
+      ABUHUIBUHPABCQRAUJUHDUKEULSZTUAACUHUICUHPACBUBRUNTNUAAUJUGUHDUKEAUFCUJAUJ
+      BDUKEFUCGNABCUGABUFUGAUJBDUKEFSUFUGPAUFCQRTCUGPACUFUBRNUDUE
+      $.
+  $}
+
+  ${
+    fldgenressd.h1 $e |- ( ph -> U e. ( SubDRing ` R ) ) $.
+    fldgenressd.h2 $e |- ( ph -> Y C_ U ) $.
+    $( A set generates the same subfield in any intermediate field containing
+       it. Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 29-Nov-2026.) $)
+    fldgenressd $p |- ( ph -> ( ( R |`s U ) fldGen Y ) = ( R fldGen Y ) ) $=
+      ( cress co cfldgen cbs cfv eqid csdrg wcel cdr sdrgdrng syl wss sdrgrcl
+      sdrgss sstrd fldgensdrg fldgenssp subsdrg mpbir2and fldgenssid wa csubrg
+      wceq sdrgsubrg subrgbas sseqtrd mpbid simpld eqssd )
+      ABCGHZDIHZBDIHZAUPJKZURDUPUSLZACBMKZNZUPONECBUPUPLZPQZAURUPMKZNURVANURCRA
+      BJKZDBVFLZAVBBONECBSQZADCVFFAVBCVFREVFBCVGTQUAZUBAVFCDBVGVHEFUCACURBUPVCE
+      UDUEAVFDBVGVHVIUFUCAVFUQDBVGVHAUQVANZUQCRZAUQVENVJVKUGAUSDUPUTVDADCUSFACB
+      UHKNZCUSUIAVBVLECBUJQCBUPVCUKQULZUBACUQBUPVCEUDUMUNAUSDUPUTVDVMUFUCUO
+      $.
+  $}
+
+  ${
+    $d A x $.
+    $d B y $.
+    $d F y $.
+    $d R x $.
+    $d R y $.
+    $d ph x $.
+    $d ph y $.
+    $d x y $.
+    rhmfixsdrgeq.h1 $e |- B = ( Base ` R ) $.
+    rhmfixsdrgeq.h2 $e |- A = { y e. B | ( F ` y ) = y } $.
+    rhmfixsdrgeq.h3 $e |- ( ph -> R e. DivRing ) $.
+    rhmfixsdrgeq.h4 $e |- ( ph -> F e. ( R RingHom R ) ) $.
+    $( The elements fixed by a ring endomorphism of a division ring form a
+       division subring. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rhmfixsdrgeq $p |- ( ph -> A e. ( SubDRing ` R ) ) $=
+      ( cdr wcel csubrg cfv vx.wal cv cinvr c0g csn cdif wral csdrg cid cres
+      cin cdm wceq crab wa simpr fvresi syl eqeq2d rabbidva wfn crh co wf rhmf
+      ffnd crg drngringd idrhm fndmin syl2anc a1i 3eqtr4d rhmeql eqeltrrd eqid
+      adantr eldifad fveq2 id eqeq12d elrab2 sylib simpld wne eldifsni
+      drnginvrcld cui wb drngunit mpbir2and rhmunitinv simprd fveq2d eqtrd jca
+      sylibr ralrimiva issdrg2 syl3anbrc )
+      AEKLZBEMNZLOPZEQNZNZBLZOBERNZSZTZUABEUBNLIAFUCCUDZUEUFZBWPADPZFNZXFXDNZUG
+      ZDCUHZXGXFUGZDCUHZXEBAXIXKDCAXFCLZUIZXHXFXGXNXMXHXFUGAXMUJCXFUKULUMUNAFCU
+      OXDCUOXEXJUGACCFAFEEUPUQZLZCCFURJCCEEFGGUSULUTACCXDAXDXOLZCCXDURAEVALXQAE
+      IVBCEGVCULZCCEEXDGGUSULUTDCFXDVDVEBXLUGAHVFVGAXPXQXEWPLJXREEFXDVHVEVIAWTO
+      XCAWQXCLZUIZWSCLZWSFNZWSUGZUIWTXTYAYCXTCEWRWQXAGXAVJZWRVJZAWOXSIVKZXTWQCL
+      ZWQFNZWQUGZXTWQBLYGYIUIXTWQBXBAXSUJZVLXKYIDWQCBXFWQUGZXGYHXFWQXFWQFVMYKVN
+      VOHVPVQZVRZXTXSWQXAVSZYJWQBXAVTULZWAXTYBYHWRNZWSXTXPWQEWBNZLZYBYPUGAXPXSJ
+      VKXTYRYGYNYMYOXTWOYRYGYNUIWCYFCEYQWQXAGYQVJYDWDULWEWQEEFWFVEXTYHWQWRXTYGY
+      IYLWGWHWIWJXKYCDWSCBXFWSUGZXGYBXFWSXFWSFVMYSVNVOHVPWKWLOEBWRXAYEYDWMWN
+      $.
+  $}
+
+  ${
+    $d A x $.
+    $d B y $.
+    $d F y $.
+    $d R x $.
+    $d R y $.
+    $d T x $.
+    $d X y $.
+    $d ph x $.
+    $d ph y $.
+    $d x y $.
+    rhmfldgenfix.h1 $e |- B = ( Base ` R ) $.
+    rhmfldgenfix.h2 $e |- A = { y e. B | ( F ` y ) = y } $.
+    rhmfldgenfix.h3 $e |- ( ph -> R e. DivRing ) $.
+    rhmfldgenfix.h4 $e |- ( ph -> F e. ( R RingHom R ) ) $.
+    rhmfldgenfix.h5 $e |- ( ph -> T C_ B ) $.
+    rhmfldgenfix.h6 $e |- ( ( ph /\ x e. T ) -> ( F ` x ) = x ) $.
+    rhmfldgenfix.h7 $e |- ( ph -> X e. ( R fldGen T ) ) $.
+    $( A ring endomorphism which fixes a set of generators fixes the field they
+       generate. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rhmfldgenfix $p |- ( ph -> ( F ` X ) = X ) $=
+      ( wcel cfv wceq wa cfldgen co rhmfixsdrgeq cv sselda jca fveq2 id eqeq12d
+      elrab2 sylibr ex ssrdv fldgenssp sseldd sylib simprd )
+      AIDQZIHRZISZAICQURUTTAFGUAUBCIADCGFJLACDEFHJKLMUCABGCABUDZGQZVACQZAVBTZVA
+      DQZVAHRZVASZTVCVDVEVGAGDVANUEOUFEUDZHRZVHSZVGEVADCVHVASZVIVFVHVAVHVAHUGVK
+      UHUIKUJUKULUMUNPUOVJUTEIDCVHISZVIUSVHIVHIHUGVLUHUIKUJUPUQ
+      $.
+  $}
+
+  ${
+    $d A y $.
+    $d B x $.
+    $d B z $.
+    $d C y $.
+    $d F x $.
+    $d F y $.
+    $d F z $.
+    $d G x $.
+    $d G y $.
+    $d H x $.
+    $d H y $.
+    $d R x $.
+    $d R z $.
+    $d X z $.
+    $d ph x $.
+    $d ph y $.
+    $d ph z $.
+    $d x y $.
+    $d x z $.
+    rhmfldgenfix2rn.h1 $e |- B = ( Base ` R ) $.
+    rhmfldgenfix2rn.h2 $e |- ( ph -> R e. DivRing ) $.
+    rhmfldgenfix2rn.h3 $e |- ( ph -> F e. ( R RingHom R ) ) $.
+    rhmfldgenfix2rn.h4 $e |- ( ph -> G : A --> B ) $.
+    rhmfldgenfix2rn.h5 $e |- ( ph -> H : C --> B ) $.
+    rhmfldgenfix2rn.h6 $e |- ( ph -> ( F o. G ) = G ) $.
+    rhmfldgenfix2rn.h7 $e |- ( ph -> ( F o. H ) = H ) $.
+    rhmfldgenfix2rn.h8 $e |- ( ph -> X e. ( R fldGen ( ran G u. ran H ) ) ) $.
+    $( A ring endomorphism fixing the values of two functions fixes the field
+       generated by their ranges. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rhmfldgenfix2rn $p |- ( ph -> ( F ` X ) = X ) $=
+      ( vx.wal vz cv cfv wceq crab crn cun eqid frnd unssd wcel wa wo simpr
+      elun sylib wi vy.tru wrex wb wfn ffnd fvelrnb syl adantr mpbid simprr
+      eqcomd fveq2d ccom wf ad2antrr simprl fvco3d fveq1d eqtr3d 3eqtrd
+      rexlimddv ex jaod mpd rhmfldgenfix )
+      ARSTZFUAWAUBSCUCZCSEGUDZHUDZUEZFIJWBUFKLAWCWDCABCGMUGADCHNUGUHARTZWEUIZUJ
+      ZWFWCUIZWFWDUIZUKZWFFUAZWFUBZWHWGWKAWGULWFWCWDUMUNAWKWMUOWGAWIWMWJAWIWMAW
+      IUJZUPTZGUAZWFUBZWMUPBWNWIWQUPBUQZAWIULAWIWRURZWIAGBUSWSABCGMUTUPBWFGVAVB
+      VCVDWNWOBUIZWQUJZUJZWLWPFUAZWPWFXBWFWPFXBWPWFWNWTWQVEZVFVGXBWOFGVHZUAXCWP
+      XBBCWOFGABCGVIWIXAMVJWNWTWQVKVLXBWOXEGAXEGUBWIXAOVJVMVNXDVOVPVQAWJWMAWJUJ
+      ZWOHUAZWFUBZWMUPDXFWJXHUPDUQZAWJULAWJXIURZWJAHDUSXJADCHNUTUPDWFHVAVBVCVDX
+      FWODUIZXHUJZUJZWLXGFUAZXGWFXMWFXGFXMXGWFXFXKXHVEZVFVGXMWOFHVHZUAXNXGXMDCW
+      OFHADCHVIWJXLNVJXFXKXHVKVLXMWOXPHAXPHUBWJXLPVJVMVNXOVOVPVQVRVCVSQVT
+      $.
+  $}
+
+  ${
+    $d B t $.
+    $d B y $.
+    $d R p $.
+    $d R t $.
+    $d R x $.
+    $d R y $.
+    $d T p $.
+    $d T t $.
+    $d T x $.
+    $d T y $.
+    $d f p $.
+    $d f ph $.
+    $d f t $.
+    $d f x $.
+    $d f y $.
+    $d p ph $.
+    $d p t $.
+    $d p x $.
+    $d p y $.
+    $d ph t $.
+    $d ph y $.
+    $d t x $.
+    $d t y $.
+    $d x y $.
+    rimfixfldgen.h1 $e |- B = ( Base ` R ) $.
+    rimfixfldgen.h2 $e |- ( ph -> R e. DivRing ) $.
+    rimfixfldgen.h3 $e |- ( ph -> T C_ B ) $.
+    $( The automorphisms fixing a set pointwise are exactly those fixing the
+       subfield it generates pointwise. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rimfixfldgen $p |- ( ph -> { f e. ( R RingIso R ) | A. x e. T ( f ` x ) = x
+    } = { f e. ( R RingIso R ) | A. x e. ( R fldGen T ) ( f ` x ) = x } ) $=
+      ( cv cfv wceq wral cfldgen co crs wcel wa vp vt vy.tru crab eqid cdr
+      adantr crh simplr rimrhm syl wss simpr fveq2 id eqeq12d rspcva syl2anc
+      adantlr rhmfldgenfix ralrimiva cbvralvw sylibr ex wi fldgenssid ssralv
+      impbid rabbidva )
+      ABJZDJZKZVHLZBFMZVKBEFNOZMZDEEPOZAVIVOQZRZVLVNVQVLVNVQVLRZSJZVIKZVSLZSVMM
+      VNVRWASVMVRVSVMQZRTUAJZVIKWCLUACUBZCUAEFVIVSGWDUCVREUDQZWBVQWEVLAWEVPHUEU
+      EUEVRVIEEUFOQZWBVRVPWFAVPVLUGEEVIUHUIUEVRFCUJZWBVQWGVLAWGVPIUEUEUEVRTJZFQ
+      ZWHVIKZWHLZWBVRWIRWIVLWKVRWIUKVQVLWIUGVKWKBWHFVHWHLZVJWJVHWHVHWHVIULWLUMU
+      NUOUPUQVRWBUKURUSVKWABVMSVHVSLZVJVTVHVSVHVSVIULWMUMUNUTVAVBAVNVLVCZVPAFVM
+      UJWNACFEGHIVDVKBFVMVEUIUEVFVG
+      $.
+  $}
+
+  ${
+    $d A x $.
+    $d R x $.
+    $d T x $.
+    $d f ph $.
+    $d f x $.
+    rimfixfldgenadjoin.h1 $e |- B = ( Base ` R ) $.
+    rimfixfldgenadjoin.h2 $e |- ( ph -> R e. DivRing ) $.
+    rimfixfldgenadjoin.h3 $e |- ( ph -> T C_ B ) $.
+    rimfixfldgenadjoin.h4 $e |- ( ph -> A e. B ) $.
+    $( Fixing a set and one more element is equivalent to fixing the field
+       obtained by adjoining that element to the set. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    rimfixfldgenadjoin $p |- ( ph -> { f e. { f e. ( R RingIso R ) | A. x e. T
+    ( f ` x ) = x } | ( f ` A ) = A } = { f e. ( R RingIso R ) | A. x e. ( R
+    fldGen ( T u. { A } ) ) ( f ` x ) = x } ) $=
+      ( cv cfv wceq wral crs co crab wa csn cun cfldgen rabrab a1i wcel wb
+      fveq2 id eqeq12d ralunsn syl rabbidv eqcomd snssd unssd rimfixfldgen
+      3eqtrd )
+      ACELZMZCNZEBLZURMZVANZBGOZEFFPQZRRZVDUTSZEVERZVCBGCTZUAZOZEVERZVCBFVJUBQO
+      EVERVFVHNAVDUTEVEUCUDAVLVHAVKVGEVEACDUEVKVGUFKVCUTBGCDVACNZVBUSVACVACURUG
+      VMUHUIUJUKULUMABDEFVJHIAGVIDJACDKUNUOUPUQ
+      $.
+  $}
+
+  ${
+    $d B f $.
+    $d B x $.
+    $d B y $.
+    $d B z $.
+    $d C t $.
+    $d C x $.
+    $d C y $.
+    $d R f $.
+    $d T f $.
+    $d T t $.
+    $d T z $.
+    $d f x $.
+    $d f y $.
+    $d f z $.
+    $d ph t $.
+    $d ph x $.
+    $d ph y $.
+    $d ph z $.
+    $d t x $.
+    $d t y $.
+    $d t z $.
+    $d x y $.
+    $d x z $.
+    $d y z $.
+    rimfixsubg.h1 $e |- B = ( Base ` R ) $.
+    rimfixsubg.h2 $e |- C = { f e. ( R RingIso R ) | A. z e. T ( f ` z ) = z }
+    $.
+    rimfixsubg.h3 $e |- ( ph -> R e. Ring ) $.
+    rimfixsubg.h4 $e |- ( ph -> T C_ B ) $.
+    $( The automorphisms of a ring fixing a subset of its base pointwise form a
+       subgroup of the symmetric group of the base. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    rimfixsubg $p |- ( ph -> C e. ( SubGrp ` ( SymGrp ` B ) ) ) $=
+      ( vx.wal vy.tru csymg cfv cplusg cress co c0g eqidd cbs cv wcel wa wf1o
+      crs wceq wral simpr fveq1 eqeq1d ralbidv elrab2 sylib simpld rimf1o syl
+      cvv wb a1i fvex eqeltrd adantr eqid elsymgbas mpbird ex ssrdv cid cres
+      symgid crh crg idrhm f1oi jca isrim sselda fvresi ralrimiva sylibr
+      eqeltrrd ccom simprl simprr symgov syl2anc rimco vt wf f1of wss sseldd
+      fvco3d simprd fveq2 id eqeq12d rspcva fveq2d 3eqtrd cbvralvw 3impb
+      cminusg ccnv symginv rimcnv f1ocnvfv1 eqtr3d cgrp symggrp issubgrpd2 )
+      ALMEBNOZPOZXMEQRZXMXMSOZAXOTAXPTAXNTALEXMUAOZALUBZEUCZXRXQUCZAXSUDZXTBBXR
+      UEZYAXRFFUFRZUCZYBYAYDCUBZXROZYEUGZCGUHZYAXSYDYHUDZAXSUIYEDUBZOZYEUGZCGUH
+      ZYHDXRYCEYJXRUGZYLYGCGYNYKYFYEYEYJXRUJUKULIUMZUNZUOZBBFFXRHHUPZUQZYABURUC
+      ZXTYBUSZAYTXSABFUAOZURBUUBUGAHUTUUBURUCAFUAVAUTVBZVCBXQXRXMURXMVDZXQVDZVE
+      ZUQVFZVGVHAVIBVJZXPEAYTUUHXPUGUUCBXMURUUDVKUQAUUHYCUCZYEUUHOZYEUGZCGUHZUD
+      UUHEUCAUUIUULAUUIUUHFFVLRUCZBBUUHUEZUDZAUUMUUNAFVMUCUUMJBFHVNUQUUNABVOUTV
+      PUUIUUOUSABBFFUUHHHVQUTVFAUUKCGAYEGUCUDYEBUCUUKAGBYEKVRBYEVSUQVTVPYMUULDU
+      UHYCEYJUUHUGZYLUUKCGUUPYKUUJYEYEYJUUHUJUKULIUMWAWBAXSMUBZEUCZXRUUQXNRZEUC
+      AXSUURUDZUDZUUSXRUUQWCZEUVAXTUUQXQUCZUUSUVBUGUVAXTYBUVAYDYBUVAYDYHUVAXSYI
+      AXSUURWDYOUNZUOZYRUQUVAYTUUAAYTUUTUUCVCZUUFUQVFUVAUVCBBUUQUEZUVAUUQYCUCZU
+      VGUVAUVHYEUUQOZYEUGZCGUHZUVAUURUVHUVKUDAXSUURWEYMUVKDUUQYCEYJUUQUGZYLUVJC
+      GUVLYKUVIYEYEYJUUQUJUKULIUMUNZUOZBBFFUUQHHUPUQZUVAYTUVCUVGUSUVFBXQUUQXMUR
+      UUDUUEVEUQVFBXQXNXMXRUUQUUDUUEXNVDWFWGUVAUVBYCUCZYEUVBOZYEUGZCGUHZUDUVBEU
+      CUVAUVPUVSUVAYDUVHUVPUVEUVNFFFXRUUQWHWGUVAWIUBZUVBOZUVTUGZWIGUHUVSUVAUWBW
+      IGUVAUVTGUCZUDZUWAUVTUUQOZXROUVTXROZUVTUWDBBUVTXRUUQUVABBUUQWJZUWCUVAUVGU
+      WGUVOBBUUQWKUQVCUWDGBUVTUVAGBWLZUWCAUWHUUTKVCVCUVAUWCUIZWMWNUWDUWEUVTXRUW
+      DUWCUVKUWEUVTUGZUWIUVAUVKUWCUVAUVHUVKUVMWOVCUVJUWJCUVTGYEUVTUGZUVIUWEYEUV
+      TYEUVTUUQWPUWKWQZWRWSWGWTUWDUWCYHUWFUVTUGZUWIUVAYHUWCUVAYDYHUVDWOVCYGUWMC
+      UVTGUWKYFUWFYEUVTYEUVTXRWPUWLWRWSZWGXAVTUVRUWBCGWIUWKUVQUWAYEUVTYEUVTUVBW
+      PUWLWRXBWAVPYMUVSDUVBYCEYJUVBUGZYLUVRCGUWOYKUVQYEYEYJUVBUJUKULIUMWAVBXCYA
+      XRXMXDOZOZXRXEZEYAXTUWQUWRUGUUGBXQXRXMUWPUUDUUEUWPVDXFUQYAUWRYCUCZYEUWROZ
+      YEUGZCGUHZUDUWREUCYAUWSUXBYAYDUWSYQFFXRXGUQYAUVTUWROZUVTUGZWIGUHUXBYAUXDW
+      IGYAUWCUDZUWFUWROZUXCUVTUXEUWFUVTUWRUXEUWCYHUWMYAUWCUIZYAYHUWCYAYDYHYPWOV
+      CUWNWGWTUXEYBUVTBUCUXFUVTUGYAYBUWCYSVCUXEGBUVTYAUWHUWCAUWHXSKVCVCUXGWMBBU
+      VTXRXHWGXIVTUXAUXDCGWIUWKUWTUXCYEUVTYEUVTUWRWPUWLWRXBWAVPYMUXBDUWRYCEYJUW
+      RUGZYLUXACGUXHYKUWTYEYEYJUWRUJUKULIUMWAVBAYTXMXJUCUUCBXMURUUDXKUQXL
+      $.
+  $}
+
+  ${
+    $d F f $.
+    $d F x $.
+    $d F z $.
+    $d G f $.
+    $d G x $.
+    $d G z $.
+    $d R f $.
+    $d S f $.
+    $d T f $.
+    $d T x $.
+    $d T z $.
+    $d U f $.
+    $d f x $.
+    $d ph x $.
+    $d x z $.
+    rimfixconj.h1 $e |- C = { f e. ( R RingIso R ) | A. x e. T ( f ` x ) = x }
+    $.
+    rimfixconj.h2 $e |- D = { f e. ( S RingIso S ) | A. x e. U ( f ` x ) = x }
+    $.
+    rimfixconj.h3 $e |- ( ph -> F e. ( R RingIso S ) ) $.
+    rimfixconj.h4 $e |- ( ph -> G e. C ) $.
+    rimfixconj.h5 $e |- ( ph -> T C_ ( Base ` R ) ) $.
+    rimfixconj.h6 $e |- ( ph -> U C_ ( Base ` S ) ) $.
+    rimfixconj.h7 $e |- ( ph -> ( F " T ) = U ) $.
+    $( Conjugating a pointwise stabilizer element by a ring isomorphism gives a
+       pointwise stabilizer element of the image subset. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       24-Nov-2026.) $)
+    rimfixconj $p |- ( ph -> ( ( F o. G ) o. `' F ) e. D ) $=
+      ( ccom ccnv crs co wcel cv cfv wceq wral wa fveq1 eqeq1d ralbidv elrab2
+      sylib simpld rimco syl2anc rimcnv syl cbs wf wf1o eqid rimf1o f1of 3syl
+      adantr wss simpr sseldd fvco3d cima ffnd fnfvimad imaeq2d wf1 f1of1
+      f1imacnv eqtr3d eleqtrd vz fveq2 id eqeq12d simprd cbvralvw rspcdva
+      fveq2d f1ocnvfv2 eqtrd 3eqtrd ralrimiva jca sylibr )
+      AJKSZJTZSZGGUAUBZUCZBUDZWPUEZWSUFZBIUGZUHWPEUCAWRXBAWNFGUAUBZUCZWOGFUAUBU
+      CZWRAJXCUCZKFFUAUBZUCZXDNAXHWSKUEZWSUFZBHUGZAKDUCXHXKUHOWSCUDZUEZWSUFZBHU
+      GXKCKXGDXLKUFZXNXJBHXOXMXIWSWSXLKUIUJUKLULUMZUNZFFGJKUOUPAXFXENFGJUQURZGF
+      GWNWOUOUPAXABIAWSIUCZUHZWTWSWOUEZWNUEYAKUEZJUEZWSXTGUSUEZFUSUEZWSWNWOAYDY
+      EWOUTZXSAXEYDYEWOVAYFXRYDYEGFWOYDVBZYEVBZVCYDYEWOVDVEVFZXTIYDWSAIYDVGXSQV
+      FAXSVHZVIZVJXTYEYEYAJKAYEYEKUTZXSAXHYEYEKVAYLXQYEYEFFKYHYHVCYEYEKVDVEVFXT
+      HYEYAAHYEVGZXSPVFXTYAWOIVKZHXTYDWSIWOXTYDYEWOYIVLYKYJVMAYNHUFXSAWOJHVKZVK
+      ZYNHAYOIWORVNAYEYDJVOZYMYPHUFAXFYEYDJVAZYQNYEYDFGJYHYGVCZYEYDJVPVEPYEYDHJ
+      VQUPVRVFVSZVIVJXTYCYAJUEZWSXTYBYAJXTVTUDZKUEZUUBUFZYBYAUFVTHYAUUBYAUFZUUC
+      YBUUBYAUUBYAKWAUUEWBWCAUUDVTHUGZXSAXKUUFAXHXKXPWDXJUUDBHVTWSUUBUFZXIUUCWS
+      UUBWSUUBKWAUUGWBWCWEUMVFYTWFWGXTYRWSYDUCUUAWSUFAYRXSAXFYRNYSURVFYKYEYDWSJ
+      WHUPWIWJWKWLXNBIUGXBCWPWQEXLWPUFZXNXABIUUHXMWTWSWSXLWPUIUJUKMULWM
+      $.
+  $}
+
+  ${
+    rimimasdrg.h1 $e |- ( ph -> F e. ( R RingIso S ) ) $.
+    rimimasdrg.h2 $e |- ( ph -> U e. ( SubDRing ` R ) ) $.
+    rimimasdrg.h3 $e |- ( ph -> S e. DivRing ) $.
+    $( A ring isomorphism between division rings maps each sub-division-ring to
+       a sub-division-ring. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rimimasdrg $p |- ( ph -> ( F " U ) e. ( SubDRing ` S ) ) $=
+      ( cdr wcel cima csubrg cfv cress co csdrg crh crs rimrhm syl sdrgsubrg
+      rhmima syl2anc c0g eqid crn cbs csn wf1o wfo wceq rimf1o f1ofo forn 3syl
+      cnzr wne drngnzr drnglidl1ne0 eqnetrd imadrhmcl issdrg syl3anbrc )
+      ACIJZEDKZCLMJZCVENOZIJVECPMJHAEBCQOJZDBLMJZVFAEBCROJZVHFBCESTZADBPMJVIGDB
+      UATEBCDUBUCAVGDEBCCUDMZVGUEVLUEZVKGAEUFZCUGMZVLUHZABUGMZVOEUIZVQVOEUJVNVO
+      UKAVJVRFVQVOBCEVQUEVOUEZULTVQVOEUMVQVOEUNUOAVDCUPJVOVPUQHCURVOCVLVMVSUSUO
+      UTVACVEVBVC
+      $.
+  $}
+
+  ${
+    rimfldgenima.h1 $e |- ( ph -> F e. ( R RingIso S ) ) $.
+    rimfldgenima.h2 $e |- ( ph -> R e. DivRing ) $.
+    rimfldgenima.h3 $e |- ( ph -> S e. DivRing ) $.
+    rimfldgenima.h4 $e |- ( ph -> T C_ ( Base ` R ) ) $.
+    $( Taking the image under a ring isomorphism commutes with generating a
+       subfield. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rimfldgenima $p |- ( ph -> ( F " ( R fldGen T ) ) = ( S fldGen ( F " T ) )
+    ) $=
+      ( cfldgen co cima ccnv wss cbs cfv eqid crs wcel rimcnv syl wf1o wf
+      rimf1o f1of fimassd fldgensdrg rimimasdrg wf1 wceq f1of1 f1imacnv syl2anc
+      fldgenssid imass2 eqsstrrd fldgenssp wfo f1ofo csdrg sdrgss foimacnv
+      sseqtrd eqssd )
+      AEBDJKZLZCEDLZJKZAVFEEMZVHLZLZVHAVEVJNVFVKNABOPZVJDBVLQZGACBVHVIAEBCRKSZV
+      ICBRKSFBCETUAACOPZVGCVOQZHAVLVOEDAVLVOEUBZVLVOEUCAVNVQFVLVOBCEVMVPUDUAZVL
+      VOEUEUAUFZUGZGUHADVIVGLZVJAVLVOEUIZDVLNWADUJAVQWBVRVLVOEUKUAIVLVODEULUMAV
+      GVHNWAVJNAVOVGCVPHVSUNVGVHVIUOUAUPUQVEVJEUOUAAVLVOEURZVHVONZVKVHUJAVQWCVR
+      VLVOEUSUAAVHCUTPSWDVTVOCVHVPVAUAVLVOVHEVBUMVCAVOVFVGCVPHABCVEEFAVLDBVMGIU
+      GHUHADVENVGVFNAVLDBVMGIUNDVEEUOUAUQVD
+      $.
   $}
 
 $(
@@ -99955,6 +100477,89 @@ $)
     UUAUUKKADFHJWIWJFEXIUUKXISUUKSWEVCWHWK $.
   $}
 
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Images of division rings and generated subfields
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    drngrhmf1.h1 $e |- ( ph -> R e. DivRing ) $.
+    drngrhmf1.h2 $e |- ( ph -> S e. NzRing ) $.
+    drngrhmf1.h3 $e |- ( ph -> F e. ( R RingHom S ) ) $.
+    $( A homomorphism from a division ring to a nonzero ring is injective. The
+       kernel is a left ideal and omits the multiplicative identity. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 23-Nov-2026.) $)
+    drngrhmf1 $p |- ( ph -> F : ( Base ` R ) -1-1-> ( Base ` S ) ) $=
+      ( cbs cfv wf1 ccnv c0g csn cima wceq wn cur wne crg wcel cnzr wa eqid
+      isnzr sylib simprd df-ne crh co rhm1 syl adantr drngringd ringidcld simpr
+      eleqtrrd wfn wb wf rhmf ffnd elpreima mpbid eqeltrrd fvex elsn ex mtod wo
+      cpr clidl kerlidl cdr drngnidl eleqtrd elpri orcom orcanai mpd rhmkerinj
+      mpbird )
+      ABHIZCHIZDJZDKCLIZMZNZBLIZMZOZAWGWBOZPZWJAWKCQIZWEOZAWMWERZWNPACSTZWOACUA
+      TWPWOUBFCWMWEWMUCZWEUCZUDUEUFWMWEUGUEAWKWNAWKUBZWMWFTWNWSBQIZDIZWMWFAXAWM
+      OZWKADBCUHUITZXBGBCWTDWMWTUCZWQUJUKULWSWTWBTZXAWFTZWSWTWGTZXEXFUBZWSWTWBW
+      GAXEWKAWBBWTWBUCZXDABEUMUNULAWKUOUPWSDWBUQZXGXHURAXJWKAWBWCDAXCWBWCDUSGWB
+      WCBCDXIWCUCZUTUKVAULWBWTWFDVBUKVCUFVDWMWECQVEVFUEVGVHAWLWJAWKWJAWJWKVIZWK
+      WJVIAWGWIWBVJZTXLAWGBVKIZXMAXCWGXNTGBCDXNWEXNUCZWRVLUKABVMTXNXMOEWBBXNWHX
+      IWHUCZXOVNUKVOWGWIWBVPUKWJWKVQUEVRVGVSAXCWDWJURGWBWCBCDWHWEXIXKXPWRVTUKWA
+      $.
+  $}
+
+  ${
+    drngrhmrniso.h1 $e |- ( ph -> R e. DivRing ) $.
+    drngrhmrniso.h2 $e |- ( ph -> S e. DivRing ) $.
+    drngrhmrniso.h3 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    $( A homomorphism between division rings is an isomorphism onto its image.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 30-Nov-2026.) $)
+    drngrhmrniso $p |- ( ph -> H e. ( R RingIso ( S |`s ran H ) ) ) $=
+      ( crn cress co crh wcel cbs cfv wf1o wa crs csubrg wss wb csdrg
+      drngrhmrnsdrg sdrgsubrg syl ssid eqid resrhm2b sylancl mpbid wf1 cdr cnzr
+      drngnzr drngrhmf1 f1f1orn wceq subrgbas f1oeq3d jca isrim sylibr )
+      ADBCDHZIJZKJLZBMNZVCMNZDOZPDBVCQJLAVDVGADBCKJLZVDGAVBCRNLZVBVBSVHVDTAVBCU
+      ANLVIABCDEFGUBVBCUCUDZVBUEBCVCDVBVCUFZUGUHUIAVEVBDOZVGAVECMNZDUJVLABCDEAC
+      UKLCULLFCUMUDGUNVEVMDUOUDAVBVFVEDAVIVBVFUPVJVBCVCVKUQUDURUIUSVEVFBVCDVEUF
+      VFUFUTVA
+      $.
+  $}
+
+  ${
+    drngrhmresiso.h1 $e |- ( ph -> S e. DivRing ) $.
+    drngrhmresiso.h2 $e |- ( ph -> T e. ( SubDRing ` R ) ) $.
+    drngrhmresiso.h3 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    $( Restricting an embedding to a sub-division-ring gives an isomorphism
+       onto its image. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 1-Dec-2026.) $)
+    drngrhmresiso $p |- ( ph -> ( H |` T ) e. ( ( R |`s T ) RingIso ( S |`s ( H
+    " T ) ) ) ) $=
+      ( cres cress co crn crs cima csdrg cfv wcel cdr eqid sdrgdrng syl crh
+      csubrg sdrgsubrg resrhm syl2anc drngrhmrniso df-ima oveq2i eleqtrrdi )
+      AEDIZBDJKZCUKLZJKZMKULCEDNZJKZMKAULCUKADBOPQZULRQGDBULULSZTUAFAEBCUBKQDBU
+      CPQZUKULCUBKQHAUQUSGDBUDUABCULEDURUEUFUGUPUNULMUOUMCJEDUHUIUIUJ
+      $.
+  $}
+
+  ${
+    rhmfldgenima.h1 $e |- ( ph -> R e. DivRing ) $.
+    rhmfldgenima.h2 $e |- ( ph -> S e. DivRing ) $.
+    rhmfldgenima.h3 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmfldgenima.h4 $e |- ( ph -> T C_ ( Base ` R ) ) $.
+    $( An embedding of division rings sends a generated subfield to the
+       subfield generated by the images of its generators. Proof prepared with
+       AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       30-Nov-2026.) $)
+    rhmfldgenima $p |- ( ph -> ( H " ( R fldGen T ) ) = ( S fldGen ( H " T ) )
+    ) $=
+      ( cfldgen co cima crn cress drngrhmrniso csdrg cfv wcel cdr drngrhmrnsdrg
+      eqid sdrgdrng syl rimfldgenima wss imassrn a1i fldgenressd eqtrd )
+      AEBDJKLCEMZNKZEDLZJKCULJKABUKDEABCEFGHOFAUJCPQRUKSRABCEFGHTZUJCUKUKUAUBUC
+      IUDACUJULUMULUJUEAEDUFUGUHUI
+      $.
+  $}
+
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
   Condition for a non-unital ring to be unital
@@ -119204,6 +119809,625 @@ $)
     TUXPVUSVVPVYNWVCWVEUKVVRWUDDVVCUXSWTUXQUGUHVVDYNUXRWTUXTAVUIUEVUPULUYQU
     YJVUEAUEVUNVUOHIUEIUYAAVVPVUNUYPIXTIVUNYRUAUYPUFIDGVTQOVWOUYBVUNUYPIYSY
     KAHCIVUOVMUCMUYCUYDWBYTUYEAUYPCDVKEFGHIJKUDMOPQVWORSVYCUAUBUCUYFYT $.
+  $}
+
+  ${
+    $d C x $.
+    $d D x $.
+    $d I x $.
+    $d J x $.
+    $d K x $.
+    $d ph x $.
+    cyc3sq.h1 $e |- C = ( toCyc ` D ) $.
+    cyc3sq.h2 $e |- S = ( SymGrp ` D ) $.
+    cyc3sq.h3 $e |- .+ = ( +g ` S ) $.
+    cyc3sq.h4 $e |- ( ph -> D e. V ) $.
+    cyc3sq.h5 $e |- ( ph -> I e. D ) $.
+    cyc3sq.h6 $e |- ( ph -> J e. D ) $.
+    cyc3sq.h7 $e |- ( ph -> K e. D ) $.
+    cyc3sq.h8 $e |- ( ph -> I =/= J ) $.
+    cyc3sq.h9 $e |- ( ph -> J =/= K ) $.
+    cyc3sq.h10 $e |- ( ph -> K =/= I ) $.
+    $( The square of a three-cycle is the cycle in the reverse direction. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 23-Nov-2026.) $)
+    cyc3sq $p |- ( ph -> ( ( C ` <" I J K "> ) .+ ( C ` <" I J K "> ) ) = ( C `
+    <" I K J "> ) ) $=
+      ( cs3 cfv co ccom cbs wcel wceq cycpm3cl eqid symgov syl2anc vx.wal wf
+      symgbasf syl fco ffnd necomd cv wa ctp w3o vex eltp cyc3fv1 ad2antrr
+      simpr fveq2d adantr fvco3d eqtrd cyc3fv2 3eqtrd 3eqtr4rd cyc3fv3 3jaodan
+      sylan2b wnel s3cld wne s3f1 crn wn df-nel sylib s3rn neleqtrrd cycpmfv3
+      tpcomb eqtrdi eqtr4d pm2.61danel eqfnfvd )
+      AFGHTZBUAZWNDUBZWNWNUCZFHGTZBUAZAWNEUDUAZUEZWTWOWPUFABCEFGHIJKMNOPQRSUGZX
+      ACWSDEWNWNKWSUHZLUIUJAUKCWPWRACCWPACCWNULZXCCCWPULAWTXCXACWSWNEKXBUMUNZXD
+      CCCWNWNUOUJUPACCWRAWRWSUECCWRULABCEFHGIJKMNPOAHFSUQZAGHRUQZAFGQUQZUGCWSWR
+      EKXBUMUNUPAUKURZCUEZUSZXHWPUAZXHWRUAZUFZXHFGHUTZXHXNUEZXJXHFUFZXHGUFZXHHU
+      FZVAXMXHFGHUKVBVCXJXPXMXQXRXJXPUSZFWRUAZHXLXKAXTHUFXIXPABCEFHGIJKMNPOXEXF
+      XGVDVEXSXHFWRXJXPVFZVGXSXKXHWNUAZWNUAZGWNUAZHXJXKYCUFZXPXJCCXHWNWNAXCXIXD
+      VHAXIVFZVIZVHXSYBGWNXSYBFWNUAZGXSXHFWNYAVGAYHGUFZXIXPABCEFGHIJKMNOPQRSVDZ
+      VEVJVGAYDHUFZXIXPABCEFGHIJKMNOPQRSVKZVEVLVMXJXQUSZGWRUAZFXLXKAYNFUFXIXQAB
+      CEFHGIJKMNPOXEXFXGVNVEYMXHGWRXJXQVFZVGYMXKYCHWNUAZFXJYEXQYGVHYMYBHWNYMYBY
+      DHYMXHGWNYOVGAYKXIXQYLVEVJVGAYPFUFZXIXQABCEFGHIJKMNOPQRSVNZVEVLVMXJXRUSZH
+      WRUAZGXLXKAYTGUFXIXRABCEFHGIJKMNPOXEXFXGVKVEYSXHHWRXJXRVFZVGYSXKYCYHGXJYE
+      XRYGVHYSYBFWNYSYBYPFYSXHHWNUUAVGAYQXIXRYRVEVJVGAYIXIXRYJVEVLVMVOVPXJXHXNV
+      QZUSZXKXHXLUUCXKYCYBXHXJYEUUBYGVHUUCYBXHWNUUCBCIWMXHJACIUEXIUUBMVEZUUCFGH
+      CAFCUEXIUUBNVEZAGCUEXIUUBOVEZAHCUEXIUUBPVEZVRUUCCFGHUUEUUFUUGAFGVSXIUUBQV
+      EAGHVSXIUUBRVEAHFVSXIUUBSVEVTXJXIUUBYFVHZUUCWMWAZXNXHUUCUUBXOWBXJUUBVFXHX
+      NWCWDZAUUIXNUFXIUUBACFGHNOPWEVEWFWGZVGUUKVLUUCBCIWQXHJUUDUUCFHGCUUEUUGUUF
+      VRUUCCFHGUUEUUGUUFAFHVSXIUUBXEVEAHGVSXIUUBXFVEAGFVSXIUUBXGVEVTUUHUUCWQWAZ
+      XNXHUUJAUULXNUFXIUUBAUULFHGUTXNACFHGNPOWEFHGWHWIVEWFWGWJWKWLVJ
+      $.
+  $}
+
+  ${
+    $d A w $.
+    $d A x $.
+    $d C w $.
+    $d D w $.
+    $d H w $.
+    $d H x $.
+    $d N w $.
+    $d S w $.
+    $d ph w $.
+    $d ph x $.
+    $d w x $.
+    cyc3subg.h1 $e |- C = ( M " ( `' # " { 3 } ) ) $.
+    cyc3subg.h2 $e |- A = ( pmEven ` D ) $.
+    cyc3subg.h3 $e |- S = ( SymGrp ` D ) $.
+    cyc3subg.h4 $e |- N = ( # ` D ) $.
+    cyc3subg.h5 $e |- M = ( toCyc ` D ) $.
+    cyc3subg.h6 $e |- ( ph -> D e. Fin ) $.
+    cyc3subg.h7 $e |- ( ph -> H e. ( SubGrp ` S ) ) $.
+    cyc3subg.h8 $e |- ( ph -> C C_ H ) $.
+    $( Any subgroup of the finite symmetric group containing all three-cycles
+       contains the alternating group. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    cyc3subg $p |- ( ph -> A C_ H ) $=
+      ( vx.wal cv wcel wa vw cgsu co wceq cword wrex cfn wi cyc3genpm biimpd
+      syl imp simprr csubmnd cfv csubg subgsubm ad2antrr wss sswrd simprl
+      sseldd gsumwsubmcl syl2anc eqeltrd rexlimddv ex ssrdv )
+      AQBFAQRZBSZVIFSZAVJTZVIEUARZUBUCZUDZVKUACUEZAVJVOUAVPUFZADUGSZVJVQUHNVRVJ
+      VQBUACDVIEGHIJKLMUIUJUKULVLVMVPSZVOTZTZVIVNFVLVSVOUMWAFEUNUOSZVMFUEZSVNFS
+      AWBVJVTAFEUPUOSWBOFEUQUKURWAVPWCVMAVPWCUSZVJVTACFUSWDPCFUTUKURVLVSVOVAVBF
+      EVMVCVDVEVFVGVH
+      $.
+  $}
+
+  ${
+    $d .+ p $.
+    $d .- p $.
+    $d A p $.
+    $d C p $.
+    $d C q $.
+    $d D p $.
+    $d H p $.
+    $d H q $.
+    $d M p $.
+    $d S p $.
+    $d T p $.
+    $d p ph $.
+    $d p q $.
+    $d ph q $.
+    cyc3nsg.h1 $e |- C = ( M " ( `' # " { 3 } ) ) $.
+    cyc3nsg.h2 $e |- A = ( pmEven ` D ) $.
+    cyc3nsg.h3 $e |- S = ( SymGrp ` D ) $.
+    cyc3nsg.h4 $e |- N = ( # ` D ) $.
+    cyc3nsg.h5 $e |- M = ( toCyc ` D ) $.
+    cyc3nsg.h6 $e |- G = ( S |`s A ) $.
+    cyc3nsg.h7 $e |- .+ = ( +g ` S ) $.
+    cyc3nsg.h8 $e |- .- = ( -g ` S ) $.
+    cyc3nsg.h9 $e |- ( ph -> D e. Fin ) $.
+    cyc3nsg.h10 $e |- ( ph -> 5 <_ N ) $.
+    cyc3nsg.h11 $e |- ( ph -> H e. ( NrmSGrp ` G ) ) $.
+    cyc3nsg.h12 $e |- ( ph -> T e. C ) $.
+    cyc3nsg.h13 $e |- ( ph -> T e. H ) $.
+    $( A normal subgroup of the alternating group on at least five points that
+       contains a three-cycle is the whole alternating group. Proof prepared
+       with AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    cyc3nsg $p |- ( ph -> H = A ) $=
+      ( csubg cfv wcel wss wa cnsg nsgsubg syl wb cfn evpmsubg subsubg mpbid
+      simprd simpld vq cv vp co wceq c5 cle wbr adantr simpr cyc3conja simprr
+      cplusg csg ad2antrr simprl chash ccnv c3 csn cima ctocyc imaeq1i eqtri
+      cyc3evpm sseldd subgcld eqid subgsub syl3anc cvv elexd ressplusg oveqd
+      oveq1d eqtrd cbs subgbas eleqtrd nsgconj eqeltrd rexlimddv ex ssrdv
+      cyc3subg eqssd )
+      AIBAIFUFUGZUHZIBUIZAIHUFUGUHZXHXIUJZAIHUKUGUHZXJUCIHULUMABXGUHZXJXKUNADUO
+      UHZXMUABDFONUPUMZIBFHRUQUMURZUSABCDFIJLMNOPQUAAXHXIXPUTAVACIAVAVBZCUHZXQI
+      UHZAXRUJZXQVCVBZGEVDZYAKVDZVEZXSVCBXTBCDEXQFGJKLVCMNOPQSTAVFLVGVHXRUBVIAX
+      NXRUAVIAXRVJAGCUHXRUDVIVKXTYABUHZYDUJZUJZXQYCIXTYEYDVLYGYCYAGHVMUGZVDZYAH
+      VNUGZVDZIYGYCYBYAYJVDZYKYGXMYBBUHYEYCYLVEAXMXRYFXOVOZYGEBFYAGSYMXTYEYDVPZ
+      AGBUHXRYFACBGAXNCBUIUABCDCJVQVRVSVTWAZWADWBUGZYOWAMJYPYOQWCWDNWEUMUDWFVOW
+      GYNBFHKYJYBYATRYJWHZWIWJYGYBYIYAYJYGEYHYAGAEYHVEZXRYFABWKUHYRABXGXOWLBEFH
+      WKRSWMUMVOWNWOWPYGXLYAHWQUGZUHGIUHZYKIUHAXLXRYFUCVOYGYABYSYNABYSVEZXRYFAX
+      MUUAXOBFHRWRUMVOWSAYTXRYFUEVOYAGYHIHYJYSYSWHYHWHYQWTWJXAXAXBXCXDXEXF
+      $.
+  $}
+
+  ${
+    $d F p $.
+    $d H p $.
+    $d Q p $.
+    $d p ph $.
+    ghmablconjsq.h1 $e |- B = ( Base ` G ) $.
+    ghmablconjsq.h2 $e |- .+ = ( +g ` G ) $.
+    ghmablconjsq.h3 $e |- .- = ( -g ` G ) $.
+    ghmablconjsq.h4 $e |- ( ph -> F e. ( G GrpHom H ) ) $.
+    ghmablconjsq.h5 $e |- ( ph -> H e. Abel ) $.
+    ghmablconjsq.h6 $e |- ( ph -> Q e. B ) $.
+    ghmablconjsq.h7 $e |- ( ph -> E. p e. B ( Q .+ Q ) = ( ( p .+ Q ) .- p ) )
+    $.
+    $( An element conjugate to its square lies in the kernel of every
+       homomorphism to an abelian group. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    ghmablconjsq $p |- ( ph -> ( F ` Q ) = ( 0g ` H ) ) $=
+      ( co cv wceq cfv c0g wcel wa cplusg csg cghm adantr eqid ghmlin syl3anc
+      simprr fveq2d cgrp ghmgrp1 syl simprl grpcl ghmsub oveq1d cbs cabl wf
+      ghmf ffvelcdmd ablcomd 3eqtrd ghmgrp2 grppncan eqtr3d grpsubid syl2anc
+      3eqtr3d rexlimddv )
+      ADDCQZIRZDCQZVOHQZSZDETZGUATZSIBPAVOBUBZVRUCZUCZVSVSGUDTZQZVSGUETZQZVSVSW
+      FQZVSVTWCWEVSVSWFWCVNETZWEVSWCEFGUFQUBZDBUBZWKWIWESAWJWBMUGZAWKWBOUGZWMCW
+      DFGDEDBJKWDUHZUIUJWCWIVQETZVSVOETZWDQZWPWFQZVSWCVNVQEAWAVRUKULWCWOVPETZWP
+      WFQZWPVSWDQZWPWFQWRWCWJVPBUBZWAWOWTSWLWCFUMUBZWAWKXBAXCWBAWJXCMFGEUNUOUGA
+      WAVRUPZWMBCFVODJKUQUJXDBFGVPEHWFVOJLWFUHZURUJWCWSXAWPWFWCWJWAWKWSXASWLXDW
+      MCWDFGVOEDBJKWNUIUJUSWCXAWQWPWFWCGUTTZWDGWPVSXFUHZWNAGVAUBWBNUGWCBXFVOEAB
+      XFEVBZWBAWJXHMFGEBXFJXGVCUOUGZXDVDZWCBXFDEXIWMVDZVEUSVFWCGUMUBZVSXFUBZWPX
+      FUBWRVSSAXLWBAWJXLMFGEVGUOUGZXKXJXFWDGWFVSWPXGWNXEVHUJVFVIUSWCXLXMXMWGVSS
+      XNXKXKXFWDGWFVSVSXGWNXEVHUJWCXLXMWHVTSXNXKXFGWFVSVTXGVTUHXEVJVKVLVM
+      $.
+  $}
+
+  ${
+    $d .+ p $.
+    $d .- p $.
+    $d A i $.
+    $d A j $.
+    $d A k $.
+    $d A p $.
+    $d D i $.
+    $d D j $.
+    $d D k $.
+    $d D p $.
+    $d F i $.
+    $d F j $.
+    $d F k $.
+    $d F p $.
+    $d G p $.
+    $d H i $.
+    $d H j $.
+    $d H k $.
+    $d H p $.
+    $d M p $.
+    $d S p $.
+    $d i j $.
+    $d i k $.
+    $d i p $.
+    $d i ph $.
+    $d j k $.
+    $d j p $.
+    $d j ph $.
+    $d k p $.
+    $d k ph $.
+    $d p ph $.
+    altgablker.h1 $e |- C = ( M " ( `' # " { 3 } ) ) $.
+    altgablker.h2 $e |- A = ( pmEven ` D ) $.
+    altgablker.h3 $e |- S = ( SymGrp ` D ) $.
+    altgablker.h4 $e |- N = ( # ` D ) $.
+    altgablker.h5 $e |- M = ( toCyc ` D ) $.
+    altgablker.h6 $e |- G = ( S |`s A ) $.
+    altgablker.h7 $e |- .+ = ( +g ` S ) $.
+    altgablker.h8 $e |- .- = ( -g ` S ) $.
+    altgablker.h9 $e |- ( ph -> D e. Fin ) $.
+    altgablker.h10 $e |- ( ph -> 5 <_ N ) $.
+    altgablker.h11 $e |- ( ph -> F e. ( G GrpHom H ) ) $.
+    altgablker.h12 $e |- ( ph -> H e. Abel ) $.
+    $( Every homomorphism from the alternating group on at least five points to
+       an abelian group has the whole alternating group as its kernel. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 23-Nov-2026.) $)
+    altgablker $p |- ( ph -> ( `' F " { ( 0g ` H ) } ) = A ) $=
+      ( vi cv vj wne vk w3a wrex ccnv c0g cfv csn cima wceq cvv wcel c3 chash
+      cle wbr cfn elex syl cr 3re a1i cn0 hashcl eqeltrd nn0re c5 5re clt 3lt5
+      ltletrd ltled breq2d mpbid hashge3el3dif syl2anc wa cs3 ad2antrr cnsg
+      cghm co eqid ghmker simpr1 adantr simpr2 simpr3 necomd cycpm3cl2
+      eleqtrrdi cbs wss ctocyc imaeq1i eqtri cyc3evpm sseldd csubg evpmsubg
+      subgbas eleqtrd cplusg csg vp cabl cyc3sq cyc3conja elexd ressplusg oveqd
+      simpr subgcld subgsub syl3anc oveq1d eqtrd eqeq12d rexeqbidva
+      ghmablconjsq wfn wb wf ghmf ffnd fniniseg mpbir2and cyc3nsg ex
+      rexlimdvvva mpd )
+      AUEUFZUGUFZUHZYSUIUFZUHZYTUUBUHZUJZUIDUKUGDUKUEDUKZGULIUMUNZUOUPZBUQZADUR
+      USZUTDVAUNZVBVCZUUFADVDUSZUUJUADVDVEVFZAUTLVBVCUULAUTLUTVGUSAVHVIZALVJUSL
+      VGUSALUUKVJLUUKUQAPVIZAUUMUUKVJUSUADVKVFVLLVMVFZAUTVNLUUOVNVGUSAVOVIUUQUT
+      VNVPVCAVQVIUBVRVSALUUKUTVBUUPVTWAUEUGUIDURWBWCAUUEUUIUEDDUGUIDAYSDUSZYTDU
+      SZUUBDUSZUJZWDZUUEUUIUVBUUEWDZBCDEFYSYTUUBWEJUNZHUUHJKLMNOPQRSTAUUMUVAUUE
+      UAWFZAVNLVBVCUVAUUEUBWFZAUUHHWGUNUSZUVAUUEAGHIWHWIUSZUVGUCHIGUUGUUGWJWKVF
+      WFUVCUVDJVAULUTUOUPZUPZCUVCJDFYSYTUUBURQOAUUJUVAUUEUUNWFZUVBUURUUEAUURUUS
+      UUTWLWMZUVBUUSUUEAUURUUSUUTWNWMZUVBUUTUUEAUURUUSUUTWOWMZUVBUUAUUCUUDWLZUV
+      BUUAUUCUUDWOZUVCYSUUBUVBUUAUUCUUDWNWPZWQMWRZUVCUVDUUHUSZUVDHWSUNZUSZUVDGU
+      NUUGUQZUVCUVDBUVTUVCCBUVDACBWTZUVAUUEAUUMUWCUABCDCUVJDXAUNZUVIUPMJUWDUVIQ
+      XBXCNXDVFWFUVRXEZABUVTUQZUVAUUEABFXFUNZUSZUWFAUUMUWHUABDFONXGVFZBFHRXHVFW
+      FZXIZUVCUVTHXJUNZUVDGHIHXKUNZXLUVTWJZUWLWJUWMWJZAUVHUVAUUEUCWFAIXMUSUVAUU
+      EUDWFUWKUVCUVDUVDEWIZXLUFZUVDEWIZUWQKWIZUQZXLBUKUVDUVDUWLWIZUWQUVDUWLWIZU
+      WQUWMWIZUQZXLUVTUKUVCBCDEUWPFUVDJKLXLMNOPQSTUVFUVEUVCUWPYSUUBYTWEJUNZCUVC
+      JDEFYSYTUUBURQOSUVKUVLUVMUVNUVOUVPUVQXNUVCUXEUVJCUVCJDFYSUUBYTURQOUVKUVLU
+      VNUVMUVCUUBYSUVQWPUVCYTUUBUVPWPUVCYSYTUVOWPWQMWRVLUVRXOUVCUWTUXDXLBUVTUWJ
+      UVCUWQBUSZWDZUWPUXAUWSUXCUXGEUWLUVDUVDUVBEUWLUQZUUEUXFAUXHUVAABURUSUXHABU
+      WGUWIXPBEFHURRSXQVFWMWFZXRUXGUWSUWRUWQUWMWIZUXCUXGUWHUWRBUSUXFUWSUXJUQUVB
+      UWHUUEUXFAUWHUVAUWIWMWFZUXGEBFUWQUVDSUXKUVCUXFXSZUVCUVDBUSUXFUWEWMXTUXLBF
+      HKUWMUWRUWQTRUWOYAYBUXGUWRUXBUWQUWMUXGEUWLUWQUVDUXIXRYCYDYEYFWAYGUVCGUVTY
+      HZUVSUWAUWBWDYIAUXMUVAUUEAUVTIWSUNZGAUVHUVTUXNGYJUCHIGUVTUXNUWNUXNWJYKVFY
+      LWFUVTUUGUVDGYMVFYNYOYPYQYR
+      $.
+  $}
+
+  ${
+    $d D f $.
+    $d I f $.
+    $d J f $.
+    symgpoint.h1 $e |- ( ph -> D e. _V ) $.
+    symgpoint.h2 $e |- ( ph -> I e. D ) $.
+    symgpoint.h3 $e |- ( ph -> J e. D ) $.
+    $( The symmetric group acts transitively on its underlying set. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 1-Dec-2026.) $)
+    symgpoint $p |- ( ph -> E. f e. ( Base ` ( SymGrp ` D ) ) ( f ` I ) = J )
+    $=
+      ( wceq cv cfv csymg cbs wrex wne wa cid cres fveq1 eqeq1d cvv wcel adantr
+      eqid idresperm syl fvresi simpr eqtrd rspcedvdw cs2 ctocyc cycpm2cl
+      cyc2fv1 wo exmidne a1i mpjaodan )
+      ADEIZDBJZKZEIZBCLKZMKZNDEOZAUSPZVBDQCRZKZEIBVGVDUTVGIVAVHEDUTVGSTVFCUAUBZ
+      VGVDUBAVIUSFUCCVCUAVCUDZUEUFVFVHDEVFDCUBZVHDIAVKUSGUCCDUGUFAUSUHUIUJAVEPZ
+      VBDDEUKCULKZKZKZEIBVNVDUTVNIVAVOEDUTVNSTVLVMCVCDEUAVMUDZAVIVEFUCZAVKVEGUC
+      ZAECUBVEHUCZAVEUHZVJUMVLVMCVCDEUAVPVQVRVSVTVJUNUJUSVEUOADEUPUQUR
+      $.
+  $}
+
+  ${
+    $d D f $.
+    $d D j $.
+    $d D k $.
+    $d X f $.
+    $d X j $.
+    $d X k $.
+    $d f j $.
+    $d f k $.
+    $d j k $.
+    $d j ph $.
+    $d k ph $.
+    evpmmove.h1 $e |- ( ph -> D e. Fin ) $.
+    evpmmove.h2 $e |- ( ph -> 3 <_ ( # ` D ) ) $.
+    evpmmove.h3 $e |- ( ph -> X e. D ) $.
+    $( On a finite set of at least three points, some even permutation moves
+       any given point. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 1-Dec-2026.) $)
+    evpmmove $p |- ( ph -> E. f e. ( pmEven ` D ) ( f ` X ) =/= X ) $=
+      ( vj cv vk wne csn cdif wrex cfv cevpm cvv wcel c2 chash cle wbr cfn
+      diffi syl elexd c3 c1 cmin co cr 3re a1i cn0 hashcl nn0red 1re lesub1d
+      mpbid wceq 3m1e2 hashdifsn syl2anc eqcomd breq12d hashge2el2dif wa cs3
+      ctocyc fveq1 neeq1d ccnv cima wss ad2antrr eqid cyc3evpm csymg simpr
+      simpld adantr eldifsn sylib simprd necomd cycpm3cl2 sseldd cyc3fv1
+      eqnetrd rspcedvdw ex rexlimdvva mpd )
+      AHIZJIZKZJCDLZMZNHWRNZDBIZOZDKZBCPOZNZAWRQRSWRTOZUAUBZWSAWRUCACUCRZWRUCRE
+      CWQUDUEUFAUGUHUIUJZCTOZUHUIUJZUAUBZXFAUGXIUAUBXKFAUGXIUHUGUKRAULUMAXIAXGX
+      IUNRECUOUEUPUHUKRAUQUMURUSAXHSXJXEUAXHSUTAVAUMAXEXJAXGDCRZXEXJUTEGCDVBVCV
+      DVEUSHJWRQVFVCAWPXDHWRWRJAWNWRRZWOWRRZVGZVGZWPXDXPWPVGZXBDDWNWOVHCVIOZOZO
+      ZDKBXSXCWTXSUTXAXTDDWTXSVJVKXQXRTVLUGLVMVMZXCXSXQXGYAXCVNAXGXOWPEVOXCYACY
+      AVPXCVPVQUEXQXRCCVROZDWNWOQXRVPZYBVPZACQRXOWPACUCEUFVOZAXLXOWPGVOZXQWNCRZ
+      WNDKZXQXMYGYHVGXPXMWPXPXMXNAXOVSZVTWAWNCDWBWCZVTZXQWOCRZWODKZXQXNYLYMVGXP
+      XNWPXPXMXNYIWDWAWOCDWBWCZVTZXQWNDXQYGYHYJWDZWEZXPWPVSZXQYLYMYNWDZWFWGXQXT
+      WNDXQXRCYBDWNWOQYCYDYEYFYKYOYQYRYSWHYPWIWJWKWLWM
+      $.
+  $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Abelian quotients and the alternating group
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d F q $.
+    $d G q $.
+    $d H q $.
+    $d ph q $.
+    ghmablkerqus.h1 $e |- K = ( `' F " { ( 0g ` H ) } ) $.
+    ghmablkerqus.h2 $e |- ( ph -> F e. ( G GrpHom H ) ) $.
+    ghmablkerqus.h3 $e |- ( ph -> H e. Abel ) $.
+    $( The kernel of a homomorphism into an abelian group is normal, and the
+       quotient by the kernel is abelian. Proof prepared with AI assistance
+       from OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    ghmablkerqus $p |- ( ph -> ( K e. ( NrmSGrp ` G ) /\ ( G /s ( G ~QG K ) )
+    e. Abel ) ) $=
+      ( cnsg cfv wcel cqg co cqus cabl ccnv c0g csn cima wceq a1i cghm eqid
+      ghmker syl eqeltrd crn cress csubg ghmrn subg0 sneqd imaeq2d eqtrd oveq2d
+      vq cv cgim wex c0 wne cgic wbr ghmghmrn cbs subgbas gicqusker brgic sylib
+      n0 subgabl syl2anc gimcnv abliso syl2an ex exlimdv mpd jca )
+      AECIJZKCCELMZNMZOKAEBPZDQJZRZSZVTEWFTAFUAZABCDUBMKZWFVTKGCDBWDWDUCZUDUEUF
+      AWBCCWCDBUGZUHMZQJZRZSZLMZNMZOAWAWOCNAEWNCLAEWFWNWGAWEWMWCAWDWLAWJDUIJKZW
+      DWLTAWHWQGCDBUJUEZWJDWKWDWKUCZWIUKUEULUMUNUOUOAUPUQZWPWKURMZKZUPUSZWPOKZA
+      XAUTVAZXCAWPWKVBVCXEAWPBCWKWNWLWLUCAWHBCWKUBMKGCDWKBWSVDUEWNUCWPUCAWQWJWK
+      VEJTWRWJDWKWSVFUEVGWPWKVHVIUPXAVJVIAXBXDUPAXBXDAWKOKZWTPZWKWPURMKXDXBADOK
+      WQXFHWRWJDWKWSVKVLWPWKWTVMXGWKWPVNVOVPVQVRUFVS
+      $.
+  $}
+
+  ${
+    $d F q $.
+    $d F v $.
+    $d F x $.
+    $d G j $.
+    $d G q $.
+    $d G x $.
+    $d H q $.
+    $d H x $.
+    $d H y $.
+    $d J q $.
+    $d J x $.
+    $d J y $.
+    $d K q $.
+    $d N j $.
+    $d N q $.
+    $d N x $.
+    $d Q j $.
+    $d Q q $.
+    $d Q v $.
+    $d Q x $.
+    $d Q y $.
+    $d j x $.
+    $d ph q $.
+    $d ph x $.
+    $d ph y $.
+    $d q v $.
+    $d q x $.
+    $d x y $.
+    ghmqusnsgabl.h1 $e |- K = ( `' F " { ( 0g ` H ) } ) $.
+    ghmqusnsgabl.h2 $e |- Q = ( G /s ( G ~QG N ) ) $.
+    ghmqusnsgabl.h3 $e |- J = ( v e. ( Base ` Q ) |-> U. ( F " v ) ) $.
+    ghmqusnsgabl.h4 $e |- ( ph -> F e. ( G GrpHom H ) ) $.
+    ghmqusnsgabl.h5 $e |- ( ph -> F : ( Base ` G ) -onto-> ( Base ` H ) ) $.
+    ghmqusnsgabl.h6 $e |- ( ph -> N e. ( NrmSGrp ` G ) ) $.
+    ghmqusnsgabl.h7 $e |- ( ph -> N C_ K ) $.
+    ghmqusnsgabl.h8 $e |- ( ph -> Q e. Abel ) $.
+    $( If a surjective homomorphism kills a normal subgroup with abelian
+       quotient, its target group is abelian. Proof prepared with AI assistance
+       from OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    ghmqusnsgabl $p |- ( ph -> H e. Abel ) $=
+      ( vx.wal vy.tru cplusg cfv cbs eqid cv wcel w3a cghm co wceq simp1 c0g vq
+      cima cuni cmpt imaeq2 unieqd cbvmptv eqtri ghmqusnsg syl simp2 simp3
+      ghmlin syl3anc wf crn wfo ghmf frnd vj cqg cec ccom wss rncoss a1i cnsg
+      qusghm 3syl fcod ffnd wa adantr simpr fvco3d cvv id eceq1d ovex ecexg
+      mp1i fvmptd3 fveq2d ghmqusnsglem1 3eqtrd eqfnfvd rneqd forn eqtrd sseq1d
+      mpbid eqssd dffo2 sylanbrc ghmabl )
+      ARSCTUAZFTUAZGCFCUBUAZFUBUAZXIUCZXJUCZXGUCZXHUCZARUDZXIUEZSUDZXIUEZUFZGCF
+      UGUHUEZXPXRXOXQXGUHGUAXOGUAXQGUAXHUHUIXSAXTAXPXRUJACDEFGHIFUKUAZULYAUCZMJ
+      KGBXIDBUDZUMZUNZUOULXIDULUDZUMZUNZUOLBXIYEULYHYCYFUIYDYGYCYFDUPUQURUSZPOU
+      TZVAAXPXRVBAXPXRVCXGXHCFXOGXQXIXKXMXNVDVEAXIXJGVFZGVGZXJUIXIXJGVHAXTYKYJC
+      FGXIXJXKXLVIVAZAYLXJAXIXJGYMVJAGVKEUBUAZVKUDZEIVLUHZVMZUOZVNZVGZYLVOZXJYL
+      VOUUAAGYRVPVQAYTXJYLAYTDVGZXJAYSDARYNYSDAYNXJYSAYNXIXJGYRYMAIEVRUAUEZYREC
+      UGUHUEYNXIYRVFZOVKYRECYNIYNUCZKYRUCZVSECYRYNXIUUEXKVIVTZWAWBAYNXJDADEFUGU
+      HUEZYNXJDVFMEFDYNXJUUEXLVIVAWBAXOYNUEZWCZXOYSUAXOYRUAZGUAXOYPVMZGUAXODUAU
+      UJYNXIXOGYRAUUDUUIUUGWDAUUIWEZWFUUJUUKUULGUUJVKXOYQUULYNYRWGUUFYOXOUIZYOX
+      OYPUUNWHWIUUMYPWGUEUULWGUEUUJEIVLWJXOWGYPWKWLWMWNUUJCDEFGHIXOYAULYBAUUHUU
+      IMWDJKYIAIHVOUUIPWDAUUCUUIOWDUUMWOWPWQWRAYNXJDVHUUBXJUINYNXJDWSVAWTXAXBXC
+      XIXJGXDXEQXF
+      $.
+  $}
+
+  ${
+    $d F j $.
+    $d F v $.
+    $d F x $.
+    $d G v $.
+    $d H j $.
+    $d H v $.
+    $d H x $.
+    $d N j $.
+    $d N v $.
+    $d N x $.
+    $d j ph $.
+    $d j v $.
+    $d j x $.
+    $d ph x $.
+    ghmqusimaabl.h1 $e |- ( ph -> F e. ( G GrpHom H ) ) $.
+    ghmqusimaabl.h2 $e |- ( ph -> F : ( Base ` G ) -onto-> ( Base ` H ) ) $.
+    ghmqusimaabl.h3 $e |- ( ph -> N e. ( NrmSGrp ` G ) ) $.
+    ghmqusimaabl.h4 $e |- ( ph -> ( G /s ( G ~QG N ) ) e. Abel ) $.
+    $( A surjective group homomorphism preserves abelianness of the quotient by
+       a normal subgroup when taking its image. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    ghmqusimaabl $p |- ( ph -> ( H /s ( H ~QG ( F " N ) ) ) e. Abel ) $=
+      ( vv cqg co cqus vj cbs cfv cv cima cec cmpt ccom cuni ccnv c0g csn eqid
+      cghm wcel cnsg crn wceq wfo forn syl ghmnsgima syl3anc qusghm ghmco
+      syl2anc cqs cvv cgrp eqidd wer csubg nsgsubg eqger fvex a1i erex sylc
+      ghmgrp2 quslem wb qusbas foeq3 mpbid foco vx.wal wa wf ghmf adantr ffnd
+      wss subgss simpr sseldd fvco3d fnfvimad qusker eleqtrrd wfn elpreima
+      simprd eqeltrd elpreimad ex ssrdv ghmqusnsgabl )
+      AJCCEKLMLZNDOPZNQDBERZKLZSTZBUAZCDXDMLZJXAOPXFJQRUBTZXFUCXGUDPZUEZRZEXKUF
+      XAUFXHUFAXEDXGUGLUHZBCDUGLUHZXFCXGUGLUHZAXCDUIPUHZXLAXMECUIPUHZBUJXBUKZXO
+      FHACOPZXBBULZXQGXRXBBUMUNCDEBXBXBUFZUOUPZNXEDXGXBXCXTXGUFZXEUFZUQUNZFCDXG
+      XEBURUSZAXBXGOPZXEULZXSXRYFXFULAXBXBXDUTZXEULZYGANXDDXGXEXBVAVBAXGVCZAXBV
+      CZYCAXBXDVDZXBVAUHZXDVAUHAXCDVEPUHZYLAXOYNYAXCDVFUNXDDXBXCXTXDUFVGUNYMADO
+      VHVIXBXDVAVJVKZAXMDVBUHFCDBVLUNZVMAYHYFUKYIYGVNAXDDXGXBVAVBYJYKYOYPVOYHYF
+      XBXEVPUNVQGXRXBYFXEBVRUSHAVSEXKAVSQZEUHZYQXKUHAYRVTZXRYQXJXFYSXRYFXFAXRYF
+      XFWAZYRAXNYTYECXGXFXRYFXRUFZYFUFZWBUNWCWDYSEXRYQAEXRWEZYRAECVEPUHZUUCAXPU
+      UDHECVFUNXRECUUAWFUNWCAYRWGZWHZYSYQXFPYQBPZXEPZXJYSXRXBYQXEBAXRXBBWAZYRAX
+      MUUIFCDBXRXBUUAXTWBUNWCZUUFWIYSUUGXBUHZUUHXJUHZYSUUGXEUCXJRZUHZUUKUULVTZY
+      SUUGXCUUMYSXRYQEBYSXRXBBUUJWDUUFUUEWJAUUMXCUKZYRAXOUUPYANXEXCDXGXBXIXTYCY
+      BXIUFWKUNWCWLYSXEXBWMUUNUUOVNYSXBYFXEAXBYFXEWAZYRAXLUUQYDDXGXEXBYFXTUUBWB
+      UNWCWDXBUUGXJXEWNUNVQWOWPWQWRWSIWT
+      $.
+  $}
+
+  ${
+    ghmserima.h1 $e |- ( ph -> F e. ( G GrpHom H ) ) $.
+    ghmserima.h2 $e |- ( ph -> M e. ( SubGrp ` G ) ) $.
+    ghmserima.h3 $e |- ( ph -> N e. ( NrmSGrp ` ( G |`s M ) ) ) $.
+    ghmserima.h4 $e |- ( ph -> ( ( G |`s M ) /s ( ( G |`s M ) ~QG N ) ) e. Abel
+    ) $.
+    $( A homomorphism carries a step of a subgroup series with abelian quotient
+       to a step with abelian quotient in the image series. Proof prepared with
+       AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    ghmserima $p |- ( ph -> ( ( F " N ) e. ( NrmSGrp ` ( H |`s ( F " M ) ) ) /\
+    ( ( H |`s ( F " M ) ) /s ( ( H |`s ( F " M ) ) ~QG ( F " N ) ) ) e. Abel )
+    ) $=
+      ( cima cress co cnsg cfv wcel cqg cqus cabl cres cghm crn cbs wceq csubg
+      eqid resghm syl2anc ghmghmrn syl df-ima oveq2i eleqtrrdi eqcomi a1i
+      ghmima subgbas eqtrd ghmnsgima syl3anc wss nsgsubg subgss eqcomd sseq2d
+      mpbid resima2 eleq1d oveq2d wf wfo ghmf dffo2 sylanbrc ghmqusimaabl
+      eqeltrrd jca )
+      ABFKZDBEKZLMZNOZPZVTVTVRQMZRMZSPABETZFKZWAPZWBAWECELMZVTUAMZPZFWHNOPZWEUB
+      ZVTUCOZUDZWGAWEWHDWLLMZUAMZWIAWEWHDUAMPZWEWPPABCDUAMPZECUEOPZWQGHCDWHBEWH
+      UFZUGUHWHDWOWEWOUFUIUJVTWOWHUAVSWLDLBEUKZULULUMZIAWLVSWMWLVSUDAVSWLXAUNUO
+      AVSDUEOPZVSWMUDAWRWSXCGHCDEBUPUHVSDVTVTUFUQUJURZWHVTFWEWMWMUFZUSUTAWFVRWA
+      AFEVAZWFVRUDAFWHUCOZVAZXFAFWHUEOPZXHAWKXIIFWHVBUJXGFWHXGUFZVCUJAXGEFAEXGA
+      WSEXGUDHECWHWTUQUJVDVEVFBFEVGUJZVHVFAVTVTWFQMZRMWDSAXLWCVTRAWFVRVTQXKVIVI
+      AWEWHVTFXBAXGWMWEVJZWNXGWMWEVKAWJXMXBWHVTWEXGWMXJXEVLUJXDXGWMWEVMVNIJVOVP
+      VQ
+      $.
+  $}
+
+  ${
+    $d J x $.
+    $d R x $.
+    altgablqus.h1 $e |- C = ( M " ( `' # " { 3 } ) ) $.
+    altgablqus.h2 $e |- A = ( pmEven ` D ) $.
+    altgablqus.h3 $e |- S = ( SymGrp ` D ) $.
+    altgablqus.h4 $e |- N = ( # ` D ) $.
+    altgablqus.h5 $e |- M = ( toCyc ` D ) $.
+    altgablqus.h6 $e |- .+ = ( +g ` S ) $.
+    altgablqus.h7 $e |- .- = ( -g ` S ) $.
+    altgablqus.h8 $e |- R = ( S |`s X ) $.
+    altgablqus.h9 $e |- ( ph -> D e. Fin ) $.
+    altgablqus.h10 $e |- ( ph -> 5 <_ N ) $.
+    altgablqus.h11 $e |- ( ph -> X e. ( SubGrp ` S ) ) $.
+    altgablqus.h12 $e |- ( ph -> A C_ X ) $.
+    altgablqus.h13 $e |- ( ph -> J e. ( NrmSGrp ` R ) ) $.
+    altgablqus.h14 $e |- ( ph -> ( R /s ( R ~QG J ) ) e. Abel ) $.
+    $( If a subgroup of a finite symmetric group contains the alternating group
+       on at least five points, every normal subgroup with abelian quotient
+       also contains the alternating group. Proof prepared with AI assistance
+       from OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    altgablqus $p |- ( ph -> A C_ J ) $=
+      ( vx.wal cbs cfv cv cqg co cec cmpt ccnv cqus c0g csn cima cin cres cress
+      eqid cghm wcel csubg cnsg qusghm syl wss cfn evpmsubg wa wb subsubg
+      mpbir2and resghm syl2anc wceq a1i oveq1d cvv elexd ressabs eqtrd eleqtrd
+      altgablker wfun wf ghmf ffun respreima eqtr3d inss1 eqsstrd qusker
+      sseqtrd )
+      ABUGFUHUIZUGUJFHUKULZUMUNZUOFWSUPULZUQUIZURZUSZHABXDBUTZXDAWTBVAZUOXCUSZB
+      XEABCDEGXFGBVBULZXAIJKMNOPQXHVCRSUAUBAXFFBVBULZXAVDULZXHXAVDULAWTFXAVDULV
+      EZBFVFUIVEZXFXJVEAHFVGUIVEZXKUEUGWTFXAWRHWRVCZXAVCZWTVCZVHVIZAXLBGVFUIZVE
+      ZBLVJZADVKVEXSUABDGONVLVIUDALXRVEXLXSXTVMVNUCBLGFTVOVIVPFXAXIWTBXIVCVQVRA
+      XIXHXAVDAXIGLVBULZBVBULZXHAFYABVBFYAVSATVTWAALWBVEXTYBXHVSALXRUCWCUDLBGWB
+      WDVRWEWAWFUFWGAWTWHZXGXEVSAWRXAUHUIZWTWIZYCAXKYEXQFXAWTWRYDXNYDVCWJVIWRYD
+      WTWKVIXCBWTWLVIWMXEXDVJAXDBWNVTWOAXMXDHVSUEUGWTHFXAWRXBXNXPXOXBVCWPVIWQ
+      $.
+  $}
+
+  ${
+    $d A k $.
+    $d A x $.
+    $d L k $.
+    $d L x $.
+    $d T k $.
+    $d T x $.
+    $d k ph $.
+    $d k x $.
+    $d ph x $.
+    symaltseries.h1 $e |- A = ( pmEven ` D ) $.
+    symaltseries.h2 $e |- S = ( SymGrp ` D ) $.
+    symaltseries.h3 $e |- N = ( # ` D ) $.
+    symaltseries.h4 $e |- ( ph -> D e. Fin ) $.
+    symaltseries.h5 $e |- ( ph -> 5 <_ N ) $.
+    symaltseries.h6 $e |- ( ph -> L e. NN0 ) $.
+    symaltseries.h7 $e |- ( ph -> T : ( 0 ... L ) --> ( SubGrp ` S ) ) $.
+    symaltseries.h8 $e |- ( ph -> ( T ` 0 ) = ( Base ` S ) ) $.
+    symaltseries.h9 $e |- ( ( ( ph /\ k e. NN0 ) /\ k < L ) -> ( T ` ( k + 1 )
+    ) e. ( NrmSGrp ` ( S |`s ( T ` k ) ) ) ) $.
+    symaltseries.h10 $e |- ( ( ( ph /\ k e. NN0 ) /\ k < L ) -> ( ( S |`s ( T `
+    k ) ) /s ( ( S |`s ( T ` k ) ) ~QG ( T ` ( k + 1 ) ) ) ) e. Abel ) $.
+    $( In a finite symmetric group on at least five points, the final subgroup
+       in a subnormal series from the whole group with abelian quotients
+       contains the alternating group. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 1-Dec-2026.) $)
+    symaltseries $p |- ( ph -> A C_ ( T ` L ) ) $=
+      ( cfv wss id cn0 wcel cle wbr wi cr nn0re syl leidd vx.wal cv cc0 c1
+      caddc co wceq fveq2 sseq2d imbi2d cbs cfn csubg evpmsubg eqid subgss 3syl
+      sseqtrrd a1i clt w3a wa ctocyc chash ccnv c3 csn cima cplusg cress csg
+      simpr c5 cfz wf simpll fvffz0 syl2anc adantr mpd cnsg simp2 jca simp3 cqg
+      cqus cabl altgablqus ex fnn0ind syl3anc )
+      AABGESZTZAUAAGUBUCZXDGGUDUEAXCUFZNNAGAXDGUGUCNGUHUIUJABUKULZESZTZUFABUMES
+      ZTZUFZABFULZESZTZUFZABXLUNUOUPZESZTZUFZXEUKFGGXFUMUQZXHXJAXTXGXIBXFUMEURU
+      SUTXFXLUQZXHXNAYAXGXMBXFXLEURUSUTXFXPUQZXHXRAYBXGXQBXFXPEURUSUTXFGUQZXHXC
+      AYCXGXBBXFGEURUSUTXKXDABDVASZXIACVBUCZBDVCSZUCBYDTLBCDJIVDYDBDYDVEVFVGPVH
+      VIXDXLUBUCZXLGVJUEZVKZXOXSYIXOVLZAXRYJAVLZBCVMSZVNVOVPVQVRVRZCDVSSZDXMVTU
+      PZDXQYLDWASZHXMYMVEIJKYLVEYNVEYPVEYOVEYKAYEYJAWBZLUIYKAWCHUDUEYQMUIYKYIUM
+      GWDUPYFEWEZXMYFUCYIXOAWFZYKAYRYQOUIEXLGYFWGWHYKAXNYQYJXOAYIXOWBWIWJYKAYGV
+      LZYHXQYOWKSUCYKAYGYQYKYIYGYSXDYGYHWLUIWMZYKYIYHYSXDYGYHWNUIZQWHYKYTYHYOYO
+      XQWOUPWPUPWQUCUUAUUBRWHWRWSWSWTXAWJ
+      $.
+  $}
+
+  ${
+    $d D i $.
+    $d D k $.
+    $d F i $.
+    $d F k $.
+    $d L i $.
+    $d L k $.
+    $d T i $.
+    $d T k $.
+    $d i k $.
+    $d i ph $.
+    $d k ph $.
+    symaltserima.h1 $e |- ( ph -> D e. Fin ) $.
+    symaltserima.h2 $e |- ( ph -> 5 <_ ( # ` D ) ) $.
+    symaltserima.h3 $e |- ( ph -> L e. NN0 ) $.
+    symaltserima.h4 $e |- ( ph -> T : ( 0 ... L ) --> ( SubGrp ` G ) ) $.
+    symaltserima.h5 $e |- ( ph -> ( T ` 0 ) = ( Base ` G ) ) $.
+    symaltserima.h6 $e |- ( ( ( ph /\ k e. NN0 ) /\ k < L ) -> ( T ` ( k + 1 )
+    ) e. ( NrmSGrp ` ( G |`s ( T ` k ) ) ) ) $.
+    symaltserima.h7 $e |- ( ( ( ph /\ k e. NN0 ) /\ k < L ) -> ( ( G |`s ( T `
+    k ) ) /s ( ( G |`s ( T ` k ) ) ~QG ( T ` ( k + 1 ) ) ) ) e. Abel ) $.
+    symaltserima.h8 $e |- ( ph -> F e. ( G GrpHom ( SymGrp ` D ) ) ) $.
+    symaltserima.h9 $e |- ( ph -> F : ( Base ` G ) -onto-> ( Base ` ( SymGrp `
+    D ) ) ) $.
+    $( The image of the final subgroup in a subnormal series with abelian
+       quotients contains the alternating group under a homomorphism onto a
+       finite symmetric group on at least five points. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       1-Dec-2026.) $)
+    symaltserima $p |- ( ph -> ( pmEven ` D ) C_ ( F " ( T ` L ) ) ) $=
+      ( cevpm cfv vi cc0 cfz co cv cima cmpt csymg chash eqid csubg wcel wa
+      cghm adantr wf simpr ffvelcdmd ghmima syl2anc fmptd cbs cvv wceq fveq2
+      imaeq2d cn0 cle wbr w3a 0nn0 a1i nn0ge0d 3jca elfz2nn0 sylibr ghmf syl
+      fvex fex imaexg fvmptd3 cdm crn fdmd eqcomd imadmrn wfo forn 3eqtrd clt
+      c1 caddc cress cnsg cqg cqus cabl ad2antrr cr wi nn0re ltle syldbl2
+      ghmserima simpld cn nn0p1nn nnnn0 cz wb nn0z zltp1le mpbid oveq2d fveq2d
+      eleq12d mpbird oveq12d simprd eqeltrd symaltseries nn0fz0 sylib sseqtrd )
+      ABQRZGSTGUAUBZESUCZCRZUDZUEZREGCRZUDZAYDBBUFRZYIDGBUGRZYDUHYLUHYMUHHIJASY
+      EYHYLUIRZYIAYFYEUJZUKZEFYLULUBUJZYGFUIRZUJYHYNUJAYQYOOUMYPYEYRYFCAYEYRCUN
+      ZYOKUMAYOUOUPFYLYGEUQURYIUHZUSATYIRETCRZUDZEFUTRZUDZYLUTRZASTYHUUBYEYIVAY
+      TYFTVBYGUUAEYFTCVCVDATVEUJZGVEUJZTGVFVGZVHTYEUJAUUFUUGUUHUUFAVIVJJAGJVKVL
+      TGVMVNAEVAUJZUUBVAUJAUUCUUEEUNZUUCVAUJZUUIAYQUUJOFYLEUUCUUEUUCUHUUEUHVOVP
+      ZUUKAFUTVQVJUUCUUEVAEVRURZEUUAVAVSVPVTAUUAUUCELVDAUUDEEWAZUDZEWBZUUEAUUCU
+      UNEAUUNUUCAUUCUUEEUULWCWDVDUUOUUPVBAEWEVJAUUCUUEEWFUUPUUEVBPUUCUUEEWGVPWH
+      WHADUCZVEUJZUKZUUQGWIVGZUKZUUQWJWKUBZYIRZYLUUQYIRZWLUBZWMRZUJEUVBCRZUDZYL
+      EUUQCRZUDZWLUBZWMRZUJZUVAUVMUVKUVKUVHWNUBZWOUBZWPUJZUVAEFYLUVIUVGAYQUURUU
+      TOWQUVAYEYRUUQCAYSUURUUTKWQUVAUURUUGUUQGVFVGZVHUUQYEUJUVAUURUUGUVQUUSUURU
+      UTAUURUOUMZAUUGUURUUTJWQZUUSUUTUVQUVAUUQWRUJZGWRUJZUUTUVQWSUVAUURUVTUVRUU
+      QWTVPUVAUUGUWAUVSGWTVPUUQGXAURXBVLUUQGVMVNZUPMNXCZXDUVAUVCUVHUVFUVLUVASUV
+      BYHUVHYEYIVAYTYFUVBVBYGUVGEYFUVBCVCVDUVAUVBVEUJZUUGUVBGVFVGZVHUVBYEUJUVAU
+      WDUUGUWEUVAUVBXEUJZUWDUVAUURUWFUVRUUQXFVPUVBXGVPUVSUVAUUTUWEUUSUUTUOUVAUU
+      QXHUJZGXHUJZUUTUWEXIUVAUURUWGUVRUUQXJVPUVAUUGUWHUVSGXJVPUUQGXKURXLVLUVBGV
+      MVNAUVHVAUJZUURUUTAUUIUWIUUMEUVGVAVSVPWQVTZUVAUVEUVKWMUVAUVDUVJYLWLUVASUU
+      QYHUVJYEYIVAYTYFUUQVBYGUVIEYFUUQCVCVDUWBAUVJVAUJZUURUUTAUUIUWKUUMEUVIVAVS
+      VPWQVTXMZXNXOXPUVAUVEUVEUVCWNUBZWOUBUVOWPUVAUVEUVKUWMUVNWOUWLUVAUVEUVKUVC
+      UVHWNUWLUWJXQXQUVAUVMUVPUWCXRXSXTASGYHYKYEYIVAYTYFGVBYGYJEYFGCVCVDAUUGGYE
+      UJJGYAYBAUUIYKVAUJUUMEYJVAVSVPVTYC
+      $.
   $}
 
 $(

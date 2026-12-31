@@ -8,6 +8,7 @@ $(
   Includes additional proofs by Owen Orger, Xander Mackay and Claude.
   See verification/orgerset/README.md for provenance and selection records.
 $)
+  $c Split1p $.
   $c ! " "> "s # #b #p & ''' '''' ( (( (+)m (,) (,] (/) (x) (| ) )) ). * *Met
   *MetSp *Q *Ring *e *p *r *rf + ++ +- +N +P +P. +Q +R +cc +e +f +g +no +o +oo
   +pQ +r +s , ,, ,~ - --> -. -.g -/\ -1-1-> -1-1-onto-> -1R -> ->g -Mgm-> -R
@@ -309,6 +310,9 @@ $)
   vorgp36 $f setvar orgp36 $.
 
 $( $t
+  htmldef "Split1p" as "Split<sub>1p</sub>";
+  althtmldef "Split1p" as "Split<sub>1p</sub>";
+  latexdef "Split1p" as "\mathrm{Split}_{1p}";
 htmldef "rvExp" as "rvExp";
 althtmldef "rvExp" as "rvExp";
 latexdef "rvExp" as "\operatorname{rvExp}";

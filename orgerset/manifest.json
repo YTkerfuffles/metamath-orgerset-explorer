@@ -1,15 +1,15 @@
 {
-  "sha256": "13dd1330c501d5eaf897d5e1c63c0a0cbd59cce8f04597d8da1e222e7113445f",
+  "sha256": "c8733d44c602ea6b063b3a26e22da52b24830d3ddc1cac4b1c1a177438bf9825",
   "parts": [
     {
       "file": "01-classical-first-order-logic-with-equality.mm",
       "title": "CLASSICAL FIRST-ORDER LOGIC WITH EQUALITY",
-      "sha256": "94285c28f3a4ad8b654c9285fee9d486a98bf120f15dc6c38977088d42982c9a"
+      "sha256": "a1f087d30c9c657854e991b8977a7fa212175ccd0891e8d383434ca9a1ea61f1"
     },
     {
       "file": "02-zf-zermelo-fraenkel-set-theory.mm",
       "title": "ZF (ZERMELO-FRAENKEL) SET THEORY",
-      "sha256": "09b90103b34edeedae2312fbf9ced0e25a83a6bcb16913cb607e3faad627d7a3"
+      "sha256": "3b723e549e11fbfd26d636a7aac009cb43f733c9c02eb6696f8e82d5a415089f"
     },
     {
       "file": "03-tg-tarski-grothendieck-set-theory.mm",
@@ -19,7 +19,7 @@
     {
       "file": "04-real-and-complex-numbers.mm",
       "title": "REAL AND COMPLEX NUMBERS",
-      "sha256": "9ad3ac00d9b74e6b2ca370e43cdcb85247c9bbc48cb0306d0565ea284c1dc762"
+      "sha256": "804f73c843166758955ec34c55a3c97049b16b4d17fb723ef92cfe978b5cd51f"
     },
     {
       "file": "05-elementary-number-theory.mm",
@@ -44,7 +44,7 @@
     {
       "file": "09-basic-algebraic-structures.mm",
       "title": "BASIC ALGEBRAIC STRUCTURES",
-      "sha256": "1264fa7921ddcf09bd4495420521ba3ae40288cf50cd46345afa2d9225de5ce1"
+      "sha256": "cb4abcbab890c60ee3b64c55a030e7b5c3ae0f8acf7132cc5fa76e77475a6408"
     },
     {
       "file": "10-basic-linear-algebra.mm",
@@ -54,7 +54,7 @@
     {
       "file": "11-basic-topology.mm",
       "title": "BASIC TOPOLOGY",
-      "sha256": "18d143aabae7e6f01dd2c3110213fa4f66d0a505d6e4a3cfa01aebf232364868"
+      "sha256": "121dee212b0452269d48120891ac51090a7c60f8870915699c0d2f43f39d80ea"
     },
     {
       "file": "12-real-analysis.mm",
@@ -64,7 +64,7 @@
     {
       "file": "13-basic-real-and-complex-functions.mm",
       "title": "BASIC REAL AND COMPLEX FUNCTIONS",
-      "sha256": "b3da5ff3fbeddba7b6dd36f1f3c8817651c7a090fca9397a1e6e745d7ad15f0b"
+      "sha256": "390c44632961f00daed8d64fb1e9b088e2b7a64511b22981b7a704330a676738"
     },
     {
       "file": "14-complex-analysis.mm",
@@ -114,15 +114,20 @@
     {
       "file": "23-functional-analysis.mm",
       "title": "FUNCTIONAL ANALYSIS",
-      "sha256": "578199e90f2525a4e6434d213c8134b927d11afb4b1a49c478dc4bb17a15b075"
+      "sha256": "0e592114ce6c25b899b255200cda839f2782d6ff8419f2a17c71428d7e902c5d"
     },
     {
-      "file": "24-towards-the-extended-riemann-hypothesis.mm",
+      "file": "24-galois-theory.mm",
+      "title": "GALOIS THEORY",
+      "sha256": "fc55d4aecc75ac36c7a020980cf436a427efc875df885a687fd9e3bbec2b1769"
+    },
+    {
+      "file": "25-towards-the-extended-riemann-hypothesis.mm",
       "title": "TOWARDS THE EXTENDED RIEMANN HYPOTHESIS",
-      "sha256": "a32c134a45000125053dc2051351e41f6adc54cf65b855d86f6ea8a52c50f15c"
+      "sha256": "f54c8d737bb861314c9399323d67d14a56be325cb0ae6d07e0915b497fa94174"
     },
     {
-      "file": "25-miscellanea.mm",
+      "file": "26-miscellanea.mm",
       "title": "MISCELLANEA",
       "sha256": "af9f9e35d68f1b958f28d175995bd8db6aa4c9b02afecfeb7f2dc58faf5a2c32"
     }

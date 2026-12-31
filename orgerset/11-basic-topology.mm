@@ -41164,6 +41164,1000 @@ $)
     TUYRUYPUYSUYTYLDLVUFUCVVNCGVUAYBLVUFCVUBYBLVUFAVUDCWWFWWGVUCYB $.
   $}
 
+  ${
+    rhmrlreg.h1 $e |- ( ph -> R e. IDomn ) $.
+    rhmrlreg.h2 $e |- ( ph -> S e. IDomn ) $.
+    rhmrlreg.h3 $e |- ( ph -> J e. ( R RingHom S ) ) $.
+    rhmrlreg.h4 $e |- ( ph -> J : ( Base ` R ) -1-1-> ( Base ` S ) ) $.
+    rhmrlreg.h5 $e |- ( ph -> X e. ( RLReg ` R ) ) $.
+    $( An injective homomorphism of integral domains preserves allowable
+       denominators. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 3-Dec-2026.) $)
+    rhmrlreg $p |- ( ph -> ( J ` X ) e. ( RLReg ` S ) ) $=
+      ( cdomn wcel cfv cbs c0g wne crlreg idomdomd crh co wf eqid rhmf syl wss
+      rrgss a1i sseldd ffvelcdmd wceq wn cnzr domnnzr rrgnz nelneq syl2anc wf1
+      wb idomringd ringgrpd grpidcld f1fveq syl12anc mtbird rhm0 eqeq2d mtbid
+      df-ne sylibr domnrrg syl3anc )
+      ACKLEDMZCNMZLVLCOMZPZVLCQMZLACGRABNMZVMEDADBCSTLZVQVMDUAHVQVMBCDVQUBZVMUB
+      ZUCUDABQMZVQEWAVQUEAVQBWAWAUBZVSUFUGJUHZUIAVLVNUJZUKVOAVLBOMZDMZUJZWDAWGE
+      WEUJZAEWALWEWALUKZWHUKJABULLZWIABKLWJABFRBUMUDBWAWEWBWEUBZUNUDEWEWAUOUPAV
+      QVMDUQEVQLWEVQLWGWHURIWCAVQBWEVSWKABABFUSUTVAVQVMEWEDVBVCVDAWFVNVLAVRWFVN
+      UJHBCDWEVNWKVNUBZVEUDVFVGVLVNVHVIVMCVPVLVNVTVPUBWLVJVK
+      $.
+  $}
+
+  ${
+    rimrlreg.h1 $e |- ( ph -> R e. IDomn ) $.
+    rimrlreg.h2 $e |- ( ph -> S e. IDomn ) $.
+    rimrlreg.h3 $e |- ( ph -> J e. ( R RingIso S ) ) $.
+    rimrlreg.h4 $e |- ( ph -> X e. ( RLReg ` R ) ) $.
+    $( A ring isomorphism of integral domains preserves allowable denominators.
+       This is a special case of ~ rhmrlreg . Proof prepared with AI assistance
+       from OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rimrlreg $p |- ( ph -> ( J ` X ) e. ( RLReg ` S ) ) $=
+      ( crs co wcel crh rimrhm syl cbs cfv wf1o wf1 eqid rimf1o f1of1 rhmrlreg
+      )
+      ABCDEFGADBCJKLZDBCMKLHBCDNOABPQZCPQZDRZUEUFDSAUDUGHUEUFBCDUETUFTUAOUEUFDU
+      BOIUC
+      $.
+  $}
+
+  ${
+    rhmfracerl.h1 $e |- ( ph -> R e. IDomn ) $.
+    rhmfracerl.h2 $e |- ( ph -> S e. IDomn ) $.
+    rhmfracerl.h3 $e |- ( ph -> J e. ( R RingHom S ) ) $.
+    rhmfracerl.h4 $e |- ( ph -> J : ( Base ` R ) -1-1-> ( Base ` S ) ) $.
+    rhmfracerl.h5 $e |- ( ph -> E e. ( Base ` R ) ) $.
+    rhmfracerl.h6 $e |- ( ph -> F e. ( RLReg ` R ) ) $.
+    rhmfracerl.h7 $e |- ( ph -> G e. ( Base ` R ) ) $.
+    rhmfracerl.h8 $e |- ( ph -> H e. ( RLReg ` R ) ) $.
+    $( An injective homomorphism of integral domains preserves and reflects
+       equivalence of fraction representatives. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       3-Dec-2026.) $)
+    rhmfracerl $p |- ( ph -> ( <. E , F >. ( R ~RL ( RLReg ` R ) ) <. G , H >.
+    <-> <. ( J ` E ) , ( J ` F ) >. ( S ~RL ( RLReg ` S ) ) <. ( J ` G ) , ( J
+    ` H ) >. ) ) $=
+      ( cop crlreg cfv cerl co wbr cmulr wceq cbs eqid idomcringd fracerl wf1
+      wcel wb idomringd wss rrgss a1i sseldd ringcld f1fveq syl12anc crh rhmmul
+      syl3anc eqeq12d bitr3d wf rhmf syl ffvelcdmd rhmrlreg bicomd 3bitrd )
+      ADEQFGQBBRSZTUAZUBDGBUCSZUAZFEVNUAZUDZDHSZGHSZCUCSZUAZFHSZEHSZVTUAZUDZVRW
+      CQWBVSQCCRSTUAZUBZABUESZVMBVNDEFGWHUFZVNUFZVMUFABIUGMONPUHAVOHSZVPHSZUDZV
+      QWEAWHCUESZHUIVOWHUJVPWHUJWMVQUKLAWHBVNDGWIWJABIULZMAVLWHGVLWHUMAWHBVLVLU
+      FWIUNUOZPUPZUQAWHBVNFEWIWJWOOAVLWHEWPNUPZUQWHWNVOVPHURUSAWKWAWLWDAHBCUTUA
+      UJZDWHUJGWHUJWKWAUDKMWQDGBCVNVTHWHWIWJVTUFZVAVBAWSFWHUJEWHUJWLWDUDKOWRFEB
+      CVNVTHWHWIWJWTVAVBVCVDAWGWEAWNWFCVTVRWCWBVSWNUFZWTWFUFACJUGAWHWNDHAWSWHWN
+      HVEKWHWNBCHWIXAVFVGZMVHAWHWNFHXBOVHABCHEIJKLNVIABCHGIJKLPVIUHVJVK
+      $.
+  $}
+
+  ${
+    rimfracerl.h1 $e |- ( ph -> R e. IDomn ) $.
+    rimfracerl.h2 $e |- ( ph -> S e. IDomn ) $.
+    rimfracerl.h3 $e |- ( ph -> J e. ( R RingIso S ) ) $.
+    rimfracerl.h4 $e |- ( ph -> E e. ( Base ` R ) ) $.
+    rimfracerl.h5 $e |- ( ph -> F e. ( RLReg ` R ) ) $.
+    rimfracerl.h6 $e |- ( ph -> G e. ( Base ` R ) ) $.
+    rimfracerl.h7 $e |- ( ph -> H e. ( RLReg ` R ) ) $.
+    $( A ring isomorphism of integral domains preserves and reflects
+       equivalence of fraction representatives. This is a special case of ~
+       rhmfracerl . Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rimfracerl $p |- ( ph -> ( <. E , F >. ( R ~RL ( RLReg ` R ) ) <. G , H >.
+    <-> <. ( J ` E ) , ( J ` F ) >. ( S ~RL ( RLReg ` S ) ) <. ( J ` G ) , ( J
+    ` H ) >. ) ) $=
+      ( crs co wcel crh rimrhm syl cbs cfv wf1o wf1 eqid rimf1o f1of1 3syl
+      rhmfracerl )
+      ABCDEFGHIJAHBCPQRZHBCSQRKBCHTUAAUKBUBUCZCUBUCZHUDULUMHUEKULUMBCHULUFUMUFU
+      GULUMHUHUILMNOUJ
+      $.
+  $}
+
+  ${
+    $d A x $.
+    $d F x $.
+    $d F y $.
+    $d R x $.
+    $d R y $.
+    $d X x $.
+    $d X y $.
+    $d ph y $.
+    quotmapfv.h1 $e |- H = ( x e. ( A /. R ) |-> U. ( F " x ) ) $.
+    quotmapfv.h2 $e |- ( ph -> R e. _V ) $.
+    quotmapfv.h3 $e |- ( ph -> R Er A ) $.
+    quotmapfv.h4 $e |- ( ph -> F : A --> B ) $.
+    quotmapfv.h5 $e |- ( ph -> X e. A ) $.
+    quotmapfv.h6 $e |- ( ( ph /\ y e. [ X ] R ) -> ( F ` y ) = ( F ` X ) ) $.
+    $( A function constant on an equivalence class descends to that class with
+       the same value. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 3-Dec-2026.) $)
+    quotmapfv $p |- ( ph -> ( H ` [ X ] R ) = ( F ` X ) ) $=
+      ( cec cfv cima cuni cv cqs cvv wceq imaeq2 unieqd wcel ecelqsw syl2anc
+      ciun wral wer ecref ralrimiva fveq2 iuneqconst wf wfun ffun funiunfv 3syl
+      eqtr3d ffvelcdmd elexd eqeltrrd fvmptd3 eqtrd )
+      AIFPZHQGVGRZSZIGQZABVGGBTZRZSVICFUAZHUBJVKVGUCVLVHVKVGGUDUEAFUBUFICUFZVGV
+      MUFKNCIFUBUGUHAVJVIUBAEVGETZGQZUIZVJVIAIVGUFZVPVJUCZEVGUJVQVJUCACFUKVNVRL
+      NIFCULUHAVSEVGOUMEVGVPVJIVOIGUNUOUHZACDGUPGUQVQVIUCMCDGUREVGGUSUTZVAAVJDA
+      CDIGMNVBVCVDVEAVQVIVJWAVTVAVF
+      $.
+  $}
+
+  ${
+    $d B p $.
+    $d B x $.
+    $d D p $.
+    $d E p $.
+    $d E t $.
+    $d E x $.
+    $d J p $.
+    $d N p $.
+    $d P t $.
+    $d P x $.
+    $d R t $.
+    $d R x $.
+    $d S p $.
+    $d X p $.
+    $d X t $.
+    $d X x $.
+    $d Y p $.
+    $d Y t $.
+    $d Y x $.
+    $d p ph $.
+    $d p t $.
+    $d ph t $.
+    rhmfracfv.h1 $e |- B = ( Base ` R ) $.
+    rhmfracfv.h2 $e |- E = ( RLReg ` R ) $.
+    rhmfracfv.h3 $e |- D = ( Base ` S ) $.
+    rhmfracfv.h4 $e |- N = ( RLReg ` S ) $.
+    rhmfracfv.h5 $e |- P = ( p e. ( B X. E ) |-> [ <. ( J ` ( 1st ` p ) ) , ( J
+    ` ( 2nd ` p ) ) >. ] ( S ~RL N ) ) $.
+    rhmfracfv.h6 $e |- F = ( x e. ( Base ` ( Frac ` R ) ) |-> U. ( P " x ) ) $.
+    rhmfracfv.h7 $e |- ( ph -> R e. IDomn ) $.
+    rhmfracfv.h8 $e |- ( ph -> S e. IDomn ) $.
+    rhmfracfv.h9 $e |- ( ph -> J e. ( R RingHom S ) ) $.
+    rhmfracfv.h10 $e |- ( ph -> J : B -1-1-> D ) $.
+    rhmfracfv.h11 $e |- ( ph -> X e. B ) $.
+    rhmfracfv.h12 $e |- ( ph -> Y e. E ) $.
+    $( The map on fraction fields induced by an injective ring homomorphism is
+       evaluated on a fraction by applying the homomorphism to its numerator
+       and denominator. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 3-Dec-2026.) $)
+    rhmfracfv $p |- ( ph -> ( F ` [ <. X , Y >. ] ( R ~RL E ) ) = [ <. ( J ` X
+    ) , ( J ` Y ) >. ] ( S ~RL N ) ) $=
+      ( cop cerl co cec cfv vt cxp cqs cfrac cbs cv cima cuni cmpt eqid fracbas
+      mpteq1i eqtr4i cvv wcel ovex a1i cmulr cur csg c0g idomcringd cmgp
+      idomringd rrgsubm erler wf c1st c2nd wa adantr crh rhmf syl simpr xp1st
+      ffvelcdmd crlreg cidom wf1 wceq wb f1eq2 ax-mp sylib f1eq3 xp2nd eleq2i
+      rhmrlreg eleqtrrdi opelxpd ecelqsw syl2anc fmpttd feq1i mpbird wbr wer
+      ecss sseldd elexd elecg mpbid 1st2nd2 breq2d oveq2i breqi rhmfracerl erth
+      2fveq3 opeq12d eceq1d op1stg fveq2d op2ndg eqeltrd fvmptd3 eqtrd 3eqtr4rd
+      quotmapfv )
+      ALMUGZFHUHUIZUJZIUKYLEUKZLJUKZMJUKZUGZGKUHUIZUJZABCHUMZDKUMZYSUNZULYMEIYL
+      IBFUOUKZUPUKZEBUQURUSZUTBUUAYMUNZUUFUTTBUUGUUEUUFCYMFHUUDOPUUDVAYMVAZVBVC
+      VDYMVEVFAFHUHVGVHACYMFHFVIUKZFVJUKZFVKUKZUUAFVLUKZOUULVAUUJVAUUIVAUUKVAUU
+      AVAUUHAFUAVMAFHFVNUKZPUUMVAAFUAVOVPVQZAUUAUUCEVRZUUAUUCNUUANUQZVSUKZJUKZU
+      UPVTUKZJUKZUGZYSUJZUTZVRZANUUAUVBUUCAUUPUUAVFZWAZYSVEVFZUVAUUBVFUVBUUCVFA
+      UVGUVEUVGAGKUHVGVHZWBUVFUURUUTDKUVFCDUUQJACDJVRZUVEAJFGWCUIVFZUVIUCCDFGJO
+      QWDWEZWBUVFUVEUUQCVFAUVEWFZUUPCHWGWEWHUVFUUTGWIUKZKUVFFGJUUSAFWJVFZUVEUAW
+      BAGWJVFZUVEUBWBAUVJUVEUCWBAFUPUKZGUPUKZJWKZUVEAUVPDJWKZUVRACDJWKZUVSUDCUV
+      PWLUVTUVSWMOCUVPDJWNWOWPDUVQWLUVSUVRWMQDUVQUVPJWQWOWPZWBUVFUUSHVFZUUSFWIU
+      KZVFUVFUVEUWBUVLUUPCHWRWEHUWCUUSPWSWPWTRXAXBUUBUVAYSVEXCXDXEUUOUVDWMAUUAU
+      UCEUVCSXFVHXGALMCHUEUFXBZAULUQZYNVFZWAZYTUWEVSUKZJUKZUWEVTUKZJUKZUGZYSUJZ
+      YOUWEEUKUWGYRUWLYSXHZYTUWMWLUWGUWNYRUWLGUVMUHUIZXHZUWGYLUWHUWJUGZFUWCUHUI
+      ZXHZUWPUWGYLUWQYMXHZUWSUWGYLUWEYMXHZUWTUWGUWFUXAAUWFWFZUWGUWEVEVFYLVEVFUW
+      FUXAWMUWGUWEUUAUWGYNUUAUWEUWGYLYMUUAAUUAYMXIUWFUUNWBXJUXBXKZXLUWGYLUUAAYL
+      UUAVFUWFUWDWBXLUWEYLYMVEVEXMXDXNUWGUWEUWQYLYMUWGUWEUUAVFZUWEUWQWLUXCUWECH
+      XOWEXPXNYLUWQYMUWRHUWCFUHPXQXRWPUWGFGLMUWHUWJJAUVNUWFUAWBZAUVOUWFUBWBZAUV
+      JUWFUCWBZAUVRUWFUWAWBZUWGLCVFZLUVPVFAUXIUWFUEWBCUVPLOWSWPUWGMHVFZMUWCVFZA
+      UXJUWFUFWBHUWCMPWSZWPUWGUWHCVFZUWHUVPVFUWGUXDUXMUXCUWECHWGWEZCUVPUWHOWSWP
+      UWGUWJHVFZUWJUWCVFUWGUXDUXOUXCUWECHWRWEHUWCUWJPWSWPZXSXNUWNUWPWMUWGYRUWLY
+      SUWOKUVMGUHRXQXRVHXGUWGYRUWLYSUUBAUUBYSXIUWFADYSGKGVIUKZGVJUKZGVKUKZUUBGV
+      LUKZQUXTVAUXRVAUXQVAUXSVAUUBVAYSVAAGUBVMAGKGVNUKZRUYAVAAGUBVOVPVQWBAYRUUB
+      VFZUWFAYPYQDKACDLJUVKUEWHAYQUVMKAFGJMUAUBUCUWAAUXJUXKUFUXLWPWTRXAXBZWBXTX
+      NAYOYTWLUWFAYOYLVSUKZJUKZYLVTUKZJUKZUGZYSUJZYTANYLUVBUYIUUAEVESUUPYLWLZUV
+      AUYHYSUYJUURUYEUUTUYGUUPYLJVSYAUUPYLJVTYAYBYCUWDAUYIUUCAUYIYTUUCAUYHYRYSA
+      UYEYPUYGYQAUYDLJAUXIUXJUYDLWLUEUFLMCHYDXDYEAUYFMJAUXIUXJUYFMWLUEUFLMCHYFX
+      DYEYBYCZAUVGUYBYTUUCVFUVHUYCUUBYRYSVEXCXDYGXLYHUYKYIZWBUWGNUWEUVBUWMUUAEV
+      ESUUPUWEWLZUVAUWLYSUYMUURUWIUUTUWKUUPUWEJVSYAUUPUWEJVTYAYBYCUXCUWGUWMUUCU
+      WGUVGUWLUUBVFUWMUUCVFAUVGUWFUVHWBUWGUWIUWKDKUWGCDUWHJAUVIUWFUVKWBUXNWHUWG
+      UWKUVMKUWGFGJUWJUXEUXFUXGUXHUXPWTRXAXBUUBUWLYSVEXCXDXLYHYJYKUYLYI
+      $.
+  $}
+
+  ${
+    $d B p $.
+    $d B u $.
+    $d B v $.
+    $d B x $.
+    $d D p $.
+    $d E p $.
+    $d E u $.
+    $d E v $.
+    $d E x $.
+    $d F i $.
+    $d F u $.
+    $d F v $.
+    $d J p $.
+    $d N p $.
+    $d P x $.
+    $d R i $.
+    $d R p $.
+    $d R u $.
+    $d R v $.
+    $d R x $.
+    $d S i $.
+    $d S p $.
+    $d S u $.
+    $d S v $.
+    $d i p $.
+    $d i ph $.
+    $d i u $.
+    $d i v $.
+    $d p ph $.
+    $d p u $.
+    $d p v $.
+    $d ph u $.
+    $d ph v $.
+    $d u v $.
+    $d u x $.
+    $d v x $.
+    rhmfracf.h1 $e |- B = ( Base ` R ) $.
+    rhmfracf.h2 $e |- E = ( RLReg ` R ) $.
+    rhmfracf.h3 $e |- D = ( Base ` S ) $.
+    rhmfracf.h4 $e |- N = ( RLReg ` S ) $.
+    rhmfracf.h5 $e |- P = ( p e. ( B X. E ) |-> [ <. ( J ` ( 1st ` p ) ) , ( J
+    ` ( 2nd ` p ) ) >. ] ( S ~RL N ) ) $.
+    rhmfracf.h6 $e |- F = ( x e. ( Base ` ( Frac ` R ) ) |-> U. ( P " x ) ) $.
+    rhmfracf.h7 $e |- ( ph -> R e. IDomn ) $.
+    rhmfracf.h8 $e |- ( ph -> S e. IDomn ) $.
+    rhmfracf.h9 $e |- ( ph -> J e. ( R RingHom S ) ) $.
+    rhmfracf.h10 $e |- ( ph -> J : B -1-1-> D ) $.
+    $( The induced map on fraction fields is a function between their bases.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 3-Dec-2026.) $)
+    rhmfracf $p |- ( ph -> F : ( Base ` ( Frac ` R ) ) --> ( Base ` ( Frac ` S
+    ) ) ) $=
+      ( cfrac cfv cbs wf wfn vi cv wcel wral cima cuni cvv cxp c1st c2nd cop
+      cerl co cec cmpt fvex eqeltri crlreg xpexg mp2an mptex imaexg ax-mp
+      uniexg fnmpti a1i wa vu vv wceq wrex cqs simpr eqid fracbas eleqtrrdi
+      elrlocbasi fveq2d cidom ad2antrr crh wf1 simpllr adantr rhmfracfv eqtrd
+      ovex rhmf syl ffvelcdmd wb f1eq2 sylib f1eq3 eleq2i rhmrlreg opelxpd
+      ecelqsw sylancr eqeltrd rexlimdva2 rexlimdva mpd ralrimiva ffnfv
+      mpbir2and )
+      AFUCUDZUEUDZGUCUDZUEUDZIUFZIXOUGZUHUIZIUDZXQUJZUHXOUKZXSABXOEBUIZULZUMZIY
+      EUNUJZYFUNUJEUNUJYGELCHUOZLUIZUPUDJUDYIUQUDJUDURGKUSUTZVAZVBUNQLYHYKCUNUJ
+      HUNUJYHUNUJCFUEUDZUNMFUEVCVDHFVEUDZUNNFVEVCVDCHUNUNVFVGVHVDEYDUNVIVJYEUNV
+      KVJRVLVMAYBUHXOAXTXOUJZVNZXTVOUIZVPUIZURFHUSUTZVAZVQZVPHVRZVOCVRYBYOCYRHX
+      TVOVPYOXTXOYHYRVSAYNVTCYRFHXNMNXNWAYRWAWBWCWDYOUUAYBVOCYOYPCUJZVNZYTYBVPH
+      UUCYQHUJZVNZYTVNZYAYPJUDZYQJUDZURZYJVAZXQUUFYAYSIUDUUJUUFXTYSIUUEYTVTWEUU
+      FBCDEFGHIJKYPYQLMNOPQRUUCFWFUJZUUDYTAUUKYNUUBSWGWGZUUCGWFUJZUUDYTAUUMYNUU
+      BTWGWGZUUCJFGWHUTUJZUUDYTAUUOYNUUBUAWGWGZUUCCDJWIZUUDYTAUUQYNUUBUBWGWGZYO
+      UUBUUDYTWJZUUEUUDYTUUCUUDVTWKZWLWMUUFUUJDKUOZYJVSZUJZUUJXQUJUUFYJUNUJUUIU
+      VAUJUVCGKUSWNUUFUUGUUHDKUUFCDYPJUUFUUOCDJUFUUPCDFGJMOWOWPUUSWQUUFUUHGVEUD
+      KUUFFGJYQUULUUNUUPUUFYLDJWIZYLGUEUDZJWIZUUFUUQUVDUURCYLVQUUQUVDWRMCYLDJWS
+      VJWTDUVEVQUVDUVFWRODUVEYLJXAVJWTUUFUUDYQYMUJUUTHYMYQNXBWTXCPWCXDUVAUUIYJU
+      NXEXFUVBXQUUJDYJGKXPOPXPWAYJWAWBXBWTXGXHXIXJXKXRXSYCVNWRAUHXOXQIXLVMXM
+      $.
+  $}
+
+  ${
+    $d B x $.
+    $d E x $.
+    $d K x $.
+    $d R x $.
+    $d X x $.
+    $d Y x $.
+    $d ph x $.
+    fracrepdiv.h1 $e |- B = ( Base ` R ) $.
+    fracrepdiv.h2 $e |- E = ( RLReg ` R ) $.
+    fracrepdiv.h3 $e |- K = ( x e. B |-> [ <. x , ( 1r ` R ) >. ] ( R ~RL E ) )
+    $.
+    fracrepdiv.h4 $e |- ( ph -> R e. IDomn ) $.
+    fracrepdiv.h5 $e |- ( ph -> X e. B ) $.
+    fracrepdiv.h6 $e |- ( ph -> Y e. E ) $.
+    $( A fraction represented by a pair is the quotient of the embedded
+       numerator and denominator. The embedded denominator is nonzero. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 23-Nov-2026.) $)
+    fracrepdiv $p |- ( ph -> ( [ <. X , Y >. ] ( R ~RL E ) = ( ( K ` X ) ( /r `
+    ( Frac ` R ) ) ( K ` Y ) ) /\ ( K ` Y ) =/= ( 0g ` ( Frac ` R ) ) ) ) $=
+      ( cop cerl co cec cfv cfrac cdvr wceq c0g wne cmulr crg wcel cbs cui
+      fracfld flddrngd drngringd cxp cqs opelxpd ovex ecelqsi syl eqid fracbas
+      eleqtrdi wa crh wf wf1 cur idomcringd fracf1 simprd rhmf wss rrgss a1i
+      sseldd ffvelcdmd wn cnzr cdomn idomdomd domnnzr rrgnz nelneq syl2anc rhm0
+      eqeq2d wb simpld idomringd ringgrpd grpidcld f1fveq syl12anc bitr3d
+      mtbird df-ne mpbird jca cdr drngunit dvrcan3 syl3anc cv cvv id opeq1d
+      eceq1d ecexg mp1i fvmptd3 oveq2d cplusg crloc cmgp rrgsubm 1rrg crlreg
+      fracval oveq2i eqtr4i fveq2i rlocmulval csg erler wbr ringcld ringridmd
+      fracerl erthi opeq2d 3eqtr4d 3eqtrd oveq1d eqtr3d )
+      AGHOZDEPQZRZGFSZHFSZDTSZUASZQZUBYRYSUCSZUDZAYPYRYSUESZQZYRYTQZYPUUAAYSUFU
+      GYPYSUHSZUGYRYSUISZUGZUUFYPUBAYSAYSADLUJUKZULAYPCEUMZYOUNZUUGAYNUUKUGYPUU
+      LUGAGHCEMNUOUUKYNYODEPUPZUQURCYODEYSIJYSUSYOUSZUTVAAUUIYRUUGUGZUUCVBZAUUO
+      UUCACUUGHFAFDYSVCQUGZCUUGFVDACUULFVEZUUQABCYODDVFSZEFIJUUSUSZADLVGZUUNKVH
+      ZVIZCUUGDYSFIUUGUSZVJURAECHECVKACDEJIVLVMNVNZVOAUUCYRUUBUBZVPZAUVFHDUCSZU
+      BZAHEUGUVHEUGVPZUVIVPNADVQUGZUVJADVRUGUVKADLVSDVTURDEUVHJUVHUSZWAURHUVHEW
+      BWCAYRUVHFSZUBZUVFUVIAUVMUUBYRAUUQUVMUUBUBUVCDYSFUVHUUBUVLUUBUSZWDURWEAUU
+      RHCUGUVHCUGUVNUVIWFAUURUUQUVBWGUVEACDUVHIUVLADADLWHZWIWJCUULHUVHFWKWLWMWN
+      UUCUVGWFAYRUUBWOVMWPZWQAYSWRUGUUIUUPWFUUJUUGYSUUHYRUUBUVDUUHUSZUVOWSURWPU
+      UGYTYSUUDUUHYPYRUVDUVRYTUSUUDUSWTXAAUUEYQYRYTAUUEYPHUUSOZYORZUUDQGHDUESZQ
+      ZHUUSUWAQZOZYORZYQAYRUVTYPUUDABHBXBZUUSOZYORZUVTCFXCKUWFHUBZUWGUVSYOUWIUW
+      FHUUSUWIXDXEXFUVEYOXCUGZUVTXCUGAUUMUVSXCYOXGXHXIXJACDXKSZYODEUWAUUDGHHUUS
+      DEXLQZIUWAUSZUWKUSUWLUSUUNUVAADEDXMSZJUWNUSUVPXNZMUVENADUUSEUUTJUVPXOZYSU
+      WLUEYSDDXPSZXLQUWLDXQEUWQDXLJXRXSXTYAAUWBHOZYORGUUSOZYORZUWEYQAUWRUWSYOUU
+      KACYODEUWAUUSDYBSZUUKUVHIUVLUUTUWMUXAUSUUKUSUUNUVAUWOYCAUWRUWSYOYDUWBUUSU
+      WAQUWBUBACDUWAUUSUWBIUWMUUTUVPACDUWAGHIUWMUVPMUVEYEZYFACYODUWAUWBHGUUSIUW
+      MEUWQDPJXRUVAUXBMAHEUWQNJVAAUUSEUWQUWPJVAYGWPYHAUWDUWRYOAUWCHUWBACDUWAUUS
+      HIUWMUUTUVPUVEYFYIXFABGUWHUWTCFXCKUWFGUBZUWGUWSYOUXCUWFGUUSUXCXDXEXFMUWJU
+      WTXCUGAUUMUWSXCYOXGXHXIYJYKYLYMUVQWQ
+      $.
+  $}
+
+  ${
+    $d B p $.
+    $d B u $.
+    $d B v $.
+    $d B w $.
+    $d B x $.
+    $d B z $.
+    $d D p $.
+    $d E p $.
+    $d E u $.
+    $d E v $.
+    $d E w $.
+    $d E x $.
+    $d E z $.
+    $d F i $.
+    $d F j $.
+    $d F u $.
+    $d F v $.
+    $d F w $.
+    $d F z $.
+    $d J p $.
+    $d N p $.
+    $d P x $.
+    $d R i $.
+    $d R j $.
+    $d R p $.
+    $d R u $.
+    $d R v $.
+    $d R w $.
+    $d R x $.
+    $d R z $.
+    $d S i $.
+    $d S j $.
+    $d S p $.
+    $d S u $.
+    $d S v $.
+    $d S w $.
+    $d S z $.
+    $d i j $.
+    $d i p $.
+    $d i ph $.
+    $d i u $.
+    $d i v $.
+    $d i w $.
+    $d i z $.
+    $d j p $.
+    $d j ph $.
+    $d j u $.
+    $d j v $.
+    $d j w $.
+    $d j z $.
+    $d p ph $.
+    $d p u $.
+    $d p v $.
+    $d p w $.
+    $d p z $.
+    $d ph u $.
+    $d ph v $.
+    $d ph w $.
+    $d ph z $.
+    $d u v $.
+    $d u w $.
+    $d u x $.
+    $d u z $.
+    $d v w $.
+    $d v x $.
+    $d v z $.
+    $d w x $.
+    $d w z $.
+    $d x z $.
+    rhmfracrhm.h1 $e |- B = ( Base ` R ) $.
+    rhmfracrhm.h2 $e |- E = ( RLReg ` R ) $.
+    rhmfracrhm.h3 $e |- D = ( Base ` S ) $.
+    rhmfracrhm.h4 $e |- N = ( RLReg ` S ) $.
+    rhmfracrhm.h5 $e |- P = ( p e. ( B X. E ) |-> [ <. ( J ` ( 1st ` p ) ) , (
+    J ` ( 2nd ` p ) ) >. ] ( S ~RL N ) ) $.
+    rhmfracrhm.h6 $e |- F = ( x e. ( Base ` ( Frac ` R ) ) |-> U. ( P " x ) )
+    $.
+    rhmfracrhm.h7 $e |- ( ph -> R e. IDomn ) $.
+    rhmfracrhm.h8 $e |- ( ph -> S e. IDomn ) $.
+    rhmfracrhm.h9 $e |- ( ph -> J e. ( R RingHom S ) ) $.
+    rhmfracrhm.h10 $e |- ( ph -> J : B -1-1-> D ) $.
+    $( An injective ring homomorphism of integral domains induces a ring
+       homomorphism of their fraction fields. Proof prepared with AI assistance
+       from OpenAI Codex. (Contributed by Beckett Kaplinski, 3-Dec-2026.) $)
+    rhmfracrhm $p |- ( ph -> F e. ( ( Frac ` R ) RingHom ( Frac ` S ) ) ) $=
+      ( vi vj cfrac cfv cbs cplusg cmulr cur eqid fracfld flddrngd drngringd
+      cop cerl co cec idomringd ringidcld cui crg wcel wss unitrrg syl 1unit
+      sseldd rhmfracfv crh wceq rhm1 opeq2d eceq1d opeq1d 3eqtrd c0g crlreg
+      crloc fracval eqcomi oveq2i eqtri idomcringd cmgp rrgsubm rloc1r fveq2d
+      3eqtr3d cv wa vu vv wrex cxp cqs simprl fracbas eleqtrrdi elrlocbasi vw
+      vz simprr adantr ccrg ad2antrr csubmnd wf rhmf simpld ffvelcdmd cidom wf1
+      wb f1eq2 ax-mp sylib f1eq3 simprd a1i eleqtrd rhmrlreg rlocmulval eqtrd
+      oveq12d ringcld mgpplusg submcld rhmmul syl3anc rrgss opeq12d 3eqtr4rd
+      exp32 rexlimdvv mpd rhmfracf rlocaddval cgrp ringgrpd grpcld rhmadd
+      isrhmd )
+      AUCFUEUFZUGUFZUDGUEUFZUGUFZUUDUHUFZUUFUHUFZUUDUUFUUDUIUFZUUFUIUFZUUDUJUFZ
+      IUUFUJUFZUUEUKUULUKUUMUKUUJUKZUUKUKZAUUDAUUDAFSULUMUNAUUFAUUFAGTULUMUNAFU
+      JUFZUUPUOFHUPUQZURZIUFZGUJUFZUUTUOZGKUPUQZURZUULIUFUUMAUUSUUPJUFZUVDUOZUV
+      BURUVDUUTUOZUVBURUVCABCDEFGHIJKUUPUUPLMNOPQRSTUAUBACFUUPMUUPUKZAFSUSZUTAF
+      VAUFZHUUPAFVBVCZUVIHVDUVHFUVIHNUVIUKZVEVFAUVJUUPUVIVCUVHFUVIUUPUVKUVGVGVF
+      VHVIAUVEUVFUVBAUVDUUTUVDAJFGVJUQVCZUVDUUTVKUAFGUUPJUUTUVGUUTUKZVLVFZVMVNA
+      UVFUVAUVBAUVDUUTUUTUVNVOVNVPAUURUULIAUUQFHUUPUURUUDFVQUFZUVOUKUVGUUDFFVRU
+      FZVSUQFHVSUQFVTUVPHFVSHUVPNWAWBWCZUUQUKZAFSWDZAFHFWEUFZNUVTUKZUVHWFZUURUK
+      WGWHAUVBGKUUTUVCUUFGVQUFZUWCUKUVMUUFGGVRUFZVSUQGKVSUQGVTUWDKGVSKUWDPWAWBW
+      CZUVBUKZAGTWDZAGKGWEUFZPUWHUKAGTUSWFZUVCUKWGWIAUCWJZUUEVCZUDWJZUUEVCZWKZW
+      KZUWJWLWJZWMWJZUOUUQURZVKZWMHWNWLCWNZUWJUWLUUJUQZIUFZUWJIUFZUWLIUFZUUKUQZ
+      VKZUWOCUUQHUWJWLWMUWOUWJUUECHWOUUQWPZAUWKUWMWQCUUQFHUUDMNUUDUKUVRWRZWSWTZ
+      UWOUWSUXFWLCHWMUWOUWPCVCZUWQHVCZWKZUWSUXFUWOUXLUWSWKZWKZUWLXAWJZXBWJZUOUU
+      QURZVKZXBHWNXACWNZUXFUXNCUUQHUWLXAXBUXNUWLUUEUXGUWOUWMUXMAUWKUWMXCXDUXHWS
+      WTZUXNUXRUXFXACHXBUXNUXOCVCZUXPHVCZWKZUXRUXFUXNUYCUXRWKZWKZUWPJUFZUWQJUFZ
+      UOUVBURZUXOJUFZUXPJUFZUOUVBURZUUKUQUYFUYIGUIUFZUQZUYGUYJUYLUQZUOZUVBURZUX
+      EUXBUYEDGUHUFZUVBGKUYLUUKUYFUYIUYGUYJUUFOUYLUKZUYQUKZUWEUWFUWOGXEVCZUXMUY
+      DAUYTUWNUWGXDXFZUWOKUWHXGUFVCZUXMUYDAVUBUWNUWIXDXFZUYECDUWPJUWOCDJXHZUXMU
+      YDAVUDUWNAUVLVUDUACDFGJMOXIVFXDXFZUYEUXJUXKUXNUXLUYDUWOUXLUWSWQXDZXJZXKZU
+      YECDUXOJVUEUYEUYAUYBUXNUYCUXRWQZXJZXKZUYEUYGUWDKUYEFGJUWQUWOFXLVCZUXMUYDA
+      VULUWNSXDXFZUWOGXLVCZUXMUYDAVUNUWNTXDXFZUWOUVLUXMUYDAUVLUWNUAXDXFZUWOFUGU
+      FZGUGUFZJXMZUXMUYDAVUSUWNAVUQDJXMZVUSACDJXMZVUTUBCVUQVKVVAVUTXNMCVUQDJXOX
+      PXQDVURVKVUTVUSXNODVURVUQJXRXPXQXDXFZUYEUWQHUVPUYEUXJUXKVUFXSZUWOHUVPVKZU
+      XMUYDAVVDUWNVVDANXTXDXFZYAYBPWSZUYEUYJUWDKUYEFGJUXPVUMVUOVUPVVBUYEUXPHUVP
+      UYEUYAUYBVUIXSZVVEYAYBPWSZUUOYCUYEUXCUYHUXDUYKUUKUYEUXCUWRIUFUYHUYEUWJUWR
+      IUXNUWSUYDUWOUXLUWSXCXDZWHUYEBCDEFGHIJKUWPUWQLMNOPQRVUMVUOVUPUWOVVAUXMUYD
+      AVVAUWNUBXDXFZVUGVVCVIYDZUYEUXDUXQIUFUYKUYEUWLUXQIUXNUYCUXRXCZWHUYEBCDEFG
+      HIJKUXOUXPLMNOPQRVUMVUOVUPVVJVUJVVGVIYDZYEUYEUXBUWPUXOFUIUFZUQZUWQUXPVVNU
+      QZUOUUQURZIUFVVOJUFZVVPJUFZUOZUVBURUYPUYEUXAVVQIUYEUXAUWRUXQUUJUQVVQUYEUW
+      JUWRUWLUXQUUJVVIVVLYEUYECFUHUFZUUQFHVVNUUJUWPUXOUWQUXPUUDMVVNUKZVWAUKZUVQ
+      UVRUWOFXEVCZUXMUYDAVWDUWNUVSXDXFZUWOHUVTXGUFVCZUXMUYDAVWFUWNUWBXDXFZVUGVU
+      JVVCVVGUUNYCYDWHUYEBCDEFGHIJKVVOVVPLMNOPQRVUMVUOVUPVVJUYECFVVNUWPUXOMVWBU
+      WOUVJUXMUYDAUVJUWNUVHXDXFZVUGVUJYFUYEVVNHUVTUWQUXPFVVNUVTUWAVWBYGVWGVVCVV
+      GYHZVIUYEVVTUYOUVBUYEVVRUYMVVSUYNUYEUVLUXJUYAVVRUYMVKVUPVUGVUJUWPUXOFGVVN
+      UYLJCMVWBUYRYIYJUYEUVLUWQCVCZUXPCVCZVVSUYNVKVUPUYEHCUWQUWOHCVDZUXMUYDAVWL
+      UWNVWLACFHNMYKXTXDXFZVVCVHZUYEHCUXPVWMVVGVHZUWQUXPFGVVNUYLJCMVWBUYRYIYJZY
+      LVNVPYMYNYOYPYNYOYPUUGUKUUHUKZUUIUKZABCDEFGHIJKLMNOPQRSTUAUBYQUWOUWTUWJUW
+      LUUHUQZIUFZUXCUXDUUIUQZVKZUXIUWOUWSVXBWLCHWMUWOUXLUWSVXBUXNUXSVXBUXTUXNUX
+      RVXBXACHXBUXNUYCUXRVXBUYEUYHUYKUUIUQUYFUYJUYLUQZUYIUYGUYLUQZUYQUQZUYNUOZU
+      VBURZVXAVWTUYEDUYQUUIUVBGKUYLUYFUYIUYGUYJUUFOUYRUYSUWEUWFVUAVUCVUHVUKVVFV
+      VHVWRYRUYEUXCUYHUXDUYKUUIVVKVVMYEUYEVWTUWPUXPVVNUQZUXOUWQVVNUQZVWAUQZVVPU
+      OUUQURZIUFVXJJUFZVVSUOZUVBURVXGUYEVWSVXKIUYEVWSUWRUXQUUHUQVXKUYEUWJUWRUWL
+      UXQUUHVVIVVLYEUYECVWAUUHUUQFHVVNUWPUXOUWQUXPUUDMVWBVWCUVQUVRVWEVWGVUGVUJV
+      VCVVGVWQYRYDWHUYEBCDEFGHIJKVXJVVPLMNOPQRVUMVUOVUPVVJUYECVWAFVXHVXIMVWCUWO
+      FYSVCZUXMUYDAVXNUWNAFUVHYTXDXFUYECFVVNUWPUXPMVWBVWHVUGVWOYFZUYECFVVNUXOUW
+      QMVWBVWHVUJVWNYFZUUAVWIVIUYEVXMVXFUVBUYEVXLVXEVVSUYNUYEVXLVXHJUFZVXIJUFZU
+      YQUQZVXEUYEUVLVXHCVCVXICVCVXLVXSVKVUPVXOVXPVXHVXIVWAUYQFGJCMVWCUYSUUBYJUY
+      EVXQVXCVXRVXDUYQUYEUVLUXJVWKVXQVXCVKVUPVUGVWOUWPUXPFGVVNUYLJCMVWBUYRYIYJU
+      YEUVLUYAVWJVXRVXDVKVUPVUJVWNUXOUWQFGVVNUYLJCMVWBUYRYIYJYEYDVWPYLVNVPYMYNY
+      OYPYNYOYPUUC
+      $.
+  $}
+
+  ${
+    $d B i $.
+    $d B p $.
+    $d B x $.
+    $d B y $.
+    $d D p $.
+    $d D z $.
+    $d E p $.
+    $d E x $.
+    $d E y $.
+    $d F i $.
+    $d J i $.
+    $d J p $.
+    $d J z $.
+    $d K i $.
+    $d K y $.
+    $d L i $.
+    $d L z $.
+    $d N p $.
+    $d N z $.
+    $d P x $.
+    $d R p $.
+    $d R x $.
+    $d R y $.
+    $d S p $.
+    $d S z $.
+    $d i p $.
+    $d i ph $.
+    $d i x $.
+    $d i y $.
+    $d i z $.
+    $d p ph $.
+    $d ph y $.
+    $d ph z $.
+    rhmfracembco.h1 $e |- B = ( Base ` R ) $.
+    rhmfracembco.h2 $e |- E = ( RLReg ` R ) $.
+    rhmfracembco.h3 $e |- D = ( Base ` S ) $.
+    rhmfracembco.h4 $e |- N = ( RLReg ` S ) $.
+    rhmfracembco.h5 $e |- P = ( p e. ( B X. E ) |-> [ <. ( J ` ( 1st ` p ) ) ,
+    ( J ` ( 2nd ` p ) ) >. ] ( S ~RL N ) ) $.
+    rhmfracembco.h6 $e |- F = ( x e. ( Base ` ( Frac ` R ) ) |-> U. ( P " x ) )
+    $.
+    rhmfracembco.h7 $e |- ( ph -> R e. IDomn ) $.
+    rhmfracembco.h8 $e |- ( ph -> S e. IDomn ) $.
+    rhmfracembco.h9 $e |- ( ph -> J e. ( R RingHom S ) ) $.
+    rhmfracembco.h10 $e |- ( ph -> J : B -1-1-> D ) $.
+    rhmfracembco.h11 $e |- K = ( y e. B |-> [ <. y , ( 1r ` R ) >. ] ( R ~RL E
+    ) ) $.
+    rhmfracembco.h12 $e |- L = ( z e. D |-> [ <. z , ( 1r ` S ) >. ] ( S ~RL N
+    ) ) $.
+    $( The induced fraction field map commutes with the canonical embeddings of
+       the integral domains. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 3-Dec-2026.) $)
+    rhmfracembco $p |- ( ph -> ( F o. K ) = ( L o. J ) ) $=
+      ( vi ccom cfrac cfv cbs wf wfn rhmfracf crh co wcel cxp cerl cqs wf1 cur
+      eqid idomcringd fracf1 simprd rhmf syl fcod ffn cv wa cop cec cvv wceq id
+      opeq1d eceq1d adantr simpr ffvelcdmd ovex cui crg wss idomringd unitrrg
+      1unit sseldd opelxpd ecelqsw sylancr elexd fvmptd3 fvco3d fveq2d eqtrd
+      cidom rhmfracfv rhm1 opeq2d 3eqtrd 3eqtr4rd eqfnfvd )
+      AUICKMUJZNLUJZACIUKULZUMULZXHUNXHCUOACHUKULZUMULZXKKMABCFGHIJKLOPQRSTUAUB
+      UCUDUEUFUPAMHXLUQURUSZCXMMUNZACCJUTZHJVAURZVBZMVCXNADCXQHHVDULZJMQRXSVEZA
+      HUCVFXQVEUGVGVHCXMHXLMQXMVEVIVJZVKCXKXHVLVJACXKXIUNXICUOACFXKNLANIXJUQURU
+      SZFXKNUNAFFOUTZIOVAURZVBZNVCYBAEFYDIIVDULZONSTYFVEZAIUDVFYDVEUHVGVHFXKIXJ
+      NSXKVEVIVJALHIUQURUSZCFLUNZUECFHILQSVIVJZVKCXKXIVLVJAUIVMZCUSZVNZYKLULZNU
+      LYNYFVOZYDVPZYKXIULYKXHULZYMEYNEVMZYFVOZYDVPYPFNVQUHYRYNVRZYSYOYDYTYRYNYF
+      YTVSVTWAYMCFYKLAYIYLYJWBZAYLWCZWDZYMYPYEYMYDVQUSYOYCUSYPYEUSIOVAWEYMYNYFF
+      OUUCAYFOUSYLAIWFULZOYFAIWGUSZUUDOWHAIUDWIZIUUDOTUUDVEZWJVJAUUEYFUUDUSUUFI
+      UUDYFUUGYGWKVJWLWBWMYCYOYDVQWNWOWPWQYMCFYKNLUUAUUBWRYMYQYKXSVOZXQVPZKULZY
+      NXSLULZVOZYDVPYPYMYQYKMULZKULUUJYMCXMYKKMAXOYLYAWBUUBWRYMUUMUUIKYMDYKDVMZ
+      XSVOZXQVPUUICMVQUGUUNYKVRZUUOUUHXQUUPUUNYKXSUUPVSVTWAUUBYMUUIXRYMXQVQUSUU
+      HXPUSUUIXRUSHJVAWEYMYKXSCJUUBAXSJUSYLAHWFULZJXSAHWGUSZUUQJWHAHUCWIZHUUQJR
+      UUQVEZWJVJAUURXSUUQUSUUSHUUQXSUUTXTWKVJWLWBZWMXPUUHXQVQWNWOWPWQWSWTYMBCFG
+      HIJKLOYKXSPQRSTUAUBAHXAUSYLUCWBAIXAUSYLUDWBAYHYLUEWBZACFLVCYLUFWBUUBUVAXB
+      YMUULYOYDYMUUKYFYNYMYHUUKYFVRUVBHIXSLYFXTYGXCVJXDWAXEXFXG
+      $.
+  $}
+
+  ${
+    $d B a $.
+    $d B b $.
+    $d B x $.
+    $d B y $.
+    $d D a $.
+    $d D x $.
+    $d D y $.
+    $d E a $.
+    $d E b $.
+    $d E x $.
+    $d E y $.
+    $d J a $.
+    $d J b $.
+    $d J x $.
+    $d J y $.
+    $d N b $.
+    $d N x $.
+    $d N y $.
+    $d R x $.
+    $d R y $.
+    $d S x $.
+    $d S y $.
+    $d a b $.
+    $d a ph $.
+    $d a x $.
+    $d a y $.
+    $d b ph $.
+    $d b x $.
+    $d b y $.
+    $d ph x $.
+    $d ph y $.
+    $d x y $.
+    rimfracrep.h1 $e |- B = ( Base ` R ) $.
+    rimfracrep.h2 $e |- E = ( RLReg ` R ) $.
+    rimfracrep.h3 $e |- D = ( Base ` S ) $.
+    rimfracrep.h4 $e |- N = ( RLReg ` S ) $.
+    rimfracrep.h5 $e |- ( ph -> R e. IDomn ) $.
+    rimfracrep.h6 $e |- ( ph -> S e. IDomn ) $.
+    rimfracrep.h7 $e |- ( ph -> J e. ( R RingIso S ) ) $.
+    $( The coordinatewise action of a ring isomorphism on fraction
+       representatives is an isomorphism of the localization relations. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 23-Nov-2026.) $)
+    rimfracrep $p |- ( ph -> ( a e. B , b e. E |-> <. ( J ` a ) , ( J ` b ) >.
+    ) Isom ( R ~RL E ) , ( S ~RL N ) ( ( B X. E ) , ( D X. N ) ) ) $=
+      ( cxp cv cfv cop cmpo wf1o vx.wal vy.tru cerl co wbr wb wral wiso cmpt
+      crs wcel rimf1o syl wf f1of feqmptd f1oeq1d mpbid ccnv eqid wa crlreg
+      cidom adantr simpr wceq a1i eleqtrd rimrlreg eleqtrrdi rimcnv eqcom wss
+      rrgss simprl sseldd simprr f1ocnvfvb syl3anc bicomd 3bitrd f1o2d xpf1o
+      c1st c2nd cbs xp1st xp2nd rimfracerl oveq2d breqd 3bitr4d pm3.2i eqopi
+      sylancl breq12d fveq2d df-ov cvv fveq2 opeq12 syl2an adantl opex ovmpod
+      eqtr3d eqtrd ralrimivva df-isom sylanbrc )
+      ABFRZCHRZIBFJISZGTZJSZGTZUAZUBZUCUDSZUESZDFUFUGZUHZYBYATZYCYATZEHUFUGZUHZ
+      UIZUEXNUJUDXNUJXNXOYDYHYAUKAIBCJFHXQXSABCGUCZBCIBXQULZUCAGDEUMUGUNZYKQBCD
+      EGKMUOUPZABCGYLAIBCGAYKBCGUQYNBCGURUPUSUTVAAJFHUEXSYCGVBZTZJFXSULZYQVCAXR
+      FUNZVDZXSEVETZHYSDEGXRADVFUNZYROVGAEVFUNZYRPVGAYMYRQVGYSXRFDVETZAYRVHFUUC
+      VIZYSLVJVKVLNVMAYCHUNZVDZYPUUCFUUFEDYOYCAUUBUUEPVGAUUAUUEOVGAYOEDUMUGUNZU
+      UEAYMUUGQDEGVNUPVGUUFYCHYTAUUEVHHYTVIZUUFNVJVKVLLVMAYRUUEVDZVDZXRYPVIZYPX
+      RVIZXSYCVIZYCXSVIZUUKUULUIUUJXRYPVOVJUUJUUMUULUUJYKXRBUNYCCUNUUMUULUIAYKU
+      UIYNVGUUJFBXRFBVPUUJBDFLKVQVJAYRUUEVRVSUUJHCYCHCVPUUJCEHNMVQVJAYRUUEVTVSB
+      CXRYCGWAWBWCUUMUUNUIUUJXSYCVOVJWDWEWFAYJUDXNXNUEAYBXNUNZYCXNUNZVDZVDZYBWG
+      TZYBWHTZUAZYCWGTZYCWHTZUAZYDUHZUUSGTZUUTGTZUAZUVBGTZUVCGTZUAZYHUHZYEYIUUR
+      UVAUVDDUUCUFUGZUHUVHUVKEYTUFUGZUHUVEUVLUURDEUUSUUTUVBUVCGAUUAUUQOVGAUUBUU
+      QPVGAYMUUQQVGUURUUSBDWITZUURUUOUUSBUNAUUOUUPVRZYBBFWJUPZBUVOVIUURKVJZVKUU
+      RUUTFUUCUURUUOUUTFUNUVPYBBFWKUPZUUDUURLVJZVKUURUVBBUVOUURUUPUVBBUNAUUOUUP
+      VTZYCBFWJUPZUVRVKUURUVCFUUCUURUUPUVCFUNUWAYCBFWKUPZUVTVKWLUURYDUVMUVAUVDU
+      URFUUCDUFUVTWMWNUURYHUVNUVHUVKUURHYTEUFUUHUURNVJWMWNWOUURYBUVAYCUVDYDUURU
+      UOUUSUUSVIZUUTUUTVIZVDYBUVAVIUVPUWDUWEUUSVCUUTVCWPYBUUSUUTBFWQWRZUURUUPUV
+      BUVBVIZUVCUVCVIZVDYCUVDVIUWAUWGUWHUVBVCUVCVCWPYCUVBUVCBFWQWRZWSUURYFUVHYG
+      UVKYHUURYFUVAYATZUVHUURYBUVAYAUWFWTUURUUSUUTYAUGZUWJUVHUWKUWJVIUURUUSUUTY
+      AXAVJUURIUUSUUTJBFXTUVHYAXBYAYAVIUURYAVCVJZXPUUSVIZXRUUTVIZVDXTUVHVIZUURU
+      WMXQUVFVIXSUVGVIUWOUWNXPUUSGXCXRUUTGXCXQXSUVFUVGXDXEXFUVQUVSUVHXBUNUURUVF
+      UVGXGVJXHXIXJUURYGUVDYATZUVKUURYCUVDYAUWIWTUURUVBUVCYAUGZUWPUVKUWQUWPVIUU
+      RUVBUVCYAXAVJUURIUVBUVCJBFXTUVKYAXBUWLXPUVBVIZXRUVCVIZVDXTUVKVIZUURUWRXQU
+      VIVIXSUVJVIUWTUWSXPUVBGXCXRUVCGXCXQXSUVIUVJXDXEXFUWBUWCUVKXBUNUURUVIUVJXG
+      VJXHXIXJWSWOXKUDXNXOUEYDYHYAXLXM
+      $.
+  $}
+
+  ${
+    $d B a $.
+    $d B b $.
+    $d B x $.
+    $d D a $.
+    $d D b $.
+    $d D x $.
+    $d E a $.
+    $d E b $.
+    $d E x $.
+    $d J a $.
+    $d J b $.
+    $d J x $.
+    $d N a $.
+    $d N b $.
+    $d N x $.
+    $d P x $.
+    $d R a $.
+    $d R b $.
+    $d R x $.
+    $d S a $.
+    $d S b $.
+    $d S x $.
+    $d X a $.
+    $d X b $.
+    $d X x $.
+    $d Y a $.
+    $d Y b $.
+    $d Y x $.
+    $d a b $.
+    $d a ph $.
+    $d a x $.
+    $d b ph $.
+    $d b x $.
+    $d ph x $.
+    rimfracfv.h1 $e |- B = ( Base ` R ) $.
+    rimfracfv.h2 $e |- E = ( RLReg ` R ) $.
+    rimfracfv.h3 $e |- D = ( Base ` S ) $.
+    rimfracfv.h4 $e |- N = ( RLReg ` S ) $.
+    rimfracfv.h5 $e |- P = ( a e. B , b e. E |-> <. ( J ` a ) , ( J ` b ) >. )
+    $.
+    rimfracfv.h6 $e |- F = ( x e. ( Base ` ( Frac ` R ) ) |-> ( P " x ) ) $.
+    rimfracfv.h7 $e |- ( ph -> R e. IDomn ) $.
+    rimfracfv.h8 $e |- ( ph -> S e. IDomn ) $.
+    rimfracfv.h9 $e |- ( ph -> J e. ( R RingIso S ) ) $.
+    rimfracfv.h10 $e |- ( ph -> X e. B ) $.
+    rimfracfv.h11 $e |- ( ph -> Y e. E ) $.
+    $( Value of the map induced on fraction fields by a ring isomorphism. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 23-Nov-2026.) $)
+    rimfracfv $p |- ( ph -> ( F ` [ <. X , Y >. ] ( R ~RL E ) ) = [ <. ( J ` X
+    ) , ( J ` Y ) >. ] ( S ~RL N ) ) $=
+      ( cop cerl co cec cfv cima cv cxp cqs cvv cfrac cbs cmpt wceq eqid
+      fracbas mpteq1 ax-mp eqtr4i imaeq2 wcel wer cmulr cur csg c0g idomcringd
+      cmgp idomringd rrgsubm erler fvex a1i eqeltrid crlreg xpexd erex sylc
+      opelxpd ecelqsw syl2anc wiso cmpo rimfracrep wb isoeq1 syl mpbird erimacl
+      ecexg eqeltrd fvmptd3 fveq1d df-ov eqidd wa fveq2 opeq12 syl2an adantl
+      opex ovmpod eqtr3d eqtrd eceq1d 3eqtrd )
+      ALMUGZFHUHUIZUJZIUKEXOULZXMEUKZGKUHUIZUJZLJUKZMJUKZUGZXRUJABXOEBUMZULZXPC
+      HUNZXNUOZIUPIBFUQUKZURUKZYDUSZBYFYDUSZUAYFYHUTYJYIUTCXNFHYGPQYGVAXNVAZVBB
+      YFYHYDVCVDVEYCXOEVFAXNUPVGZXMYEVGXOYFVGAYEXNVHYEUPVGYLACXNFHFVIUKZFVJUKZF
+      VKUKZYEFVLUKZPYPVAYNVAYMVAYOVAYEVAYKAFUBVMAFHFVNUKZQYQVAAFUBVOVPVQZACHUPU
+      PACFURUKZUPPYSUPVGAFURVRVSVTAHFWAUKZUPQYTUPVGAFWAVRVSVTWBYEXNUPWCWDALMCHU
+      EUFWEZYEXMXNUPWFWGAXPXSUPAYEDKUNZXNXREXMYRADXRGKGVIUKZGVJUKZGVKUKZUUBGVLU
+      KZRUUFVAUUDVAUUCVAUUEVAUUBVAXRVAAGUCVMAGKGVNUKZSUUGVAAGUCVOVPVQZAYEUUBXNX
+      REWHZYEUUBXNXRNCHONUMZJUKZOUMZJUKZUGZWIZWHZACDFGHJKNOPQRSUBUCUDWJAEUUOUTZ
+      UUIUUPWKUUQATVSZYEUUBXNXRUUOEWLWMWNUUAWOZAXRUPVGZXSUPVGAUUBXRVHUUBUPVGUUT
+      UUHADKUPUPADGURUKZUPRUVAUPVGAGURVRVSVTAKGWAUKZUPSUVBUPVGAGWAVRVSVTWBUUBXR
+      UPWCWDXQUPXRWPWMWQWRUUSAXQYBXRAXQXMUUOUKZYBAXMEUUOUURWSALMUUOUIZUVCYBUVDU
+      VCUTALMUUOWTVSANLMOCHUUNYBUUOUPAUUOXAUUJLUTZUULMUTZXBUUNYBUTZAUVEUUKXTUTU
+      UMYAUTUVGUVFUUJLJXCUULMJXCUUKUUMXTYAXDXEXFUEUFYBUPVGAXTYAXGVSXHXIXJXKXL
+      $.
+  $}
+
+  ${
+    $d B a $.
+    $d B b $.
+    $d B x $.
+    $d D a $.
+    $d D b $.
+    $d D x $.
+    $d E a $.
+    $d E b $.
+    $d E x $.
+    $d J a $.
+    $d J b $.
+    $d J x $.
+    $d N a $.
+    $d N b $.
+    $d N x $.
+    $d P x $.
+    $d R a $.
+    $d R b $.
+    $d R x $.
+    $d S a $.
+    $d S b $.
+    $d S x $.
+    $d X a $.
+    $d X b $.
+    $d X x $.
+    $d a b $.
+    $d a ph $.
+    $d a x $.
+    $d b ph $.
+    $d b x $.
+    $d ph x $.
+    rimfracemb.h1 $e |- B = ( Base ` R ) $.
+    rimfracemb.h2 $e |- E = ( RLReg ` R ) $.
+    rimfracemb.h3 $e |- D = ( Base ` S ) $.
+    rimfracemb.h4 $e |- N = ( RLReg ` S ) $.
+    rimfracemb.h5 $e |- P = ( a e. B , b e. E |-> <. ( J ` a ) , ( J ` b ) >. )
+    $.
+    rimfracemb.h6 $e |- F = ( x e. ( Base ` ( Frac ` R ) ) |-> ( P " x ) ) $.
+    rimfracemb.h7 $e |- ( ph -> R e. IDomn ) $.
+    rimfracemb.h8 $e |- ( ph -> S e. IDomn ) $.
+    rimfracemb.h9 $e |- ( ph -> J e. ( R RingIso S ) ) $.
+    rimfracemb.h10 $e |- ( ph -> X e. B ) $.
+    $( The induced isomorphism agrees with the original isomorphism on the
+       embedded integral domain. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rimfracemb $p |- ( ph -> ( F ` [ <. X , ( 1r ` R ) >. ] ( R ~RL E ) ) = [
+    <. ( J ` X ) , ( 1r ` S ) >. ] ( S ~RL N ) ) $=
+      ( cur cfv cop cerl co cec eqid idomringd 1rrg rimfracfv crs wcel crh wceq
+      rimrhm rhm1 3syl opeq2d eceq1d eqtrd )
+      ALFUEUFZUGFHUHUIUJIUFLJUFZVEJUFZUGZGKUHUIZUJVFGUEUFZUGZVIUJABCDEFGHIJKLVE
+      MNOPQRSTUAUBUCUDAFVEHVEUKZPAFUAULUMUNAVHVKVIAVGVJVFAJFGUOUIUPJFGUQUIUPVGV
+      JURUCFGJUSFGVEJVJVLVJUKUTVAVBVCVD
+      $.
+  $}
+
+  ${
+    $d B a $.
+    $d B b $.
+    $d B u $.
+    $d B v $.
+    $d B w $.
+    $d B x $.
+    $d B z $.
+    $d D a $.
+    $d D b $.
+    $d D x $.
+    $d E a $.
+    $d E b $.
+    $d E u $.
+    $d E v $.
+    $d E w $.
+    $d E x $.
+    $d E z $.
+    $d F i $.
+    $d F j $.
+    $d F u $.
+    $d F v $.
+    $d F w $.
+    $d F z $.
+    $d J a $.
+    $d J b $.
+    $d J x $.
+    $d N a $.
+    $d N b $.
+    $d N x $.
+    $d P x $.
+    $d R a $.
+    $d R b $.
+    $d R i $.
+    $d R j $.
+    $d R u $.
+    $d R v $.
+    $d R w $.
+    $d R x $.
+    $d R z $.
+    $d S a $.
+    $d S b $.
+    $d S i $.
+    $d S j $.
+    $d S u $.
+    $d S v $.
+    $d S w $.
+    $d S x $.
+    $d S z $.
+    $d a b $.
+    $d a i $.
+    $d a j $.
+    $d a ph $.
+    $d a u $.
+    $d a v $.
+    $d a w $.
+    $d a x $.
+    $d a z $.
+    $d b i $.
+    $d b j $.
+    $d b ph $.
+    $d b u $.
+    $d b v $.
+    $d b w $.
+    $d b x $.
+    $d b z $.
+    $d i j $.
+    $d i ph $.
+    $d i u $.
+    $d i v $.
+    $d i w $.
+    $d i x $.
+    $d i z $.
+    $d j ph $.
+    $d j u $.
+    $d j v $.
+    $d j w $.
+    $d j x $.
+    $d j z $.
+    $d ph u $.
+    $d ph v $.
+    $d ph w $.
+    $d ph x $.
+    $d ph z $.
+    $d u v $.
+    $d u w $.
+    $d u x $.
+    $d u z $.
+    $d v w $.
+    $d v x $.
+    $d v z $.
+    $d w x $.
+    $d w z $.
+    $d x z $.
+    rimfracrim.h1 $e |- B = ( Base ` R ) $.
+    rimfracrim.h2 $e |- E = ( RLReg ` R ) $.
+    rimfracrim.h3 $e |- D = ( Base ` S ) $.
+    rimfracrim.h4 $e |- N = ( RLReg ` S ) $.
+    rimfracrim.h5 $e |- P = ( a e. B , b e. E |-> <. ( J ` a ) , ( J ` b ) >. )
+    $.
+    rimfracrim.h6 $e |- F = ( x e. ( Base ` ( Frac ` R ) ) |-> ( P " x ) ) $.
+    rimfracrim.h7 $e |- ( ph -> R e. IDomn ) $.
+    rimfracrim.h8 $e |- ( ph -> S e. IDomn ) $.
+    rimfracrim.h9 $e |- ( ph -> J e. ( R RingIso S ) ) $.
+    $( A ring isomorphism of integral domains induces a ring isomorphism of
+       their fields of fractions. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rimfracrim $p |- ( ph -> F e. ( ( Frac ` R ) RingIso ( Frac ` S ) ) ) $=
+      ( cfrac cfv crh co wcel cbs wf1o crs vi vj cplusg cmulr cur eqid fracfld
+      flddrngd drngringd cop cerl cec idomringd ringidcld rimfracemb wceq
+      rimrhm syl rhm1 opeq1d eceq1d eqtrd c0g crlreg crloc fracval eqcomi
+      oveq2i eqtri idomcringd cmgp rrgsubm rloc1r fveq2d 3eqtr3d cv wa vu vv
+      wrex cxp cqs simprl fracbas eleqtrrdi elrlocbasi vw vz simprr adantr ccrg
+      ad2antrr csubmnd wf rhmf simpld ffvelcdmd cidom simprd a1i eleqtrd
+      rimrlreg rlocmulval rimfracfv oveq12d crg ringcld mgpplusg submcld rhmmul
+      syl3anc wss rrgss sseldd opeq12d 3eqtrd 3eqtr4rd exp32 rexlimdvv mpd cima
+      cmpt mpteq1 ax-mp eqtr4i csg erler cvv fvex eqeltrid xpexd wiso cmpo
+      rimfracrep wb isoeq1 mp1i mpbird erqsf1o f1oeq123d mpbid f1of rlocaddval
+      cgrp ringgrpd grpcld rhmadd isrhmd isrim sylanbrc )
+      AIFUCUDZGUCUDZUEUFUGUVAUHUDZUVBUHUDZIUIZIUVAUVBUJUFUGAUKUVCULUVDUVAUMUDZU
+      VBUMUDZUVAUVBUVAUNUDZUVBUNUDZUVAUOUDZIUVBUOUDZUVCUPZUVJUPUVKUPUVHUPZUVIUP
+      ZAUVAAUVAAFTUQURUSAUVBAUVBAGUAUQURUSAFUOUDZUVOUTFHVAUFZVBZIUDZGUOUDZUVSUT
+      ZGKVAUFZVBZUVJIUDUVKAUVRUVOJUDZUVSUTZUWAVBUWBABCDEFGHIJKUVOLMNOPQRSTUAUBA
+      CFUVONUVOUPZAFTVCZVDVEAUWDUVTUWAAUWCUVSUVSAJFGUEUFUGZUWCUVSVFAJFGUJUFUGZU
+      WGUBFGJVGVHZFGUVOJUVSUWEUVSUPZVIVHVJVKVLAUVQUVJIAUVPFHUVOUVQUVAFVMUDZUWKU
+      PZUWEUVAFFVNUDZVOUFFHVOUFFVPUWMHFVOHUWMOVQVRVSZUVPUPZAFTVTZAFHFWAUDZOUWQU
+      PZUWFWBZUVQUPWCWDAUWAGKUVSUWBUVBGVMUDZUWTUPZUWJUVBGGVNUDZVOUFGKVOUFGVPUXB
+      KGVOKUXBQVQVRVSZUWAUPZAGUAVTZAGKGWAUDZQUXFUPAGUAVCWBZUWBUPWCWEAUKWFZUVCUG
+      ZULWFZUVCUGZWGZWGZUXHWHWFZWIWFZUTUVPVBZVFZWIHWJWHCWJZUXHUXJUVHUFZIUDZUXHI
+      UDZUXJIUDZUVIUFZVFZUXMCUVPHUXHWHWIUXMUXHUVCCHWKZUVPWLZAUXIUXKWMCUVPFHUVAN
+      OUVAUPUWOWNZWOWPZUXMUXQUYDWHCHWIUXMUXNCUGZUXOHUGZWGZUXQUYDUXMUYKUXQWGZWGZ
+      UXJWQWFZWRWFZUTUVPVBZVFZWRHWJWQCWJZUYDUYMCUVPHUXJWQWRUYMUXJUVCUYFUXMUXKUY
+      LAUXIUXKWSWTUYGWOWPZUYMUYQUYDWQCHWRUYMUYNCUGZUYOHUGZWGZUYQUYDUYMVUBUYQWGZ
+      WGZUXNJUDZUXOJUDZUTUWAVBZUYNJUDZUYOJUDZUTUWAVBZUVIUFVUEVUHGUNUDZUFZVUFVUI
+      VUKUFZUTZUWAVBZUYCUXTVUDDGUMUDZUWAGKVUKUVIVUEVUHVUFVUIUVBPVUKUPZVUPUPZUXC
+      UXDUXMGXAUGZUYLVUCAVUSUXLUXEWTXBZUXMKUXFXCUDUGZUYLVUCAVVAUXLUXGWTXBZVUDCD
+      UXNJUXMCDJXDZUYLVUCAVVCUXLAUWGVVCUWICDFGJNPXEVHWTXBZVUDUYIUYJUYMUYKVUCUXM
+      UYKUXQWMWTZXFZXGZVUDCDUYNJVVDVUDUYTVUAUYMVUBUYQWMZXFZXGZVUDVUFUXBKVUDFGJU
+      XOUXMFXHUGZUYLVUCAVVKUXLTWTXBZUXMGXHUGZUYLVUCAVVMUXLUAWTXBZUXMUWHUYLVUCAU
+      WHUXLUBWTXBZVUDUXOHUWMVUDUYIUYJVVEXIZUXMHUWMVFZUYLVUCAVVQUXLVVQAOXJWTXBZX
+      KXLQWOZVUDVUIUXBKVUDFGJUYOVVLVVNVVOVUDUYOHUWMVUDUYTVUAVVHXIZVVRXKXLQWOZUV
+      NXMVUDUYAVUGUYBVUJUVIVUDUYAUXPIUDVUGVUDUXHUXPIUYMUXQVUCUXMUYKUXQWSWTZWDVU
+      DBCDEFGHIJKUXNUXOLMNOPQRSVVLVVNVVOVVFVVPXNVLZVUDUYBUYPIUDVUJVUDUXJUYPIUYM
+      VUBUYQWSZWDVUDBCDEFGHIJKUYNUYOLMNOPQRSVVLVVNVVOVVIVVTXNVLZXOVUDUXTUXNUYNF
+      UNUDZUFZUXOUYOVWFUFZUTUVPVBZIUDVWGJUDZVWHJUDZUTZUWAVBVUOVUDUXSVWIIVUDUXSU
+      XPUYPUVHUFVWIVUDUXHUXPUXJUYPUVHVWBVWDXOVUDCFUMUDZUVPFHVWFUVHUXNUYNUXOUYOU
+      VANVWFUPZVWMUPZUWNUWOUXMFXAUGZUYLVUCAVWPUXLUWPWTXBZUXMHUWQXCUDUGZUYLVUCAV
+      WRUXLUWSWTXBZVVFVVIVVPVVTUVMXMVLWDVUDBCDEFGHIJKVWGVWHLMNOPQRSVVLVVNVVOVUD
+      CFVWFUXNUYNNVWNUXMFXPUGZUYLVUCAVWTUXLUWFWTXBZVVFVVIXQVUDVWFHUWQUXOUYOFVWF
+      UWQUWRVWNXRVWSVVPVVTXSZXNVUDVWLVUNUWAVUDVWJVULVWKVUMVUDUWGUYIUYTVWJVULVFU
+      XMUWGUYLVUCAUWGUXLUWIWTXBZVVFVVIUXNUYNFGVWFVUKJCNVWNVUQXTYAVUDUWGUXOCUGZU
+      YOCUGZVWKVUMVFVXCVUDHCUXOUXMHCYBZUYLVUCAVXFUXLVXFACFHONYCXJWTXBZVVPYDZVUD
+      HCUYOVXGVVTYDZUXOUYOFGVWFVUKJCNVWNVUQXTYAZYEVKYFYGYHYIYJYHYIYJUVDUPZUVFUP
+      ZUVGUPZAUVEUVCUVDIXDAUYFDKWKZUWAWLZIUIUVEABUYEVXNIUVPUWAEIBUVCEBWFYKZYLZB
+      UYFVXPYLZSUYFUVCVFZVXRVXQVFUYGBUYFUVCVXPYMYNYOACUVPFHVWFUVOFYPUDZUYEUWKNU
+      WLUWEVWNVXTUPUYEUPUWOUWPUWSYQADUWAGKVUKUVSGYPUDZVXNUWTPUXAUWJVUQVYAUPVXNU
+      PUXDUXEUXGYQACHYRYRACFUHUDZYRNVYBYRUGAFUHYSXJYTAHUWMYROUWMYRUGAFVNYSXJYTU
+      UAADKYRYRADGUHUDZYRPVYCYRUGAGUHYSXJYTAKUXBYRQUXBYRUGAGVNYSXJYTUUAAUYEVXNU
+      VPUWAEUUBZUYEVXNUVPUWALCHMLWFJUDMWFJUDUTUUCZUUBZACDFGHJKLMNOPQTUAUBUUDEVY
+      EVFVYDVYFUUEARUYEVXNUVPUWAVYEEUUFUUGUUHUUIAUYFUVCVXOUVDIIIIVFAIUPXJVXSAUY
+      GXJVXOUVDVFADUWAGKUVBPQUVBUPUXDWNXJUUJUUKZUVCUVDIUULVHUXMUXRUXHUXJUVFUFZI
+      UDZUYAUYBUVGUFZVFZUYHUXMUXQVYKWHCHWIUXMUYKUXQVYKUYMUYRVYKUYSUYMUYQVYKWQCH
+      WRUYMVUBUYQVYKVUDVUGVUJUVGUFVUEVUIVUKUFZVUHVUFVUKUFZVUPUFZVUMUTZUWAVBZVYJ
+      VYIVUDDVUPUVGUWAGKVUKVUEVUHVUFVUIUVBPVUQVURUXCUXDVUTVVBVVGVVJVVSVWAVXMUUM
+      VUDUYAVUGUYBVUJUVGVWCVWEXOVUDVYIUXNUYOVWFUFZUYNUXOVWFUFZVWMUFZVWHUTUVPVBZ
+      IUDVYSJUDZVWKUTZUWAVBVYPVUDVYHVYTIVUDVYHUXPUYPUVFUFVYTVUDUXHUXPUXJUYPUVFV
+      WBVWDXOVUDCVWMUVFUVPFHVWFUXNUYNUXOUYOUVANVWNVWOUWNUWOVWQVWSVVFVVIVVPVVTVX
+      LUUMVLWDVUDBCDEFGHIJKVYSVWHLMNOPQRSVVLVVNVVOVUDCVWMFVYQVYRNVWOUXMFUUNUGZU
+      YLVUCAWUCUXLAFUWFUUOWTXBVUDCFVWFUXNUYONVWNVXAVVFVXIXQZVUDCFVWFUYNUXONVWNV
+      XAVVIVXHXQZUUPVXBXNVUDWUBVYOUWAVUDWUAVYNVWKVUMVUDWUAVYQJUDZVYRJUDZVUPUFZV
+      YNVUDUWGVYQCUGVYRCUGWUAWUHVFVXCWUDWUEVYQVYRVWMVUPFGJCNVWOVURUUQYAVUDWUFVY
+      LWUGVYMVUPVUDUWGUYIVXEWUFVYLVFVXCVVFVXIUXNUYOFGVWFVUKJCNVWNVUQXTYAVUDUWGU
+      YTVXDWUGVYMVFVXCVVIVXHUYNUXOFGVWFVUKJCNVWNVUQXTYAXOVLVXJYEVKYFYGYHYIYJYHY
+      IYJUURVYGUVCUVDUVAUVBIUVLVXKUUSUUT
+      $.
+  $}
+
+  ${
+    $d B a $.
+    $d B b $.
+    $d B x $.
+    $d E a $.
+    $d E b $.
+    $d E x $.
+    $d K x $.
+    $d R a $.
+    $d R b $.
+    $d R t $.
+    $d R x $.
+    $d S a $.
+    $d S b $.
+    $d S t $.
+    $d a b $.
+    $d a ph $.
+    $d a t $.
+    $d a x $.
+    $d b ph $.
+    $d b t $.
+    $d b x $.
+    $d ph t $.
+    $d ph x $.
+    $d t x $.
+    fracsubdrgfull.h1 $e |- B = ( Base ` R ) $.
+    fracsubdrgfull.h2 $e |- E = ( RLReg ` R ) $.
+    fracsubdrgfull.h3 $e |- K = ( x e. B |-> [ <. x , ( 1r ` R ) >. ] ( R ~RL E
+    ) ) $.
+    fracsubdrgfull.h4 $e |- ( ph -> R e. IDomn ) $.
+    fracsubdrgfull.h5 $e |- ( ph -> S e. ( SubDRing ` ( Frac ` R ) ) ) $.
+    fracsubdrgfull.h6 $e |- ( ph -> ( K " B ) C_ S ) $.
+    $( Any subfield of the fraction field containing the embedded domain is the
+       whole fraction field. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    fracsubdrgfull $p |- ( ph -> S = ( Base ` ( Frac ` R ) ) ) $=
+      ( cfrac cfv cbs csdrg wcel wss eqid sdrgss syl vt cv wa va vb cop cerl co
+      cec wceq wrex cxp cqs simpr fracbas eleqtrrdi elrlocbasi cdvr c0g wne
+      cidom ad2antrr simplr fracrepdiv simpld eqtr2d cima wfn crh wf wf1 cur
+      idomcringd fracf1 simprd rhmf ffnd fnfvimad sseldd rrgss a1i sdrgdvcl
+      eqeltrrd ex rexlimdva mpd ssrdv eqssd )
+      AEDNOZPOZAEWKQORZEWLSLWLWKEWLTZUAUBAUCWLEAUCUDZWLRZWOERZAWPUEZWOUFUDZUGUD
+      ZUHDFUIUJZUKZULZUGFUMZUFCUMWQWRCXAFWOUFUGWRWOWLCFUNXAUOZAWPUPCXADFWKHIWKT
+      XATZUQURUSWRXDWQUFCWRWSCRZUEZXCWQUGFXHWTFRZUEZXCWQXJXCUEZWSGOZWTGOZWKUTOZ
+      UJZWOEXKWOXBXOXJXCUPXKXBXOULZXMWKVAOZVBZXKBCDFGWSWTHIJXHDVCRZXIXCAXSWPXGK
+      VDVDXHXGXIXCWRXGUPVDZXHXIXCVEZVFZVGVHXKEXNWKXLXMXQXNTXQTXHWMXIXCAWMWPXGLV
+      DVDXKGCVIZEXLXHYCESZXIXCAYDWPXGMVDVDZXKCWSCGXHGCVJZXIXCAYFWPXGACWLGAGDWKV
+      KUJRZCWLGVLACXEGVMYGABCXADDVNOZFGHIYHTADKVOXFJVPVQCWLDWKGHWNVRUBVSVDVDZXT
+      XTVTWAXKYCEXMYEXKCWTCGYIXKFCWTFCSXKCDFIHWBWCYAWAZYJVTWAXKXPXRYBVQWDWEWFWG
+      WGWHWFWIWJ
+      $.
+  $}
+
 $(
 #*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
   Uniform Structures and Spaces

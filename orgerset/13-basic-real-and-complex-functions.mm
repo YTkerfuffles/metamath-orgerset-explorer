@@ -5476,6 +5476,2221 @@ $)
     LUUMSUVCUOEUNQRVFPEVEUOMYNXMVLYOWJ $.
   $}
 
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Coefficient maps and evaluation under ring homomorphisms
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d B p $.
+    $d F t $.
+    $d H p $.
+    $d P p $.
+    $d R p $.
+    $d S p $.
+    $d X p $.
+    $d X t $.
+    $d p ph $.
+    rhmply1coe1.h1 $e |- P = ( Poly1 ` R ) $.
+    rhmply1coe1.h2 $e |- Q = ( Poly1 ` S ) $.
+    rhmply1coe1.h3 $e |- B = ( Base ` P ) $.
+    rhmply1coe1.h4 $e |- F = ( p e. B |-> ( H o. p ) ) $.
+    rhmply1coe1.h5 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmply1coe1.h6 $e |- ( ph -> X e. B ) $.
+    $( Applying a ring homomorphism to a univariate polynomial applies it to
+       every coefficient. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rhmply1coe1 $p |- ( ph -> ( coe1 ` ( F ` X ) ) = ( H o. ( coe1 ` X ) ) ) $=
+      ( cfv cco1 vt cn0 c1o cv csn cxp cmpt ccom cbs wcel wceq crh co wf
+      rhmply1 eqid rhmf syl ffvelcdmd coe1fval2 cvv coeq2 elexd coexd fvmptd3
+      coeq1d coass a1i coeq2d eqtr4d 3eqtrd )
+      AIGQZRQZVJSTUASUBUCUDUEZUFZHIUFZVLUFZHIRQZUFZAVJDUGQZUHVKVMUIABVRIGAGCDUJ
+      UKUHBVRGULABCDEFGHJKLMNOUMBVRCDGMVRUNZUOUPPUQVKVRSDFVJVLVKUNVSLVLUNZURUPA
+      VJVNVLAJIHJUBZUFVNBGUSNWAIHUTPAHIUSUSAHEFUJUKOVAAIBPVAVBVCVDAVOHIVLUFZUFZ
+      VQVOWCUIAHIVLVEVFAVPWBHAIBUHVPWBUIPVPBSCEIVLVPUNMKVTURUPVGVHVI
+      $.
+  $}
+
+  ${
+    $d B p $.
+    $d C p $.
+    $d H p $.
+    $d P p $.
+    $d R p $.
+    $d S p $.
+    $d p ph $.
+    rhmply1ascld.h1 $e |- P = ( Poly1 ` R ) $.
+    rhmply1ascld.h2 $e |- Q = ( Poly1 ` S ) $.
+    rhmply1ascld.h3 $e |- B = ( Base ` P ) $.
+    rhmply1ascld.h4 $e |- F = ( p e. B |-> ( H o. p ) ) $.
+    rhmply1ascld.h5 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmply1ascld.h6 $e |- ( ph -> C e. ( Base ` R ) ) $.
+    $( Mapping the coefficients of a scalar polynomial maps its scalar. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 23-Nov-2026.) $)
+    rhmply1ascld $p |- ( ph -> ( F ` ( ( algSc ` P ) ` C ) ) = ( ( algSc ` Q )
+    ` ( H ` C ) ) ) $=
+      ( cascl cfv cur cvsca co csca cbs wcel wceq cvv crg crh rhmrcl1 syl elexd
+      ply1sca fveq2d eleqtrd eqid asclval ply1ring ringidcld rhmply1vsca
+      rhmply1 rhm1 oveq2d wf rhmf ffvelcdmd rhmrcl2 eqtr4d 3eqtrd )
+      ACDQRZRZHRCDSRZDTRZUAZHRCIRZVKHRZETRZUAZVNEQRZRZAVJVMHACDUBRZUCRZUDVJVMUE
+      ACFUCRZWAPAFVTUCAFUFUDFVTUEAFUGAIFGUHUAUDZFUGUDZOFGIUIUJZUKDFUFKULUJUMUNV
+      IVLVKVTWADCVIUOVTUOWAUOVLUOZVKUOZUPUJUMABCDEFGVPVLHIWBVKJKLMWBUOZNWFVPUOZ
+      OPABDVKMWGAWDDUGUDWEDFKUQUJURUSAVQVNESRZVPUAZVSAVOWJVNVPAHDEUHUAUDVOWJUEA
+      BDEFGHIJKLMNOUTDEVKHWJWGWJUOZVAUJVBAVNEUBRZUCRZUDVSWKUEAVNGUCRZWNAWBWOCIA
+      WCWBWOIVCOWBWOFGIWHWOUOVDUJPVEAGWMUCAGUFUDGWMUEAGUGAWCGUGUDOFGIVFUJUKEGUF
+      LULUJUMUNVRVPWJWMWNEVNVRUOWMUOWNUOWIWLUPUJVGVH
+      $.
+  $}
+
+  ${
+    $d F y $.
+    ply1rncoe1.h1 $e |- ( ph -> F e. ( Base ` ( Poly1 ` R ) ) ) $.
+    $( The range of a univariate polynomial is the range of its coefficient
+       function. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 1-Dec-2026.) $)
+    ply1rncoe1 $p |- ( ph -> ran F = ran ( coe1 ` F ) ) $=
+      ( cco1 cfv crn vy.tru cn0 c1o cv csn cxp cmpt ccom cpl1 cbs wcel wceq
+      eqid coe1fval2 syl rneqd cima cdm rnco2 a1i cmap co wfo wf1o c0 df1o2
+      nn0ex 0ex mapsnf1o3 f1ofo ax-mp forn wf ply1basf ffnd fndmd eqtr4d
+      imaeq2d imadmrn 3eqtrd eqtr2d )
+      ACEFZGCHIJHKLMNZOZGZCGZAVIVKACBPFZQFZRZVIVKSDVIVOHVNBCVJVITVOTZVNTZVJTZUA
+      UBUCAVLCVJGZUDZCCUEZUDZVMVLWASACVJUFUGAVTWBCAVTIJUHUIZWBVTWDSZAIWDVJUJZWE
+      IWDVJUKWFIHJVJULUMUNUOVSUPIWDVJUQURIWDVJUSURUGAWDCAWDBQFZCAVPWDWGCUTDVOVN
+      BCWGVRVQWGTVAUBVBVCVDVEWCVMSACVFUGVGVH
+      $.
+  $}
+
+  ${
+    $d B p $.
+    $d B x $.
+    $d F x $.
+    $d H p $.
+    $d I p $.
+    $d I x $.
+    $d P p $.
+    $d R p $.
+    $d S p $.
+    $d Z p $.
+    $d p ph $.
+    $d p x $.
+    $d ph x $.
+    rhmply1linprodmap.h1 $e |- P = ( Poly1 ` R ) $.
+    rhmply1linprodmap.h2 $e |- Q = ( Poly1 ` S ) $.
+    rhmply1linprodmap.h3 $e |- B = ( Base ` P ) $.
+    rhmply1linprodmap.h4 $e |- F = ( p e. B |-> ( H o. p ) ) $.
+    rhmply1linprodmap.h5 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmply1linprodmap.h6 $e |- ( ph -> R e. CRing ) $.
+    rhmply1linprodmap.h7 $e |- ( ph -> S e. CRing ) $.
+    rhmply1linprodmap.h8 $e |- ( ph -> I e. Fin ) $.
+    rhmply1linprodmap.h9 $e |- ( ph -> Z : I --> ( Base ` R ) ) $.
+    $( Applying a ring homomorphism to the coefficients of a product of monic
+       linear factors maps the roots of those factors. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    rhmply1linprodmap $p |- ( ph -> ( F ` ( ( mulGrp ` P ) gsum ( x e. I |-> (
+    ( var1 ` R ) ( -g ` P ) ( ( algSc ` P ) ` ( Z ` x ) ) ) ) ) ) = ( ( mulGrp
+    ` Q ) gsum ( x e. I |-> ( ( var1 ` S ) ( -g ` Q ) ( ( algSc ` Q ) ` ( H ` (
+    Z ` x ) ) ) ) ) ) ) $=
+      ( cmgp cfv cv1 cv cascl csg co cmpt cgsu cvv c0g eqid mgpbas ccrg wcel
+      ccmn ply1crng syl crngmgp crg cmnd crngringd ringmgp cfn elexd crh cmhm
+      rhmply1 rhmmhm wa cgrp ringgrpd adantr vr1cl cbs wf ply1sclf simpr
+      ffvelcdmd grpsubcl syl3anc fvex a1i fsuppmptdm gsummptmhm wceq rhmsub
+      rhmply1vr1 rhmply1ascld oveq12d eqtrd mpteq2dva oveq2d eqtr3d )
+      AEUBUCZBJFUDUCZBUEZKUCZDUFUCZUCZDUGUCZUHZHUCZUIZUJUHDUBUCZBJXCUIZUJUHHUCW
+      PBJGUDUCZWSIUCEUFUCUCZEUGUCZUHZUIZUJUHABJCXCXFWPHUKXFULUCZCDXFXFUMZOUNXMU
+      MADUOUPZXFUQUPAFUOUPXORDFMURUSZDXFXNUTUSAEVAUPWPVBUPAEAGUOUPEUOUPSEGNURUS
+      VCEWPWPUMZVDUSAJVETVFAHDEVGUHUPZHXFWPVHUHUPACDEFGHILMNOPQVIZDEHXFWPXNXQVJ
+      USAWRJUPZVKZDVLUPZWQCUPZXACUPZXCCUPAYBXTADADXPVCVMVNAYCXTAFVAUPZYCAFRVCZC
+      DFWQWQUMZMOVOUSVNZYAFVPUCZCWSWTAYICWTVQZXTAYEYJYFWTCDFYIMWTUMYIUMOVRUSVNY
+      AJYIWRKAJYIKVQXTUAVNAXTVSVTZVTZCDXBWQXAOXBUMZWAWBZABJXGCUKXCXMXGUMTYNXMUK
+      UPAXFULWCWDWEWFAXEXLWPUJABJXDXKYAXDWQHUCZXAHUCZXJUHZXKYAXRYCYDXDYQWGAXRXT
+      XSVNYHYLWQXADEHXBXJCOYMXJUMWHWBYAYOXHYPXIXJAYOXHWGXTACDEFGHIWQXHLMNOPYGXH
+      UMQWIVNYACWSDEFGHILMNOPAIFGVGUHUPXTQVNYKWJWKWLWMWNWO
+      $.
+  $}
+
+  ${
+    ply1sclhom.h1 $e |- ( ph -> R e. CRing ) $.
+    $( The scalar embedding into a univariate polynomial ring is a ring
+       homomorphism. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 24-Nov-2026.) $)
+    ply1sclhom $p |- ( ph -> ( algSc ` ( Poly1 ` R ) ) e. ( R RingHom ( Poly1 `
+    R ) ) ) $=
+      ( cpl1 cfv cascl csca crh co casa wcel ccrg eqid ply1assa syl asclrhm cvv
+      wceq elexd ply1sca oveq1d eleqtrrd )
+      ABDEZFEZUCGEZUCHIZBUCHIAUCJKZUDUFKABLKUGCUCBUCMZNOUDUEUCUDMUEMPOABUEUCHAB
+      QKBUERABLCSUCBQUHTOUAUB
+      $.
+  $}
+
+  ${
+    $d F c $.
+    $d F k $.
+    $d F p $.
+    $d G c $.
+    $d G k $.
+    $d G p $.
+    $d R c $.
+    $d R k $.
+    $d R p $.
+    $d c k $.
+    $d c p $.
+    $d c ph $.
+    $d k p $.
+    $d k ph $.
+    $d p ph $.
+    rhmply1uniq.h1 $e |- ( ph -> R e. CRing ) $.
+    rhmply1uniq.h2 $e |- ( ph -> S e. CRing ) $.
+    rhmply1uniq.h3 $e |- ( ph -> F e. ( ( Poly1 ` R ) RingHom S ) ) $.
+    rhmply1uniq.h4 $e |- ( ph -> G e. ( ( Poly1 ` R ) RingHom S ) ) $.
+    rhmply1uniq.h5 $e |- ( ( ph /\ c e. ( Base ` R ) ) -> ( F ` ( ( algSc ` (
+    Poly1 ` R ) ) ` c ) ) = ( G ` ( ( algSc ` ( Poly1 ` R ) ) ` c ) ) ) $.
+    rhmply1uniq.h6 $e |- ( ph -> ( F ` ( var1 ` R ) ) = ( G ` ( var1 ` R ) ) )
+    $.
+    $( Ring homomorphisms from a univariate polynomial ring that agree on
+       constants and the indeterminate are equal. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       24-Nov-2026.) $)
+    rhmply1uniq $p |- ( ph -> F = G ) $=
+      ( vp cpl1 cfv cbs crh co wcel wf eqid rhmf syl ffnd cv wa vk cn0 cco1 cv1
+      cmgp cmg cvsca cmpt cgsu cascl cmulr wceq 2fveq3 eqeq12d wral ralrimiva
+      ad2antrr simpr coe1fvalcl sylan rspcdva oveq2d oveq12d crg crngringd
+      ply1sclf ffvelcdmd mgpbas cmnd ccrg ply1crng ringmgp vr1cl mulgnn0cld
+      rhmmul syl3anc casa csca ply1assa cvv elex ply1sca 3syl fveq2d eleqtrd
+      asclmul1 cmhm rhmmhm mhmmulg 3eqtr3d 3eqtr4d mpteq2dva ply1coe c0g ccmn
+      ringcmnd adantr crnggrpd grpmndd nn0ex a1i cghm rhmghm ghmmhm clmod
+      ply1lmod lmodvscld cfsupp wbr coe1sfi coe1f feqmptd breq1d mpbid
+      mptscmfsupp0 gsummptmhm eqtr4d eqfnfvd )
+      AMBNOZPOZDEAYFCPOZDADYECQRZSZYFYGDTIYFYGYECDYFUAZYGUAZUBUCUDAYFYGEAEYHSZY
+      FYGETJYFYGYECEYJYKUBUCUDAMUEZYFSZUFZCUGUHUGUEZYMUIOZOZYPBUJOZYEUKOZULOZRZ
+      YEUMOZRZDOZUNZUORZCUGUHUUDEOZUNZUORZYMDOZYMEOZYOUUFUUICUOYOUGUHUUEUUHYOYP
+      UHSZUFZYRYEUPOZOZDOZYPYSDOZCUKOZULOZRZCUQOZRZUUPEOZYPYSEOZUUTRZUVBRZUUEUU
+      HUUNUUQUVDUVAUVFUVBUUNFUEZUUOOZDOZUVIEOZURZUUQUVDURFBPOZYRUVHYRURUVJUUQUV
+      KUVDUVHYRDUUOUSUVHYREUUOUSUTAUVLFUVMVAYNUUMAUVLFUVMKVBVCYOYNUUMYRUVMSAYNV
+      DZYQYFYEBYMUVMYPYQUAZYJYEUAZUVMUAZVEVFZVGUUNUURUVEYPUUTAUURUVEURYNUUMLVCV
+      HVIUUNUUPUUBYEUQOZRZDOZUUQUUBDOZUVBRZUUEUVCUUNYIUUPYFSZUUBYFSZUWAUWCURAYI
+      YNUUMIVCUUNUVMYFYRUUOAUVMYFUUOTZYNUUMABVJSZUWFABGVKZUUOYFYEBUVMUVPUUOUAZU
+      VQYJVLUCVCUVRVMZUUNYFUUAYTYPYSYFYEYTYTUAZYJVNZUUAUAZAYTVOSZYNUUMAYEVJSUWN
+      AYEABVPSZYEVPSGYEBUVPVQUCVKZYEYTUWKVRUCVCYOUUMVDZAYSYFSZYNUUMAUWGUWRUWHYF
+      YEBYSYSUAZUVPYJVSUCVCZVTZUUPUUBYECUVSUVBDYFYJUVSUAZUVBUAZWAWBUUNUVTUUDDUU
+      NYEWCSZYRYEWDOZPOZSUWEUVTUUDURAUXDYNUUMAUWOUXDGYEBUVPWEUCVCUUNYRUVMUXFUVR
+      UUNBUXEPABUXEURZYNUUMAUWOBWFSUXGGBVPWGYEBWFUVPWHWIZVCWJWKZUXAUUOYRUUCUVSU
+      XEUXFYFYEUUBUWIUXEUAZUXFUAZYJUXBUUCUAZWLWBZWJUUNUWBUVAUUQUVBUUNDYTUUSWMRZ
+      SZUUMUWRUWBUVAURAUXOYNUUMAYIUXOIYECDYTUUSUWKUUSUAZWNUCVCUWQUWTYFUUAUUTDYT
+      UUSYPYSUWLUWMUUTUAZWOWBVHWPUUNUVTEOZUVDUUBEOZUVBRZUUHUVGUUNYLUWDUWEUXRUXT
+      URAYLYNUUMJVCUWJUXAUUPUUBYECUVSUVBEYFYJUXBUXCWAWBUUNUVTUUDEUXMWJUUNUXSUVF
+      UVDUVBUUNEUXNSZUUMUWRUXSUVFURAUYAYNUUMAYLUYAJYECEYTUUSUWKUXPWNUCVCUWQUWTY
+      FUUAUUTEYTUUSYPYSUWLUWMUXQWOWBVHWPWQWRVHYOUUKYEUGUHUUDUNUORZDOUUGYOYMUYBD
+      AUWGYNYMUYBURUWHYQYFYEBUUCUGUUAYMYTYSUVPUWSYJUXLUWKUWMUVOWSVFZWJYOUGUHYFU
+      UDYECDWFYEWTOZYJUYDUAZAYEXASYNAYEUWPXBXCZACVOSYNACACHXDXEXCZUHWFSYOXFXGZA
+      DYECWMRZSZYNAYIDYECXHRZSUYJIYECDXIYECDXJWIXCUUNYRUUCUXEUXFYFYEUUBYJUXJUXL
+      UXKAYEXKSZYNUUMAUWGUYLUWHYEBUVPXLUCZVCUXIUXAXMZYOUVMUHYEBYRUGUUCYFWFUUBUY
+      DBWTOZUYHAUYLYNUYMXCAUXGYNUXHXCYJUVRUXAUYEUYOUAZUXLYOYQUYOXNXOZUGUHYRUNZU
+      YOXNXOYOYNUYQUVNYQYFYEBYMUYOUVOYJUVPUYPXPUCYOYQUYRUYOXNYOUGUHUVMYQYOYNUHU
+      VMYQTUVNYQYFYEBYMUVMUVOYJUVPUVQXQUCXRXSXTYAZYBYCYOUULUYBEOUUJYOYMUYBEUYCW
+      JYOUGUHYFUUDYECEWFUYDYJUYEUYFUYGUYHAEUYISZYNAYLEUYKSUYTJYECEXIYECEXJWIXCU
+      YNUYSYBYCWQYD
+      $.
+  $}
+
+  ${
+    $d F c $.
+    $d F u $.
+    $d H c $.
+    $d H p $.
+    $d H u $.
+    $d M p $.
+    $d M u $.
+    $d R c $.
+    $d R p $.
+    $d R u $.
+    $d S c $.
+    $d S p $.
+    $d S u $.
+    $d c p $.
+    $d c ph $.
+    $d c u $.
+    $d p ph $.
+    $d p u $.
+    $d ph u $.
+    rhmply1evalcoe.h1 $e |- H = ( F o. ( algSc ` ( Poly1 ` R ) ) ) $.
+    rhmply1evalcoe.h2 $e |- ( ph -> R e. CRing ) $.
+    rhmply1evalcoe.h3 $e |- ( ph -> S e. CRing ) $.
+    rhmply1evalcoe.h4 $e |- ( ph -> F e. ( ( Poly1 ` R ) RingHom S ) ) $.
+    rhmply1evalcoe.h5 $e |- ( ph -> M e. ( Base ` ( Poly1 ` R ) ) ) $.
+    $( A homomorphism on univariate polynomials first maps the coefficients and
+       then evaluates at the image of the indeterminate. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       24-Nov-2026.) $)
+    rhmply1evalcoe $p |- ( ph -> ( F ` M ) = ( ( ( eval1 ` S ) ` ( H o. M ) ) `
+    ( F ` ( var1 ` R ) ) ) ) $=
+      ( cfv vu cpl1 cbs cv1 cv ce1 cmpt vp ccom vc crh co wcel eqid wf rhmf syl
+      crg crngringd vr1cl ffvelcdmd evl1maprhm cascl ply1sclhom rhmco syl2anc
+      eqeltrid rhmply1 wa adantr ply1sclf simpr fvco3d rhmply1ascld fveq2d cvv
+      wceq fveq2 fveq1d ccrg evl1scad simpld fvex a1i fvmptd3 simprd eqtrd
+      3eqtrd eqtr2d rhmply1vr1 evl1vard rhmply1uniq id coeq2d elexd coexd )
+      AFDLFMCNLZOLZBPLZDLZMQZCRLZLZLZSZTBNLZOLZETQZUAZSZUAZLFXBLZWQLZWLEFUAZWNL
+      ZLZAFDXCABCDXCUBHIJAWQWICUCUDUEXBWRWIUCUDUEZXCWRCUCUDZUEACOLZWICWJWQWNWLM
+      WNUFZWIUFZXKUFZWJUFZIAWSXKWKDADXJUEZWSXKDUGJWSXKWRCDWSUFZXNUHUIABUJUEZWKW
+      SUEABHUKZWSWRBWKWKUFZWRUFZXQULUIZUMZWQUFZUNAWSWRWIBCXBETYAXMXQXBUFZAEDWRU
+      OLZUAZBCUCUDZGAXPYFBWRUCUDUEYGYHUEJABHUPBWRCDYFUQURUSZUTZWRWICWQXBUQURAUB
+      QZBOLZUEZVAZYKYFLZXCLZYKELZYODLZYNYPYOXBLZWQLYQWIUOLZLZWQLZYQYNWSWJYOWQXB
+      AWSWJXBUGZYMAXIUUCYJWSWJWRWIXBXQXOUHUIZVBYNYLWSYKYFAYLWSYFUGZYMAXRUUEXSYF
+      WSWRBYLYAYFUFYLUFZXQVCUIVBZAYMVDZUMVEYNYSUUAWQYNWSYKWRWIBCXBETYAXMXQYEAEY
+      HUEZYMYIVBUUHVFVGYNUUBWLUUAWNLZLZYQYNMUUAWPUUKWJWQVHYDWMUUAVIWLWOUUJWMUUA
+      WNVJVKYNUUAWJUEZUUKYQVIZYNYTXKWICWJWNYQWLXLXMXNYTUFXOACVLUEYMIVBYNYLXKYKE
+      AYLXKEUGZYMAUUIUUNYIYLXKBCEUUFXNUHUIVBUUHUMAWLXKUEYMYCVBVMZVNUUKVHUEYNWLU
+      UJVOVPVQYNUULUUMUUOVRVSVTYNYQYKYGLYRYNYKEYGEYGVIYNGVPVKYNYLWSYKDYFUUGUUHV
+      EVSWAAWKXCLZCPLZWQLZWLAUUPWKXBLZWQLUURAWSWJWKWQXBUUDYBVEAUUSUUQWQAWSWRWIB
+      CXBEWKUUQTYAXMXQYEXTUUQUFZYIWBVGVSAUURWLUUQWNLZLZWLAMUUQWPUVBWJWQVHYDWMUU
+      QVIWLWOUVAWMUUQWNVJVKAUUQWJUEZUVBWLVIZAXKWICWJWNUUQWLXLUUTXNXMXOIYCWCZVNU
+      VBVHUEAWLUVAVOVPVQAUVCUVDUVEVRVSWAWDVKAWSWJFWQXBUUDKVEAXEWLXDWNLZLZXHAMXD
+      WPUVGWJWQVHYDWMXDVIWLWOUVFWMXDWNVJVKAWSWJFXBUUDKUMUVGVHUEAWLUVFVOVPVQAWLU
+      VFXGAXDXFWNATFXAXFWSXBVHYEWTFVIZWTFEUVHWEWFKAEFVHVHAEYHYIWGAFWSKWGWHVQVGV
+      KVSVT
+      $.
+  $}
+
+  ${
+    rhmply1agree.h1 $e |- ( ph -> R e. CRing ) $.
+    rhmply1agree.h2 $e |- ( ph -> S e. CRing ) $.
+    rhmply1agree.h3 $e |- ( ph -> F e. ( ( Poly1 ` R ) RingHom S ) ) $.
+    rhmply1agree.h4 $e |- ( ph -> G e. ( ( Poly1 ` R ) RingHom S ) ) $.
+    rhmply1agree.h5 $e |- ( ph -> ( F o. ( algSc ` ( Poly1 ` R ) ) ) = ( G o. (
+    algSc ` ( Poly1 ` R ) ) ) ) $.
+    rhmply1agree.h6 $e |- ( ph -> ( F ` ( var1 ` R ) ) = ( G ` ( var1 ` R ) ) )
+    $.
+    rhmply1agree.h7 $e |- ( ph -> M e. ( Base ` ( Poly1 ` R ) ) ) $.
+    $( Homomorphisms from a univariate polynomial ring take the same value at
+       every polynomial if they agree on the scalars and on the indeterminate.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 29-Nov-2026.) $)
+    rhmply1agree $p |- ( ph -> ( F ` M ) = ( G ` M ) ) $=
+      ( cv1 cfv cpl1 cascl ccom ce1 coeq1d fveq2d fveq12d eqid rhmply1evalcoe
+      3eqtr4d )
+      ABNOZDOZDBPOQOZRZFRZCSOZOZOUFEOZEUHRZFRZUKOZOFDOFEOAUGUMULUPAUJUOUKAUIUNF
+      KTUALUBABCDUIFUIUCGHIMUDABCEUNFUNUCGHJMUDUE
+      $.
+  $}
+
+  ${
+    $d F a $.
+    $d M p $.
+    $d R a $.
+    $d R p $.
+    $d X p $.
+    $d a p $.
+    $d a ph $.
+    $d p ph $.
+    ply1evlat.h1 $e |- F = ( p e. ( Base ` ( Poly1 ` R ) ) |-> ( ( ( eval1 ` R
+    ) ` p ) ` X ) ) $.
+    ply1evlat.h2 $e |- ( ph -> R e. CRing ) $.
+    ply1evlat.h3 $e |- ( ph -> X e. ( Base ` R ) ) $.
+    ply1evlat.h4 $e |- ( ph -> M e. ( Base ` ( Poly1 ` R ) ) ) $.
+    $( The evaluation homomorphism fixes scalars and sends the indeterminate to
+       the evaluation point. Its value at a polynomial is the polynomial
+       evaluated at that point. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    ply1evlat $p |- ( ph -> ( ( F o. ( algSc ` ( Poly1 ` R ) ) ) = ( _I |` (
+    Base ` R ) ) /\ ( F ` ( var1 ` R ) ) = X /\ ( F ` M ) = ( ( ( eval1 ` R ) `
+    M ) ` X ) ) ) $=
+      ( cpl1 cfv cascl ccom cid cbs cres wceq cv1 ce1 va wf crh co wcel eqid
+      evl1maprhm rhmf syl crg crngringd ply1sclf fco syl2anc ffnd wfn fnresi
+      a1i cv wa ccrg adantr simpr evl1scad simprd fvco3d cvv fveq2 fveq1d
+      simpld fvex fvmptd3 eqtrd fvresi 3eqtr4d eqfnfvd evl1vard 3jca )
+      ACBKLZMLZNZOBPLZQZRBSLZCLZERDCLEDBTLZLZLZRAUAWBWAWCAWBWBWAAVSPLZWBCUBZWBW
+      IVTUBZWBWBWAUBACVSBUCUDUEWJAWBVSBWICWFEFWFUFZVSUFZWBUFZWIUFZHIGUGWIWBVSBC
+      WOWNUHUIABUJUEWKABHUKVTWIVSBWBWMVTUFZWNWOULUIZWBWIWBCVTUMUNUOWCWBUPAWBUQU
+      RAUAUSZWBUEZUTZEWRVTLZWFLZLZWRWRWALZWRWCLZWTXAWIUEZXCWRRZWTVTWBVSBWIWFWRE
+      WLWMWNWPWOABVAUEWSHVBAWSVCZAEWBUEWSIVBVDZVEWTXDXACLXCWTWBWIWRCVTAWKWSWQVB
+      XHVFWTFXAEFUSZWFLZLZXCWICVGGXJXAREXKXBXJXAWFVHVIWTXFXGXIVJXCVGUEWTEXBVKUR
+      VLVMWTWSXEWRRXHWBWRVNUIVOVPAWEEWDWFLZLZEAFWDXLXNWICVGGXJWDREXKXMXJWDWFVHV
+      IAWDWIUEZXNERZAWBVSBWIWFWDEWLWDUFWNWMWOHIVQZVJXNVGUEAEXMVKURVLAXOXPXQVEVM
+      AFDXLWHWICVGGXJDREXKWGXJDWFVHVIJWHVGUEAEWGVKURVLVR
+      $.
+  $}
+
+  ${
+    $d H a $.
+    $d H p $.
+    $d L a $.
+    $d R a $.
+    $d R p $.
+    $d S a $.
+    $d S p $.
+    $d a p $.
+    $d a ph $.
+    $d p ph $.
+    rhmply1sclco.h1 $e |- L = ( p e. ( Base ` ( Poly1 ` R ) ) |-> ( H o. p ) )
+    $.
+    rhmply1sclco.h2 $e |- ( ph -> R e. CRing ) $.
+    rhmply1sclco.h3 $e |- ( ph -> S e. CRing ) $.
+    rhmply1sclco.h4 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    $( A coefficient homomorphism commutes with the scalar embeddings of the
+       two polynomial rings. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    rhmply1sclco $p |- ( ph -> ( L o. ( algSc ` ( Poly1 ` R ) ) ) = ( ( algSc `
+    ( Poly1 ` S ) ) o. H ) ) $=
+      ( va cbs cfv cpl1 cascl ccom wf crh co wcel eqid rhmply1 rhmf syl
+      ply1sclhom fco syl2anc ffnd cv wa adantr simpr rhmply1ascld fvco3d
+      3eqtr4d eqfnfvd )
+      AKBLMZEBNMZOMZPZCNMZOMZDPZAUQVALMZUTAURLMZVDEQZUQVEUSQZUQVDUTQAEURVARSTVF
+      AVEURVABCEDFURUAZVAUAZVEUAZGJUBVEVDURVAEVJVDUAZUCUDAUSBURRSTVGABHUEUQVEBU
+      RUSUQUAZVJUCUDZUQVEVDEUSUFUGUHAUQVDVCACLMZVDVBQZUQVNDQZUQVDVCQAVBCVARSTVO
+      ACIUEVNVDCVAVBVNUAZVKUCUDADBCRSTZVPJUQVNBCDVLVQUCUDZUQVNVDVBDUFUGUHAKUIZU
+      QTZUJZVTUSMEMVTDMVBMVTUTMVTVCMWBVEVTURVABCEDFVHVIVJGAVRWAJUKAWAULZUMWBUQV
+      EVTEUSAVGWAVMUKWCUNWBUQVNVTVBDAVPWAVSUKWCUNUOUP
+      $.
+  $}
+
+  ${
+    $d F p $.
+    $d R p $.
+    $d T p $.
+    rhmply1incl.h1 $e |- L = ( p e. ( Base ` ( Poly1 ` ( R |`s T ) ) ) |-> ( (
+    _I |` T ) o. p ) ) $.
+    rhmply1incl.h2 $e |- ( ph -> T e. ( SubRing ` R ) ) $.
+    rhmply1incl.h3 $e |- ( ph -> F e. ( Base ` ( Poly1 ` ( R |`s T ) ) ) ) $.
+    $( Including the coefficients of a polynomial into the ambient ring leaves
+       the coefficient function unchanged. Proof prepared with AI assistance
+       from OpenAI Codex. (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    rhmply1incl $p |- ( ph -> ( L ` F ) = F ) $=
+      ( cfv cid cres ccom cv cress co cpl1 cbs cvv wceq id coeq2d crh
+      subrginclrhm elexd coexd fvmptd3 cn0 c1o cmap wf wcel eqid ply1basf syl
+      csubrg subrgbas feq3d mpbird fcoi2 eqtrd )
+      ADEJKCLZDMZDAFDVBFNZMVCBCOPZQJZRJZESGVDDTZVDDVBVHUAUBIAVBDSSAVBVEBUCPABCH
+      UDUEADVGIUEUFUGAUHUIUJPZCDUKZVCDTAVJVIVERJZDUKZADVGULVLIVGVFVEDVKVFUMVGUM
+      VKUMUNUOACVKDVIACBUPJULCVKTHCBVEVEUMUQUOURUSVICDUTUOVA
+      $.
+  $}
+
+  ${
+    $d H a $.
+    $d H f $.
+    $d H p $.
+    $d H q $.
+    $d R a $.
+    $d R f $.
+    $d R p $.
+    $d R q $.
+    $d S a $.
+    $d S f $.
+    $d S p $.
+    $d S q $.
+    $d Y a $.
+    $d Y f $.
+    $d Y p $.
+    $d a p $.
+    $d a ph $.
+    $d a q $.
+    $d f p $.
+    $d f q $.
+    $d p ph $.
+    $d ph q $.
+    rhmply1assign.h1 $e |- ( ph -> R e. CRing ) $.
+    rhmply1assign.h2 $e |- ( ph -> S e. CRing ) $.
+    rhmply1assign.h3 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmply1assign.h4 $e |- ( ph -> Y e. ( Base ` S ) ) $.
+    $( A homomorphism on the scalars and a choice of image for the
+       indeterminate extend to a homomorphism on the univariate polynomial
+       ring. Proof prepared with AI assistance from OpenAI Codex. (Contributed
+       by Beckett Kaplinski, 29-Nov-2026.) $)
+    rhmply1assign $p |- ( ph -> E. f e. ( ( Poly1 ` R ) RingHom S ) ( ( f o. (
+    algSc ` ( Poly1 ` R ) ) ) = H /\ ( f ` ( var1 ` R ) ) = Y ) ) $=
+      ( cv cpl1 cfv cascl ccom wceq cv1 wa vp cbs ce1 cmpt vq crh co id coeq1d
+      eqeq1d fveq1 anbi12d wcel eqid evl1maprhm rhmply1 rhmco syl2anc va wf
+      rhmf syl crg crngringd ply1sclf fco ffnd adantr simpr fvco3d ffvelcdmd
+      rhmply1ascld fveq2d cid cres ccrg evl1scad simpld ply1evlat simp3d simprd
+      3eqtrd eqfnfvd vr1cl rhmply1vr1 simp2d jca rspcedvdw )
+      ABKZCLMZNMZOZEPZCQMZWGMZFPZRSDLMZTMZFSKDUAMZMMUBZUCWHTMZEUCKOUBZOZWIOZEPZ
+      WLXAMZFPZRBXAWHDUDUEZWGXAPZWKXCWNXEXGWJXBEXGWGXAWIXGUFUGUHXGWMXDFWLWGXAUI
+      UHUJAWRWODUDUEUKWTWHWOUDUEUKZXAXFUKZADTMZWODWPWRWQFSWQULZWOULZXJULZWPULZH
+      JWRULZUMAWSWHWOCDWTEUCWHULZXLWSULZWTULZIUNZWHWODWRWTUOUPZAXCXEAUQCTMZXBEA
+      YAXJXBAWSXJXAURZYAWSWIURZYAXJXBURAXIYBXTWSXJWHDXAXQXMUSUTACVAUKZYCACGVBZW
+      IWSWHCYAXPWIULYAULZXQVCUTZYAWSXJXAWIVDUPVEAYAXJEAECDUDUEUKZYAXJEURZIYAXJC
+      DEYFXMUSUTZVEAUQKZYAUKZRZYKXBMYKWIMZXAMYNWTMZWRMZYKEMZYMYAWSYKXAWIAYCYLYG
+      VFZAYLVGZVHYMWSWPYNWRWTAWSWPWTURZYLAXHYTXSWSWPWHWOWTXQXNUSUTZVFYMYAWSYKWI
+      YRYSVIVHYMYPYQWONMZMZWRMZFUUCWQMMZYQYMYOUUCWRYMWSYKWHWOCDWTEUCXPXLXQXRAYH
+      YLIVFYSVJVKYMWRUUBOVLXJVMPZDQMZWRMZFPZUUDUUEPYMDWRUUCFSXOADVNUKYLHVFZAFXJ
+      UKYLJVFZYMUUCWPUKZUUEYQPZYMUUBXJWODWPWQYQFXKXLXMUUBULXNUUJYMYAXJYKEAYIYLY
+      JVFYSVIUUKVOZVPVQVRYMUULUUMUUNVSVTVTWAAXDWLWTMZWRMUUHFAWSWPWLWRWTUUAAYDWL
+      WSUKYEWSWHCWLWLULZXPXQWBUTVHAUUOUUGWRAWSWHWOCDWTEWLUUGUCXPXLXQXRUUPUUGULZ
+      IWCVKAUUFUUIUUHFUUGWQMMPADWRUUGFSXOHJADVAUKUUGWPUKADHVBWPWODUUGUUQXLXNWBU
+      TVQWDVTWEWF
+      $.
+  $}
+
+  ${
+    $d F p $.
+    $d F q $.
+    $d J p $.
+    $d R p $.
+    $d R q $.
+    $d X p $.
+    $d X q $.
+    $d Y p $.
+    $d Y q $.
+    $d p ph $.
+    $d ph q $.
+    ply1substevl.h1 $e |- ( ph -> R e. CRing ) $.
+    ply1substevl.h2 $e |- ( ph -> J e. ( ( Poly1 ` R ) RingHom ( Poly1 ` R ) )
+    ) $.
+    ply1substevl.h3 $e |- ( ph -> ( J o. ( algSc ` ( Poly1 ` R ) ) ) = ( algSc
+    ` ( Poly1 ` R ) ) ) $.
+    ply1substevl.h4 $e |- ( ph -> ( J ` ( var1 ` R ) ) = Y ) $.
+    ply1substevl.h5 $e |- ( ph -> F e. ( Base ` ( Poly1 ` R ) ) ) $.
+    ply1substevl.h6 $e |- ( ph -> X e. ( Base ` R ) ) $.
+    $( Evaluating a substituted polynomial amounts to evaluating the original
+       polynomial at the value of the replacement polynomial. Proof prepared
+       with AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       29-Nov-2026.) $)
+    ply1substevl $p |- ( ph -> ( ( ( eval1 ` R ) ` ( J ` F ) ) ` X ) = ( ( (
+    eval1 ` R ) ` F ) ` ( ( ( eval1 ` R ) ` Y ) ` X ) ) ) $=
+      ( vp cpl1 cfv cbs cv ce1 cmpt ccom vq crh co wcel eqid evl1maprhm rhmco
+      syl2anc cv1 eqcomd wf rhmf syl crg crngringd vr1cl ffvelcdmd eqeltrd
+      fveval1fvcl cascl cid cres coeq2d wceq ply1evlat simp1d eqtrd coass a1i
+      3eqtr4d fveq2d simp3d fvco3d simp2d rhmply1agree 3eqtr3d )
+      ACMBNOZPOZEMQBROZOOSZDTZOZCUAVREFVSOOZUAQVSOOSZOZECDOZVSOOZWCCVSOOZABBWAW
+      DCGGAVTVQBUBUCZUDDVQVQUBUCUDZWAWIUDABPOZVQBVRVTVSEMVSUEZVQUEZWKUEZVRUEZGL
+      VTUEZUFHVQVQBVTDUGUHAWKVQBVRWDVSWCUAWLWMWNWOGAWKVQBVRFVSEWLWMWNWOGLAFBUIO
+      ZDOZVRAWRFJUJAVRVRWQDAWJVRVRDUKHVRVRVQVQDWOWOULUMZABUNUDWQVRUDABGUOVRVQBW
+      QWQUEWMWOUPUMZUQURZUSZWDUEZUFAVTDVQUTOZTZTZVAWKVBZWAXDTZWDXDTZAXFVTXDTZXG
+      AXEXDVTIVCAXJXGVDZWQVTOEVDZWFVTOZWGVDZABVTWFEMWPGLAVRVRCDWSKUQVEZVFVGXHXF
+      VDAVTDXDVHVIAXIXGVDZWQWDOZWCVDZWEWHVDZABWDCWCUAXCGXBKVEZVFVJAWRVTOZWCWQWA
+      OXQAYAFVTOZWCAWRFVTJVKAXKXLYBWCVDABVTFEMWPGLXAVEVLVGAVRVRWQVTDWSWTVMAXPXR
+      XSXTVNVJKVOAWBXMWGAVRVRCVTDWSKVMAXKXLXNXOVLVGAXPXRXSXTVLVP
+      $.
+  $}
+
+  ${
+    ply1substlin.h1 $e |- ( ph -> R e. CRing ) $.
+    ply1substlin.h2 $e |- ( ph -> J e. ( ( Poly1 ` R ) RingHom ( Poly1 ` R ) )
+    ) $.
+    ply1substlin.h3 $e |- ( ph -> ( J o. ( algSc ` ( Poly1 ` R ) ) ) = ( algSc
+    ` ( Poly1 ` R ) ) ) $.
+    ply1substlin.h4 $e |- ( ph -> ( J ` ( var1 ` R ) ) = Y ) $.
+    ply1substlin.h5 $e |- ( ph -> A e. ( Base ` R ) ) $.
+    $( Substituting a polynomial into a monic linear factor subtracts the
+       scalar from the replacement polynomial. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       29-Nov-2026.) $)
+    ply1substlin $p |- ( ph -> ( J ` ( ( var1 ` R ) ( -g ` ( Poly1 ` R ) ) ( (
+    algSc ` ( Poly1 ` R ) ) ` A ) ) ) = ( Y ( -g ` ( Poly1 ` R ) ) ( ( algSc `
+    ( Poly1 ` R ) ) ` A ) ) ) $=
+      ( cv1 cfv cpl1 cascl csg co crh wcel cbs wceq crg crngringd eqid vr1cl
+      syl wf ply1sclhom rhmf ffvelcdmd rhmsub syl3anc ccom fvco3d fveq1d eqtr3d
+      oveq12d eqtrd )
+      ACKLZBCMLZNLZLZUSOLZPDLZURDLZVADLZVBPZEVAVBPADUSUSQPRURUSSLZRZVAVGRVCVFTG
+      ACUARVHACFUBVGUSCURURUCUSUCVGUCZUDUEACSLZVGBUTAUTCUSQPRVJVGUTUFACFUGVJVGC
+      USUTVJUCVIUHUEZJUIURVAUSUSDVBVBVGVIVBUCZVLUJUKAVDEVEVAVBIABDUTULZLVEVAAVJ
+      VGBDUTVKJUMABVMUTHUNUOUPUQ
+      $.
+  $}
+
+  ${
+    $d F j $.
+    $d F p $.
+    $d J j $.
+    $d R j $.
+    $d R p $.
+    $d T j $.
+    $d T p $.
+    $d Y j $.
+    $d Y p $.
+    $d j p $.
+    $d j ph $.
+    $d p ph $.
+    ply1substsubrg.h1 $e |- ( ph -> R e. CRing ) $.
+    ply1substsubrg.h2 $e |- ( ph -> T e. ( SubRing ` R ) ) $.
+    ply1substsubrg.h3 $e |- ( ph -> J e. ( ( Poly1 ` R ) RingHom ( Poly1 ` R )
+    ) ) $.
+    ply1substsubrg.h4 $e |- ( ph -> ( J o. ( algSc ` ( Poly1 ` R ) ) ) = (
+    algSc ` ( Poly1 ` R ) ) ) $.
+    ply1substsubrg.h5 $e |- ( ph -> ( J ` ( var1 ` R ) ) = Y ) $.
+    ply1substsubrg.h6 $e |- ( ph -> F e. ( Base ` ( Poly1 ` ( R |`s T ) ) ) )
+    $.
+    ply1substsubrg.h7 $e |- ( ph -> Y e. ( Base ` ( Poly1 ` ( R |`s T ) ) ) )
+    $.
+    $( Substituting one polynomial over a subring into another preserves the
+       subring of coefficients, even when the substitution is carried out over
+       the ambient ring. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    ply1substsubrg $p |- ( ph -> ( J ` F ) e. ( Base ` ( Poly1 ` ( R |`s T ) )
+    ) ) $=
+      ( vj cv cress co cpl1 cfv cascl ccom wceq cv1 wa cbs wcel crh ccrg csubrg
+      eqid subrgcrng syl2anc ply1crng syl ply1sclhom rhmply1assign vp cid cres
+      cmpt wf subrginclrhm rhmply1 adantr rhmf fvco3d rhmply1incl fveq2d eqtrd
+      rhmco simprl coass a1i rhmply1sclco coeq2d coeq1d eqtr3d 3eqtrd eqtr4d
+      simprr simpld crg crngringd vr1cl rhmply1vr1 simprd rhmply1agree
+      ffvelcdmd eqeltrd rexlimddv )
+      ANOZBCPQZRSZTSZUAZWNUBZWLUCSZWKSZFUBZUDZDESZWMUESZUFNWMWMUGQZANWLWMWNFABU
+      HUFZCBUISUFZWLUHUFZGHCBWLWLUJUKULZAXFWMUHUFXGWMWLWMUJZUMUNAWLXGUOMUPAWKXC
+      UFZWTUDZUDZXADWKSZXBXKDEUQXBURCUSZUQOUAUTZUAZSZXAXLXKXPDXNSZESXAXKXBBRSZU
+      ESZDEXNXKXNWMXRUGQZUFZXBXSXNVAAYAXJAXBWMXRWLBXNXMUQXHXRUJZXBUJZXNUJZABCHV
+      BZVCVDZXBXSWMXRXNYCXSUJVEUNZADXBUFXJLVDZVFXKXQDEXKBCDXNUQYDAXEXJHVDZYHVGV
+      HVIXKXPDXNWKUAZSXLXNSXLXKWLXRXOYJDAXFXJXGVDZXKXDXRUHUFAXDXJGVDXRBYBUMUNXK
+      EXRXRUGQUFZYAXOXTUFAYLXJIVDYFWMXRXREXNVJULXKYAXIYJXTUFYFAXIWTVKZWMWMXRXNW
+      KVJULXKXOWNUAZXNWNUAZYJWNUAZXKYNXRTSZXMUAZYOXKYNEYOUAZEYRUAZYRYNYSUBXKEXN
+      WNVLVMXKYOYREAYOYRUBXJAWLBXMXNUQYDXGGYEVNVDZVOXKEYQUAZXMUAZYTYRUUCYTUBXKE
+      YQXMVLVMXKUUBYQXMAUUBYQUBXJJVDVPVQVRUUAVSXKYPXNWOUAZYOYPUUDUBXKXNWKWNVLVM
+      XKWOWNXNXKWPWSAXIWTVTZWAVOVIVSXKWQXOSZFWQYJSZXKUUFWQXNSZESBUCSZESZFXKXBXS
+      WQEXNYGXKWLWBUFWQXBUFXKWLYKWCXBWMWLWQWQUJZXHYCWDUNZVFXKUUHUUIEAUUHUUIUBXJ
+      AXBWMXRWLBXNXMWQUUIUQXHYBYCYDUUKUUIUJYEWEVDVHAUUJFUBXJKVDVRXKUUGWRXNSFXNS
+      FXKXBXBWQXNWKXKXIXBXBWKVAYMXBXBWMWMWKYCYCVEUNZUULVFXKWRFXNXKWPWSUUEWFVHXK
+      BCFXNUQYDYIAFXBUFXJMVDVGVRVSYHWGXKXBXBDXNWKUUMYHVFXKBCXLXNUQYDYIXKXBXBDWK
+      UUMYHWHZVGVRVQUUNWIWJ
+      $.
+  $}
+
+  ${
+    $d N p $.
+    $d R p $.
+    $d T p $.
+    $d p ph $.
+    ply1varpwsubrg.h1 $e |- ( ph -> R e. CRing ) $.
+    ply1varpwsubrg.h2 $e |- ( ph -> T e. ( SubRing ` R ) ) $.
+    ply1varpwsubrg.h3 $e |- ( ph -> N e. NN0 ) $.
+    $( The power of the ambient indeterminate is a polynomial over a
+       coefficient subring. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    ply1varpwsubrg $p |- ( ph -> ( N ( .g ` ( mulGrp ` ( Poly1 ` R ) ) ) ( var1
+    ` R ) ) e. ( Base ` ( Poly1 ` ( R |`s T ) ) ) ) $=
+      ( cv1 cfv cpl1 cmgp cmg co cress cbs vp cid cres cv ccom cmpt cmhm wcel
+      cn0 wceq crh eqid subrginclrhm rhmply1 rhmmhm syl crg ccrg csubrg
+      subrgcrng syl2anc crngringd vr1cl mgpbas mhmmulg syl3anc rhmply1vr1
+      oveq2d eqtrd ply1moncl rhmply1incl eqtr3d eqeltrd )
+      ADBHIZBJIZKIZLIZMZDBCNMZHIZVNJIZKIZLIZMZVPOIZAVSPVTQCRZPSTUAZIZVMVSAWCDVO
+      WBIZVLMZVMAWBVQVKUBMUCZDUDUCZVOVTUCZWCWEUEAWBVPVJUFMUCWFAVTVPVJVNBWBWAPVP
+      UGZVJUGZVTUGZWBUGZABCFUHZUIVPVJWBVQVKVQUGZVKUGUJUKGAVNULUCZWHAVNABUMUCCBU
+      NIUCVNUMUCEFCBVNVNUGUOUPUQZVTVPVNVOVOUGZWIWKURUKVTVRVLWBVQVKDVOVTVPVQWNWK
+      USVRUGZVLUGUTVAAWDVIDVLAVTVPVJVNBWBWAVOVIPWIWJWKWLWQVIUGWMVBVCVDABCVSWBPW
+      LFAWOWGVSVTUCWPGVTDVPVNVRVQVOWIWQWNWRWKVEUPZVFVGWSVH
+      $.
+  $}
+
+  ${
+    $d H c $.
+    $d M p $.
+    $d R c $.
+    $d R p $.
+    $d X c $.
+    $d X p $.
+    $d c p $.
+    $d c ph $.
+    $d p ph $.
+    rhmply1fvevl.h1 $e |- ( ph -> R e. CRing ) $.
+    rhmply1fvevl.h2 $e |- ( ph -> S e. CRing ) $.
+    rhmply1fvevl.h3 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmply1fvevl.h4 $e |- ( ph -> M e. ( Base ` ( Poly1 ` R ) ) ) $.
+    rhmply1fvevl.h5 $e |- ( ph -> X e. ( Base ` R ) ) $.
+    $( Applying a ring homomorphism to a polynomial evaluation is the same as
+       evaluating the transported polynomial at the image of the point. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 29-Nov-2026.) $)
+    rhmply1fvevl $p |- ( ph -> ( H ` ( ( ( eval1 ` R ) ` M ) ` X ) ) = ( ( (
+    eval1 ` S ) ` ( H o. M ) ) ` ( H ` X ) ) ) $=
+      ( vp cpl1 cfv cbs cv ce1 cmpt ccom cv1 cascl eqid crh co wcel evl1maprhm
+      rhmco syl2anc rhmply1evalcoe wf rhmf syl fvco3d cvv wceq fveq2 fveq1d
+      fvex a1i fvmptd3 fveq2d eqtrd coass vc crg crngringd ply1sclf fco ffnd wa
+      adantr simpr ccrg evl1scad simpld simprd 3eqtrd eqfnfvd coeq1d evl1vard
+      fveq12d 3eqtr3d )
+      AEDLBMNZONZFLPZBQNZNZNZRZSZNZBTNZWJNZWJWCUANZSZESZCQNZNZNFEWFNZNZDNZFDNZD
+      ESZWQNZNABCWJWOEWOUBGHADBCUCUDUEZWIWCBUCUDUEZWJWCCUCUDUEIABONZWCBWDWIWFFL
+      WFUBZWCUBZXGUBZWDUBZGKWIUBZUFZWCBCDWIUGUHJUIAWKEWINZDNXAAWDXGEDWIAXFWDXGW
+      IUJZXMWDXGWCBWIXKXJUKULZJUMAXNWTDALEWHWTWDWIUNXLWEEUOFWGWSWEEWFUPUQJWTUNU
+      EAFWSURUSUTVAVBAWMXBWRXDAWPXCWQAWODEAWODWIWNSZSZDWOXRUOADWIWNVCUSAVDXGXRD
+      AXGCONZXRAXGXSDUJZXGXGXQUJZXGXSXRUJAXEXTIXGXSBCDXJXSUBUKULZAXOXGWDWNUJZYA
+      XPABVEUEYCABGVFWNWDWCBXGXIWNUBZXJXKVGULZXGWDXGWIWNVHUHZXGXGXSDXQVHUHVIAXG
+      XSDYBVIAVDPZXGUEZVJZYGXRNYGXQNZDNYGDNYIXGXGYGDXQAYAYHYFVKAYHVLZUMYIYJYGDY
+      IYJYGWNNZWINFYLWFNZNZYGYIXGWDYGWIWNAYCYHYEVKYKUMYILYLWHYNWDWIUNXLWEYLUOFW
+      GYMWEYLWFUPUQYIYLWDUEZYNYGUOZYIWNXGWCBWDWFYGFXHXIXJYDXKABVMUEYHGVKYKAFXGU
+      EYHKVKVNZVOYNUNUEYIFYMURUSUTYIYOYPYQVPVQVAVBVRVBVSVAAWMWLWINZDNFWLWFNZNZD
+      NXBAWDXGWLDWIXPAWLWDUEZYTFUOZAXGWCBWDWFWLFXHWLUBXJXIXKGKVTZVOZUMAYRYTDALW
+      LWHYTWDWIUNXLWEWLUOFWGYSWEWLWFUPUQUUDYTUNUEAFYSURUSUTVAAYTFDAUUAUUBUUCVPV
+      AVQWAWB
+      $.
+  $}
+
+  ${
+    $d H p $.
+    $d M p $.
+    $d R p $.
+    rhmply1fv.h1 $e |- J = ( p e. ( Base ` ( Poly1 ` R ) ) |-> ( H o. p ) ) $.
+    rhmply1fv.h2 $e |- ( ph -> H e. _V ) $.
+    rhmply1fv.h3 $e |- ( ph -> M e. ( Base ` ( Poly1 ` R ) ) ) $.
+    $( The value of a coefficient map at a polynomial is the composition of
+       that polynomial with the coefficient map on the left. Proof prepared
+       with AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       1-Dec-2026.) $)
+    rhmply1fv $p |- ( ph -> ( J ` M ) = ( H o. M ) ) $=
+      ( cv ccom cpl1 cfv cbs cvv wceq id coeq2d elexd coexd fvmptd3 )
+      AFECFJZKCEKBLMNMZDOGUBEPZUBECUDQRIACEOOHAEUCISTUA
+      $.
+  $}
+
+  ${
+    $d H p $.
+    $d H q $.
+    $d H x $.
+    $d J q $.
+    $d J x $.
+    $d R p $.
+    $d R q $.
+    $d R x $.
+    $d S p $.
+    $d S q $.
+    $d S x $.
+    $d p ph $.
+    $d p q $.
+    $d p x $.
+    $d ph q $.
+    $d ph x $.
+    $d q x $.
+    rhmply1rim.h1 $e |- J = ( p e. ( Base ` ( Poly1 ` R ) ) |-> ( H o. p ) ) $.
+    rhmply1rim.h2 $e |- ( ph -> H e. ( R RingIso S ) ) $.
+    $( An isomorphism of coefficient rings induces an isomorphism of their
+       univariate polynomial rings. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 1-Dec-2026.) $)
+    rhmply1rim $p |- ( ph -> J e. ( ( Poly1 ` R ) RingIso ( Poly1 ` S ) ) ) $=
+      ( cpl1 cfv crh co wcel cbs wf1o wa crs eqid rimrhm syl rhmply1 vq ccnv cv
+      ccom cmpt wf rhmf rimcnv 3syl vx.wal cid cres fco syl2anc ffnd wfn fnresi
+      a1i cvv elexd adantr simpr rhmply1fv coeq2d ffvelcdmd wceq coass 3eqtr4d
+      rimf1o f1ococnv1 coeq1d cn0 c1o cmap ply1basf fcoi2 3eqtrd fvco3d fvresi
+      eqfnfvd f1ococnv2 fcof1od jca isrim sylibr )
+      AEBIJZCIJZKLMZWGNJZWHNJZEOZPEWGWHQLMAWIWLAWJWGWHBCEDFWGRZWHRZWJRZGADBCQLM
+      ZDBCKLZMHBCDSTZUAZAWJWKEUBWKDUCZUBUDUEUFZAWIWJWKEUGZWSWJWKWGWHEWOWKRZUHTZ
+      AXAWHWGKLMWKWJXAUGZAWKWHWGCBXAWTUBWNWMXCXARZAWPWTCBQLMWTCBKLZMHBCDUICBWTS
+      UJZUAWKWJWHWGXAXCWOUHTZAUKWJXAEUEZULWJUMZAWJWJXJAXEXBWJWJXJUGXIXDWJWKWJXA
+      EUNUOUPXKWJUQAWJURUSAUKUDZWJMZPZXLEJZXAJZXLXLXJJXLXKJZXNXPWTDUEZXLUEZULBN
+      JZUMZXLUEZXLXNWTXOUEWTDXLUEZUEZXPXSXNXOYCWTXNBDEXLFGADUTMZXMADWQWRVAZVBAX
+      MVCZVDVEXNCWTXAXOUBXFAWTUTMZXMAWTXGXHVAZVBXNWJWKXLEAXBXMXDVBZYGVFVDXSYDVG
+      XNWTDXLVHUSVIXNXRYAXLAXRYAVGZXMAWPXTCNJZDOZYKHXTYLBCDXTRZYLRZVJZXTYLDVKUJ
+      VBVLXNXMVMVNVOLZXTXLUGYBXLVGYGWJWGBXLXTWMWOYNVPYQXTXLVQUJVRXNWJWKXLXAEYJY
+      GVSXNXMXQXLVGYGWJXLVTTVIWAAUKWKEXAUEZULWKUMZAWKWKYRAXBXEWKWKYRUGXDXIWKWJW
+      KEXAUNUOUPYSWKUQAWKURUSAXLWKMZPZXLXAJZEJZXLXLYRJXLYSJZUUAUUCDWTUEZXLUEZUL
+      YLUMZXLUEZXLUUADUUBUEDWTXLUEZUEZUUCUUFUUAUUBUUIDUUACWTXAXLUBXFAYHYTYIVBAY
+      TVCZVDVEUUABDEUUBFGAYEYTYFVBUUAWKWJXLXAAXEYTXIVBZUUKVFVDUUFUUJVGUUADWTXLV
+      HUSVIUUAUUEUUGXLAUUEUUGVGZYTAWPYMUUMHYPXTYLDWBUJVBVLUUAYTYQYLXLUGUUHXLVGU
+      UKWKWHCXLYLWNXCYOVPYQYLXLVQUJVRUUAWKWJXLEXAUULUUKVSUUAYTUUDXLVGUUKWKXLVTT
+      VIWAWCWDWJWKWGWHEWOXCWEWF
+      $.
+  $}
+
+  ${
+    $d B p $.
+    $d B x $.
+    $d D t $.
+    $d D x $.
+    $d F x $.
+    $d H p $.
+    $d H t $.
+    $d H x $.
+    $d I p $.
+    $d I t $.
+    $d I x $.
+    $d P p $.
+    $d P t $.
+    $d P x $.
+    $d R p $.
+    $d R t $.
+    $d R x $.
+    $d T p $.
+    $d Z p $.
+    $d Z t $.
+    $d Z x $.
+    $d p ph $.
+    $d p x $.
+    $d ph t $.
+    $d ph x $.
+    $d t x $.
+    ply1linprodpmcoef.h1 $e |- P = ( Poly1 ` R ) $.
+    ply1linprodpmcoef.h2 $e |- B = ( Base ` P ) $.
+    ply1linprodpmcoef.h3 $e |- F = ( p e. B |-> ( H o. p ) ) $.
+    ply1linprodpmcoef.h4 $e |- ( ph -> H e. ( R RingHom R ) ) $.
+    ply1linprodpmcoef.h5 $e |- ( ph -> R e. CRing ) $.
+    ply1linprodpmcoef.h6 $e |- ( ph -> I e. Fin ) $.
+    ply1linprodpmcoef.h7 $e |- ( ph -> Z : I --> ( Base ` R ) ) $.
+    ply1linprodpmcoef.h8 $e |- ( ph -> D : I -1-1-onto-> I ) $.
+    ply1linprodpmcoef.h9 $e |- ( ( ph /\ x e. I ) -> ( H ` ( Z ` x ) ) = ( Z `
+    ( D ` x ) ) ) $.
+    ply1linprodpmcoef.h10 $e |- T = ( ( mulGrp ` P ) gsum ( x e. I |-> ( ( var1
+    ` R ) ( -g ` P ) ( ( algSc ` P ) ` ( Z ` x ) ) ) ) ) $.
+    $( A ring endomorphism that permutes the roots in a product of monic linear
+       factors fixes the coefficients of the product. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    ply1linprodpmcoef $p |- ( ph -> ( H o. ( coe1 ` T ) ) = ( coe1 ` T ) ) $=
+      ( cfv cco1 ccom cmgp cv1 cv cascl csg co cmpt cgsu wceq a1i eqid mgpbas
+      ccrg wcel ccmn ply1crng syl crngmgp wa cgrp crnggrpd adantr crg crngringd
+      vr1cl cbs wf ply1sclf simpr ffvelcdmd grpsubcl syl3anc ralrimiva
+      gsummptcl eqeltrd rhmply1coe1 fveq2d rhmply1linprodmap vt crh rhmf fmptd
+      ffnd wf1o f1of fcod wral 2fveq3 eqeq12d rspcva syl2anc oveq2d cvv ovex
+      fvmptd3 3eqtr4d fvco3d eqtr4d eqfnfvd gsummptfif1o 3eqtrd eqtr3d )
+      AGHUCZUDUCIGUDUCZUEXIACEEFFHIGLMMNOPAGEUFUCZBJFUGUCZBUHZKUCZEUIUCZUCZEUJU
+      CZUKZULZUMUKZCGXSUNAUBUOZACBXJJXQCEXJXJUPZNUQZAEURUSZXJUTUSAFURUSYCQEFMVA
+      VBZEXJYAVCVBZRAXQCUSZBJAXLJUSZVDZEVEUSZXKCUSZXOCUSYFAYIYGAEYDVFVGZAYJYGAF
+      VHUSZYJAFQVIZCEFXKXKUPMNVJVBVGZYHFVKUCZCXMXNAYOCXNVLZYGAYLYPYMXNCEFYOMXNU
+      PYOUPZNVMVBVGZYHJYOXLKAJYOKVLYGSVGAYGVNVOZVOCEXPXKXONXPUPZVPVQZVRZVSVTWAA
+      XHGUDAXHXSHUCXJBJXKXMIUCZXNUCZXPUKZULZUMUKZGAGXSHXTWBABCEEFFHIJKLMMNOPQQR
+      SWCAUUGXSGAUUGXJXRDUEZUMUKXSAUUFUUHXJUMAWDJUUFUUHAJCUUFABJUUECUUFYHYIYJUU
+      DCUSUUECUSYKYNYHYOCUUCXNYRYHYOYOXMIAYOYOIVLZYGAIFFWEUKUSUUIPYOYOFFIYQYQWF
+      VBVGYSVOVOCEXPXKUUDNYTVPVQUUFUPZWGWHAJCUUHAJJCXRDABJXQCXRUUAXRUPZWGAJJDWI
+      JJDVLZTJJDWJVBZWKWHAWDUHZJUSZVDZUUNUUFUCZUUNDUCZXRUCZUUNUUHUCUUPXKUUNKUCI
+      UCZXNUCZXPUKZXKUURKUCZXNUCZXPUKZUUQUUSUUPUVAUVDXKXPUUPUUTUVCXNUUPUUOUUCXL
+      DUCKUCZUNZBJWLZUUTUVCUNZAUUOVNZAUVHUUOAUVGBJUAVRVGUVGUVIBUUNJXLUUNUNZUUCU
+      UTUVFUVCXLUUNIKWMZXLUUNKDWMWNWOWPWBWQUUPBUUNUUEUVBJUUFWRUUJUVKUUDUVAXKXPU
+      VKUUCUUTXNUVLWBWQUVJUVBWRUSUUPXKUVAXPWSUOWTUUPBUURXQUVEJXRWRUUKXLUURUNXOU
+      VDXKXPXLUURXNKWMWQUUPJJUUNDAUULUUOUUMVGZUVJVOUVEWRUSUUPXKUVDXPWSUOWTXAUUP
+      JJUUNXRDUVMUVJXBXCXDWQACJBXRXJDJXQYBYERUUBUUKTXEXCXTXCXFWBXG
+      $.
+  $}
+
+  ${
+    $d F p $.
+    $d F x $.
+    $d H p $.
+    $d J x $.
+    $d P p $.
+    $d R p $.
+    $d R x $.
+    $d S p $.
+    $d S x $.
+    $d p ph $.
+    $d ph x $.
+    rhmply1deg.h1 $e |- P = ( Poly1 ` R ) $.
+    rhmply1deg.h2 $e |- Q = ( Poly1 ` S ) $.
+    rhmply1deg.h3 $e |- J = ( p e. ( Base ` P ) |-> ( H o. p ) ) $.
+    rhmply1deg.h4 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmply1deg.h5 $e |- ( ph -> H : ( Base ` R ) -1-1-> ( Base ` S ) ) $.
+    rhmply1deg.h6 $e |- ( ph -> F e. ( Base ` P ) ) $.
+    $( An injective coefficient homomorphism preserves the degree of a
+       univariate polynomial, including the zero polynomial. Proof prepared
+       with AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    rhmply1deg $p |- ( ph -> ( ( deg1 ` S ) ` ( J ` F ) ) = ( ( deg1 ` R ) ` F
+    ) ) $=
+      ( cfv cco1 c0g csupp co cxr clt csup cdg1 vx.wal cv cvv csn cdif wcel cn0
+      crab wa wceq wn wb eldif fvex biantrur bicomi elsn notbii 3bitri a1i ccom
+      cbs eqid rhmply1coe1 adantr fveq1d wf coe1f syl simpr fvco3d eqtrd eqeq1d
+      cghm wf1 crh rhmghm ffvelcdmd f1ghm0to0 syl3anc bitrd notbid bicomd
+      3bitrd rabbidva ccnv cima rhmply1 rhmf nn0ex fex sylancl suppimacnv wfn
+      ffnd fncnvima2 3eqtr4d supeq1d deg1val )
+      AFHPZQPZERPZSTZUAUBUCZFQPZDRPZSTZUAUBUCZXDEUDPZPZFDUDPZPZAUAXGXKUBAUEUFZX
+      EPZUGXFUHZUIZUJZUEUKULZXQXIPZUGXJUHZUIZUJZUEUKULZXGXKAYAYFUEUKAXQUKUJZUMZ
+      YAXRXFUNZUOZYCXJUNZUOZYFYAYKUPYIYAXRUGUJZXRXSUJZUOZUMZYPYKXRUGXSUQYPYQYNY
+      PXQXEURZUSUTYOYJXRXFYRVAVBVCVDYIYJYLYIYJYCGPZXFUNZYLYIXRYSXFYIXRXQGXIVEZP
+      YSYIXQXEUUAAXEUUAUNYHABVFPZBCDEHGFIJKUUBVGZLMOVHVIVJYIUKDVFPZXQGXIAUKUUDX
+      IVKZYHAFUUBUJZUUEOXIUUBBDFUUDXIVGZUUCJUUDVGZVLVMZVIZAYHVNZVOVPVQYIGDEVRTU
+      JZUUDEVFPZGVSZYCUUDUJYTYLUPAUULYHAGDEVTTUJUULMDEGWAVMVIAUUNYHNVIYIUKUUDXQ
+      XIUUJUUKWBUUDUUMDEGXJYCXFUUHUUMVGZXJVGZXFVGZWCWDWEWFYIYFYMYFYMUPYIYFYCUGU
+      JZYCYDUJZUOZUMZUUTYMYCUGYDUQUUTUVAUURUUTXQXIURZUSUTUUSYLYCXJUVBVAVBVCVDWG
+      WHWIAXGXEWJXTWKZYBAXEUGUJZXFUGUJXGUVCUNAUKUUMXEVKZUKUGUJZUVDAXDCVFPZUJZUV
+      EAUUBUVGFHAHBCVTTUJUUBUVGHVKAUUBBCDEHGIJKUUCLMWLUUBUVGBCHUUCUVGVGZWMVMOWB
+      ZXEUVGCEXDUUMXEVGZUVIKUUOVLVMZWNUKUUMUGXEWOWPERURXEUGUGXFWQWPAXEUKWRUVCYB
+      UNAUKUUMXEUVLWSUEUKXTXEWTVMVPAXKXIWJYEWKZYGAXIUGUJZXJUGUJXKUVMUNAUUEUVFUV
+      NUUIWNUKUUDUGXIWOWPDRURXIUGUGXJWQWPAXIUKWRUVMYGUNAUKUUDXIUUIWSUEUKYEXIWTV
+      MVPXAXBAUVHXNXHUNUVJXEUVGXMCEXDXFXMVGKUVIUUQUVKXCVMAUUFXPXLUNOXIUUBXOBDFX
+      JXOVGJUUCUUPUUGXCVMXA
+      $.
+  $}
+
+  ${
+    $d F p $.
+    $d H p $.
+    $d R p $.
+    $d S p $.
+    $d p ph $.
+    rhmply1monic.h1 $e |- J = ( p e. ( Base ` ( Poly1 ` R ) ) |-> ( H o. p ) )
+    $.
+    rhmply1monic.h2 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmply1monic.h3 $e |- ( ph -> H : ( Base ` R ) -1-1-> ( Base ` S ) ) $.
+    rhmply1monic.h4 $e |- ( ph -> F e. ( Monic1p ` R ) ) $.
+    $( Mapping coefficients along an injective ring homomorphism sends a monic
+       polynomial to a monic polynomial. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 24-Nov-2026.) $)
+    rhmply1monic $p |- ( ph -> ( J ` F ) e. ( Monic1p ` S ) ) $=
+      ( cfv cpl1 cbs wcel c0g wne cdg1 cco1 cur wceq w3a cmn1 crh co wf eqid
+      rhmply1 rhmf syl mon1pcl ffvelcdmd cn0 rhmply1deg crg rhmrcl1 mon1pn0
+      deg1nn0cl syl3anc eqeltrd wb rhmrcl2 deg1nn0clb syl2anc mpbird ccom
+      rhmply1coe1 fveq12d coe1f fvco3d eqtrd mon1pldg fveq2d rhm1 3jca ismon1p
+      sylibr )
+      ADFLZCMLZNLZOZVRVSPLZQZVRCRLZLZVRSLZLZCTLZUAZUBVRCUCLZOAWAWCWIABMLZNLZVTD
+      FAFWKVSUDUEOWLVTFUFAWLWKVSBCFEGWKUGZVSUGZWLUGZHIUHWLVTWKVSFWOVTUGZUIUJADB
+      UCLZOZDWLOZKWLWKBDWQWMWOWQUGZUKUJZULZAWCWEUMOZAWEDBRLZLZUMAWKVSBCDEFGWMWN
+      HIJXAUNZABUOOZWSDWKPLZQZXEUMOAEBCUDUEOZXGIBCEUPUJXAAWRXIKWKBDWQXHWMXHUGZW
+      TUQUJWLXDWKBDXHXDUGZWMXKWOURUSZUTACUOOZWAWCXCVAAXJXNIBCEVBUJXBVTWDVSCVRWB
+      WDUGZWNWBUGZWPVCVDVEAWGXEDSLZLZELZWHAWGXEEXQVFZLXSAWEXEWFXTAWLWKVSBCFEDGW
+      MWNWOHIXAVGXFVHAUMBNLZXEEXQAWSUMYAXQUFXAXQWLWKBDYAXQUGWOWMYAUGVIUJXMVJVKA
+      XSBTLZELZWHAXRYBEAWRXRYBUAKXDBYBDWQXLYBUGZWTVLUJVMAXJYCWHUAIBCYBEWHYDWHUG
+      ZVNUJVKVKVOVTWDVSCWHVRWJWBWNWPXPXOWJUGYEVPVQ
+      $.
+  $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Roots and evaluation over subrings and quotients
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d F q $.
+    $d F v $.
+    $d F x $.
+    $d G q $.
+    $d H q $.
+    $d H v $.
+    $d H x $.
+    $d R q $.
+    $d R v $.
+    $d R x $.
+    $d S q $.
+    $d S v $.
+    $d S x $.
+    $d ph q $.
+    $d ph x $.
+    $d q v $.
+    $d q x $.
+    $d v x $.
+    rhmfactorker.h1 $e |- ( ph -> R e. CRing ) $.
+    rhmfactorker.h2 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmfactorker.h3 $e |- ( ph -> ran H = ( Base ` S ) ) $.
+    rhmfactorker.h4 $e |- ( ph -> F e. ( R RingHom G ) ) $.
+    rhmfactorker.h5 $e |- ( ph -> ( `' H " { ( 0g ` S ) } ) C_ ( `' F " { ( 0g
+    ` G ) } ) ) $.
+    $( A ring homomorphism factors through a surjective homomorphism whose
+       kernel it contains. The factor is the composition with the converse of
+       the surjection. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    rhmfactorker $p |- ( ph -> ( ( F o. `' H ) e. ( S RingHom G ) /\ ( ( F o.
+    `' H ) o. H ) = F ) ) $=
+      ( ccnv ccom crh co wcel wceq vv c0g cfv csn cima cqg cqus cbs cv cuni
+      cmpt vx.wal wf vq eqid imaeq2 unieqd cbvmptv clidl kerlidl syl rhmqusnsg
+      crs rhmqusker rimcnv rimrhm rhmco syl2anc rhmf fcod ffnd wa adantr simpr
+      fvco3d ffvelcdmd cec cghm rhmghm wss ssidd cnsg crg ccrg crngring lidlnsg
+      ghmqusnsglem1 eqcomd fveq2d wf1o rimf1o cvv id eceq1d ovex ecexg mp1i
+      fvmptd3 qusghm ghmf eqeltrrd f1ocnvfv1 eqtrd eqfnfvd coeq1d coass a1i cid
+      cres wfo crn dffo2 sylanbrc fococnv2 coeq2d fcoi1 eqeltrd jca )
+      ADFLZMZCENOZPXQFMZDQAXQRBBXPCSTZUAUBZUCOZUDOZUETZDRUFZUBZUGZUHZRYDFYEUBZU
+      GZUHZLZMZXRAXQYMFMZXPMZYMADYNXPAYNDAUIBUETZYNDAYPEUETZYNAYPCUETZYQYMFAYMX
+      RPZYRYQYMUJZAYHYCENOPYLCYCNOPZYSAYCDBEYHDLESTZUAUBZYAUUBUKUUBULZJUUCULZYC
+      ULZRYDYGUKDUKUFZUBZUGYEUUGQZYFUUHYEUUGDUMUNUOZGKAFBCNOPZYABUPTZPZHBCFUULX
+      TUULULXTULZUQURZUSAYLCYCUTOPZUUAAYKYCCUTOPZUUPAYCFBCYKYAXTUKUUNHYAULZUUFI
+      GRYDYJUKFUUGUBZUGUUIYIUUSYEUUGFUMUNUOZVAZYCCYKVBURCYCYLVCURZCYCEYHYLVDVEZ
+      YRYQCEYMYRULZYQULZVFURZAUUKYPYRFUJZHYPYRBCFYPULZUVDVFURZVGVHAYPYQDADBENOP
+      ZYPYQDUJJYPYQBEDUVHUVEVFURVHAUIUFZYPPZVIZUVKYNTUVKFTZYMTZUVKDTZUVMYPYRUVK
+      YMFAUVGUVLUVIVJZAUVLVKZVLUVMUVOUVNYLTZYHTZUVPUVMYRYDUVNYHYLAYRYDYLUJZUVLA
+      UUAUWAUVBYRYDCYCYLUVDYDULZVFURVJUVMYPYRUVKFUVQUVRVMVLUVMUVTUVKYBVNZYHTUVP
+      UVMUVSUWCYHUVMUVSUWCYKTZYLTZUWCUVMUVNUWDYLUVMUWDUVNUVMYCFBCYKYAYAUVKXTUKU
+      UNAFBCVOOPZUVLAUUKUWFHBCFVPURVJUURUUFUUTAYAYAVQUVLAYAVRVJAYABVSTPZUVLABVT
+      PZUUMUWGABWAPUWHGBWBURUUOBYAWCVEZVJZUVRWDWEWFUVMYDYRYKWGZUWCYDPUWEUWCQAUW
+      KUVLAUUQUWKUVAYDYRYCCYKUWBUVDWHURVJUVMUVKUKYPUUGYBVNZUHZTUWCYDUVMUKUVKUWL
+      UWCYPUWMWIUWMULZUUGUVKQZUUGUVKYBUWOWJWKUVRYBWIPUWCWIPUVMBYAUCWLUVKWIYBWMW
+      NWOUVMYPYDUVKUWMAYPYDUWMUJZUVLAUWMBYCVOOPZUWPAUWGUWQUWIUKUWMBYCYPYAUVHUUF
+      UWNWPURBYCUWMYPYDUVHUWBWQURVJUVRVMWRYDYRUWCYKWSVEWTWFUVMYCDBEYHUUCYAUVKUU
+      BUKUUDADBEVOOPZUVLAUVJUWRJBEDVPURVJUUEUUFUUJAYAUUCVQUVLKVJUWJUVRWDWTWTWTX
+      AZWEXBAYOYMFXPMZMZYMYOUXAQAYMFXPXCXDAUXAYMXEYRXFZMZYMAUWTUXBYMAYPYRFXGZUW
+      TUXBQAUVGFXHYRQUXDUVIIYPYRFXIXJYPYRFXKURXLAYTUXCYMQUVFYRYQYMXMURWTWTWTZUV
+      CXNAXSYNDAXQYMFUXEXBUWSWTXO
+      $.
+  $}
+
+  ${
+    $d I x $.
+    $d P x $.
+    $d Q x $.
+    ply1qsroot.h1 $e |- P = ( Poly1 ` R ) $.
+    ply1qsroot.h2 $e |- I = ( ( RSpan ` P ) ` { M } ) $.
+    ply1qsroot.h3 $e |- Q = ( P /s ( P ~QG I ) ) $.
+    ply1qsroot.h4 $e |- J = ( x e. ( Base ` P ) |-> [ x ] ( P ~QG I ) ) $.
+    ply1qsroot.h5 $e |- H = ( J o. ( algSc ` P ) ) $.
+    ply1qsroot.h6 $e |- ( ph -> R e. Field ) $.
+    ply1qsroot.h7 $e |- ( ph -> M e. ( Irred ` P ) ) $.
+    ply1qsroot.h8 $e |- ( ph -> N e. I ) $.
+    $( The quotient of a polynomial ring by an irreducible polynomial is a
+       field containing an embedded copy of the coefficient field. The image of
+       the indeterminate is a root of each mapped polynomial from the ideal.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 24-Nov-2026.) $)
+    ply1qsroot $p |- ( ph -> ( Q e. Field /\ H e. ( R RingHom Q ) /\ ( ( J ` (
+    var1 ` R ) ) e. ( Base ` Q ) /\ ( ( ( eval1 ` Q ) ` ( H o. N ) ) ` ( J ` (
+    var1 ` R ) ) ) = ( 0g ` Q ) ) ) ) $=
+      ( cfield wcel crh co cv1 cfv cbs ccom ce1 c0g wceq wa cmxidl cir crsp
+      eqid cpid ply1pid syl irredcl crg wne ccrg fldcrngd ply1crng crngringd
+      irredn0 syl2anc csn clidl wss snssd rspcl eqeltrid mxidlirred mpbird cnzr
+      cdr flddrngd drngnzr ply1nz qsfld cascl c2idl crng2idl eleqtrd qusrhm
+      cpl1 fveq2i ply1sclhom a1i oveq2d eleqtrrd rhmco wf rhmf vr1cl ffvelcdmd
+      coeq2i eqtri oveq1d lidlss sseldd fveq2d rhmply1evalcoe wfun ccnv cima
+      ffun cnsg lidlnsg qusker fvimacnvi elsni eqtr3d jca 3jca )
+      ADSTZFEDUAUBZTEUCUDZHUDZDUEUDZTZXSFJUFDUGUDUDUDZDUHUDZUIZUJAXPGCUKUDTZAYE
+      ICULUDZTZQACUEUDZCCUMUDZGICUHUDZYHUNZYIUNZYJUNZLAESTCUOTPCEKUPUQAYGIYHTQY
+      HCYFIYFUNZYKURUQZACUSTZYGIYJUTACAEVATCVATZAEPVBZCEKVCUQZVDZQCYFIYJYNYMVEV
+      FAGIVGZYIUDZCVHUDZLAYPUUAYHVIUUBUUCTYTAIYHYOVJYHCUUCUUAYIYLYKUUCUNZVKVFVL
+      ZVMVNADCGMYSAEVOTZCVOTAEVPTUUFAEPVQEVRUQCEKVSUQUUEVTVNZAFHCWAUDZUFZXQOAHC
+      DUAUBZTZUUHECUAUBZTUUIXQTAYPGCWBUDZTUUKYTAGUUCUUMUUEAYQUUCUUMUIYSCUUCUUDW
+      CUQWDBCGDHUUMYHMUUMUNYKNWEVFZAUUHEWFUDZWAUDZUULCUUOWAKWGZAUUPEUUOUAUBUULA
+      EYRWHACUUOEUACUUOUIAKWIZWJWKVLECDHUUHWLVFVLAYAYDAYHXTXRHAUUKYHXTHWMZUUNYH
+      XTCDHYKXTUNWNUQZAEUSTXRYHTAEYRVDYHCEXRXRUNKYKWOUQWPAJHUDZYBYCAEDHFJFUUIHU
+      UPUFOUUHUUPHUUQWQWRYRADUUGVBAHUUJUUODUAUBUUNACUUODUAUURWSWDAJYHUUOUEUDAGY
+      HJAGUUCTZGYHVIUUEYHGUUCCYKUUDWTUQRXAACUUOUEUURXBWDXCAUVAYCVGZTZUVAYCUIAHX
+      DZJHXEUVCXFZTUVDAUUSUVEUUTYHXTHXGUQAJGUVFRAGCXHUDTZUVFGUIAYPUVBUVGYTUUECG
+      XIVFBHGCDYHYCYKNMYCUNXJUQWKJUVCHXKVFUVAYCXLUQXMXNXO
+      $.
+  $}
+
+  ${
+    $d F q $.
+    $d F t $.
+    $d F v $.
+    $d F x $.
+    $d R q $.
+    $d R t $.
+    $d R v $.
+    $d R x $.
+    $d S q $.
+    $d S t $.
+    $d S v $.
+    $d S x $.
+    $d ph q $.
+    $d ph x $.
+    $d q v $.
+    $d q x $.
+    $d t x $.
+    $d v x $.
+    rhmmaxkerrnsdrg.h1 $e |- ( ph -> R e. CRing ) $.
+    rhmmaxkerrnsdrg.h2 $e |- ( ph -> R e. NzRing ) $.
+    rhmmaxkerrnsdrg.h3 $e |- ( ph -> S e. DivRing ) $.
+    rhmmaxkerrnsdrg.h4 $e |- ( ph -> F e. ( R RingHom S ) ) $.
+    rhmmaxkerrnsdrg.h5 $e |- ( ph -> ( `' F " { ( 0g ` S ) } ) e. ( MaxIdeal `
+    R ) ) $.
+    $( A homomorphism with maximal kernel from a commutative ring to a division
+       ring has a sub-division-ring as its range. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    rhmmaxkerrnsdrg $p |- ( ph -> ran F e. ( SubDRing ` S ) ) $=
+      ( cdr wcel crn csubrg cfv cress co csdrg crh rnrhmsubrg syl vv ccnv c0g
+      csn cima cqg cqus cbs cv cuni cmpt vt cec ccom vx.wal vq eqid cghm rhmghm
+      wceq imaeq2 unieqd cbvmptv id eceq1d ghmquskerco rneqd rnco2 a1i cqs cnsg
+      ghmker qusrn cvv ccrg eqidd ovex qusbas eqtrd imaeq2d wfn wf rhmquskerlem
+      rhmf ffnd fnima oveq2d cur wn wne rhm1 cfield cmxidl clidl kerlidl qsfld
+      mpbird flddrngd drngringd ringidcld fnfvelrn syl2anc eqeltrrd drngunz
+      nelsn nelne1 rndrhmcl eqeltrd issdrg syl3anbrc )
+      ACJKZDLZCMNKZCXLOPZJKXLCQNKGADBCRPKZXMHDBCSTAXNCUABBDUBCUCNZUDZUEZUFPZUGP
+      ZUHNZDUAUIZUEZUJZUKZLZOPZJAXLYFCOAXLYEULBUHNZULUIZXSUMZUKZUNZLZYFADYLAUOY
+      HXTDBCYEXRYKXPUPXPUQZAXODBCURPKZHBCDUSTZXRUQZXTUQZUAYAYDUPDUPUIZUEZUJYBYS
+      UTYCYTYBYSDVAVBVCZYHUQZULYHYJUOUOUIZXSUMYIUUCUTZYIUUCXSUUDVDVEVCZVFVGAYMY
+      EYKLZUEZYFYMUUGUTAYEYKVHVIAUUGYEYAUEZYFAUUFYAYEAUUFYHXSVJZYAAUOYHUUIYKBXR
+      UUBUUIUQUUEAYOXRBVKNKYPBCDXPYNVLTVMAXSBXTYHVNVOAXTVPAYHVPXSVNKABXRUFVQVIE
+      VRVSVTAYEYAWAZUUHYFUTAYACUHNZYEAYEXTCRPKZYAUUKYEWBAXTDBCYEXRXPUPYNHYQYRUU
+      AEWCZYAUUKXTCYEYAUQZUUKUQWDTWEZYAYEWFTVSVSVSWGAYGYEXTCXPYGUQYNUUMACWHNZYF
+      KUUPXQKWIZYFXQWJAXTWHNZYENZUUPYFAUULUUSUUPUTUUMXTCUURYEUUPUURUQZUUPUQZWKT
+      AUUJUURYAKUUSYFKUUOAYAXTUURUUNUUTAXTAXTAXTWLKXRBWMNKIAXTBXRYREFAXOXRBWNNZ
+      KHBCDUVBXPUVBUQYNWOTWPWQWRZWSWTYAUURYEXAXBXCAUUPXPWJZUUQAXKUVDGCUUPXPYNUV
+      AXDTUUPXPXETUUPYFXQXFXBUVCXGXHCXLXIXJ
+      $.
+  $}
+
+  ${
+    ply1rootevl.h1 $e |- ( ph -> R e. CRing ) $.
+    ply1rootevl.h2 $e |- ( ph -> F e. ( Base ` ( Poly1 ` R ) ) ) $.
+    $( Membership in the root set is equivalent to belonging to the coefficient
+       ring and evaluating to zero. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 30-Nov-2026.) $)
+    ply1rootevl $p |- ( ph -> ( A e. ( `' ( ( eval1 ` R ) ` F ) " { ( 0g ` R )
+    } ) <-> ( A e. ( Base ` R ) /\ ( ( ( eval1 ` R ) ` F ) ` A ) = ( 0g ` R ) )
+    ) ) $=
+      ( ce1 cfv ccnv c0g csn cima wcel cbs wa wceq wf wfn wb cpl1 eqid evl1fvf
+      ffn elpreima 3syl cvv fvex elsng mp1i anbi2d bitrd )
+      ABDCGHZHZICJHZKZLMZBCNHZMZBUMHZUOMZOZURUSUNPZOAUQUQUMQUMUQRUPVASAUQCTHZDC
+      VCNHZULULUAVCUAVDUAEUQUAFUBUQUQUMUCUQBUOUMUDUEAUTVBURUSUFMUTVBSABUMUGUSUN
+      UFUHUIUJUK
+      $.
+  $}
+
+  ${
+    ressply1evlfv.h1 $e |- ( ph -> R e. CRing ) $.
+    ressply1evlfv.h2 $e |- ( ph -> U e. ( SubRing ` R ) ) $.
+    ressply1evlfv.h3 $e |- ( ph -> F e. ( Base ` ( Poly1 ` ( R |`s U ) ) ) ) $.
+    $( The evaluation function of a polynomial over a subring is the
+       restriction of its ambient evaluation function to the subring. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 29-Nov-2026.) $)
+    ressply1evlfv $p |- ( ph -> ( ( eval1 ` ( R |`s U ) ) ` F ) = ( ( ( eval1 `
+    R ) ` F ) |` U ) ) $=
+      ( cress co ces1 cfv cres ce1 cpl1 cbs eqid csubrg wcel wceq subrgbas syl
+      crg ccrg subrgcrng syl2anc crngringd subrgid eqeltrd ressply1evls1
+      ressply1evl fveq1d oveq2d ressid eqtrd fveq2d eleqtrrd fvresd reseq1d
+      3eqtr3d )
+      ADBCHIZCJIZKZDBCJIZKZCLDUTMKZKZDBMKZKZCLAUTNKZOKZVIVACCBDUTUTVCUTPZVCPZVA
+      PZVIPZVKVJPZEFACUTOKZUTQKZACBQKRZCVPSFCBUTVKTUAZAUTUBRZVPVQRAUTABUCRVRUTU
+      CREFCBUTVKUDUEZUFZVPUTVPPZUGUAUHZGUIAVBDVEUTCHIZNKZOKZLZKVFADVAWHAWGVACUT
+      WEVEVPWFVMWCWFPWEPWGPVEPWAWDUJUKADWGVEADVJWGGAWFVIOAWEUTNAWEUTVPHIZUTACVP
+      UTHVSULAVTWIUTSWBVPUTUBWCUMUAUNUOUOUPUQUNAVDVHCAVDDVGVJLZKVHADVCWJAVJVCCB
+      UTVGBOKZVIVLWKPVNVKVOVGPEFUJUKADVJVGGUQUNURUS
+      $.
+  $}
+
+  ${
+    ressply1roots.h1 $e |- ( ph -> R e. CRing ) $.
+    ressply1roots.h2 $e |- ( ph -> U e. ( SubRing ` R ) ) $.
+    ressply1roots.h3 $e |- ( ph -> F e. ( Base ` ( Poly1 ` ( R |`s U ) ) ) ) $.
+    $( The roots in a subring are the ambient roots lying in that subring.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 29-Nov-2026.) $)
+    ressply1roots $p |- ( ph -> ( `' ( ( eval1 ` ( R |`s U ) ) ` F ) " { ( 0g `
+    ( R |`s U ) ) } ) = ( ( `' ( ( eval1 ` R ) ` F ) " { ( 0g ` R ) } ) i^i U )
+    ) $=
+      ( cress co ce1 cfv ccnv c0g csn cima cres cin ressply1evlfv cnveqd csubrg
+      wcel wceq eqid subrg0 syl eqcomd sneqd imaeq12d cnvresima eqtrdi )
+      ADBCHIZJKKZLZUKMKZNZODBJKKZCPZLZBMKZNZOUPLUTOCQAUMURUOUTAULUQABCDEFGRSAUN
+      USAUSUNACBTKUAUSUNUBFCBUKUSUKUCUSUCUDUEUFUGUHCUTUPUIUJ
+      $.
+  $}
+
+  ${
+    $d F y $.
+    ressply1coeff.h1 $e |- ( ph -> S e. ( SubRing ` R ) ) $.
+    ressply1coeff.h2 $e |- ( ph -> F e. ( Base ` ( Poly1 ` R ) ) ) $.
+    $( An ambient polynomial belongs to the polynomial ring of a subring
+       exactly when its coefficients lie in that subring. Proof prepared with
+       AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       24-Nov-2026.) $)
+    ressply1coeff $p |- ( ph -> ( F e. ( Base ` ( Poly1 ` ( R |`s S ) ) ) <->
+    ran ( coe1 ` F ) C_ S ) ) $=
+      ( cress co cpl1 cfv cbs wcel cco1 crn wss wa cn0 wf simpr eqid coe1f frn
+      3syl wceq csubrg subrgss ressbas2 adantr sseq2d mpbird cps1 cin c1o cmap
+      cvv fvex a1i ovex vy.tru cv csn cxp cmpt ccnv ccom syl ffrn fss syl2anc
+      wf1o c0 df1o2 nn0ex 0ex mapsnf1o3 f1ocnv ax-mp f1of mp1i fcod cid cres
+      coe1fval2 coeq1d coass eqtrdi f1ococnv2 coeq2d ply1bascl psr1basf fcoi1
+      3eqtrd feq1d mpbid feq3d elmapdd psr1bas eleqtrrd elind ressply1bas2
+      impbida )
+      ADBCGHZIJZKJZLZDMJZNZCOZAXEPZXHXGXBKJZOZXIXEQXJXFRXKAXESXFXDXCXBDXJXFTZXD
+      TZXCTZXJTZUAQXJXFUBUCXICXJXGACXJUDZXEACBUEJLCBKJZOXPECXQBXQTZUFCXQXBBXBTZ
+      XRUGUCZUHUIUJAXHPZDXBUKJZKJZBIJZKJZULZXDYAYCYEDYADXJQUMUNHZUNHZYCYAXJYGDU
+      OUOXJUOLYAXBKUPUQYGUOLYAQUMUNURUQYAYGCDRZYGXJDRYAYGCXFUSQUMUSUTVAVBVCZVDZ
+      VEZRYIYAYGQCXFYKYAQXGXFRZXHQCXFRYAQXQXFRZYMAYNXHADYELZYNFXFYEYDBDXQXLYETZ
+      YDTZXRUAVFUHQXQXFVGVFAXHSQXGCXFVHVIYGQYKVJZYGQYKRYAQYGYJVJZYRQUSUMYJVKVLV
+      MVNYJTZVOZQYGYJVPVQYGQYKVRVSVTYAYGCYLDYAYLDYJYKVEZVEZDWAYGWBZVEZDYAYLDYJV
+      EZYKVEUUCYAXFUUFYKAXFUUFUDZXHAYOUUGFXFYEUSYDBDYJXLYPYQYTWCVFUHWDDYJYKWEWF
+      YAUUBUUDDYSUUBUUDUDYAUUAQYGYJWGVSWHAUUEDUDZXHADBUKJZKJZLZYGXQDRUUHAYOUUKF
+      YEYDBDYQYPWIVFUUJUUIBDXQUUITUUJTXRWJYGXQDWKUCUHWLWMWNYACXJDYGAXPXHXTUHWOW
+      NWPYCYHUDYAYCXBYBXJYBTZYCTZXOWQUQWRAYOXHFUHWSAXDYFUDXHAXDYCBYDCXCXBYEYBYQ
+      XSXNXMEUULUUMYPWTUHWRXA
+      $.
+  $}
+
+  ${
+    $d F p $.
+    $d H p $.
+    $d R p $.
+    $d S p $.
+    $d p ph $.
+    rhmply1ressim.h1 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmply1ressim.h2 $e |- ( ph -> T e. ( SubRing ` R ) ) $.
+    rhmply1ressim.h3 $e |- ( ph -> F e. ( Base ` ( Poly1 ` R ) ) ) $.
+    rhmply1ressim.h4 $e |- ( ph -> F e. ( Base ` ( Poly1 ` ( R |`s T ) ) ) ) $.
+    $( Transporting a polynomial over a coefficient subring gives a polynomial
+       over the image of that subring. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 30-Nov-2026.) $)
+    rhmply1ressim $p |- ( ph -> ( H o. F ) e. ( Base ` ( Poly1 ` ( S |`s ( H "
+    T ) ) ) ) ) $=
+      ( ccom cima cress co cpl1 cfv cbs wcel cco1 crn wss vp cv cmpt cvv eqid
+      wceq id coeq2d crh elexd coexd fvmptd3 fveq2d rhmply1coe1 eqtr3d rneqd
+      rnco2 eqtrdi ressply1coeff mpbid imass2 syl eqsstrd csubrg rhmima syl2anc
+      wf rhmply1 rhmf ffvelcdmd eqeltrrd mpbird )
+      AFEKZCFDLZMNOPQPRVNSPZTZVOUAAVQFESPZTZLZVOAVQFVRKZTVTAVPWAAEUBBOPZQPZFUBU
+      CZKZUDZPZSPVPWAAWGVNSAUBEWEVNWCWFUEWFUFZWDEUGZWDEFWIUHUIIAFEUEUEAFBCUJNZG
+      UKAEWCIUKULUMZUNAWCWBCOPZBCWFFEUBWBUFZWLUFZWCUFZWHGIUOUPUQFVRURUSAVSDUAZV
+      TVOUAAEBDMNOPQPRWPJABDEHIUTVAVSDFVBVCVDACVOVNAFWJRDBVEPRVOCVEPRGHFBCDVFVG
+      AWGVNWLQPZWKAWCWQEWFAWFWBWLUJNRWCWQWFVHAWCWBWLBCWFFUBWMWNWOWHGVIWCWQWBWLW
+      FWOWQUFVJVCIVKVLUTVM
+      $.
+  $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Linear divisors and power binomials
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d F x $.
+    $d G x $.
+    $d O x $.
+    $d P x $.
+    $d R x $.
+    $d ph x $.
+    ply1dvdsrtss.h1 $e |- P = ( Poly1 ` R ) $.
+    ply1dvdsrtss.h2 $e |- O = ( eval1 ` R ) $.
+    ply1dvdsrtss.h3 $e |- ( ph -> R e. CRing ) $.
+    ply1dvdsrtss.h4 $e |- ( ph -> F e. ( Base ` P ) ) $.
+    ply1dvdsrtss.h5 $e |- ( ph -> F ( ||r ` P ) G ) $.
+    $( Every root of a polynomial is a root of each of its multiples over a
+       commutative ring. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    ply1dvdsrtss $p |- ( ph -> ( `' ( O ` F ) " { ( 0g ` R ) } ) C_ ( `' ( O `
+    G ) " { ( 0g ` R ) } ) ) $=
+      ( vx.wal cv cmulr cfv co wceq ccnv c0g csn cima wss cbs cdsr wbr wrex
+      wcel wb eqid dvdsr2 syl mpbid wa cdg1 ccrg adantr simprl ply1mulrtss
+      ply1crng crngcomd simprr eqtrd fveq2d cnveqd imaeq1d sseqtrd rexlimddv )
+      ALMZDBNOZPZEQZDFORCSOZTZUAZEFOZRZVMUAZUBLBUCOZADEBUDOZUEZVKLVRUFZKADVRUGZ
+      VTWAUHJVRLVSBVIDEVRUIZVSUIVIUIZUJUKULAVHVRUGZVKUMZUMZVNDVHVIPZFOZRZVMUAVQ
+      WGCUNOZBCVIVRDVHFVLGWCHWKUIVLUIACUOUGZWFIUPAWBWFJUPZAWEVKUQZWDURWGWJVPVMW
+      GWIVOWGWHEFWGWHVJEWGVRBVIDVHWCWDABUOUGZWFAWLWOIBCGUSUKUPWMWNUTAWEVKVAVBVC
+      VDVEVFVG
+      $.
+  $}
+
+  ${
+    $d F x $.
+    $d G x $.
+    $d P x $.
+    $d R x $.
+    $d ph x $.
+    ply1dg1dvds.h1 $e |- P = ( Poly1 ` R ) $.
+    ply1dg1dvds.h2 $e |- ( ph -> R e. Field ) $.
+    ply1dg1dvds.h3 $e |- ( ph -> F e. ( Base ` P ) ) $.
+    ply1dg1dvds.h4 $e |- ( ph -> G e. ( Base ` P ) ) $.
+    ply1dg1dvds.h5 $e |- ( ph -> F =/= ( 0g ` P ) ) $.
+    ply1dg1dvds.h6 $e |- ( ph -> -. F e. ( Unit ` P ) ) $.
+    ply1dg1dvds.h7 $e |- ( ph -> ( ( deg1 ` R ) ` G ) = 1 ) $.
+    ply1dg1dvds.h8 $e |- ( ph -> F ( ||r ` P ) G ) $.
+    $( A nonzero nonunit divisor of a linear polynomial over a field has degree
+       one. Proof prepared with AI assistance from OpenAI Codex. (Contributed
+       by Beckett Kaplinski, 23-Nov-2026.) $)
+    ply1dg1dvds $p |- ( ph -> ( ( deg1 ` R ) ` F ) = 1 ) $=
+      ( vx.wal cv cmulr cfv co wceq cdg1 c1 cbs cdsr wbr wrex wcel wb eqid
+      dvdsr2 syl mpbid wa cle caddc cr cn0 crg c0g wne fldcrngd crngringd
+      deg1nn0cl syl3anc nn0re adantr simprl simprr 1nn0 a1i eqeltrd deg1nn0clb
+      syl2anc mpbird eqnetrd oveq1 adantl ply1ring ringlz eqtrd ex necon3d mpd
+      nn0addge1 ccrg ply1crng crngcomd fveq2d cdomn cfield cidom fldidom
+      idomdomd deg1mul 3eqtr3d breq2d cn cc0 wn cui cascl ply1unit notbid wo
+      elnn0 sylib orcom orcanai nnle1eq1 rexlimddv )
+      ANOZDBPQZRZESZDCTQZQZUASZNBUBQZADEBUCQZUDZXMNXQUEZMADXQUFZXSXTUGHXQNXRBXK
+      DEXQUHZXRUHXKUHZUIUJUKAXJXQUFZXMULZULZXOUAUMUDZXPYFXOXOXJXNQZUNRZUMUDZYGY
+      FXOUOUFZYHUPUFZYJAYKYEAXOUPUFZYKACUQUFZYADBURQZUSZYMACACGUTZVAZHJXQXNBCDY
+      OXNUHZFYOUHZYBVBVCZXOVDUJVEYFYNYDXJYOUSZYLAYNYEYRVEAYDXMVFZYFXLYOUSUUBYFX
+      LEYOAYDXMVGZAEYOUSZYEAUUEEXNQZUPUFZAUUFUAUPLUAUPUFAVHVIVJAYNEXQUFUUEUUGUG
+      YRIXQXNBCEYOYSFYTYBVKVLVMVEVNYFXJYOXLYOYFXJYOSZXLYOSYFUUHULXLYODXKRZYOUUH
+      XLUUISYFXJYODXKVOVPYFUUIYOSZUUHAUUJYEABUQUFZYAUUJAYNUUKYRBCFVQUJHXQBXKDYO
+      YBYCYTVRVLVEVEVSVTWAWBZXQXNBCXJYOYSFYTYBVBVCXOYHWCVLYFYIUAXOUMYFDXJXKRZXN
+      QUUFYIUAYFUUMEXNYFUUMXLEYFXQBXKDXJYBYCABWDUFZYEACWDUFUUNYQBCFWEUJVEAYAYEH
+      VEZUUCWFUUDVSWGYFXQXNBCXKDXJYOYSFYBYCYTACWHUFYEACACWIUFCWJUFGCWKUJWLVEUUO
+      AYPYEJVEUUCUULWMAUUFUASYELVEWNWOUKYFXOWPUFZYGXPUGAUUPYEAXOWQSZWRZUUPADBWS
+      QUFZWRUURKAUUSUUQABWTQZCUBQZDXNBCCURQZFUUTUHUVAUHUVBUHGYSHXAXBUKAUURUUPAU
+      UQUUPAUUPUUQXCZUUQUUPXCAYMUVCUUAXOXDXEUUPUUQXFXEXGVTWBVEXOXHUJUKXI
+      $.
+  $}
+
+  ${
+    $d F x $.
+    $d P x $.
+    $d Q x $.
+    $d R x $.
+    $d ph x $.
+    ply1prmlinprodrt.h1 $e |- P = ( Poly1 ` R ) $.
+    ply1prmlinprodrt.h2 $e |- ( ph -> R e. Field ) $.
+    ply1prmlinprodrt.h3 $e |- ( ph -> I e. Fin ) $.
+    ply1prmlinprodrt.h4 $e |- ( ph -> F : I --> ( Base ` P ) ) $.
+    ply1prmlinprodrt.h5 $e |- ( ( ph /\ x e. I ) -> ( ( deg1 ` R ) ` ( F ` x )
+    ) = 1 ) $.
+    ply1prmlinprodrt.h6 $e |- ( ph -> Q e. ( RPrime ` P ) ) $.
+    ply1prmlinprodrt.h7 $e |- ( ph -> Q ( ||r ` P ) ( ( mulGrp ` P ) gsum F ) )
+    $.
+    $( A prime polynomial dividing a finite product of linear factors has a
+       root in the coefficient field. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    ply1prmlinprodrt $p |- ( ph -> ( `' ( ( eval1 ` R ) ` Q ) " { ( 0g ` R ) }
+    ) =/= (/) ) $=
+      ( cdg1 cfv cbs ce1 c0g eqid crpm cvv ccrg wcel fldcrngd ply1crng syl
+      elexd rprmcl cv cdsr wbr c1 wceq cur csupp co cmgp cfn fvex a1i
+      fdmfifsupp rprmdvdsprod wa cfield adantr wf wss suppssdm fssdm simprl
+      sseldd ffvelcdmd wne rprmnz cui wn rprmnunit id syl2anc simprr
+      ply1dg1dvds rexlimddv ply1dg1rtn0 )
+      AEOPZCECQPZDERPZESPZHWFTZWGTWETWHTIAWFCUAPZCUBDWIWJTZACUCAEUCUDCUCUDAEIUE
+      CEHUFUGZUHZMUIZADBUJZFPZCUKPZULZDWEPUMUNBFCUOPZUPUQZABWFWQWJDCWSFGCURPZUB
+      WIWKWQTWSTXATWLMAGUSJUHAGWFFUBWSKJWSUBUDACUOUTVAVBKNVCAWOWTUDZWRVDZVDZCED
+      WPHAEVEUDXCIVFADWFUDXCWNVFXDGWFWOFAGWFFVGXCKVFXDWTGWOAWTGVHXCAGWFWTFFWSVI
+      KVJVFAXBWRVKVLZVMADCSPZVNXCAWJDCUBXFWKXFTWMMVOVFADCVPPZUDVQXCAWJDCXGUBWKX
+      GTWMMVRVFXDAWOGUDWPWEPUMUNAAXCAVSVFXELVTAXBWRWAWBWCWD
+      $.
+  $}
+
+  ${
+    $d F m $.
+    $d F q $.
+    $d P m $.
+    $d P q $.
+    $d R q $.
+    $d m ph $.
+    $d m q $.
+    $d ph q $.
+    ply1prmdvdex.h1 $e |- P = ( Poly1 ` R ) $.
+    ply1prmdvdex.h2 $e |- ( ph -> R e. Field ) $.
+    ply1prmdvdex.h3 $e |- ( ph -> F e. ( Base ` P ) ) $.
+    ply1prmdvdex.h4 $e |- ( ph -> F =/= ( 0g ` P ) ) $.
+    ply1prmdvdex.h5 $e |- ( ph -> -. F e. ( Unit ` P ) ) $.
+    $( Every nonzero nonunit polynomial over a field has a prime divisor. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 23-Nov-2026.) $)
+    ply1prmdvdex $p |- ( ph -> E. q e. ( RPrime ` P ) q ( ||r ` P ) F ) $=
+      ( csn crsp cfv vm cv wss cdsr wbr crpm wrex cmxidl crg wcel clidl cbs wne
+      ccrg fldcrngd ply1crng syl crngringd snssd eqid rspcl syl2anc wceq wn cui
+      unitpidl1 notbid mpbird neqned ssmxidl syl3anc wa cig1p id breq1d cir c0g
+      cidom cfield fldidom ply1idom adantr simprl mxidlidl lidlss cdr flddrngd
+      ig1pcl sseldd ig1prsp rspssid simprr sstrd cvv wb elexd snssg nelsn
+      nelne1 eqnetrrd pidlnzb eqeltrrd mxidlirredi cpid ply1pid rprmirredb
+      eleqtrd ig1pdvds rspcedvdw rexlimddv )
+      ADKZBLMZMZNOZPZEOZDBQMZRZEBSMZTNBUAMZABUBUCZXFBUDMZUCZXFBUEMZUFXHNXMTABAC
+      UGUCBUGUCACGUHBCFUIUJZUKZAXNXDXQPZXPXSADXQHULZXQBXOXDXEXEUMZXQUMZXOUMZUNU
+      OAXFXQAXFXQUPZUQDBURMZUCZUQJAYEYGAXQBYFXFXEDYFUMYBXFUMYCHXRUSUTVAVBXQBNXF
+      YCVCVDAXGXMUCZXHVEZVEZXKXGCVFMZMZDXJRZEYLXLXIYLUPZXIYLDXJYNVGVHYJYLBVIMZX
+      LYJXQBXEYLKXEMZYLBVJMZYCYBYQUMZYPUMABVKUCZYIACVKUCZYSACVLUCZYTGCVMUJBCFVN
+      UJVOYJXGXQYLYJXGXOUCZXGXQPYJXNYHUUBAXNYIXSVOZAYHXHVPZXQBXGYCVQUOZXQXGXOBY
+      CYDVRUJYJCVSUCZUUBYLXGUCAUUFYIACGVTVOZUUEBCXOYKXGFYKUMZYDWAUOWBZYJYLYQUFZ
+      YPYQKZUFZYJXGYPUUKYJUUFUUBXGYPUPUUGUUEBCXOYKXGXEFUUHYDYBWCUOZYJDXGUCZDUUK
+      UCUQZXGUUKUFYJUUNXDXGPZYJXDXFXGAXDXFPZYIAXNXTUUQXSYAXQBXDXEYBYCWDUOVOAYHX
+      HWEWFYJDWGUCUUNUUPWHYJDXQADXQUCYIHVOWIDXGWGWJUJVAZYJDYQUFZUUOAUUSYIIVODYQ
+      WKUJDXGUUKWLUOWMYJXNYLXQUCUUJUULWHUUCUUIXQBXEYLYQYCYRYBWNUOVAYJXGYPXMUUMU
+      UDWOWPAYOXLUPYIAXLBYOXLUMYOUMAUUABWQUCGBCFWRUJWSVOWTYJUUFUUBUUNYMUUGUUEUU
+      RXJBCXOYKXGDFUUHYDXJUMXAVDXBXC
+      $.
+  $}
+
+  ${
+    $d F m $.
+    $d F q $.
+    $d F x $.
+    $d G x $.
+    $d P m $.
+    $d P q $.
+    $d P x $.
+    $d R q $.
+    $d R x $.
+    $d m ph $.
+    $d m q $.
+    $d ph q $.
+    $d ph x $.
+    $d q x $.
+    ply1linproddvdsrt.h1 $e |- P = ( Poly1 ` R ) $.
+    ply1linproddvdsrt.h2 $e |- ( ph -> R e. Field ) $.
+    ply1linproddvdsrt.h3 $e |- ( ph -> F e. ( Base ` P ) ) $.
+    ply1linproddvdsrt.h4 $e |- ( ph -> F =/= ( 0g ` P ) ) $.
+    ply1linproddvdsrt.h5 $e |- ( ph -> -. F e. ( Unit ` P ) ) $.
+    ply1linproddvdsrt.h6 $e |- ( ph -> I e. Fin ) $.
+    ply1linproddvdsrt.h7 $e |- ( ph -> G : I --> ( Base ` P ) ) $.
+    ply1linproddvdsrt.h8 $e |- ( ( ph /\ x e. I ) -> ( ( deg1 ` R ) ` ( G ` x )
+    ) = 1 ) $.
+    ply1linproddvdsrt.h9 $e |- ( ph -> F ( ||r ` P ) ( ( mulGrp ` P ) gsum G )
+    ) $.
+    $( A nonzero nonunit divisor of a finite product of linear polynomials has
+       a root in the coefficient field. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    ply1linproddvdsrt $p |- ( ph -> ( `' ( ( eval1 ` R ) ` F ) " { ( 0g ` R ) }
+    ) =/= (/) ) $=
+      ( vq cv cdsr cfv wbr ce1 ccnv c0g csn cima c0 wne crpm crsp vm wss wrex
+      cmxidl crg wcel clidl cbs ccrg fldcrngd ply1crng syl crngringd snssd eqid
+      rspcl syl2anc wceq wn cui unitpidl1 notbid mpbird neqned ssmxidl syl3anc
+      wa cig1p id breq1d cir cidom cfield fldidom ply1idom adantr simprl
+      mxidlidl lidlss cdr flddrngd ig1pcl sseldd ig1prsp rspssid simprr sstrd
+      cvv wb elexd snssg nelsn nelne1 eqnetrrd pidlnzb eqeltrrd mxidlirredi
+      cpid ply1pid rprmirredb eleqtrd ig1pdvds rspcedvdw rexlimddv rprmcl
+      ply1dvdsrtss cfn wf cdg1 c1 adantlr cmgp cgsu co dvdsrtr ply1prmlinprodrt
+      ssn0 )
+      AQRZECSTZUAZEDUBTZTUCDUDTUEZUFZUGUHZQCUITZAEUEZCUJTZTZUKRZULZYJQYOUMUKCUN
+      TZACUOUPZYRCUQTZUPZYRCURTZUHYTUKUUAUMACADUSUPZCUSUPADIUTZCDHVAVBZVCZAUUBY
+      PUUEULZUUDUUIAEUUEJVDZUUECUUCYPYQYQVEZUUEVEZUUCVEZVFVGAYRUUEAYRUUEVHZVIEC
+      VJTZUPZVILAUUOUUQAUUECUUPYRYQEUUPVEUULYRVEUUMJUUHVKVLVMVNUUECUKYRUUMVOVPA
+      YSUUAUPZYTVQZVQZYJYSDVRTZTZEYIUAZQUVBYOYHUVBVHZYHUVBEYIUVDVSVTUUTUVBCWATZ
+      YOUUTUUECYQUVBUEYQTZUVBCUDTZUUMUULUVGVEZUVFVEACWBUPZUUSADWBUPZUVIADWCUPZU
+      VJIDWDVBCDHWEVBWFUUTYSUUEUVBUUTYSUUCUPZYSUUEULUUTUUBUURUVLAUUBUUSUUIWFZAU
+      URYTWGZUUECYSUUMWHVGZUUEYSUUCCUUMUUNWIVBUUTDWJUPZUVLUVBYSUPAUVPUUSADIWKWF
+      ZUVOCDUUCUVAYSHUVAVEZUUNWLVGWMZUUTUVBUVGUHZUVFUVGUEZUHZUUTYSUVFUWAUUTUVPU
+      VLYSUVFVHUVQUVOCDUUCUVAYSYQHUVRUUNUULWNVGZUUTEYSUPZEUWAUPVIZYSUWAUHUUTUWD
+      YPYSULZUUTYPYRYSAYPYRULZUUSAUUBUUJUWGUUIUUKUUECYPYQUULUUMWOVGWFAUURYTWPWQ
+      UUTEWRUPUWDUWFWSUUTEUUEAEUUEUPUUSJWFWTEYSWRXAVBVMZUUTEUVGUHZUWEAUWIUUSKWF
+      EUVGXBVBEYSUWAXCVGXDUUTUUBUVBUUEUPUVTUWBWSUVMUVSUUECYQUVBUVGUUMUVHUULXEVG
+      VMUUTYSUVFUUAUWCUVNXFXGAUVEYOVHUUSAYOCUVEYOVEZUVEVEAUVKCXHUPICDHXIVBXJWFX
+      KUUTUVPUVLUWDUVCUVQUVOUWHYICDUUCUVAYSEHUVRUUNYIVEZXLVPXMXNAYHYOUPZYJVQZVQ
+      ZYHYKTUCYLUFZYMULUWOUGUHYNUWNCDYHEYKHYKVEAUUFUWMUUGWFUWNUUEYOCWRYHUUMUWJA
+      CWRUPUWMACUOUUIWTWFAUWLYJWGZXOAUWLYJWPZXPUWNBCYHDFGHAUVKUWMIWFAGXQUPUWMMW
+      FAGUUEFXRUWMNWFABRZGUPUWRFTDXSTTXTVHUWMOYAUWPUWNUUBYJECYBTFYCYDZYIUAZYHUW
+      SYIUAAUUBUWMUUIWFUWQAUWTUWMPWFUUEYICUWSYHEUUMUWKYEVPYFUWOYMYGVGXN
+      $.
+  $}
+
+  ${
+    $d N h $.
+    $d N m $.
+    $d N q $.
+    $d N y $.
+    $d N z $.
+    $d R h $.
+    $d R m $.
+    $d R q $.
+    $d R x $.
+    $d R y $.
+    $d R z $.
+    $d h m $.
+    $d h q $.
+    $d h x $.
+    $d h y $.
+    $d m ph $.
+    $d m q $.
+    $d m x $.
+    $d m y $.
+    $d m z $.
+    $d q y $.
+    $d x y $.
+    ply1rootex.h1 $e |- ( ph -> R e. Field ) $.
+    ply1rootex.h2 $e |- ( ph -> N e. ( Base ` ( Poly1 ` R ) ) ) $.
+    ply1rootex.h3 $e |- ( ph -> N =/= ( 0g ` ( Poly1 ` R ) ) ) $.
+    ply1rootex.h4 $e |- ( ph -> -. N e. ( Unit ` ( Poly1 ` R ) ) ) $.
+    $( A nonzero nonconstant univariate polynomial over a field has a root in
+       some field into which the coefficient field embeds. Proof prepared with
+       AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       24-Nov-2026.) $)
+    ply1rootex $p |- ( ph -> E. q e. Field E. h e. ( R RingHom q ) E. y e. (
+    Base ` q ) ( ( ( eval1 ` q ) ` ( h o. N ) ) ` y ) = ( 0g ` q ) ) $=
+      ( vm cv cpl1 cfv cdsr wbr ccom ce1 c0g wceq cbs wrex crh co cfield crpm
+      eqid ply1prmdvdex wcel wa csn crsp cqg cqus oveq2 fveq2 fveq1d eqeq12d
+      rexeqbidv vx.wal cec cmpt cascl cv1 adantr cir simprl cpid ply1pid syl
+      rprmirredb eleqtrrd vz cmulr simprr wb irredcl dvdsr2 mpbid eqcom rexbii
+      sylib crg ccrg fldcrngd ply1crng crngringd elrspsn syl2anc mpbird
+      ply1qsroot simp1d id coeq1d fveq2d eqeq1d rexbidv simp2d simp3d simpld
+      simprd rspcedvdw rexlimddv )
+      AKLZECMNZONZPZBLZDLZEQZFLZRNZNZNZXKSNZTZBXKUANZUBZDCXKUCUDZUBZFUEUBKXEUFN
+      ZAXECEKXEUGZGHIJUHAXDYAUIZXGUJZUJZXTXHXJXEXEXDUKXEULNZNZUMUDZUNUDZRNZNZNZ
+      YISNZTZBYIUANZUBZDCYIUCUDZUBFYIUEXKYITZXRYPDXSYQXKYICUCUOYRXPYNBXQYOXKYIU
+      AUPYRXNYLXOYMYRXHXMYKYRXJXLYJXKYIRUPUQUQXKYISUPURUSUSYEYIUEUIZUTXEUANZUTL
+      YHVAVBZXEVCNQZYQUIZCVDNUUANZYOUIZUUDUUBEQZYJNZNZYMTZUJZYEUTXEYICUUBYGUUAX
+      DEYBYGUGYIUGUUAUGUUBUGACUEUIZYDGVEZYEXDYAXEVFNZAYCXGVGYEYAXEUUMYAUGUUMUGZ
+      YEUUKXEVHUIUULXECYBVIVJVKVLZYEEYGUIZEVMLXDXEVNNZUDZTZVMYTUBZYEUURETZVMYTU
+      BZUUTYEXGUVBAYCXGVOYEXDYTUIZXGUVBVPYEXDUUMUIUVCUUOYTXEUUMXDUUNYTUGZVQVJZY
+      TVMXFXEUUQXDEUVDXFUGUUQUGZVRVJVSUVAUUSVMYTUUREVTWAWBYEXEWCUIUVCUUPUUTVPYE
+      XEYECWDUIXEWDUIYECUULWEXECYBWFVJWGUVEVMYTXEUUQEYFXDUVDUVFYFUGWHWIWJWKZWLY
+      EYPXHUUGNZYMTZBYOUBDUUBYQXIUUBTZYNUVIBYOUVJYLUVHYMUVJXHYKUUGUVJXJUUFYJUVJ
+      XIUUBEUVJWMWNWOUQWPWQYEYSUUCUUJUVGWRYEUVIUUIBUUDYOXHUUDTUVHUUHYMXHUUDUUGU
+      PWPYEUUEUUIYEYSUUCUUJUVGWSZWTYEUUEUUIUVKXAXBXBXBXC
+      $.
+  $}
+
+  ${
+    $d A q $.
+    $d F q $.
+    $d R q $.
+    $d ph q $.
+    ply1rootfactor.h1 $e |- ( ph -> R e. Field ) $.
+    ply1rootfactor.h2 $e |- ( ph -> F e. ( Base ` ( Poly1 ` R ) ) ) $.
+    ply1rootfactor.h3 $e |- ( ph -> F =/= ( 0g ` ( Poly1 ` R ) ) ) $.
+    ply1rootfactor.h4 $e |- ( ph -> A e. ( Base ` R ) ) $.
+    ply1rootfactor.h5 $e |- ( ph -> ( ( ( eval1 ` R ) ` F ) ` A ) = ( 0g ` R )
+    ) $.
+    $( Removing the linear factor associated with a root of a nonzero
+       polynomial over a field lowers the degree and preserves monicity. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 24-Nov-2026.) $)
+    ply1rootfactor $p |- ( ph -> E. q e. ( Base ` ( Poly1 ` R ) ) ( F = ( q (
+    .r ` ( Poly1 ` R ) ) ( ( var1 ` R ) ( -g ` ( Poly1 ` R ) ) ( ( algSc ` (
+    Poly1 ` R ) ) ` A ) ) ) /\ ( ( deg1 ` R ) ` q ) < ( ( deg1 ` R ) ` F ) /\ (
+    F e. ( Monic1p ` R ) -> q e. ( Monic1p ` R ) ) ) ) $=
+      ( cv cv1 cfv cpl1 cascl csg co cmulr wceq cdg1 clt wbr cmn1 wcel wi w3a
+      cbs wa simprr eqcomd c1 caddc cn0 cr crg c0g wne fldcrngd crngringd
+      adantr simprl eqid cdomn cidom cfield fldidom syl ply1idom idomdomd ce1
+      ccnv csn cima cdr cnzr flddrngd drngnzr ply1remlem simp1d mon1pcl neeq1d
+      mpbird domnmuln0rd simpld deg1nn0cl syl3anc nn0re crp 1rp a1i ltaddrpd id
+      simprd deg1mul fveq2d simp2d oveq2d 3eqtr3d breqtrrd cco1 cur coe1mul4
+      eqtrd fveq12d mon1pldg coe1fvalcl syl2anc ringridmd simpr eqtr3d 3jca
+      ismon1p sylibr ex cdsr wrex facth1 wb dvdsr2 mpbid reximddv )
+      AEKZCLMZBCNMZOMZMYDPMZQZYDRMZQZDSZDYISZYBCTMZMZDYLMZUAUBZDCUCMZUDZYBYPUDZ
+      UEZUFEYDUGMZAYBYTUDZYJUHZUHZYKYOYSUUCYIDAUUAYJUIZUJUUCYMYMUKULQZYNUAUUCYM
+      UKUUCYMUMUDZYMUNUDUUCCUOUDZUUAYBYDUPMZUQZUUFAUUGUUBACACFURZUSUTZAUUAYJVAZ
+      UUCUUIYGUUHUQZUUCYTYDYHYBYGUUHYTVBZYHVBZUUHVBZAYDVCUDUUBAYDACVDUDZYDVDUDA
+      CVEUDUUQFCVFVGZYDCYDVBZVHVGVIUTUULAYGYTUDZUUBAYGYPUDZUUTAUVAYGYLMZUKSZYGC
+      VJMZMVKCUPMZVLVMBVLSZAYEYTYLYDCYPYGCUGMZYFBUVDYCUVEUUSUUNUVGVBZYCVBZYFVBZ
+      YEVBZYGVBZUVDVBZACVNUDCVOUDACFVPCVQVGZUUJIYPVBZYLVBZUVEVBZVRZVSZYTYDCYGYP
+      UUSUUNUVOVTVGZUTZUUCYIUUHUQDUUHUQZAUWBUUBHUTUUCYIDUUHUUDWAWBWCZWDZYTYLYDC
+      YBUUHUVPUUSUUPUUNWEWFZYMWGVGUKWHUDUUCWIWJWKUUCYIYLMZYMUVBULQZYNUUEUUCYTYL
+      YDCYHYBYGUUHUVPUUSUUNUUOUUPACVCUDZUUBAUUQUWHUURUUQCUUQWLVIVGUTUULUWDUWAUU
+      CUUIUUMUWCWMZWNZUUCYIDYLUUDWOZUUCUVBUKYMULAUVCUUBAUVAUVCUVFUVRWPUTWQWRWSU
+      UCYQYRUUCYQUHZUUAUUIYMYBWTMZMZCXAMZSZUFYRUWLUUAUUIUWPUUCUUAYQUULUTUUCUUIY
+      QUWDUTUWLYNDWTMZMZUWNUWOUUCUWRUWNSYQUUCUWFYIWTMZMZUWNUVBYGWTMMZCRMZQZUWRU
+      WNUUCUWTUWGUWSMUXCUUCUWFUWGUWSUWJWOUUCYTYLCYHUXBYBYGYDUUHUUSUUOUXBVBZUUNU
+      VPUUPUUKUULUWDUWAUWIXBXCUUCUWFYNUWSUWQUUCYIDWTUUDWOUWKXDUUCUXCUWNUWOUXBQU
+      WNUUCUXAUWOUWNUXBUUCUVAUXAUWOSAUVAUUBUVSUTYLCUWOYGYPUVPUWOVBZUVOXEVGWQUUC
+      UVGCUXBUWOUWNUVHUXDUXEUUKUUCUUAUUFUWNUVGUDUULUWEUWMYTYDCYBUVGYMUWMVBUUNUU
+      SUVHXFXGXHXCWRUTUWLYQUWRUWOSUUCYQXIYLCUWODYPUVPUXEUVOXEVGXJXKYTYLYDCUWOYB
+      YPUUHUUSUUNUUPUVPUVOUXEXLXMXNXKAYGDYDXOMZUBZYJEYTXPZAUXGBDUVDMMUVESJAYEYT
+      UXFYDCDYGUVGYFBUVDYCUVEUUSUUNUVHUVIUVJUVKUVLUVMUVNUUJIGUVQUXFVBZXQWBAUUTU
+      XGUXHXRUVTYTEUXFYDYHYGDUUNUXIUUOXSVGXTYA
+      $.
+  $}
+
+  ${
+    ply1binomevl.h1 $e |- F = ( ( N ( .g ` ( mulGrp ` ( Poly1 ` R ) ) ) ( var1
+    ` R ) ) ( -g ` ( Poly1 ` R ) ) ( ( algSc ` ( Poly1 ` R ) ) ` C ) ) $.
+    ply1binomevl.h2 $e |- ( ph -> R e. CRing ) $.
+    ply1binomevl.h3 $e |- ( ph -> N e. NN0 ) $.
+    ply1binomevl.h4 $e |- ( ph -> C e. ( Base ` R ) ) $.
+    ply1binomevl.h5 $e |- ( ph -> X e. ( Base ` R ) ) $.
+    $( Evaluating the power binomial at a point gives the difference of its
+       power and the given scalar. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    ply1binomevl $p |- ( ph -> ( F e. ( Base ` ( Poly1 ` R ) ) /\ ( ( ( eval1 `
+    R ) ` F ) ` X ) = ( ( N ( .g ` ( mulGrp ` R ) ) X ) ( -g ` R ) C ) ) ) $=
+      ( cv1 cfv cpl1 cmgp cmg co cascl csg cbs wcel ce1 wceq wa eqid crg cn0
+      crngringd ply1moncl syl2anc evl1varpwval jca evl1scad evl1subd eleq1i
+      fveq2i fveq1i eqeq1i anbi12i sylibr )
+      AECLMZCNMZOMZPMZQZBVBRMZMZVBSMZQZVBTMZUAZFVICUBMZMZMZEFCOMZPMZQZBCSMZQZUC
+      ZUDDVJUAZFDVLMZMZVSUCZUDACTMZVRVBCVJVEVHVGVLVQBFVLUEZVBUEZWEUEZVJUEZHKAVE
+      VJUAZFVEVLMMVQUCACUFUAEUGUAWJACHUHIVJEVBCVDVCVAWGVAUEZVCUEZVDUEZWIUIUJAWE
+      FVLCVPVDVCVOEVBVAWFWGWLWKWHWMHIKVOUEVPUEUKULAVFWEVBCVJVLBFWFWGWHVFUEWIHJK
+      UMVHUEVRUEUNWAVKWDVTDVIVJGUOWCVNVSFWBVMDVIVLGUPUQURUSUT
+      $.
+  $}
+
+  ${
+    $d N k $.
+    $d R k $.
+    ply1binommon.h1 $e |- F = ( ( N ( .g ` ( mulGrp ` ( Poly1 ` R ) ) ) ( var1
+    ` R ) ) ( -g ` ( Poly1 ` R ) ) ( ( algSc ` ( Poly1 ` R ) ) ` C ) ) $.
+    ply1binommon.h2 $e |- ( ph -> R e. Field ) $.
+    ply1binommon.h3 $e |- ( ph -> N e. NN ) $.
+    ply1binommon.h4 $e |- ( ph -> C e. ( Base ` R ) ) $.
+    $( The power binomial is monic and has degree equal to its positive
+       exponent. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    ply1binommon $p |- ( ph -> ( F e. ( Monic1p ` R ) /\ ( ( deg1 ` R ) ` F ) =
+    N ) ) $=
+      ( cmn1 cfv wcel cdg1 wceq cv1 cpl1 cmgp cmg co cascl csg a1i cbs c0g wne
+      cco1 cur ce1 eqid fldcrngd cn cn0 wss nnssnn0 sseldd ply1binomevl simpld
+      crngringd crg ply1moncl syl2anc ply1sclcl clt wbr cc0 cle deg1sclle nngt0
+      syl cxr wa wi deg1xrcl 0re rexri cr nnre rexr xrlelttr syl3anc mp2and
+      cnzr cdr flddrngd drngnzr deg1pw breq2d mpbird deg1sub eqtrd eqeltrd wb
+      deg1nn0clb fveq2d w3a 3jca coe1subfv vk cv cif cmpt coe1mon fveq1d cvv
+      iftrue ringidcl elexd fvmptd3 deg1lt oveq12d cgrp ringgrp grpsubid1
+      ismon1p syl3anbrc fveq2i jca )
+      ADCJKZLDCMKZKZENADECOKZCPKZQKZRKZSZBYBTKZKZYBUAKZSZXRDYINAFUBAYIYBUCKZLZY
+      IYBUDKZUEZYIXSKZYIUFKZKZCUGKZNYIXRLAYKBYICUHKKKEBCQKRKSBCUAKZSNABCYIEBYIU
+      IACGUJZAUKULEUKULUMAUNUBHUOZIIUPUQZAYMYNULLZAYNEULAYNYEXSKZEAYJXSCYEYGYHY
+      BYBUIZXSUIZACYSURZYJUIZYHUIZACUSLZEULLZYEYJLZUUFYTYJEYBCYDYCYAUUDYAUIZYCU
+      IZYDUIZUUGUTVAZAUUIBCUCKZLZYGYJLZUUFIYFYJYBCBUUPUUDYFUIZUUPUIZUUGVBVAZAYG
+      XSKZUUCVCVDUVBEVCVDZAUVBVEVFVDZVEEVCVDZUVCAUUIUUQUVDUUFIYFXSYBCBUUPUUEUUD
+      UUTUUSVGVAAEUKLZUVEHEVHVIAUVBVJLZVEVJLZEVJLZUVDUVEVKUVCVLAUURUVGUVAYJXSYB
+      CYGUUEUUDUUGVMVIUVHAVEVNVOUBAEVPLZUVIAUVFUVJHEVQVIEVRVIUVBVEEVSVTWAZAUUCE
+      UVBVCACWBLZUUJUUCENACWCLUVLACGWDCWEVIYTXSYBCYDEYCYAUUEUUDUULUUMUUNWFVAZWG
+      WHWIUVMWJZYTWKAUUIYKYMUUBWLUUFUUAYJXSYBCYIYLUUEUUDYLUIZUUGWMVAWHAYPEYOKZY
+      QAYNEYOUVNWNAUVPYQCUDKZYRSZYQAUVPEYEUFKZKZEYGUFKZKZYRSZUVRAUUIUUKUURWOUUJ
+      UVPUWCNAUUIUUKUURUUFUUOUVAWPYTYJCYEYGYHYREYBUUDUUGUUHYRUIZWQVAAUVTYQUWBUV
+      QYRAUVTEWRULWRWSENZYQUVQWTZXAZKYQAEUVSUWGAYBCYQWRYDEYAUVQUUDUULUUNUUFYTUV
+      QUIZYQUIZXBXCAWREUWFYQULUWGXDUWGUIUWEYQUVQXEYTAYQUUPAUUIYQUUPLZUUFUUPCYQU
+      UTUWIXFVIZXGXHWJAUURUUJUVCUWBUVQNUVAYTUVKUWAYJXSYBCYGEUVQUUEUUDUUGUWHUWAU
+      IXIVTXJWJACXKLZUWJUVRYQNAUUIUWLUUFCXLVIUWKUUPCYRYQUVQUUTUWHUWDXMVAWJWJYJX
+      SYBCYQYIXRYLUUDUUGUVOUUEXRUIUWIXNXOWKAXTYNEXTYNNADYIXSFXPUBUVNWJXQ
+      $.
+  $}
+
+  ${
+    $d C x $.
+    $d C y $.
+    $d F y $.
+    $d N x $.
+    $d N y $.
+    $d R x $.
+    $d R y $.
+    $d ph y $.
+    $d x y $.
+    ply1binomroots.h1 $e |- F = ( ( N ( .g ` ( mulGrp ` ( Poly1 ` R ) ) ) (
+    var1 ` R ) ) ( -g ` ( Poly1 ` R ) ) ( ( algSc ` ( Poly1 ` R ) ) ` C ) ) $.
+    ply1binomroots.h2 $e |- ( ph -> R e. CRing ) $.
+    ply1binomroots.h3 $e |- ( ph -> N e. NN0 ) $.
+    ply1binomroots.h4 $e |- ( ph -> C e. ( Base ` R ) ) $.
+    $( The roots of a power binomial are exactly the elements with the
+       specified power. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    ply1binomroots $p |- ( ph -> ( `' ( ( eval1 ` R ) ` F ) " { ( 0g ` R ) } )
+    = { x e. ( Base ` R ) | ( N ( .g ` ( mulGrp ` R ) ) x ) = C } ) $=
+      ( vy.tru ce1 cfv ccnv c0g csn cima cv cmgp cmg co wceq cbs crab wcel wa
+      wss cdm cnvimass a1i cpl1 eqid csg ply1binomevl simpld evl1fvf fdmd
+      sseqtrd adantr simpr sseldd ssrab2 wfn wb ffnd elpreima syl biantrurd
+      bitr4d cvv wf ffvelcdmd elexd elsng ccrg cn0 simprd eqeq1d 3bitrd cgrp
+      crg crngringd ringgrp mgpbas cmnd ringmgp mulgnn0cld grpsubeq0 syl3anc
+      bitrd oveq2 elrab2 eqrdav )
+      AKEDLMZMZNDOMZPZQZFBRZDSMZTMZUAZCUBZBDUCMZUDZXDAKRZWRUEZUFWRXDXFAWRXDUGXG
+      AWRWOUHZXDWRXHUGAWOWQUIUJAXDXDWOAXDDUKMZEDXIUCMZWNWNULXIULXJULHXDULZAEXJU
+      EZCWOMFCXAUACDUMMZUAUBACDEFCGHIJJUNUOUPZUQURUSAXGUTVAAXFXEUEZUFXEXDXFAXEX
+      DUGZXOXPAXCBXDVBUJUSAXOUTVAAXFXDUEZUFZXGFXFXAUAZCUBZXOXRXGXSCXMUAZWPUBZXT
+      XRXGXFWOMZWQUEZYCWPUBZYBXRXGXQYDUFZYDXRWOXDVCZXGYFVDAYGXQAXDXDWOXNVEUSXDX
+      FWQWOVFVGXRXQYDAXQUTZVHVIXRYCVJUEYDYEVDXRYCXDXRXDXDXFWOAXDXDWOVKXQXNUSYHV
+      LVMYCWPVJVNVGXRYCYAWPXRXLYCYAUBXRCDEFXFGADVOUEXQHUSAFVPUEXQIUSZACXDUEZXQJ
+      USZYHUNVQVRVSXRDVTUEZXSXDUEYJYBXTVDAYLXQADWAUEZYLADHWBZDWCVGUSXRXDXAWTFXF
+      XDDWTWTULZXKWDXAULAWTWEUEZXQAYMYPYNDWTYOWFVGUSYIYHWGYKXDDXMXSCWPXKWPULXMU
+      LWHWIWJXRXOXQXTUFZXTXOYQVDXRXCXTBXFXDXEWSXFUBXBXSCWSXFFXAWKVRXEULWLUJXRXQ
+      XTYHVHVIVIWM
+      $.
+  $}
+
+  ${
+    $d C p $.
+    $d F p $.
+    $d H p $.
+    $d R p $.
+    $d S p $.
+    $d p ph $.
+    rhmply1binom.h1 $e |- F = ( ( N ( .g ` ( mulGrp ` ( Poly1 ` R ) ) ) ( var1
+    ` R ) ) ( -g ` ( Poly1 ` R ) ) ( ( algSc ` ( Poly1 ` R ) ) ` C ) ) $.
+    rhmply1binom.h2 $e |- ( ph -> R e. CRing ) $.
+    rhmply1binom.h3 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmply1binom.h4 $e |- ( ph -> N e. NN0 ) $.
+    rhmply1binom.h5 $e |- ( ph -> C e. ( Base ` R ) ) $.
+    $( A ring homomorphism transports a power binomial by mapping its constant
+       parameter. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    rhmply1binom $p |- ( ph -> ( H o. F ) = ( ( N ( .g ` ( mulGrp ` ( Poly1 ` S
+    ) ) ) ( var1 ` S ) ) ( -g ` ( Poly1 ` S ) ) ( ( algSc ` ( Poly1 ` S ) ) ` (
+    H ` C ) ) ) ) $=
+      ( vp cpl1 cfv cbs cv ccom cmpt cv1 cmgp cmg co cascl csg wceq fveq2i a1i
+      cvv eqid id coeq2d wcel ce1 ply1binomevl simpld crh elexd coexd fvmptd3
+      rhmply1 crg cn0 crngringd ply1moncl syl2anc ply1sclcl rhmsub syl3anc cmhm
+      rhmmhm syl vr1cl mgpbas mhmmulg rhmply1vr1 oveq2d eqtrd rhmply1ascld
+      oveq12d 3eqtr3d )
+      AEMCNOZPOZFMQZRZSZOZGCTOZWBUAOZUBOZUCZBWBUDOZOZWBUEOZUCZWFOZFERZGDTOZDNOZ
+      UAOZUBOZUCZBFOWSUDOOZWSUEOZUCZWGWPUFAEWOWFHUGUHAMEWEWQWCWFUIWFUJZWDEUFZWD
+      EFXGUKULAEWCUMBECUNOOOGBCUAOUBOUCBCUEOUCUFABCEGBHIKLLUOUPZAFEUIUIAFCDUQUC
+      JURAEWCXHURUSUTAWPWKWFOZWMWFOZXDUCZXEAWFWBWSUQUCUMZWKWCUMZWMWCUMZWPXKUFAW
+      CWBWSCDWFFMWBUJZWSUJZWCUJZXFJVAZACVBUMZGVCUMZXMACIVDZKWCGWBCWJWIWHXOWHUJZ
+      WIUJZWJUJZXQVEVFAXSBCPOZUMXNYALWLWCWBCBYEXOWLUJYEUJXQVGVFWKWMWBWSWFWNXDWC
+      XQWNUJXDUJVHVIAXIXBXJXCXDAXIGWHWFOZXAUCZXBAWFWIWTVJUCUMZXTWHWCUMZXIYGUFAX
+      LYHXRWBWSWFWIWTYCWTUJVKVLKAXSYIYAWCWBCWHYBXOXQVMVLWCWJXAWFWIWTGWHWCWBWIYC
+      XQVNYDXAUJVOVIAYFWRGXAAWCWBWSCDWFFWHWRMXOXPXQXFYBWRUJJVPVQVRAWCBWBWSCDWFF
+      MXOXPXQXFJLVSVTVRWA
+      $.
+  $}
+
+  ${
+    ply1binomcoefss.h1 $e |- F = ( ( N ( .g ` ( mulGrp ` ( Poly1 ` R ) ) ) (
+    var1 ` R ) ) ( -g ` ( Poly1 ` R ) ) ( ( algSc ` ( Poly1 ` R ) ) ` C ) ) $.
+    ply1binomcoefss.h2 $e |- ( ph -> R e. CRing ) $.
+    ply1binomcoefss.h3 $e |- ( ph -> N e. NN0 ) $.
+    ply1binomcoefss.h4 $e |- ( ph -> U e. ( SubRing ` R ) ) $.
+    ply1binomcoefss.h5 $e |- ( ph -> C e. U ) $.
+    $( The coefficients of a power binomial belong to every subring containing
+       its constant parameter. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    ply1binomcoefss $p |- ( ph -> ran ( coe1 ` F ) C_ U ) $=
+      ( cress co cpl1 cfv cbs wcel cco1 crn wss cv1 cmgp cmg cascl csg wceq a1i
+      cid cres ccom eqid ccrg csubrg subrgcrng syl2anc crh cin resres subrgss
+      syl sseqin2 sylib reseq2d eqtrd crg crngringd idrhm resrhm eqeltrrd
+      subrgbas eleqtrd rhmply1binom fvresi fveq2d oveq2d cn0 c1o cmap wf cps1
+      ce1 ply1binomevl simpld ply1bascl psr1basf feq3d mpbird fcoi2 eqtr3d
+      eqeltrd sseldd ressply1coeff mpbid )
+      AECDLMZNOZPOZQEROSDTAEFWNUAOWOUBOUCOMBWOUDOOWOUEOMZWPAEFCUAOCNOZUBOUCOMZB
+      WRUDOZOZWRUEOZMZWQEXCUFAGUGAUHDUIZWQUJZXCWQAXEWSBXDOZWTOZXBMXCABWNCWQXDFW
+      QUKZACULQDCUMOQZWNULQHJDCWNWNUKZUNUOZAUHCPOZUIZDUIZXDWNCUPMZAXNUHXLDUQZUI
+      ZXDXNXQUFAUHXLDURUGAXPDUHADXLTZXPDUFAXIXRJDXLCXLUKZUSUTZDXLVAVBVCVDAXMCCU
+      PMQZXIXNXOQACVEQYAACHVFXLCXSVGUTJCCWNXMDXJVHUOVIIABDWNPOZKAXIDYBUFJDCWNXJ
+      VJUTZVKZVLAXGXAWSXBAXFBWTABDQXFBUFKDBVMUTVNVOVDAVPVQVRMZDWQVSZXEWQUFAYFYE
+      YBWQVSZAWQWNVTOZPOZQZYGAWQWPQZYJAYKBWQWNWAOOOFBWNUBOUCOMBWNUEOMUFABWNWQFB
+      XHXKIYDYDWBWCZWPWOWNWQWOUKWPUKWDUTYIYHWNWQYBYHUKYIUKYBUKWEUTADYBWQYEYCWFW
+      GYEDWQWHUTWIVDYLWJACDEJAEWRPOQBECWAOOOFBCUBOUCOMBCUEOMUFABCEFBGHIADXLBXTK
+      WKZYMWBWCWLWM
+      $.
+  $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Completely split monic polynomials
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $( Syntax for the completely split monic univariate polynomials. $)
+    cspl1p $a class Split1p $.
+  $}
+
+  ${
+    $d p r $.
+    $d p w $.
+    $d r w $.
+    $( Define the monic univariate polynomials that split into linear factors
+       over a ring. The empty product is the unit polynomial, as in ~ spl1p1 .
+       See ~ spl1pmul1 for closure under multiplication by a monic linear
+       factor. Definition prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    df-spl1p $a |- Split1p = ( r e. _V |-> ran ( w e. Word { p e. ( Monic1p ` r
+    ) | ( ( deg1 ` r ) ` p ) = 1 } |-> ( ( mulGrp ` ( Poly1 ` r ) ) gsum w ) )
+    ) $.
+  $}
+
+  ${
+    $d F w $.
+    $d R p $.
+    $d R r $.
+    $d R w $.
+    $d p r $.
+    $d p w $.
+    $d r w $.
+    isspl1p.h1 $e |- ( ph -> R e. _V ) $.
+    $( A monic polynomial splits if it is a finite product of monic linear
+       factors. A word permits repeated factors in the product. Proof prepared
+       with AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       29-Nov-2026.) $)
+    isspl1p $p |- ( ph -> ( F e. ( Split1p ` R ) <-> E. w e. Word { p e. (
+    Monic1p ` R ) | ( ( deg1 ` R ) ` p ) = 1 } F = ( ( mulGrp ` ( Poly1 ` R ) )
+    gsum w ) ) ) $=
+      ( cspl1p cfv wcel cv cdg1 c1 wceq cmn1 crab cword cpl1 cmgp cgsu co cmpt
+      crn wrex vr cvv df-spl1p fveq2 fveq1d eqeq1d rabeqbidv wrdeq syl 2fveq3
+      oveq1d mpteq12dv rneqd fvex rabex wrdexi mptex rnex a1i fvmptd3 eleq2d
+      eqid ovex elrnmpti bitrdi )
+      ADCGHZIDBEJZCKHZHZLMZECNHZOZPZCQHRHZBJZSTZUAZUBZIDVSMBVPUCAVIWADAUDCBVJUD
+      JZKHZHZLMZEWBNHZOZPZWBQHRHZVRSTZUAZUBWAUEGUEBUDEUFWBCMZWKVTWLBWHWJVPVSWLW
+      GVOMWHVPMWLWEVMEWFVNWBCNUGWLWDVLLWLVJWCVKWBCKUGUHUIUJWGVOUKULWLWIVQVRSWBC
+      RQUMUNUOUPFWAUEIAVTBVPVSVOVMEVNCNUQURUSUTVAVBVCVDBVPVSDVTVTVEVQVRSVFVGVH
+      $.
+  $}
+
+  ${
+    $d R p $.
+    $d R w $.
+    $d p w $.
+    spl1p1.h1 $e |- ( ph -> R e. Ring ) $.
+    $( The unit polynomial is the empty product of monic linear factors. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 29-Nov-2026.) $)
+    spl1p1 $p |- ( ph -> ( 1r ` ( Poly1 ` R ) ) e. ( Split1p ` R ) ) $=
+      ( cpl1 cfv cur cspl1p wcel cmgp vw cv cgsu co wceq vp cdg1 c1 cmn1 crab
+      cword wrex c0 oveq2 eqeq2d wrd0 a1i eqid ringidval gsum0 eqcomi rspcedvdw
+      crg elexd isspl1p mpbird )
+      ABDEZFEZBGEHUQUPIEZJKZLMZNZJOKBPEEQNOBRESZTZUAAVAUQURUBLMZNZJUBVCUSUBNUTV
+      DUQUSUBURLUCUDUBVCHAVBUEUFVEAVDUQURUQUPUQURURUGUQUGUHUIUJUFUKAJBUQOABULCU
+      MUNUO
+      $.
+  $}
+
+  ${
+    $d F v $.
+    $d F w $.
+    $d L p $.
+    $d L v $.
+    $d L w $.
+    $d R p $.
+    $d R v $.
+    $d R w $.
+    $d R x $.
+    $d p v $.
+    $d p w $.
+    $d p x $.
+    $d ph w $.
+    $d v w $.
+    spl1pmul1.h1 $e |- ( ph -> R e. Ring ) $.
+    spl1pmul1.h2 $e |- ( ph -> F e. ( Split1p ` R ) ) $.
+    spl1pmul1.h3 $e |- ( ph -> L e. ( Monic1p ` R ) ) $.
+    spl1pmul1.h4 $e |- ( ph -> ( ( deg1 ` R ) ` L ) = 1 ) $.
+    $( Appending a monic linear factor to a split product preserves splitting.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 29-Nov-2026.) $)
+    spl1pmul1 $p |- ( ph -> ( F ( .r ` ( Poly1 ` R ) ) L ) e. ( Split1p ` R ) )
+    $=
+      ( cpl1 cfv cmgp vw cv cgsu co wceq cmulr cspl1p wcel vp cdg1 c1 cmn1 crab
+      cword wrex crg elexd isspl1p mpbid wa vv cs1 cconcat oveq2 eqeq2d simprl
+      fveqeq2 eqid elrab2 sylanbrc s1cl syl adantr ccatcl syl2anc simprr oveq1d
+      cmnd cbs ply1ring ringmgp wss vx.wal simplbi mon1pcl ssriv sswrd mp1i
+      sseldd mgpbas mgpplusg gsumccatsn syl3anc eqtr4d rspcedvdw cbvrexvw sylib
+      wb mpbird rexlimddv )
+      ACBIJZKJZLMZNOZPZCDWLQJZOZBRJZSZLTMZBUAJZJUBPZTBUCJZUDZUEZACWSSWPLXFUFFAL
+      BCTABUGEUHZUIUJAWNXFSZWPUKZUKZWTWRWOPZLXFUFZXJWRWMULMZNOZPZULXFUFXLXJXOWR
+      WMWNDUMZUNOZNOZPULXQXFXMXQPXNXRWRXMXQWMNUOUPXJXHXPXFSZXQXFSAXHWPUQZAXSXIA
+      DXESZXSADXDSZDXBJUBPZYAGHXCYCTDXDXEXADUBXBURXEUSZUTVADXEVBVCVDXEWNXPVEVFX
+      JWRWODWQOZXRXJCWODWQAXHWPVGVHXJWMVISZWNWLVJJZUEZSDYGSZXRYEPXJWLUGSZYFAYJX
+      IABUGSYJEWLBWLUSZVKVCVDWLWMWMUSZVLVCXJXFYHWNXEYGVMXFYHVMXJVNXEYGVNMZXESZY
+      MXDSZYMYGSYNYOYMXBJUBPZXCYPTYMXDXEXAYMUBXBURYDUTVOYGWLBYMXDYKYGUSZXDUSZVP
+      VCVQXEYGVRVSXTVTAYIXIAYBYIGYGWLBDXDYKYQYRVPVCVDYGWQWMWNDYGWLWMYLYQWAWLWQW
+      MYLWQUSWBWCWDWEWFXOXKULXFLXMWNPXNWOWRXMWNWMNUOUPWGWHAWTXLWIXIALBWRTXGUIVD
+      WJWK
+      $.
+  $}
+
+  ${
+    $d F r $.
+    $d F w $.
+    $d F x $.
+    $d G r $.
+    $d G w $.
+    $d G x $.
+    $d R p $.
+    $d R r $.
+    $d R w $.
+    $d R x $.
+    $d p r $.
+    $d p w $.
+    $d p x $.
+    $d ph w $.
+    $d ph x $.
+    $d r w $.
+    $d r x $.
+    $d w x $.
+    spl1pmul.h1 $e |- ( ph -> R e. Ring ) $.
+    spl1pmul.h2 $e |- ( ph -> F e. ( Split1p ` R ) ) $.
+    spl1pmul.h3 $e |- ( ph -> G e. ( Split1p ` R ) ) $.
+    $( A product of split polynomials splits by concatenating their words of
+       monic linear factors. Proof prepared with AI assistance from OpenAI
+       Codex. (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    spl1pmul $p |- ( ph -> ( F ( .r ` ( Poly1 ` R ) ) G ) e. ( Split1p ` R ) )
+    $=
+      ( cpl1 cfv cmulr co cspl1p wcel cmgp vr cv cgsu wceq vp cdg1 c1 cmn1 crab
+      cword wrex vw crg elexd isspl1p mpbid wa vx.wal adantr cconcat oveq2
+      eqeq2d simprl ccatcl syl2anc simprr oveq12d cmnd cbs eqid ply1ring
+      ringmgp 3syl wss ssrab2 mon1pcl ssriv sstri sswrd ax-mp sseli syl mgpbas
+      mgpplusg gsumccat syl3anc eqtr4d rspcedvdw rexlimddv mpbird )
+      ACDBHIZJIZKZBLIZMWGWENIZOPZQKZRZOSPZBTIIUARZSBUBIZUCZUDZUEZACWIUFPZQKZRZW
+      RUFWQACWHMXAUFWQUEFAUFBCSABUGEUHZUIUJAWSWQMZXAUKZUKZDWIULPZQKZRZWRULWQAXH
+      ULWQUEZXDADWHMXIGAULBDSXBUIUJUMXEXFWQMZXHUKZUKZWLWGWIWSXFUNKZQKZROXMWQWJX
+      MRWKXNWGWJXMWIQUOUPXLXCXJXMWQMXEXCXKAXCXAUQUMZXEXJXHUQZWPWSXFURUSXLWGWTXG
+      WFKZXNXLCWTDXGWFXEXAXKAXCXAUTUMXEXJXHUTVAXLWIVBMZWSWEVCIZUDZMZXFXTMZXNXQR
+      XLBUGMZWEUGMXRXEYCXKAYCXDEUMUMWEBWEVDZVEWEWIWIVDZVFVGXLXCYAXOWQXTWSWPXSVH
+      WQXTVHWPWOXSWNSWOVISWOXSXSWEBWMWOYDXSVDZWOVDVJVKVLWPXSVMVNZVOVPXLXJYBXPWQ
+      XTXFYGVOVPXSWFWIWSXFXSWEWIYEYFVQWEWFWIYEWFVDVRVSVTWAWBWCWCAOBWGSXBUIWD
+      $.
+  $}
+
+  ${
+    $d R p $.
+    $d R w $.
+    $d R x $.
+    $d R y $.
+    $d p w $.
+    $d ph w $.
+    $d ph x $.
+    $d ph y $.
+    $d w x $.
+    $d x y $.
+    spl1psubm.h1 $e |- ( ph -> R e. Ring ) $.
+    $( The split polynomials form a submonoid under multiplication. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 29-Nov-2026.) $)
+    spl1psubm $p |- ( ph -> ( Split1p ` R ) e. ( SubMnd ` ( mulGrp ` ( Poly1 `
+    R ) ) ) ) $=
+      ( cspl1p cfv cpl1 cmgp csubmnd wcel cbs wss cur vx.wal cv vy.tru cmulr co
+      wral wa vw cgsu wceq vp cdg1 c1 cmn1 crab cword wrex simpr cvv crg elexd
+      adantr isspl1p mpbid simprr cmnd eqid ply1ring syl ringmgp simprl ssrab2
+      mon1pcl ssriv sstri sswrd ax-mp sseli mgpbas gsumwcl syl2anc eqeltrd
+      rexlimddv ex ssrdv spl1p1 spl1pmul ralrimiva w3a wb ringidval mgpplusg
+      issubm mpbir3and )
+      ABDEZBFEZGEZHEIZWGWHJEZKZWHLEZWGIZMNZONZWHPEZQWGIZOWGRZMWGRZAMWGWKAWOWGIZ
+      WOWKIZAXASZWOWITNZUAQZUBZXBTUCNZBUDEEUEUBZUCBUFEZUGZUHZXCXAXFTXKUIAXAUJZX
+      CTBWOUCABUKIXAABULCUMUNUOUPXCXDXKIZXFSZSZWOXEWKXCXMXFUQXOWIURIZXDWKUHZIZX
+      EWKIXCXPXNAXPXAAWHULIZXPABULIZXSCWHBWHUSZUTVAWHWIWIUSZVBVAZUNUNXOXMXRXCXM
+      XFVCXKXQXDXJWKKXKXQKXJXIWKXHUCXIVDUCXIWKWKWHBXGXIYAWKUSZXIUSVEVFVGXJWKVHV
+      IVJVAWKWIXDWKWHWIYBYDVKZVLVMVNVOVPVQABCVRAWSMWGXCWROWGXCWPWGIZSBWOWPXCXTY
+      FAXTXACUNUNXCXAYFXLUNXCYFUJVSVTVTAXPWJWLWNWTWAWBYCMWKOWQWGWIWMYEWHWMWIYBW
+      MUSWCWHWQWIYBWQUSWDWEVAWF
+      $.
+  $}
+
+  ${
+    spl1pcl.h1 $e |- ( ph -> R e. Ring ) $.
+    spl1pcl.h2 $e |- ( ph -> F e. ( Split1p ` R ) ) $.
+    $( A split polynomial belongs to the base set of the polynomial ring. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 30-Nov-2026.) $)
+    spl1pcl $p |- ( ph -> F e. ( Base ` ( Poly1 ` R ) ) ) $=
+      ( cspl1p cfv cpl1 cbs cmgp csubmnd wcel wss spl1psubm eqid mgpbas submss
+      syl sseldd )
+      ABFGZBHGZIGZCATUAJGZKGLTUBMABDNUBTUCUBUAUCUCOUBOPQRES
+      $.
+  $}
+
+  ${
+    $d F w $.
+    $d R p $.
+    $d R w $.
+    $d p w $.
+    $d ph w $.
+    spl1pmon.h1 $e |- ( ph -> R e. NzRing ) $.
+    spl1pmon.h2 $e |- ( ph -> F e. ( Split1p ` R ) ) $.
+    $( A split polynomial over a nonzero ring is monic. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       30-Nov-2026.) $)
+    spl1pmon $p |- ( ph -> F e. ( Monic1p ` R ) ) $=
+      ( cpl1 cfv cmgp vw cv cgsu co wceq cmn1 wcel vp cdg1 c1 crab cword cspl1p
+      wrex cnzr elexd isspl1p mpbid wa simprr csubmnd eqid mon1psubm syl adantr
+      simprl wss ssrab2 sswrd ax-mp sseli gsumwsubmcl syl2anc eqeltrd rexlimddv
+      )
+      ACBFGZHGZIJZKLZMZCBNGZOIPJBQGGRMZPVISZTZACBUAGOVHIVLUBEAIBCPABUCDUDUEUFAV
+      FVLOZVHUGZUGZCVGVIAVMVHUHVOVIVEUIGOZVFVITZOZVGVIOAVPVNABUCOVPDVDBVEVIVDUJ
+      VIUJVEUJUKULUMVOVMVRAVMVHUNVLVQVFVKVIUOVLVQUOVJPVIUPVKVIUQURUSULVIVEVFUTV
+      AVBVC
+      $.
+  $}
+
+  ${
+    ply1monicdeg0.h1 $e |- ( ph -> R e. Ring ) $.
+    ply1monicdeg0.h2 $e |- ( ph -> F e. ( Monic1p ` R ) ) $.
+    ply1monicdeg0.h3 $e |- ( ph -> ( ( deg1 ` R ) ` F ) = 0 ) $.
+    $( A monic univariate polynomial of degree zero is the unit polynomial.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 29-Nov-2026.) $)
+    ply1monicdeg0 $p |- ( ph -> F = ( 1r ` ( Poly1 ` R ) ) ) $=
+      ( cc0 cco1 cfv cpl1 cascl cur cdg1 cle wbr wceq 0le0 a1i breq1d mpbird
+      crg wcel cbs wb cmn1 eqid mon1pcl syl deg1le0 syl2anc mpbid fveq2d
+      mon1pldg eqtr3d ply1ascl1 3eqtrd )
+      ACGCHIZIZBJIZKIZIZBLIZUTIUSLIZACBMIZIZGNOZCVAPZAVFGGNOZVHAQRAVEGGNFSTABUA
+      UBCUSUCIZUBZVFVGUDDACBUEIZUBZVJEVIUSBCVKUSUFZVIUFZVKUFZUGUHUTVIVDUSBCVDUF
+      ZVMVNUTUFZUIUJUKAURVBUTAVEUQIZURVBAVEGUQFULAVLVRVBPEVDBVBCVKVPVBUFZVOUMUH
+      UNULAUTBVCVBUSVMVQVSVCUFDUOUP
+      $.
+  $}
+
+  ${
+    $d A q $.
+    $d F q $.
+    $d R q $.
+    $d ph q $.
+    ply1moniclin.h1 $e |- ( ph -> R e. Field ) $.
+    ply1moniclin.h2 $e |- ( ph -> F e. ( Monic1p ` R ) ) $.
+    ply1moniclin.h3 $e |- ( ph -> ( ( deg1 ` R ) ` F ) = 1 ) $.
+    ply1moniclin.h4 $e |- ( ph -> A e. ( Base ` R ) ) $.
+    ply1moniclin.h5 $e |- ( ph -> ( ( ( eval1 ` R ) ` F ) ` A ) = ( 0g ` R ) )
+    $.
+    $( A monic linear polynomial with root ` A ` is ` X - A ` . Proof prepared
+       with AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       29-Nov-2026.) $)
+    ply1moniclin $p |- ( ph -> F = ( ( var1 ` R ) ( -g ` ( Poly1 ` R ) ) ( (
+    algSc ` ( Poly1 ` R ) ) ` A ) ) ) $=
+      ( vq cv cv1 cfv cpl1 cascl csg co cmulr wceq cdg1 clt wbr cmn1 wcel wi
+      w3a cbs eqid mon1pcl syl c0g wne mon1pn0 ply1rootfactor wa cur simprr
+      simp1d cfield adantr fldcrngd crngringd simp3d mpd c1 cc0 simp2d breqtrd
+      cn0 wb crg simprl deg1nn0cl syl3anc nn0lt10b mpbid ply1monicdeg0 oveq1d
+      ply1ring ce1 ccnv csn cima cdr cnzr flddrngd drngnzr ply1remlem ringlidmd
+      3eqtrd rexlimddv )
+      ADJKZCLMZBCNMZOMZMWNPMZQZWNRMZQZSZWLCTMZMZDXAMZUAUBZDCUCMZUDZWLXEUDZUEZUF
+      ZDWQSJWNUGMZABCDJEAXFDXJUDFXJWNCDXEWNUHZXJUHZXEUHZUIUJAXFDWNUKMZULFWNCDXE
+      XNXKXNUHZXMUMUJHIUNAWLXJUDZXIUOZUOZDWSWNUPMZWQWRQWQXRWTXDXHAXPXIUQZURXRWL
+      XSWQWRXRCWLXRCXRCACUSUDXQEUTVAVBZXRXFXGAXFXQFUTXRWTXDXHXTVCVDZXRXBVEUAUBZ
+      XBVFSZXRXBXCVEUAXRWTXDXHXTVGAXCVESXQGUTVHXRXBVIUDZYCYDVJXRCVKUDZXPWLXNULZ
+      YEYAAXPXIVLXRXGYGYBWNCWLXEXNXKXOXMUMUJXJXAWNCWLXNXAUHZXKXOXLVMVNXBVOUJVPV
+      QVRXRXJWNWRXSWQXLWRUHXSUHAWNVKUDZXQAYFYIACACEVAZVBWNCXKVSUJUTAWQXJUDZXQAW
+      QXEUDZYKAYLWQXAMVESWQCVTMZMWACUKMZWBWCBWBSAWOXJXAWNCXEWQCUGMZWPBYMWMYNXKX
+      LYOUHWMUHWPUHWOUHWQUHYMUHACWDUDCWEUDACEWFCWGUJYJHXMYHYNUHWHURXJWNCWQXEXKX
+      LXMUIUJUTWIWJWK
+      $.
+  $}
+
+  ${
+    ply1moniclinval.h1 $e |- A = ( ( ( invg ` R ) ` ( ( coe1 ` F ) ` 0 ) ) ( /r
+    ` R ) ( ( coe1 ` F ) ` 1 ) ) $.
+    ply1moniclinval.h2 $e |- ( ph -> R e. Field ) $.
+    ply1moniclinval.h3 $e |- ( ph -> F e. ( Monic1p ` R ) ) $.
+    ply1moniclinval.h4 $e |- ( ph -> ( ( deg1 ` R ) ` F ) = 1 ) $.
+    $( A monic linear polynomial can be written as its indeterminate minus the
+       scalar polynomial for its root. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    ply1moniclinval $p |- ( ph -> ( A e. ( Base ` R ) /\ F = ( ( var1 ` R ) (
+    -g ` ( Poly1 ` R ) ) ( ( algSc ` ( Poly1 ` R ) ) ` A ) ) ) ) $=
+      ( cbs cfv wcel cv1 cpl1 cascl csg co wceq ce1 c0g csn ccnv cima wa cvv
+      cc0 cco1 cminusg c1 cdvr ovex eqeltri snidg mp1i cdg1 eqid cmn1 mon1pcl
+      syl ply1dg1rt eleqtrrd wfn wb fldcrngd evl1fvf ffnd elpreima mpbid simpld
+      simprd elsni ply1moniclin jca )
+      ABCIJZKZDCLJBCMJZNJJVOOJPQAVNBDCRJZJZJZCSJZTZKZABVQUAVTUBZKZVNWAUCZABBTZW
+      BBUDKBWEKABUEDUFJZJZCUGJZJZUHWFJZCUIJZPUDEWIWJWKUJUKBUDULUMAWJWGWFCUNJZWK
+      VOCVOIJZDWHVPVSBVOUOZWMUOZVPUOZWLUOVSUOFADCUPJZKDWMKGWMVOCDWQWNWOWQUOUQUR
+      ZHWHUOWKUOWFUOWJUOWGUOEUSUTAVQVMVAWCWDVBAVMVMVQAVMVODCWMVPWPWNWOACFVCVMUO
+      WRVDVEVMBVTVQVFURVGZVHZABCDFGHWTAWAVRVSQAVNWAWSVIVRVSVJURVKVL
+      $.
+  $}
+
+  ${
+    $d I j $.
+    $d I x $.
+    $d R j $.
+    $d R p $.
+    $d R x $.
+    $d W j $.
+    $d W p $.
+    $d W x $.
+    $d j x $.
+    $d p x $.
+    $d ph x $.
+    spl1pwordroots.h1 $e |- I = ( 0 ..^ ( # ` W ) ) $.
+    spl1pwordroots.h2 $e |- Z = ( j e. I |-> ( ( ( invg ` R ) ` ( ( coe1 ` ( W
+    ` j ) ) ` 0 ) ) ( /r ` R ) ( ( coe1 ` ( W ` j ) ) ` 1 ) ) ) $.
+    spl1pwordroots.h3 $e |- F = ( ( mulGrp ` ( Poly1 ` R ) ) gsum W ) $.
+    spl1pwordroots.h4 $e |- ( ph -> R e. Field ) $.
+    spl1pwordroots.h5 $e |- ( ph -> W e. Word { p e. ( Monic1p ` R ) | ( ( deg1
+    ` R ) ` p ) = 1 } ) $.
+    $( A finite word of monic linear factors gives a finite family of roots and
+       a product of the corresponding canonical linear polynomials. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 29-Nov-2026.) $)
+    spl1pwordroots $p |- ( ph -> ( I e. Fin /\ Z : I --> ( Base ` R ) /\ F = (
+    ( mulGrp ` ( Poly1 ` R ) ) gsum ( x e. I |-> ( ( var1 ` R ) ( -g ` ( Poly1
+    ` R ) ) ( ( algSc ` ( Poly1 ` R ) ) ` ( Z ` x ) ) ) ) ) ) ) $=
+      ( cfn wcel cbs cfv wf cpl1 cmgp cv1 cv cascl csg co cmpt cgsu wceq cc0
+      chash cfzo fzofi eqeltri a1i cco1 cminusg c1 cdvr wa eqid cfield adantr
+      cmn1 cdg1 crab cword wrdf syl feq2d mpbird simpr ffvelcdmd fveqeq2 elrab2
+      sylib simpld simprd ply1moniclinval fmpttd 2fveq3 fveq1d fveq2d oveq12d
+      cbvmptv eqtri feq1d feqmptd cvv ovex fvmptd3 oveq2d eqtr4d mpteq2dva
+      eqtrd 3jca )
+      AFOPZFCQRZHSZECTRZUARZBFCUBRZBUCZHRZWTUDRZRZWTUERZUFZUGZUHUFZUIWQAFUJGUKR
+      ZULUFZOJUJXKUMUNUOAWSFWRBFUJXCGRZUPRZRZCUQRZRZURXNRZCUSRZUFZUGZSABFXTWRAX
+      CFPZUTZXTWRPZXMXBXTXERZXGUFZUIZYCXTCXMXTVAACVBPYBMVCYCXMCVDRZPZXMCVERZRUR
+      UIZYCXMIUCZYJRURUIZIYHVFZPYIYKUTYCFYNXCGAFYNGSZYBAYOXLYNGSZAGYNVGPYPNYNGV
+      HVIAFXLYNGFXLUIAJUOVJVKZVCAYBVLZVMYMYKIXMYHYNYLXMURYJVNYNVAVOVPZVQYCYIYKY
+      SVRVSZVQVTAFWRHYAHYAUIAHDFUJDUCZGRUPRZRZXPRZURUUBRZXSUFZUGYAKDFUUFBXTUUAX
+      CUIZUUDXQUUEXRXSUUGUUCXOXPUUGUJUUBXNUUAXCUPGWAZWBWCUUGURUUBXNUUHWBWDZWEWF
+      UOWGVKAEXAGUHUFZXJEUUJUIALUOAGXIXAUHAGBFXMUGXIABFYNGYQWHABFXMXHYCXMYFXHYC
+      YDYGYTVRYCXFYEXBXGYCXDXTXEYCDXCUUFXTFHWIKUUIYRXTWIPYCXQXRXSWJUOWKWCWLWMWN
+      WOWLWOWP
+      $.
+  $}
+
+  ${
+    $d F w $.
+    $d F z $.
+    $d I w $.
+    $d I x $.
+    $d I z $.
+    $d R j $.
+    $d R p $.
+    $d R q $.
+    $d R w $.
+    $d R x $.
+    $d R z $.
+    $d j w $.
+    $d j x $.
+    $d j z $.
+    $d p q $.
+    $d p w $.
+    $d p x $.
+    $d ph w $.
+    $d ph x $.
+    $d q w $.
+    $d q x $.
+    $d w x $.
+    $d w z $.
+    $d x z $.
+    spl1pdegprod.h1 $e |- I = ( 0 ..^ ( ( deg1 ` R ) ` F ) ) $.
+    spl1pdegprod.h2 $e |- ( ph -> R e. Field ) $.
+    spl1pdegprod.h3 $e |- ( ph -> F e. ( Split1p ` R ) ) $.
+    $( A split monic polynomial is a product of monic linear factors indexed by
+       an interval of size equal to its degree. The indexing allows repeated
+       roots. Proof prepared with AI assistance from OpenAI Codex. (Contributed
+       by Beckett Kaplinski, 3-Dec-2026.) $)
+    spl1pdegprod $p |- ( ph -> E. z e. _V ( z : I --> ( Base ` R ) /\ F = ( (
+    mulGrp ` ( Poly1 ` R ) ) gsum ( x e. I |-> ( ( var1 ` R ) ( -g ` ( Poly1 `
+    R ) ) ( ( algSc ` ( Poly1 ` R ) ) ` ( z ` x ) ) ) ) ) ) ) $=
+      ( cpl1 cfv cmgp vw cv cgsu co wceq cbs wf cv1 cascl csg cmpt wa cvv wrex
+      vq cdg1 c1 cmn1 crab cword wcel vj cc0 chash cfzo cco1 cminusg cdvr ovex
+      mptex a1i cfn vp eqid cfield adantr simpr fveqeq2 cbvrabv wrdeqi eleqtrdi
+      spl1pwordroots simp2d simp3d eqtrd fveq2d cevl cmulr cur cesply cmg
+      simp1d cidom fldidom syl vietadeg1 cn0 wrdfin hashcl hashfzo0 3eqtrd
+      oveq2d eqtrid feq2d mpbird mpteq1d eqtr4d id feq1d fveq1 mpteq2dv eqeq2d
+      anbi12d rspcev syl12anc cspl1p elexd isspl1p mpbid rexlimddv2 )
+      AEDJKZLKZMNZOPZQZFDRKZCNZSZEXNBFDTKZBNZXSKZXMUAKZKZXMUBKZPZUCZOPZQZUDZCUE
+      UFZMUGNZDUHKZKUIQZUGDUJKZUKZULZAXOYRUMZUDZXQUDZUNUOXOUPKZUQPZUOUNNXOKURKZ
+      KDUSKZKUIUUDKDUTKPZUCZUEUMZFXRUUGSZEXNBFYAYBUUGKZYDKZYFPZUCZOPZQZYLUUHUUA
+      UNUUCUUFUOUUBUQVAVBVCUUAUUIUUCXRUUGSZYTUUPXQYTUUCVDUMZUUPXPXNBUUCUULUCZOP
+      ZQZYTBDUNXPUUCXOUUGVEUUCVFUUGVFXPVFADVGUMZYSHVHYTXOYRVENZYNKUIQZVEYPUKZUL
+      AYSVIZYQUVDYOUVCUGYPVEYMUVBUIYNVJVKVLVMVNZVOZVHUUAFUUCXRUUGUUAFUOEYNKZUQP
+      UUCGUUAUVHUUBUOUQUUAUVHUUSYNKZUUCUPKZUUBUUAEUUSYNUUAEXPUUSYTXQVIYTUUTXQYT
+      UUQUUPUUTUVFVPVHVQZVRYTUVIUVJQXQYTYDXRYNUUCDVSPZDDVTKZDWAKZBUUCDWBPZDLKWC
+      KZUUSUVJUUCXNYFUUEXMYAUUGXMVFXRVFYFVFXNVFUVLVFUVOVFUUEVFUVNVFUVMVFYAVFYDV
+      FUVPVFUVJVFYTUUQUUPUUTUVFWDADWEUMZYSAUVAUVQHDWFWGVHUVGUUSVFYNVFWHVHYTUVJU
+      UBQZXQYTUUBWIUMZUVRYTXOVDUMZUVSYTYSUVTUVEYQXOWJWGXOWKWGUUBWLWGVHWMWNWOZWP
+      WQUUAEUUSUUNUVKUUAUUMUURXNOUUABFUUCUULUWAWRWNWSYKUUIUUOUDCUUGUEXSUUGQZXTU
+      UIYJUUOUWBFXRXSUUGUWBWTXAUWBYIUUNEUWBYHUUMXNOUWBBFYGUULUWBYEUUKYAYFUWBYCU
+      UJYDYBXSUUGXBVRWNXCWNXDXEXFXGAEDXHKUMXQMYRUFIAMDEUGADVGHXIXJXKXL
+      $.
+  $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Coefficients and products of monic linear factors
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d A y $.
+    $d n y $.
+    coe1repr.h1 $e |- ( ph -> A : NN0 --> ( Base ` R ) ) $.
+    coe1repr.h2 $e |- ( ph -> A finSupp ( 0g ` R ) ) $.
+    $( A finitely supported coefficient sequence determines a univariate
+       polynomial. The polynomial is obtained by reindexing the sequence by the
+       one-variable exponent maps. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 3-Dec-2026.) $)
+    coe1repr $p |- ( ph -> ( ( A o. `' ( n e. NN0 |-> ( 1o X. { n } ) ) ) e. (
+    Base ` ( Poly1 ` R ) ) /\ ( coe1 ` ( A o. `' ( n e. NN0 |-> ( 1o X. { n } )
+    ) ) ) = A ) ) $=
+      ( cn0 c1o cv csn cxp cmpt ccnv ccom cpl1 cfv cbs wcel cco1 wceq cmpl co
+      cmps c0g cfsupp wbr cmap wf wf1o c0 df1o2 nn0ex 0ex eqid mapsnf1o3 f1ocnv
+      ax-mp f1of mp1i fcod cvv wb fvex ovex elmapg mp2an sylibr cps1 psr1bas2
+      psr1bas eqtr3i eleqtrrdi wf1 f1of1 a1i fex sylancl fsuppco wa mplelbas
+      mpbir2and ply1bas vy.tru coe1fval2 syl id sneqd xpeq2d cbvmptv coeq2i
+      3eqtr4g coass cid cres f1ococnv1 fcoi1 eqtrid 3eqtrd jca )
+      ABDGHDIZJZKZLZMZNZCOPZQPZRZXESPZBTAXEHCUAUBZQPZXGAXEXKRZXEHCUCUBZQPZRZXEC
+      UDPZUEUFZAXECQPZGHUGUBZUGUBZXNAXSXRXEUHZXEXTRZAXSGXRBXDEXSGXDUIZXSGXDUHAG
+      XSXCUIZYCGDHXCUJUKULUMXCUNUOZGXSXCUPUQZXSGXDURUSUTXRVARXSVARYBYAVBCQVCGHU
+      GVDXRXSXEVAVAVEVFVGCVHPZQPZXNXTYHCYGXMYGUNZYHUNZXMUNZVIYHCYGXRYIYJXRUNVJV
+      KVLABXDVAVAXSGXPFYCXSGXDVMAYFXSGXDVNUSXPVARACUDVCVOAGXRBUHZGVARBVAREULGXR
+      VABVPVQVRXLXOXQVSVBAXNXJCXMXKHXEXPXJUNYKXNUNXPUNXKUNVTVOWAXFCXGXFUNZXGUNZ
+      WBVLZAXIXEXCNZBXDXCNZNZBAXIXEWCGHWCIZJZKZLZNZXIYPAXHXIUUCTYOXIXGWCXFCXEUU
+      BXIUNZYNYMUUBUNWDWEUUDXCUUBXEDGXBWCUUAWTYSTZXAYTHUUEWTYSUUEWFWGWHWIWJWKYP
+      YRTABXDXCWLVOAYRBWMGWNZNZBYQUUFBYDYQUUFTYEGXSXCWOUQWJAYLUUGBTEGXRBWPWEWQW
+      RWS
+      $.
+  $}
+
+  ${
+    $d A x $.
+    $d A y $.
+    $d F x $.
+    $d N x $.
+    $d N y $.
+    $d R x $.
+    $d R y $.
+    $d ph x $.
+    $d ph y $.
+    $d x y $.
+    mon1pfromcoef.h1 $e |- C = ( y e. NN0 |-> if ( y e. ( 0 ... N ) , if ( y =
+    N , ( 1r ` R ) , ( A ` y ) ) , ( 0g ` R ) ) ) $.
+    mon1pfromcoef.h2 $e |- F = ( C o. `' ( n e. NN0 |-> ( 1o X. { n } ) ) ) $.
+    mon1pfromcoef.h3 $e |- ( ph -> R e. Field ) $.
+    mon1pfromcoef.h4 $e |- ( ph -> N e. NN0 ) $.
+    mon1pfromcoef.h5 $e |- ( ph -> A : ( 0 ..^ N ) --> ( Base ` R ) ) $.
+    $( An arbitrary coefficient tuple defines a monic polynomial of the
+       prescribed degree. The tuple supplies the coefficients below the leading
+       coefficient. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 3-Dec-2026.) $)
+    mon1pfromcoef $p |- ( ph -> ( F e. ( Monic1p ` R ) /\ ( ( deg1 ` R ) ` F )
+    = N /\ ( ( coe1 ` F ) |` ( 0 ..^ N ) ) = A ) ) $=
+      ( cmn1 cfv wcel cdg1 wceq cco1 cc0 cfzo co cres cpl1 cbs c0g wne cur cn0
+      c1o cv csn cxp cmpt ccnv ccom cfz cif wa crg flddrngd drngringd eqid
+      ringidcl syl ad2antrr wn wf cz clt wbr simpr elfznn0 adantr nn0zd neqned
+      necomd wb cr cle nn0red elfzle2 leltne syl3anc mpbird w3a elfzo0z a1i
+      mpbir3and ffvelcdmd ifclda adantlr ring0cl fmptd cvv nn0ex fzfid elex
+      fvex mptiffisupp coe1repr simpld eqeltrid cdr drngunz neneqd fveq2 fveq1d
+      fveq2i simprd eqtrid eqidd ifeq12d id eqeq1d ifbid eqtrd eleq1d ifex
+      fvmptd3 nn0fz0 sylib iftrued coe1zfv 3eqtr3d ex mtod vx.wal wi wral ltnle
+      syl2anc mpbid iffalsed ralrimiva cxr rexrd deg1leb neeq1d deg1ge deg1xrcl
+      xrletri3 mpbir2and fveq2d ismon1p wss coe1f fzo0ssnn0 fssres ffnd fvresd
+      simp1d fzossfz sseldd simp3d xrltne eqfnfvd 3jca )
+      AGENOZPZGEQOZOZHRZGSOZTHUAUBZUCZBRAUUTGEUDOZUEOZPZGUVGUFOZUGZUVBUVDOZEUHO
+      ZRZAGDFUIUJFUKULUMUNUOUPZUVHJAUVOUVHPZUVOSOZDRZADEFACUICUKZTHUQUBZPZUVSHR
+      ZUVMUVSBOZURZEUFOZURZEUEOZDAUVSUIPZUSUWAUWDUWEUWGAUWAUWDUWGPZUWHAUWAUSZUW
+      BUVMUWCUWGAUVMUWGPZUWAUWBAEUTPZUWKAEAEKVAZVBZUWGEUVMUWGVCZUVMVCZVDVEVFUWJ
+      UWBVGZUSZUVEUWGUVSBAUVEUWGBVHUWAUWQMVFUWRUVSUVEPZUWHHVIPZUVSHVJVKZUWJUWHU
+      WQUWJUWAUWHAUWAVLZUVSHVMVEZVNAUWTUWAUWQAHLVOVFUWRUXAHUVSUGZUWRUVSHUWRUVSH
+      UWJUWQVLVPVQUWJUXAUXDVRZUWQUWJUVSVSPHVSPZUVSHVTVKZUXEUWJUVSUXCWAAUXFUWAAH
+      LWAZVNUWJUWAUXGUXBUVSTHWBVEUVSHWCWDVNWEUWSUWHUWTUXAWFVRUWRUVSHWGWHWIWJWKZ
+      WLAUWEUWGPZUWHUWAVGAUWLUXJUWNUWGEUWEUWOUWEVCZWMVEVFWKIWNACUIUVTUWDWODWOWO
+      UWEIUIWOPAWPWHATHWQUWJUWIUWDWOPUXIUWDUWGWRVEUWEWOPAEUFWSZWHWTXAZXBXCZAGUV
+      JAGUVJRZUVMUWERZAUVMUWEAEXDPUVMUWEUGZUWMEUVMUWEUXKUWPXEVEZXFAUXOUXPAUXOUS
+      ZHUVDOZHUVJSOZOZUVMUWEUXSUXOUXTUYBRAUXOVLUXOHUVDUYAGUVJSXGXHVEAUXTUVMRUXO
+      AUXTHUVTPZHHRZUVMHBOZURZUWEURZUVMAUXTHDOUYGAHUVDDAUVDUVQDGUVOSJXIAUVPUVRU
+      XMXJXKZXHACHUWFUYGUIDWOIUWBUWFUWAUYFUWEURUYGUWBUWAUWDUYFUWEUWEUWBUWDUWBUV
+      MUYEURUYFUWBUWBUVMUVMUWCUYEUWBUVMXLUVSHBXGXMUWBUWBUYDUVMUYEUWBUVSHHUWBXNZ
+      XOXPXQUWBUWEXLXMUWBUWAUYCUYFUWEUWBUVSHUVTUYIXRXPXQLUYGWOPAUYCUYFUWEUYDUVM
+      UYEEUHWSZHBWSXSUXLXSWHXTXQAUYGUYFUVMAUYCUYFUWEAHUIPZUYCLHYAYBYCAUYDUVMUYE
+      AHXLYCXQXQZVNAUYBUWERUXOAUVGEHUWEUVJUVGVCZUVJVCZUXKUWNLYDVNYEYFYGVPAUVLUX
+      TUVMAUVBHUVDAUVCUVBHVTVKZHUVBVTVKZAUYOHYHUKZVJVKZUYQUVDOZUWERZYIZYHUIYJZA
+      VUAYHUIAUYQUIPZUSZUYRUYTVUDUYRUSZUYSUYQUVTPZUYQHRZUVMUYQBOZURZUWEURZUWEVU
+      DUYSVUJRUYRVUDUYSUYQDOZVUJVUDUYQUVDDAUVDDRZVUCUYHVNXHVUDCUYQUWFVUJUIDWOIU
+      VSUYQRZUWFUWAVUIUWEURVUJVUMUWAUWDVUIUWEUWEVUMUWDUWBUVMVUHURVUIVUMUWBUVMUV
+      MUWCVUHVUMUVMXLUVSUYQBXGXMVUMUWBVUGUVMVUHVUMUVSUYQHVUMXNZXOXPXQVUMUWEXLXM
+      VUMUWAVUFVUIUWEVUMUVSUYQUVTVUNXRXPXQZAVUCVLZVUJWOPZVUDVUFVUIUWEVUGUVMVUHU
+      YJUYQBWSXSUXLXSZWHXTXQVNVUEVUFVUIUWEVUEVUFUYQHVTVKZVUEUYRVUSVGZVUDUYRVLVU
+      EUXFUYQVSPZUYRVUTVRAUXFVUCUYRUXHVFVUDVVAUYRVUDUYQVUPWAVNHUYQYKYLYMVUFVUSY
+      IVUEUYQTHWBWHYGYNXQYFYOAUVIHYPPZUYOVUBVRUXNAHUXHYQZYHUVDUVHUVAUVGEGHUWEUV
+      AVCZUYMUVHVCZUXKUVDVCZYRYLWEAUVIUYKUXTUWEUGZUYPUXNLAVVGUXQUXRAUXTUVMUWEUY
+      LYSWEUVDUVHUVAUVGEGHUWEVVDUYMVVEUXKVVFYTWDAUVBYPPZVVBUVCUYOUYPUSVRAUVIVVH
+      UXNUVHUVAUVGEGVVDUYMVVEUUAVEVVCUVBHUUBYLUUCZUUDUYLXQUUTUVIUVKUVNWFVRAUVHU
+      VAUVGEUVMGUUSUVJUYMVVEUYNVVDUUSVCUWPUUEWHWIVVIAYHUVEUVFBAUVEUWGUVFAUIUWGU
+      VDVHZUVEUIUUFZUVEUWGUVFVHAUVIVVJUXNUVDUVHUVGEGUWGVVFVVEUYMUWOUUGVEVVKAHUU
+      HWHUIUWGUVEUVDUUIYLUUJAUVEUWGBMUUJAUYQUVEPZUSZUYQUVFOUYSVUHVVMUYQUVEUVDAV
+      VLVLZUUKVVMUYSVUJVUHVVMUYSVUKVUJVVMUYQUVDDAVULVVLUYHVNXHVVMCUYQUWFVUJUIDW
+      OIVUOVVMVUCUWTUYQHVJVKZVVMVVLVUCUWTVVOWFVVNUYQHWGYBZUULZVUQVVMVURWHXTXQVV
+      MVUJVUIVUHVVMVUFVUIUWEVVMUVEUVTUYQUVEUVTUUFVVMTHUUMWHVVNUUNYCVVMVUGUVMVUH
+      VVMUYQHVVMHUYQVVMUYQYPPVVBVVOHUYQUGVVMUYQVVMUYQVVQWAYQAVVBVVLVVCVNVVMVUCU
+      WTVVOVVPUUOUYQHUUPWDVQXFYNXQXQXQUUQUUR
+      $.
+  $}
+
+  ${
+    $d I x $.
+    $d R x $.
+    $d ph x $.
+    ply1linprodcl.h1 $e |- F = ( ( mulGrp ` ( Poly1 ` R ) ) gsum ( x e. I |-> (
+    ( var1 ` R ) ( -g ` ( Poly1 ` R ) ) ( ( algSc ` ( Poly1 ` R ) ) ` ( Z ` x )
+    ) ) ) ) $.
+    ply1linprodcl.h2 $e |- ( ph -> R e. CRing ) $.
+    ply1linprodcl.h3 $e |- ( ph -> I e. Fin ) $.
+    ply1linprodcl.h4 $e |- ( ph -> Z : I --> ( Base ` R ) ) $.
+    $( A finite product of monic linear factors is a univariate polynomial over
+       a commutative ring. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 3-Dec-2026.) $)
+    ply1linprodcl $p |- ( ph -> F e. ( Base ` ( Poly1 ` R ) ) ) $=
+      ( cpl1 cfv cmgp cv1 cv cascl csg co cmpt cgsu cbs eqid mgpbas ccrg wcel
+      ccmn ply1crng syl crngmgp wa cgrp crngringd ringgrpd adantr crg vr1cl wf
+      ply1sclf simpr ffvelcdmd grpsubcld ralrimiva gsummptcl eqeltrid )
+      ADCKLZMLZBECNLZBOZFLZVEPLZLZVEQLZRZSTRVEUALZGAVNBVFEVMVNVEVFVFUBZVNUBZUCA
+      VEUDUEZVFUFUEACUDUEVQHVECVEUBZUGUHZVEVFVOUIUHIAVMVNUEBEAVHEUEZUJZVNVEVLVG
+      VKVPVLUBAVEUKUEVTAVEAVEVSULUMUNAVGVNUEZVTACUOUEZWBACHULZVNVECVGVGUBVRVPUP
+      UHUNWACUALZVNVIVJAWEVNVJUQZVTAWCWFWDVJVNVECWEVRVJUBWEUBVPURUHUNWAEWEVHFAE
+      WEFUQVTJUNAVTUSUTUTVAVBVCVD
+      $.
+  $}
+
+  ${
+    $d F p $.
+    $d H p $.
+    $d H x $.
+    $d I p $.
+    $d I x $.
+    $d R p $.
+    $d R x $.
+    $d S p $.
+    $d V p $.
+    $d p ph $.
+    $d p x $.
+    $d ph x $.
+    ply1linprodmap.h1 $e |- F = ( ( mulGrp ` ( Poly1 ` R ) ) gsum ( x e. I |->
+    ( ( var1 ` R ) ( -g ` ( Poly1 ` R ) ) ( ( algSc ` ( Poly1 ` R ) ) ` ( V ` x
+    ) ) ) ) ) $.
+    ply1linprodmap.h2 $e |- Q = ( ( mulGrp ` ( Poly1 ` S ) ) gsum ( x e. I |->
+    ( ( var1 ` S ) ( -g ` ( Poly1 ` S ) ) ( ( algSc ` ( Poly1 ` S ) ) ` ( Z ` x
+    ) ) ) ) ) $.
+    ply1linprodmap.h3 $e |- ( ph -> I e. Fin ) $.
+    ply1linprodmap.h4 $e |- ( ph -> R e. CRing ) $.
+    ply1linprodmap.h5 $e |- ( ph -> S e. CRing ) $.
+    ply1linprodmap.h6 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    ply1linprodmap.h7 $e |- ( ph -> V : I --> ( Base ` R ) ) $.
+    ply1linprodmap.h8 $e |- ( ph -> ( H o. V ) = Z ) $.
+    $( Applying a ring homomorphism to the roots of a finite product of monic
+       linear factors transports the product and its coefficient sequence.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 3-Dec-2026.) $)
+    ply1linprodmap $p |- ( ph -> ( ( H o. F ) = Q /\ ( H o. ( coe1 ` F ) ) = (
+    coe1 ` Q ) ) ) $=
+      ( ccom wceq cco1 cfv vp cpl1 cbs cv cmpt eqid crh co elexd ply1linprodcl
+      rhmply1fv cmgp cv1 cascl csg cgsu wcel wa wf adantr simpr fvco3d fveq1d
+      eqtr3d fveq2d oveq2d mpteq2dva fveq2i rhmply1linprodmap eqtrid a1i
+      3eqtr4d rhmply1coe1 jca )
+      AGFSZCTGFUAUBSZCUAUBZTAFUCDUDUBZUEUBZGUCUFSUGZUBZVQCADGWBFUCWBUHZAGDEUIUJ
+      PUKABDFHIKNMQULZUMAEUDUBZUNUBZBHEUOUBZBUFZIUBZGUBZWFUPUBZUBZWFUQUBZUJZUGZ
+      URUJZWGBHWHWIJUBZWLUBZWNUJZUGZURUJZWCCAWPXAWGURABHWOWTAWIHUSZUTZWMWSWHWNX
+      DWKWRWLXDWIGISZUBWKWRXDHDUEUBZWIGIAHXFIVAXCQVBAXCVCVDXDWIXEJAXEJTXCRVBVEV
+      FVGVHVIVHAWCVTUNUBBHDUOUBWJVTUPUBUBVTUQUBUJUGURUJZWBUBWQFXGWBKVJABWAVTWFD
+      EWBGHIUCVTUHZWFUHZWAUHZWDPNOMQVKVLCXBTALVMVNZVFAWCUAUBVRVSAWAVTWFDEWBGFUC
+      XHXIXJWDPWEVOAWCCUAXKVGVFVP
+      $.
+  $}
+
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
   Finite multiplicative subgroups and roots of unity
@@ -20035,6 +22250,647 @@ $( Minimal polynomial $)
     OPQRSTUAUBUCUDUEUFUGUHUUCXCYTXCUUAXCUUDXCUUBXCUUEXCXDZXSUMXEXFXGZAXSWIV
     NZXHXSXIVOZUKXSWNVOZUUGAYMUUIYNKJXJVCUUHUUIUUJXSXKXLXMUUFXNXOXPXSUKUMXR
     VCXQ $.
+  $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Minimal polynomials and adjoining finitely many roots
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d F p $.
+    $d H p $.
+    $d R p $.
+    $d S p $.
+    $d p ph $.
+    fldrhmply1monicco.h1 $e |- ( ph -> R e. Field ) $.
+    fldrhmply1monicco.h2 $e |- ( ph -> S e. Field ) $.
+    fldrhmply1monicco.h3 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    fldrhmply1monicco.h4 $e |- ( ph -> F e. ( Monic1p ` R ) ) $.
+    $( Mapping a monic polynomial along a field embedding gives a monic
+       polynomial with coefficients in the image of the coefficient field.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 29-Nov-2026.) $)
+    fldrhmply1monicco $p |- ( ph -> ( ( H o. F ) e. ( Monic1p ` S ) /\ ran (
+    coe1 ` ( H o. F ) ) C_ ran H ) ) $=
+      ( ccom cmn1 cfv wcel cco1 crn wss vp cpl1 cbs cv cmpt cvv eqid wceq id
+      coeq2d mon1pcl syl crh co elexd coexd fvmptd3 flddrngd cdr cnzr drngnzr
+      drngrhmf1 rhmply1monic eqeltrrd cima fveq2d rhmply1coe1 eqtr3d rneqd
+      rnco2 eqtrdi imassrn mp1i eqsstrd jca )
+      AEDJZCKLZMVLNLZOZEOZPADQBRLZSLZEQTZJZUAZLZVLVMAQDVTVLVRWAUBWAUCZVSDUDZVSD
+      EWDUEUFADBKLZMDVRMIVRVQBDWEVQUCZVRUCZWEUCUGUHZAEDUBUBAEBCUIUJHUKADVRWHUKU
+      LUMZABCDEWAQWCHABCEABFUNACUOMCUPMACGUNCUQUHHURIUSUTAVOEDNLZOZVAZVPAVOEWJJ
+      ZOWLAVNWMAWBNLVNWMAWBVLNWIVBAVRVQCRLZBCWAEDQWFWNUCWGWCHWHVCVDVEEWJVFVGWLV
+      PPZWOAEWKVHWOUEVIVJVK
+      $.
+  $}
+
+  ${
+    $d A x $.
+    $d A y $.
+    $d E x $.
+    $d E y $.
+    $d F z $.
+    $d U x $.
+    $d U y $.
+    $d U z $.
+    $d ph x $.
+    $d ph y $.
+    $d x y $.
+    $d x z $.
+    finextendoiso.h1 $e |- A = ( ( subringAlg ` E ) ` ( Base ` F ) ) $.
+    finextendoiso.h2 $e |- ( ph -> E /FinExt F ) $.
+    finextendoiso.h3 $e |- ( ph -> U e. ( E RingHom E ) ) $.
+    finextendoiso.h4 $e |- ( ph -> A. z e. ( Base ` F ) ( U ` z ) = z ) $.
+    $( An endomorphism of a finite field extension fixing its base field
+       pointwise is an automorphism. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    finextendoiso $p |- ( ph -> U e. ( E RingIso E ) ) $=
+      ( crh co wcel cbs cfv wf1o crs eqid csra clvec wceq a1i cfldext wbr
+      finextfldext fldextsralvec syl eqeltrd cldim cextdg cn0 fveq2d extdgval
+      eqtr4d cfinext wb brfinext mpbid clmod wa cghm csca vx.wal cv vy.tru
+      cvsca wral w3a clmhm lveclmodd jca rhmghm csdrg wss fldextsdrg sdrgss
+      srabase cplusg sraaddg oveqdr ghmpropd eleqtrd cmulr sravsca eqcomd
+      adantr simprl cress fldextress srasca eqtrd eleqtrrd sseldd simprr rhmmul
+      syl3anc id eqeq12d rspcdva oveq1d oveqd ralrimivva 3jca islmhm sylanbrc
+      wf1 cfield fldextfld1 flddrngd cdr cnzr drngnzr drngrhmf1 f1eq123d
+      lvecendof1f1o f1oeq123d mpbird isrim )
+      ADEEKLMZENOZXTDPZDEEQLMIAYABNOZYBDPAYBDBYBRZABFNOZESOOZTBYEUAAGUBZAEFUCUD
+      ZYETMAEFHUEZEFUFUGUHZABUIOZEFUJLZUKAYJYEUIOZYKABYEUIYFULAYGYKYLUAYHEFUMUG
+      UNAEFUOUDZYKUKMZHAYGYMYNUPYHEFUQUGURUHABUSMZYOUTDBBVALZMZBVBOZYRUAZVCVDZV
+      EVDZBVFOZLZDOZYTUUADOZUUBLZUAZVEYBVGVCYRNOZVGZVHDBBVILMAYOYOABYIVJZUUJVKA
+      YQYSUUIADEEVALZYPAXSDUUKMIEEDVLUGAVCXTVEXTEEBBXTXTUAAXTRZUBZUUMABYDEYFAYD
+      EVMOMYDXTVNZAYDEFYDRYHVOXTEYDUULVPUGZVQZUUPAYTXTMZUUAXTMZUTVCVEEVROBVROAB
+      YDEYFUUOVSVTZUUSWAWBYSAYRRZUBAUUGVCUUHYBVEAYTUUHMZUUAYBMZUTZUTZUUDYTUUAEW
+      COZLZDOZUUFUVDUUCUVFDUVDUVFUUCAUVCVCVEUVEUUBABYDEYFUUOWDZVTWEULUVDUVGYTDO
+      ZUUEUVELZUUFUVDXSUUQUURUVGUVJUAAXSUVCIWFUVDYDXTYTAUUNUVCUUOWFUVDYTUUHYDAU
+      VAUVBWGAYDUUHUAUVCAFYRNAFEYDWHLZYRAYGFUVKUAYHEFWIUGABYDEYFUUOWJWKULWFWLZW
+      MUVDUUAYBXTAUVAUVBWNAXTYBUAUVCUUPWFWLYTUUAEEUVEUVEDXTUULUVERZUVMWOWPUVDUV
+      JYTUUEUVELUUFUVDUVIYTUUEUVEUVDCVDZDOZUVNUAZUVIYTUACYDYTUVNYTUAZUVOUVIUVNY
+      TUVQUVNYTDUVQWQZULUVRWRAUVPCYDVGUVCJWFUVLWSWTUVDUVEUUBYTUUEAUVEUUBUAUVCUV
+      HWFXAWKWKWKXBXCVCUUHVEBBUUBUUBYBDYRYRUUTUUTUUHRYCUUBRZUVSXDXEAXTXTDXFYBYB
+      DXFAEEDAEAYGEXGMYHEFXHUGXIZAEXJMEXKMUVTEXLUGIXMAXTYBXTYBDDDDUAADRUBZUUPUU
+      PXNURXOAXTYBXTYBDDUWAUUPUUPXPXQXTXTEEDUULUULXRXE
+      $.
+  $}
+
+  ${
+    $d D d $.
+    $d D f $.
+    $d D z $.
+    $d H d $.
+    $d H f $.
+    $d K z $.
+    $d R g $.
+    $d R z $.
+    $d T g $.
+    $d T z $.
+    $d U g $.
+    $d U z $.
+    $d d f $.
+    $d d g $.
+    $d d ph $.
+    $d d z $.
+    $d f g $.
+    $d f ph $.
+    $d f z $.
+    $d g z $.
+    $d ph z $.
+    finextrestabfo.h1 $e |- A = ( ( subringAlg ` R ) ` T ) $.
+    finextrestabfo.h2 $e |- T = ( Base ` K ) $.
+    finextrestabfo.h3 $e |- C = { g e. ( R RingIso R ) | A. z e. T ( g ` z ) =
+    z } $.
+    finextrestabfo.h4 $e |- D = { g e. ( ( R |`s U ) RingIso ( R |`s U ) ) | A.
+    z e. T ( g ` z ) = z } $.
+    finextrestabfo.h5 $e |- H = ( f e. C |-> ( f |` U ) ) $.
+    finextrestabfo.h6 $e |- ( ph -> R /FinExt K ) $.
+    finextrestabfo.h7 $e |- ( ph -> T C_ U ) $.
+    finextrestabfo.h8 $e |- ( ph -> H : C --> D ) $.
+    finextrestabfo.h9 $e |- ( ( ph /\ d e. D ) -> E. f e. ( R RingHom R ) ( f
+    |` U ) = d ) $.
+    $( For a finite field extension, restriction to an intermediate field is
+       surjective if each base-fixing automorphism of the intermediate field
+       extends to a ring endomorphism of the ambient field. Proof prepared with
+       AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    finextrestabfo $p |- ( ph -> H : C -onto-> D ) $=
+      ( wf crn wceq wfo frnd cv wcel wa cres crh co cvv wrex crs cfv wral csra
+      cbs fveq2i eqtri cfinext wbr ad2antrr simprl simprr adantr fveq1d wss
+      simpr sseldd fvresd cress fveq1 eqeq1d ralbidv elrab2 sylib simprd rspa
+      syl2anc 3eqtr3d ralrimiva a1i raleqdv mpbid finextendoiso jca sylibr
+      eqcomd rspe elexd elrnmptd rexlimddv ex ssrdv eqssd dffo2 sylanbrc )
+      AFGKUCKUDZGUEFGKUFUAAXAGAFGKUAUGAMGXAAMUHZGUIZXBXAUIZAXCUJZDUHZJUKZXBUEZX
+      DDHHULUMZUBXEXFXIUIZXHUJZUJZDFXGXBKUNRXLXFFUIZXBXGUEZXNDFUOXLXFHHUPUMZUIZ
+      CUHZXFUQZXQUEZCIURZUJXMXLXPXTXLBCXFHLBIHUSUQZUQLUTUQZYAUQNIYBYAOVAVBAHLVC
+      VDXCXKSVEXEXJXHVFXLXTXSCYBURXLXSCIXLXQIUIZUJZXQXGUQXQXBUQZXRXQYDXQXGXBXLX
+      HYCXEXJXHVGZVHVIYDXQJXFYDIJXQXEIJVJZXKYCAYGXCTVHVEXLYCVKZVLVMYDYEXQUEZCIU
+      RZYCYIXEYJXKYCXEXBHJVNUMZYKUPUMZUIZYJXEXCYMYJUJAXCVKZXQEUHZUQZXQUEZCIURZY
+      JEXBYLGYOXBUEZYQYICIYSYPYEXQXQYOXBVOVPVQQVRVSVTVEYHYICIWAWBWCWDZXLXSCIYBI
+      YBUEXLOWEWFWGWHYTWIYRXTEXFXOFYOXFUEZYQXSCIUUAYPXRXQXQYOXFVOVPVQPVRWJXLXGX
+      BYFWKXNDFWLWBXEXBUNUIXKXEXBGYNWMVHWNWOWPWQWRFGKWSWT
+      $.
+  $}
+
+  ${
+    finextintgm.h1 $e |- ( ph -> E /FinExt K ) $.
+    finextintgm.h2 $e |- ( ph -> S e. ( SubDRing ` E ) ) $.
+    finextintgm.h3 $e |- ( ph -> ( Base ` K ) C_ S ) $.
+    $( Every element of a finite extension is integral over any intermediate
+       field. Proof prepared with AI assistance from OpenAI Codex. (Contributed
+       by Beckett Kaplinski, 24-Nov-2026.) $)
+    finextintgm $p |- ( ph -> ( E IntgRing S ) = ( Base ` E ) ) $=
+      ( cirng co cress cbs cfv wss wceq csubrg wcel csdrg sdrgsubrg syl eqid
+      subrgss ressbas2 oveq2d cfldext wbr calgext wa cfinext wb cfield
+      finextfldext fldextfld1 sdrgfldext fldextress cvv elex ressabs syl2anc
+      eqtr4d fldextsubrg subsubrg mpbir2and fldextfld2 brfldext finexttrb mpbid
+      simpld finextalg bralgext simprd eqtrd )
+      ACBHICCBJIZKLZHIZCKLZABVMCHABVOMZBVMNABCOLZPZVPABCQLPVRFBCRSZBVOCVOTZUASB
+      VOVLCVLTZVTUBSUCACVLUDUEZVNVONZACVLUFUEWBWCUGACVLACVLUHUEZVLDUHUEZACDUHUE
+      ZWDWEUGZEAWBVLDUDUEZWFWGUIAVOCBVTACDUDUEZCUJPZACDEUKZCDULSZFUMZAWHDVLDKLZ
+      JIZNZWNVLOLPZADCWNJIZWOAWIDWRNWKCDUNSABUOPZWNBMZWOWRNAVRWSVSBVQUPSGBWNCUO
+      UQURUSAWQWNVQPZWTAWIXAWKWNCDWNTUTSGAVRWQXAWTUGUIVSBWNCVLWAVASVBAVLUJPZDUJ
+      PZWHWPWQUGUIAWBXBWMCVLVCSZAWIXCWKCDVCSVLDVDURVBCVLDVEURVFVGVHAVOVMCVLUOVT
+      VMTAWJCUOPWLCUJUPSAXBVLUOPXDVLUJUPSVIVFVJVK
+      $.
+  $}
+
+  ${
+    $d A p $.
+    $d A q $.
+    $d B p $.
+    $d E p $.
+    $d E q $.
+    $d F p $.
+    $d F q $.
+    $d G q $.
+    $d O p $.
+    $d O q $.
+    $d P p $.
+    $d P q $.
+    $d p ph $.
+    $d p q $.
+    $d ph q $.
+    evls1mapker.h1 $e |- O = ( E evalSub1 F ) $.
+    evls1mapker.h2 $e |- P = ( Poly1 ` ( E |`s F ) ) $.
+    evls1mapker.h3 $e |- B = ( Base ` E ) $.
+    evls1mapker.h4 $e |- G = ( p e. ( Base ` P ) |-> ( ( O ` p ) ` A ) ) $.
+    evls1mapker.h5 $e |- ( ph -> E e. Field ) $.
+    evls1mapker.h6 $e |- ( ph -> F e. ( SubDRing ` E ) ) $.
+    evls1mapker.h7 $e |- ( ph -> A e. B ) $.
+    $( The kernel of evaluation at a field element is the principal ideal
+       generated by its minimal polynomial. Proof prepared with AI assistance
+       from OpenAI Codex. (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    evls1mapker $p |- ( ph -> ( `' G " { ( 0g ` E ) } ) = ( ( RSpan ` P ) ` { (
+    ( E minPoly F ) ` A ) } ) ) $=
+      ( vq cv cfv c0g wceq cdm crab ccnv csn cima cminply co crsp fldcrngd
+      csdrg wcel csubrg sdrgsubrg syl eqid ply1annidllem cress cig1p
+      ply1annig1p minplyval sneqd fveq2d eqtr4d eqtr3d )
+      ABQRHSSETSZUAQHUBUCZGUDVFUEUFBEFUGUHZSZUEZDUISZSZABCDVGEFGHVFQIJKLAENUJAF
+      EUKSULFEUMSULOFEUNUOPVFUPZVGUPZMUQAVGVGEFURUHUSSZSZUEZVKSVLABCDVGEFVOVKHV
+      FQJKLNOPVMVNVKUPZVOUPZUTAVJVQVKAVIVPABCDVGEFVOVKVHHVFQJKLNOPVMVNVRVSVHUPV
+      AVBVCVDVE
+      $.
+  $}
+
+  ${
+    $d A p $.
+    $d A q $.
+    $d B p $.
+    $d E p $.
+    $d E q $.
+    $d F p $.
+    $d F q $.
+    $d G q $.
+    $d O p $.
+    $d O q $.
+    $d P p $.
+    $d P q $.
+    $d p ph $.
+    $d p q $.
+    $d ph q $.
+    evls1mapfldgen.h1 $e |- O = ( E evalSub1 F ) $.
+    evls1mapfldgen.h2 $e |- P = ( Poly1 ` ( E |`s F ) ) $.
+    evls1mapfldgen.h3 $e |- B = ( Base ` E ) $.
+    evls1mapfldgen.h4 $e |- G = ( p e. ( Base ` P ) |-> ( ( O ` p ) ` A ) ) $.
+    evls1mapfldgen.h5 $e |- ( ph -> E e. Field ) $.
+    evls1mapfldgen.h6 $e |- ( ph -> F e. ( SubDRing ` E ) ) $.
+    evls1mapfldgen.h7 $e |- ( ph -> A e. B ) $.
+    evls1mapfldgen.h8 $e |- ( ph -> A e. ( E IntgRing F ) ) $.
+    $( Evaluation at an algebraic element maps the polynomial ring onto the
+       subfield obtained by adjoining that element. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    evls1mapfldgen $p |- ( ph -> ran G = ( E fldGen ( F u. { A } ) ) ) $=
+      ( crn csn cun cfldgen co cbs cfv cv wcel wa eqid cfield adantr csdrg
+      simpr evls1fldgencl fmptd frnd flddrngd cress ccrg fldsdrgfld syl2anc
+      fldcrngd ply1crng syl crg ccnv c0g cima cmxidl cnzr crngringd cminply
+      crsp vq wceq cdm crab csubrg sdrgsubrg ply1annidllem cig1p ply1annig1p
+      minplyval sneqd fveq2d eqtr4d eqtr3d cir cpl1 irngnminplynz ressply10g
+      neeqtrd minplyirred cpid ply1pid minplycl clidl crh evls1maprhm kerlidl
+      eqeltrrd mxidlirred mpbird eqeltrd mxidlnzr rhmmaxkerrnsdrg evls1maprnss
+      cv1 cid cres cvv fveq2 fveq1d subrgvr1 subrgvr1cl fvex a1i fvmptd3
+      evls1var fvresi 3eqtrd wfn wf rhmf ffnd fnfvelrn snssd unssd fldgenssp
+      eqssd )
+      AGRZEFBSZTZUAUBZADUCUDZYMGAIYNBIUEZHUDZUDZYMGAYOYNUFZUGBCDYNEFYOHLJKYNUHZ
+      AEUIUFZYRNUJAFEUKUDUFZYROUJABCUFZYRPUJAYRULUMMUNUOACYJYLELAENUPZADEGAEFUQ
+      UBZURUFDURUFAUUDAYTUUAUUDUIUFZNOFEUSUTZVADUUDKVBVCZADVDUFGVEEVFUDZSVGZDVH
+      UDZUFDVIUFADUUGVJAUUIBEFVKUBZUDZSZDVLUDZUDZUUJABVMUEHUDUDUUHVNVMHVOVPZUUI
+      UUOABCDUUPEFGHUUHVMIJKLAENVAZAUUAFEVQUDUFOFEVRVCZPUUHUHZUUPUHZMVSAUUPUUPU
+      UDVTUDZUDZSZUUNUDUUOABCDUUPEFUVAUUNHUUHVMJKLNOPUUSUUTUUNUHZUVAUHZWAAUUMUV
+      CUUNAUULUVBABCDUUPEFUVAUUNUUKHUUHVMJKLNOPUUSUUTUVDUVEUUKUHZWBWCWDWEWFZAUU
+      OUUJUFUULDWGUDUFABCDEFUUKHDVFUDZJKLNOPUVFUVHUHZAUULEWHUDZVFUDZUVHABEFUUKU
+      VKUVKUHZNOUVFQWIAYNEUVJFDUUDUVKUVJUHUUDUHZKYSUURUVLWJWKZWLAYNDUUNUUOUULUV
+      HYSUVDUVIUUOUHAUUEDWMUFUUFDUUDKWNVCABCDUUPEFUVAUUNUUKHUUHVMJKLNOPUUSUUTUV
+      DUVEUVFWOUVNAUUIUUODWPUDZUVGAGDEWQUBUFZUUIUVOUFACDEFYNGHBIJKLYSUUQUURPMWR
+      ZDEGUVOUUHUVOUHUUSWSVCWTXAXBXCZYNDUUIYSXDUTUUCUVQUVRXEAFYKYJACDEFYNGHBIJK
+      LYSUUQUURPMXFABYJAUUDXGUDZGUDZBYJAUVTBUVSHUDZUDZBXHCXIZUDZBAIUVSYQUWBYNGX
+      JMYOUVSVNBYPUWAYOUVSHXKXLAEXGUDZUVSYNAEFUUDUWEUWEUHZUURUVMXMAYNEFDUUDUWEU
+      WFUURUVMKYSXNWTZUWBXJUFABUWAXOXPXQABUWAUWCACHFEUUDUVSJUVSUHUVMLUUQUURXRXL
+      AUUBUWDBVNPCBXSVCXTAGYNYAUVSYNUFUVTYJUFAYNCGAUVPYNCGYBUVQYNCDEGYSLYCVCYDU
+      WGYNUVSGYEUTWTYFYGYHYI
+      $.
+  $}
+
+  ${
+    $d A p $.
+    $d A q $.
+    $d A x $.
+    $d B p $.
+    $d E p $.
+    $d E q $.
+    $d E x $.
+    $d F p $.
+    $d F q $.
+    $d F x $.
+    $d O p $.
+    $d O q $.
+    $d P p $.
+    $d P q $.
+    $d P x $.
+    $d Q p $.
+    $d Q x $.
+    $d p ph $.
+    $d ph q $.
+    minplydvds.h1 $e |- O = ( E evalSub1 F ) $.
+    minplydvds.h2 $e |- P = ( Poly1 ` ( E |`s F ) ) $.
+    minplydvds.h3 $e |- B = ( Base ` E ) $.
+    minplydvds.h4 $e |- G = ( p e. ( Base ` P ) |-> ( ( O ` p ) ` A ) ) $.
+    minplydvds.h5 $e |- ( ph -> E e. Field ) $.
+    minplydvds.h6 $e |- ( ph -> F e. ( SubDRing ` E ) ) $.
+    minplydvds.h7 $e |- ( ph -> A e. B ) $.
+    minplydvds.h8 $e |- ( ph -> Q e. ( Base ` P ) ) $.
+    minplydvds.h9 $e |- ( ph -> ( ( O ` Q ) ` A ) = ( 0g ` E ) ) $.
+    $( The minimal polynomial divides every polynomial that vanishes at its
+       defining element. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 23-Nov-2026.) $)
+    minplydvds $p |- ( ph -> ( ( E minPoly F ) ` A ) ( ||r ` P ) Q ) $=
+      ( cminply co cfv vx.wal cv cdsr wbr cab wcel csn crsp ccnv c0g cima cbs
+      crh wf eqid fldcrngd csdrg csubrg sdrgsubrg syl evls1maprhm rhmf ffnd
+      wceq cvv fveq2 fveq1d fvex a1i fvmptd3 eqtrd elsn sylibr elpreimad
+      evls1mapker eleqtrd crg cress cfield fldsdrgfld syl2anc flddrngd
+      drngringd ply1ring vq cdm crab cig1p minplycl rspsn wb elexd id breq2d
+      elab2g mpbid )
+      AEBFGTUAZUBZUCUDZDUEUBZUFZUCUGZUHZWTEXBUFZAEWTUIDUJUBZUBZXDAEHUKFULUBZUIZ
+      UMXHADUNUBZEXJHAXKCHAHDFUOUAUHXKCHUPACDFGXKHIBJKLMXKUQZAFOURAGFUSUBUHZGFU
+      TUBUHPGFVAVBQNVCXKCDFHXLMVDVBVERAEHUBZXIVFXNXJUHAXNBEIUBZUBZXIAJEBJUDZIUB
+      ZUBXPXKHVGNXQEVFBXRXOXQEIVHVIRXPVGUHABXOVJVKVLSVMXNXIEHVJVNVOVPABCDFGHIJK
+      LMNOPQVQVRADVSUHZWTXKUHXHXDVFAFGVTUAZVSUHXSAXTAXTAFWAUHXMXTWAUHOPGFWBWCWD
+      WEDXTLWFVBABCDBWGUDIUBUBXIVFWGIWHWIZFGXTWJUBZXGWSIXIWGKLMOPQXIUQYAUQXGUQZ
+      YBUQWSUQWKUCXKXBDWTXGXLYCXBUQWLWCVRAEVGUHXEXFWMAEXKRWNXCXFUCEXDVGXAEVFZXA
+      EWTXBYDWOWPXDUQWQVBWR
+      $.
+  $}
+
+  ${
+    irngelmono.h1 $e |- ( ph -> E e. Field ) $.
+    irngelmono.h2 $e |- ( ph -> S e. ( SubDRing ` E ) ) $.
+    irngelmono.h3 $e |- ( ph -> T e. ( SubDRing ` E ) ) $.
+    irngelmono.h4 $e |- ( ph -> S C_ T ) $.
+    irngelmono.h5 $e |- ( ph -> X e. ( E IntgRing S ) ) $.
+    $( An element integral over a subfield is integral over any larger
+       subfield. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 24-Nov-2026.) $)
+    irngelmono $p |- ( ph -> X e. ( E IntgRing T ) ) $=
+      ( cbs cfv cminply co ces1 c0g cpl1 eqid cress cdm wcel cco1 crn wss cn0
+      wf cmn1 minplym1p mon1pcl syl coe1f frnd csubrg wceq csdrg sdrgsubrg
+      subrgbas sseqtrrd sstrd cps1 cin wa ressply1bas2 eleqtrd elin sylib
+      simprd ressply1coeff mpbird fldcrngd evls1dm eleqtrrd irngnminplynz ce1
+      cres ressply1evl fveq1d fvresd eqtrd cirng irngssv sseldd minplyann
+      eqtr3d irngnzply1lem )
+      ADKLZEDBMNZLZDCDCONZEDPLZDQLZPLZWIRZWLRZWJRZFHWFRZAWHDCSNZQLZKLZWITAWHWSU
+      AWHUBLZUCZCUDAXABCAXADBSNZKLZBAUEXCWTAWHXBQLZKLZUAZUEXCWTUFAWHXBUGLZUAXFA
+      EXGDBWGWLWNFGWGRZJXGRZUHXEXDXBWHXGXDRZXERZXIUIUJZWTXEXDXBWHXCWTRXKXJXCRUK
+      UJULABDUMLZUAZBXCUNABDUOLZUAXNGBDUPUJZBDXBXBRZUQUJURIUSADCWHACXOUACXMUAHC
+      DUPUJZAWHXBUTLZKLZUAZWHWKKLZUAZAWHXTYBVAZUAYAYCVBAWHXEYDXLAXEXTDWKBXDXBYB
+      XSWKRXQXJXKXPXSRXTRYBRVCVDWHXTYBVEVFVGVHVIZAWRDCWSWIWMWRRZWSRZADFVJZXRVKV
+      LAEDBWGWLWNFGXHJVMAEWHWILZLEWHDVNLZLZLZWJAEYIYKAYIWHYJWSVOZLYKAWHWIYMAWSW
+      ICDWQYJWFWRWMWPYFWQRYGYJRZYHXRVPVQAWHWSYJYEVRVSVQAEWHDBONZLZLYLWJAEYPYKAY
+      PWHYJXEVOZLYKAWHYOYQAXEYOBDXBYJWFXDYORZWPXJXQXKYNYHXPVPVQAWHXEYJXLVRVSVQA
+      EWFXDDBWGYOWJYRXJWPFGADBVTNWFEAWFDBXBYOWJYRXQWPWOYHXPWAJWBZWOXHWCWDVSYSWE
+      $.
+  $}
+
+  ${
+    ply1rootintg.h1 $e |- ( ph -> R e. Field ) $.
+    ply1rootintg.h2 $e |- ( ph -> T e. ( SubDRing ` R ) ) $.
+    ply1rootintg.h3 $e |- ( ph -> X e. ( Base ` R ) ) $.
+    ply1rootintg.h4 $e |- ( ph -> F e. ( Base ` ( Poly1 ` R ) ) ) $.
+    ply1rootintg.h5 $e |- ( ph -> F =/= ( 0g ` ( Poly1 ` R ) ) ) $.
+    ply1rootintg.h6 $e |- ( ph -> ran ( coe1 ` F ) C_ T ) $.
+    ply1rootintg.h7 $e |- ( ph -> ( ( ( eval1 ` R ) ` F ) ` X ) = ( 0g ` R ) )
+    $.
+    $( A root of a nonzero ambient polynomial whose coefficients lie in a
+       subfield is algebraic over that subfield. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       29-Nov-2026.) $)
+    ply1rootintg $p |- ( ph -> X e. ( R IntgRing T ) ) $=
+      ( cbs cfv ces1 co c0g cpl1 eqid cress cdm wcel cco1 crn wss csdrg csubrg
+      sdrgsubrg syl ressply1coeff mpbird fldcrngd evls1dm eleqtrrd ce1 cres
+      ressply1evl fveq1d fvresd eqtrd irngnzply1lem )
+      ABMNZDBCBCOPZEBQNZBRNQNZVCSZVESVDSFGVBSZADBCTPZRNZMNZVCUAADVJUBDUCNUDCUEK
+      ABCDACBUFNUBCBUGNUBGCBUHUIZIUJUKZAVIBCVJVCVFVISZVJSZABFULZVKUMUNJAEDVCNZN
+      EDBUONZNZNVDAEVPVRAVPDVQVJUPZNVRADVCVSAVJVCCBVHVQVBVIVFVGVMVHSVNVQSVOVKUQ
+      URADVJVQVLUSUTURLUTHVA
+      $.
+  $}
+
+  ${
+    ply1rootintgress.h1 $e |- ( ph -> R e. Field ) $.
+    ply1rootintgress.h2 $e |- ( ph -> U e. ( SubDRing ` R ) ) $.
+    ply1rootintgress.h3 $e |- ( ph -> T e. ( SubDRing ` R ) ) $.
+    ply1rootintgress.h4 $e |- ( ph -> T C_ U ) $.
+    ply1rootintgress.h5 $e |- ( ph -> F e. ( Monic1p ` R ) ) $.
+    ply1rootintgress.h6 $e |- ( ph -> ran ( coe1 ` F ) C_ T ) $.
+    ply1rootintgress.h7 $e |- ( ph -> X e. U ) $.
+    ply1rootintgress.h8 $e |- ( ph -> X e. ( `' ( ( eval1 ` R ) ` F ) " { ( 0g
+    ` R ) } ) ) $.
+    $( A root in a subfield of a monic polynomial over a smaller subfield is
+       integral over the smaller subfield in that restriction. Proof prepared
+       with AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       1-Dec-2026.) $)
+    ply1rootintgress $p |- ( ph -> X e. ( ( R |`s U ) IntgRing T ) ) $=
+      ( cress co cfield wcel csdrg cfv fldsdrgfld syl2anc wss eqid subsdrg
+      mpbir2and cbs ce1 c0g wceq ccnv csn cima wa cin wb elin a1i fldcrngd
+      csubrg sdrgsubrg syl cpl1 cco1 crn sstrd cmn1 mon1pcl ressply1coeff
+      mpbird ressply1roots eleqtrrd ply1rootevl mpbid simpld wne mon1pn0
+      ressply10g neeq2d simprd ply1rootintg )
+      ABDOPZCEFABQRDBSTZRZWBQRGHDBUAUBZACWBSTRCWCRCDUCIJADCBWBWBUDZHUEUFAFWBUGT
+      RZFEWBUHTTZTWBUITZUJZAFWHUKWIULUMZRWGWJUNAFEBUHTTUKBUITULUMZDUOZWKAFWMRZF
+      WLRZFDRZNMWNWOWPUNUPAFWLDUQURUFABDEABGUSAWDDBUTTRHDBVAVBZAEWBVCTZUGTZREVD
+      TVEZDUCAWTCDLJVFABDEWQAEBVGTZRZEBVCTZUGTZRKXDXCBEXAXCUDZXDUDXAUDZVHVBVIVJ
+      ZVKVLAFWBEAWBWEUSXGVMVNZVOXGAEXCUITZVPZEWRUITZVPAXBXJKXCBEXAXIXEXIUDZXFVQ
+      VBAXIXKEAWSBXCDWRWBXIXEWFWRUDWSUDWQXLVRVSVNLAWGWJXHVTWA
+      $.
+  $}
+
+  ${
+    fldgenadjoinfin.h1 $e |- ( ph -> E e. Field ) $.
+    fldgenadjoinfin.h2 $e |- ( ph -> F e. ( SubDRing ` E ) ) $.
+    fldgenadjoinfin.h3 $e |- ( ph -> A e. ( E IntgRing F ) ) $.
+    $( Adjoining a single algebraic element gives a finite field extension.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 24-Nov-2026.) $)
+    fldgenadjoinfin $p |- ( ph -> ( E |`s ( E fldGen ( F u. { A } ) ) ) /FinExt
+    ( E |`s F ) ) $=
+      ( csn cun cfldgen co cress cfinext wbr cextdg cn0 wcel cminply cfv cdg1
+      eqid algextdeg crg cpl1 cbs c0g wne fldcrngd crngringd cps1 cin wa cmn1
+      minplym1p mon1pcl syl csdrg csubrg sdrgsubrg ressply1bas2 eleqtrd elin
+      sylib simprd irngnminplynz deg1nn0cl syl3anc eqeltrd cfldext wb cirng
+      ces1 irngssv sseldd snssd fldgenfldext brfinext mpbird )
+      ACCDBHZIJKLKZCDLKZMNZVTWAOKZPQZAWCBCDRKZSZCTSZSZPABWGCDWAVTWEWAUAZVTUAZWG
+      UAZWEUAZEFGUBACUCQWFCUDSZUESZQZWFWMUFSZUGWHPQACACEUHZUIAWFWAUJSZUESZQZWOA
+      WFWSWNUKZQWTWOULAWFWAUDSZUESZXAAWFWAUMSZQWFXCQABXDCDWEWPWPUAZEFWLGXDUAZUN
+      XCXBWAWFXDXBUAZXCUAZXFUOUPAXCWSCWMDXBWAWNWRWMUAZWIXGXHADCUQSQDCURSQFDCUSU
+      PZWRUAWSUAWNUAZUTVAWFWSWNVBVCVDABCDWEWPXEEFWLGVEWNWGWMCWFWPWKXIXEXKVFVGVH
+      AVTWAVINWBWDVJAVSCUESZCDWAVTXLUAZWIWJEFABXLACDVKKXLBAXLCDWACDVLKZCUFSZXNU
+      AWIXMXOUAWQXJVMGVNVOVPVTWAVQUPVR
+      $.
+  $}
+
+  ${
+    minplyambient.h1 $e |- ( ph -> R e. Field ) $.
+    minplyambient.h2 $e |- ( ph -> T e. ( SubDRing ` R ) ) $.
+    minplyambient.h3 $e |- ( ph -> X e. ( Base ` R ) ) $.
+    minplyambient.h4 $e |- ( ph -> X e. ( R IntgRing T ) ) $.
+    $( The minimal polynomial of an algebraic element is monic as a polynomial
+       over the ambient field, has coefficients in the base, and vanishes at
+       the element in the ambient field. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 29-Nov-2026.) $)
+    minplyambient $p |- ( ph -> ( ( ( R minPoly T ) ` X ) e. ( Monic1p ` R ) /\
+    ran ( coe1 ` ( ( R minPoly T ) ` X ) ) C_ T /\ ( ( ( eval1 ` R ) ` ( ( R
+    minPoly T ) ` X ) ) ` X ) = ( 0g ` R ) ) ) $=
+      ( cminply co cfv cmn1 wcel cco1 crn wss ce1 c0g wceq cid cres ccom cn0
+      c1o cmap wf cress cbs cps1 cpl1 eqid minplym1p mon1pcl syl ply1bascl
+      psr1basf csubrg csdrg sdrgsubrg subrgbas feq3d mpbird fcoi2 cfield
+      fldsdrgfld syl2anc subrginclrhm fldrhmply1monicco simpld eqeltrrd fveq2d
+      rneqd simprd eqsstrrd rnresi a1i sseqtrd ces1 fldcrngd ressply1evl fveq1d
+      fvresd eqtrd minplyann eqtr3d 3jca )
+      ADBCIJZKZBLKZMWHNKZOZCPDWHBQKZKZKZBRKZSATCUAZWHUBZWHWIAUCUDUEJZCWHUFZWQWH
+      SAWSWRBCUGJZUHKZWHUFZAWHWTUIKZUHKZMZXBAWHWTUJKZUHKZMZXEAWHWTLKZMXHADXIBCW
+      GBUJKRKZXJUKEFWGUKZHXIUKZULZXGXFWTWHXIXFUKZXGUKZXLUMUNZXGXFWTWHXNXOUOUNXD
+      XCWTWHXAXCUKXDUKXAUKUPUNACXAWHWRACBUQKMZCXASACBURKMZXQFCBUSUNZCBWTWTUKZUT
+      UNVAVBWRCWHVCUNZAWQWIMZWQNKZOZWPOZPZAWTBWHWPABVDMXRWTVDMEFCBVEVFEABCXSVGX
+      MVHZVIVJAWKYECAWKYDYEAYCWJAWQWHNYAVKVLAYBYFYGVMVNYECSACVOVPVQADWHBCVRJZKZ
+      KWNWOADYIWMAYIWHWLXGUAZKWMAWHYHYJAXGYHCBWTWLBUHKZXFYHUKZYKUKZXNXTXOWLUKAB
+      EVSXSVTWAAWHXGWLXPWBWCWAADYKXFBCWGYHWOYLXNYMEFGWOUKXKWDWEWF
+      $.
+  $}
+
+  ${
+    $d H p $.
+    $d R p $.
+    $d S p $.
+    $d T p $.
+    $d X p $.
+    $d p ph $.
+    rhmminplyim.h1 $e |- ( ph -> R e. Field ) $.
+    rhmminplyim.h2 $e |- ( ph -> S e. Field ) $.
+    rhmminplyim.h3 $e |- ( ph -> H e. ( R RingHom S ) ) $.
+    rhmminplyim.h4 $e |- ( ph -> T e. ( SubDRing ` R ) ) $.
+    rhmminplyim.h5 $e |- ( ph -> X e. ( Base ` R ) ) $.
+    rhmminplyim.h6 $e |- ( ph -> X e. ( R IntgRing T ) ) $.
+    $( Transporting the coefficients of a minimal polynomial gives the minimal
+       polynomial of the image of the element over the image of the coefficient
+       subfield. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 1-Dec-2026.) $)
+    rhmminplyim $p |- ( ph -> ( H o. ( ( R minPoly T ) ` X ) ) = ( ( S minPoly
+    ( H " T ) ) ` ( H ` X ) ) ) $=
+      ( cfv cbs cima cress co cpl1 cminply ccom ces1 c0g eqid flddrngd
+      drngrhmimasdrg crh wcel wf rhmf syl ffvelcdmd ce1 cres fldcrngd csdrg
+      csubrg sdrgsubrg ressply1evl fveq1d cmn1 vp cv cmpt crs drngrhmresiso
+      rimrhm elexd minplym1p mon1pcl rhmply1fv crn wss wceq cn0 c1o cmap
+      ply1basf frnd subrgbas sseqtrrd cores eqtrd wf1o wf1 rimf1o f1of1
+      rhmply1monic eqeltrrd fvresd cco1 minplyambient simp3d fveq2d simp1d
+      rhmply1fvevl rhm0 3eqtr3d cir rhmply1rim wne mon1pn0 minplyirred rimirred
+      irredminply )
+      AFEMZCNMZCEDOZPQZRMZCXGEFBDSQZMZTZCXGSQZCXGUAQZCUBMZXIUBMZXNUCZXIUCZXFUCZ
+      HABCDEJIACHUDZUEZABNMZXFFEAEBCUFQUGZYBXFEUHIYBXFBCEYBUCZXSUIUJKUKXOUCZXMU
+      CXPUCAXEXLXNMZMXEXLCULMZMZMZXOAXEYFYHAYFXLYGXINMZUMZMYHAXLXNYKAYJXNXGCXHY
+      GXFXIXQXSXRXHUCYJUCZYGUCACHUNZAXGCUOMUGXGCUPMUGYAXGCUQUJURUSAXLYJYGAXLXHU
+      TMZUGXLYJUGAXKVABDPQZRMZNMZEDUMZVAVBTVCZMZXLYNAYTYRXKTZXLAYOYRYSXKVAYSUCZ
+      AYRYOXHUFQZAYRYOXHVDQUGZYRUUCUGABCDEXTJIVEZYOXHYRVFUJZVGAXKYOUTMZUGZXKYQU
+      GZAFUUGBDXJBRMZUBMZUUKUCGJXJUCZLUUGUCZVHZYQYPYOXKUUGYPUCZYQUCZUUMVIUJZVJA
+      XKVKZDVLUUAXLVMAUURYONMZDAVNVOVPQZUUSXKAUUIUUTUUSXKUHUUQYQYPYOXKUUSUUOUUP
+      UUSUCZVQUJVRADBUPMUGZDUUSVMADBUOMUGUVBJDBUQUJDBYOYOUCVSUJVTEXKDWAUJWBZAYO
+      XHXKYRYSVAUUBUUFAUUSXHNMZYRWCZUUSUVDYRWDAUUDUVEUUEUUSUVDYOXHYRUVAUVDUCWEU
+      JUUSUVDYRWFUJUUNWGWHZYJXIXHXLYNXRYLYNUCVIUJWIWBUSAFXKBULMMMZEMBUBMZEMZYIX
+      OAUVGUVHEAXKBUTMZUGZXKWJMVKDVLZUVGUVHVMZABDFGJKLWKZWLWMABCEXKFABGUNYMIAUV
+      KXKUUJNMZUGAUVKUVLUVMUVNWNUVOUUJBXKUVJUUJUCUVOUCUVJUCVIUJKWOAYCUVIXOVMIBC
+      EUVHXOUVHUCYEWPUJWQWBAYTXLXIWRMUVCAXKYPXIYSAYOXHYRYSVAUUBUUEWSAFYBYPBDXJB
+      DUAQZYPUBMZUVPUCUUOYDGJKUULUVQUCZAUUHXKUVQWTUUNYPYOXKUUGUVQUUOUVRUUMXAUJX
+      BXCWHUVFXD
+      $.
+  $}
+
+  ${
+    $d R p $.
+    $d T p $.
+    $d U p $.
+    $d X p $.
+    ressminply.h1 $e |- ( ph -> R e. Field ) $.
+    ressminply.h2 $e |- ( ph -> U e. ( SubDRing ` R ) ) $.
+    ressminply.h3 $e |- ( ph -> T e. ( SubDRing ` R ) ) $.
+    ressminply.h4 $e |- ( ph -> T C_ U ) $.
+    ressminply.h5 $e |- ( ph -> X e. U ) $.
+    ressminply.h6 $e |- ( ph -> X e. ( ( R |`s U ) IntgRing T ) ) $.
+    $( Extending the ambient field preserves the minimal polynomial of an
+       integral element over a fixed coefficient subfield. Proof prepared with
+       AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       1-Dec-2026.) $)
+    ressminply $p |- ( ph -> ( ( ( R |`s U ) minPoly T ) ` X ) = ( ( R minPoly
+    T ) ` X ) ) $=
+      ( cress co cminply cfv vp cpl1 cbs cid cres cv ccom cmpt eqid crh csdrg
+      wcel csubrg sdrgsubrg syl subrginclrhm elexd cmn1 cco1 crn wss ce1 c0g
+      wceq cfield fldsdrgfld syl2anc subsdrg mpbir2and subrgbas eleqtrd
+      minplyambient simp1d mon1pcl rhmply1fv rhmply1incl cima rhmminplyim
+      resiima oveq2d fvresi fveq12d eqtrd 3eqtr3d )
+      AEBDLMZCNMOZPVTQOZROZSDTZPUAUBUCZOWDWAUBZWAEBCNMZOZAVTWDWEWAPWEUDZAWDVTBU
+      EMABDADBUFOZUGZDBUHOUGZGDBUIUJZUKZULAWAVTUMOZUGZWAWCUGAWPWAUNOUOCUPEWAVTU
+      QOOOVTUROUSAVTCEABUTUGWKVTUTUGFGDBVAVBZACVTUFOUGCWJUGCDUPZHIADCBVTVTUDZGV
+      CVDZAEDVTROZJAWLDXAUSWMDBVTWSVEUJVFZKVGVHWCWBVTWAWOWBUDWCUDWOUDVIUJZVJABD
+      WAWEPWIWMXCVKAWFEWDOZBWDCVLZNMZOWHAVTBCWDEWQFWNWTXBKVMAXDEXFWGAXECBNAWRXE
+      CUSIDCVNUJVOAEDUGXDEUSJDEVPUJVQVRVS
+      $.
+  $}
+
+  ${
+    fldradicaladjoinfin.h1 $e |- ( ph -> R e. Field ) $.
+    fldradicaladjoinfin.h2 $e |- ( ph -> T e. ( SubDRing ` R ) ) $.
+    fldradicaladjoinfin.h3 $e |- ( ph -> A e. ( Base ` R ) ) $.
+    fldradicaladjoinfin.h4 $e |- ( ph -> N e. NN ) $.
+    fldradicaladjoinfin.h5 $e |- ( ph -> ( N ( .g ` ( mulGrp ` R ) ) A ) e. T )
+    $.
+    $( An element with a positive power in the base field is algebraic over it,
+       and adjoining that element gives a finite extension. Proof prepared with
+       AI assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       29-Nov-2026.) $)
+    fldradicaladjoinfin $p |- ( ph -> ( A e. ( R IntgRing T ) /\ ( R |`s ( R
+    fldGen ( T u. { A } ) ) ) /FinExt ( R |`s T ) ) ) $=
+      ( cirng co wcel csn cun cfldgen cress cfinext wbr cv1 cfv cpl1 cmgp cmg
+      cascl csg cbs ce1 wceq eqid fldcrngd cn cn0 wss nnssnn0 a1i sseldd csubrg
+      csdrg sdrgsubrg syl subrgss ply1binomevl simpld cmn1 c0g wne cdg1
+      ply1binommon mon1pn0 ply1binomcoefss simprd cgrp crg crngringd ringgrp
+      grpsubid syl2anc eqtrd ply1rootintg fldgenadjoinfin jca )
+      ABCDKLMCCDBNOPLQLCDQLRSACDECTUACUBUAZUCUAUDUALEBCUCUAUDUALZWCUEUAUAWCUFUA
+      LZBFGHAWEWCUGUAMZBWECUHUAUAUAZWDWDCUFUAZLZUIZAWDCWEEBWEUJZACFUKZAULUMEULU
+      MUNAUOUPIUQZADCUGUAZWDADCURUAMZDWNUNADCUSUAMWOGDCUTVAZDWNCWNUJZVBVAJUQZHV
+      CZVDAWECVEUAZMZWEWCVFUAZVGAXAWECVHUAUAEUIAWDCWEEWKFIWRVIVDWCCWEWTXBWCUJXB
+      UJWTUJVJVAAWDCDWEEWKWLWMWPJVKAWGWICVFUAZAWFWJWSVLACVMMZWDWNMWIXCUIACVNMXD
+      ACWLVOCVPVAWRWNCWHWDXCWQXCUJWHUJVQVRVSVTZABCDFGXEWAWB
+      $.
+  $}
+
+  ${
+    $d E x $.
+    $d E y $.
+    $d E z $.
+    $d F x $.
+    $d F y $.
+    $d F z $.
+    $d S x $.
+    $d S y $.
+    $d S z $.
+    $d ph x $.
+    $d ph y $.
+    $d ph z $.
+    $d x y $.
+    $d x z $.
+    $d y z $.
+    fldgenalgfin.h1 $e |- ( ph -> E e. Field ) $.
+    fldgenalgfin.h2 $e |- ( ph -> F e. ( SubDRing ` E ) ) $.
+    fldgenalgfin.h3 $e |- ( ph -> S e. Fin ) $.
+    fldgenalgfin.h4 $e |- ( ph -> S C_ ( E IntgRing F ) ) $.
+    $( A field generated by finitely many algebraic elements is a finite
+       extension of the base field. Proof prepared with AI assistance from
+       OpenAI Codex. (Contributed by Beckett Kaplinski, 24-Nov-2026.) $)
+    fldgenalgfin $p |- ( ph -> ( E |`s ( E fldGen ( F u. S ) ) ) /FinExt ( E
+    |`s F ) ) $=
+      ( wss cun cfldgen co cress cfinext wbr ssidd cfn wcel wi id vx.wal cv c0
+      vy.tru vz csn wceq sseq1d uneq2d oveq2d breq1d imbi12d imbi2d cextdg cn0
+      c1 cfield csdrg cfv fldsdrgfld syl2anc extdgid syl 1nn0 a1i eqeltrd
+      cfldext wb fldextid brfinext 3syl mpbird un0 cbs eqid flddrngd
+      fldgenidfld eqtrd a1d wa simplr cdr sdrgss ssun1 simpr sstrd cirng ces1
+      c0g fldcrngd csubrg sdrgsubrg irngssv unssd fldgensdrg fldgenssid ssun2
+      vex snss sylibr sseldd irngelmono fldgenadjoinfin simpllr mpd
+      finextfldext finexttrb mpbir2and snssd fldgenunb unass mpbid ex findcard2
+      sylc )
+      ABBIZCCDBJZKLZMLZCDMLZNOZABPABQRAXPYASZGATAUAUBZBIZCCDYCJZKLZMLZXTNOZSZSA
+      UCBIZCCDUCJZKLZMLZXTNOZSZSAUDUBZBIZCCDYPJZKLZMLZXTNOZSZSZAYPUEUBZUFZJZBIZ
+      CCDUUFJZKLZMLZXTNOZSZSZAYBSUABUDUEYCUCUGZYIYOAUUNYDYJYHYNUUNYCUCBUUNTZUHU
+      UNYGYMXTNUUNYFYLCMUUNYEYKCKUUNYCUCDUUOUIUJUJUKULUMYCYPUGZYIUUBAUUPYDYQYHU
+      UAUUPYCYPBUUPTZUHUUPYGYTXTNUUPYFYSCMUUPYEYRCKUUPYCYPDUUQUIUJUJUKULUMYCUUF
+      UGZYIUULAUURYDUUGYHUUKUURYCUUFBUURTZUHUURYGUUJXTNUURYFUUICMUURYEUUHCKUURY
+      CUUFDUUSUIUJUJUKULUMYCBUGZYIYBAUUTYDXPYHYAUUTYCBBUUTTZUHUUTYGXSXTNUUTYFXR
+      CMUUTYEXQCKUUTYCBDUVAUIUJUJUKULUMAYNYJAYNXTXTNOZAUVBXTXTUNLZUORZAUVCUPUOA
+      XTUQRZUVCUPUGACUQRZDCURUSRZUVEEFDCUTVAZXTVBVCUPUORAVDVEVFAUVEXTXTVGOUVBUV
+      DVHUVHXTVIXTXTVJVKVLAYMXTXTNAYLDCMAYLCDKLDAYKDCKYKDUGADVMVEUJACVNUSZDCUVI
+      VOZACEVPZFVQVRUJUKVLVSYPQRZUUCUUMUVLUUCVTZAUULUVMAVTZUUGUUKUVNUUGVTZCCYSU
+      UEJKLZMLZXTNOZUUKUVOUVRUVQYTNOZUUAUVOUUDCYSUVOAUVFUVMAUUGWAZEVCZUVOUVIYRC
+      UVJUVOACWBRUVTUVKVCZUVODYPUVIUVOAUVGDUVIIUVTFUVICDUVJWCVKUVOYPBUVIUVOYPUU
+      FBYPUUFIUVOYPUUEWDVEUVNUUGWEZWFZUVOABUVIIUVTABCDWGLZUVIHAUVICDXTCDWHLZCWI
+      USZUWFVOXTVOUVJUWGVOACEWJAUVGDCWKUSRFDCWLVCWMWFVCZWFWNZWOZUVODYSCUUDUWAUV
+      OAUVGUVTFVCUWJUVODYRYSDYRIUVODYPWDVEUVOUVIYRCUVJUWBUWIWPWFUVOBUWEUUDUVOAB
+      UWEIUVTHVCUVOUUEBIUUDBRUVOUUEUUFBUUEUUFIUVOUUEYPWQVEUWCWFUUDBUEWRWSWTZXAX
+      BXCZUVOYQUUAUWDUVOAUUBUVTUVLUUCAUUGXDXEXEZUVOUVQYTVGOYTXTVGOUVRUVSUUAVTVH
+      UVOUVQYTUWLXFUVOYTXTUWMXFUVQYTXTXGVAXHUVOUVQUUJXTNUVOUVPUUICMUVOUVPCYRUUE
+      JZKLUUIUVOYRUUECUWBUWIUVOUUDUVIUVOBUVIUUDUWHUWKXAXIXJUVOUWNUUHCKUWNUUHUGU
+      VODYPUUEXKVEUJVRUJUKXLXMXMXMXNXOXE
+      $.
+  $}
+
+  ${
+    $d R a $.
+    $d R p $.
+    $d S a $.
+    $d S p $.
+    $d T a $.
+    $d T p $.
+    $d a p $.
+    $d a ph $.
+    $d p ph $.
+    fldgenrootsfin.h1 $e |- ( ph -> R e. Field ) $.
+    fldgenrootsfin.h2 $e |- ( ph -> T e. ( SubDRing ` R ) ) $.
+    fldgenrootsfin.h3 $e |- ( ph -> S e. Fin ) $.
+    fldgenrootsfin.h4 $e |- ( ph -> S C_ ( Base ` R ) ) $.
+    fldgenrootsfin.h5 $e |- ( ( ph /\ a e. S ) -> E. p e. ( Base ` ( Poly1 ` R
+    ) ) ( p =/= ( 0g ` ( Poly1 ` R ) ) /\ ran ( coe1 ` p ) C_ T /\ ( ( ( eval1
+    ` R ) ` p ) ` a ) = ( 0g ` R ) ) ) $.
+    $( The field obtained by adjoining finitely many roots of nonzero
+       polynomials over a subfield is a finite extension of that subfield.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 29-Nov-2026.) $)
+    fldgenrootsfin $p |- ( ph -> ( R |`s ( R fldGen ( T u. S ) ) ) /FinExt ( R
+    |`s T ) ) $=
+      ( cirng co cv wcel wa cpl1 cfv c0g wne cco1 crn wss ce1 wceq w3a cbs
+      cfield ad2antrr csdrg simplr sseldd simprl simprr simp1d simp2d simp3d
+      ply1rootintg rexlimddv ex ssrdv fldgenalgfin )
+      ACBDGHIAFCBDLMZAFNZCOZVDVCOZAVEPZENZBQRZSRTZVHUARUBDUCZVDVHBUDRRRBSRUEZUF
+      ZVFEVIUGRZKVGVHVNOZVMPZPZBDVHVDABUHOVEVPGUIADBUJROVEVPHUIVQCBUGRZVDACVRUC
+      VEVPJUIAVEVPUKULVGVOVMUMVQVJVKVLVGVOVMUNZUOVQVJVKVLVSUPVQVJVKVLVSUQURUSUT
+      VAVB
+      $.
   $}
 
 $(

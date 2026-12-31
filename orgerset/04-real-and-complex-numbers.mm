@@ -21421,6 +21421,40 @@ $)
     NDULUOCVGVBVHUMUPUQVFURTUSBVBEUTT $.
   $}
 
+  ${
+    $d F t $.
+    $d F z $.
+    $d I t $.
+    $d I z $.
+    $d X t $.
+    $d X z $.
+    $d ph t $.
+    $d ph z $.
+    $d t z $.
+    indsnpm.h1 $e |- ( ph -> I e. _V ) $.
+    indsnpm.h2 $e |- ( ph -> F : I -1-1-onto-> I ) $.
+    indsnpm.h3 $e |- ( ph -> X e. I ) $.
+    $( Taking the indicator of a singleton commutes with permuting its ambient
+       set, with the image singleton pulled back by the permutation. Proof
+       prepared with AI assistance from OpenAI Codex. (Contributed by Beckett
+       Kaplinski, 23-Nov-2026.) $)
+    indsnpm $p |- ( ph -> ( ( ( _Ind ` I ) ` { ( F ` X ) } ) o. F ) = ( ( _Ind
+    ` I ) ` { X } ) ) $=
+      ( vt cfv csn cind ccom cc0 c1 cpr cvv wcel wss wf wf1o f1of syl ffvelcdmd
+      snssd indf syl2anc fcod ffnd cv wa wceq cif adantr simpr fvco3d vz cmpt
+      indsn id eqeq1d ifbid adantl 1ex c0ex ifex a1i fvmptd wf1 wb f1of1 f1fveq
+      syl12anc 3eqtrd eqtr4d eqfnfvd )
+      AHCDBIZJZCKIZIZBLZDJZVRIZACMNOZVTACCWCVSBACPQZVQCRCWCVSSEAVPCACCDBACCBTZC
+      CBSZFCCBUAUBZGUCZUDVQCPUEUFWGUGUHACWCWBAWDWACRCWCWBSEADCGUDWACPUEUFUHAHUI
+      ZCQZUJZWIVTIZWIDUKZNMULZWIWBIWKWLWIBIZVSIWOVPUKZNMULZWNWKCCWIVSBAWFWJWGUM
+      ZAWJUNZUOWKUPWOUPUIZVPUKZNMULZWQCVSPAVSUPCXBUQUKZWJAWDVPCQXCEWHUPCPVPURUF
+      UMWTWOUKZXBWQUKWKXDXAWPNMXDWTWOVPXDUSUTVAVBWKCCWIBWRWSUCWQPQWKWPNMVCVDVEV
+      FVGWKWPWMNMWKCCBVHZWJDCQZWPWMVIAXEWJAWEXEFCCBVJUBUMWSAXFWJGUMCCWIDBVKVLVA
+      VMWKUPWIWTDUKZNMULZWNCWBPAWBUPCXHUQUKZWJAWDXFXIEGUPCPDURUFUMWTWIUKZXHWNUK
+      WKXJXGWMNMXJWTWIDXJUSUTVAVBWSWNPQWKWMNMVCVDVEVFVGVNVO
+      $.
+  $}
+
 $(
 #*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
   Integer sets

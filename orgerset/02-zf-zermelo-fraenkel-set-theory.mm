@@ -55589,6 +55589,27 @@ $( AFTER 18347 co01 $)
     ( cdm cin c0 wceq cima imadisj sylibr ) ABECFGHBCIGHDBCJK $.
   $}
 
+  ${
+    $d A y $.
+    $d B y $.
+    $d C x $.
+    $d D y $.
+    $d ph x $.
+    $d ph y $.
+    $d x y $.
+    iunrnmpt.h1 $e |- ( y = B -> C = D ) $.
+    iunrnmpt.h2 $e |- ( ( ph /\ x e. A ) -> B e. V ) $.
+    $( An indexed union over the range of a mapping can be re-indexed over its
+       domain. Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 30-Nov-2026.) $)
+    iunrnmpt $p |- ( ph -> U_ y e. ran ( x e. A |-> B ) C = U_ x e. A D ) $=
+      ( cmpt crn ciun iunrnmptss wss wral cv wcel wa eqid simpr elrnmpt1d
+      ssiun2s syl ralrimiva nfmpt1 nfrn nfcv nfiun iunssf sylibr eqssd )
+      AEBCDKZLZFMZBCGMZABCDEFGHIJNAGUOOZBCPUPUOOAUQBCABQCRZSZDUNRUQUSBCDUMHUMTA
+      URUAJUBEUNFDGIUCUDUEBCGUOEUNFBBUMBCDUFUGBFUHUIUJUKUL
+      $.
+  $}
+
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
   The nonmembership relation graph
@@ -74472,6 +74493,38 @@ $( use ~ ffnfvf $)
     eqfnfv2d2 $p |- ( ph -> F = G ) $=
     ( wceq cv cfv wral wa ralrimiva jca wfn wb eqfnfv2 syl mpbird ) AEFKZCD
     KZBLZEMUEFMKZBCNZOZAUDUGIAUFBCJPQAECRZFDRZOUCUHSAUIUJGHQBCDEFTUAUB $.
+  $}
+
+  ${
+    $d A x $.
+    $d D x $.
+    $d H x $.
+    $d Z x $.
+    $d ph x $.
+    f1imaperm.h1 $e |- ( ph -> Z : A -1-1-> B ) $.
+    f1imaperm.h2 $e |- ( ph -> H : B -1-1-> B ) $.
+    f1imaperm.h3 $e |- ( ph -> ( H " ran Z ) = ran Z ) $.
+    f1imaperm.h4 $e |- D = ( ( `' Z o. ( H |` ran Z ) ) o. Z ) $.
+    $( A bijection on the image of an injective indexing function induces a
+       permutation of the indices and commutes with the indexing function.
+       Proof prepared with AI assistance from OpenAI Codex. (Contributed by
+       Beckett Kaplinski, 23-Nov-2026.) $)
+    f1imaperm $p |- ( ph -> ( D : A -1-1-onto-> A /\ ( Z o. D ) = ( H o. Z ) )
+    ) $=
+      ( wf1o ccom wceq ccnv crn cres wf1 f1f1orn syl f1ocnv cima wss wf f1f frn
+      f1ores syl2anc f1oeq3d mpbid f1oco wb a1i f1oeq1 mpbird vx.wal f1of fcod
+      ffnd cv wcel wa cfv adantr simpr fvco3d fveq1d ffvelcdmd 3eqtrd fveq2d
+      f1ocnvfv2 fvresd eqtrd eqtr4d eqfnfvd jca )
+      ABBDKZFDLZEFLZMAVPBBFNZEFOZPZLZFLZKZAVTBWBKZBVTFKZWDAVTBVSKZVTVTWAKZWEAWF
+      WGABCFQZWFGBCFRSZBVTFTSAVTEVTUAZWAKZWHACCEQZVTCUBZWLHABCFUCZWNAWIWOGBCFUD
+      SZBCFUESCCVTEUFUGAWKVTVTWAIUHUIZVTVTBVSWAUJUGWJBVTBWBFUJUGADWCMZVPWDUKWRA
+      JULBBDWCUMSUNZAUOBVQVRABVTVQABBVTFDAWFBVTFUCZWJBVTFUPSZAVPBBDUCZWSBBDUPSZ
+      UQURABCVRABCCEFAWMCCEUCHCCEUDSWPUQURAUOUSZBUTZVAZXDVQVBZXDFVBZEVBZXDVRVBX
+      FXGXDDVBZFVBXHWAVBZVSVBZFVBZXIXFBBXDFDAXBXEXCVCAXEVDZVEXFXJXLFXFXJXDWCVBX
+      HWBVBXLXFXDDWCWRXFJULVFXFBVTXDWBFAWTXEXAVCZXNVEXFVTVTXHVSWAAVTVTWAUCZXEAW
+      HXPWQVTVTWAUPSVCZXFBVTXDFXOXNVGZVEVHVIXFXMXKXIXFWFXKVTUTXMXKMAWFXEWJVCXFV
+      TVTXHWAXQXRVGBVTXKFVJUGXFXHVTEXRVKVLVHXFBCXDEFAWOXEWPVCXNVEVMVNVO
+      $.
   $}
 
 $(
@@ -114863,6 +114916,91 @@ $( K,L for (AGB)F(AGC) $)
   ) e. _V ) $=
     ( wcel wa cep ccnv cres cxrn cvv ccoss xrncnvepresex cossex syl ) ACEBD
     EFBGHAIJZKEPLKEABCDMPKNO $.
+  $}
+
+  ${
+    $d F z $.
+    $d R z $.
+    $d S z $.
+    $d X z $.
+    $d ph z $.
+    erimacl.h1 $e |- ( ph -> R Er A ) $.
+    erimacl.h2 $e |- ( ph -> S Er B ) $.
+    erimacl.h3 $e |- ( ph -> F Isom R , S ( A , B ) ) $.
+    erimacl.h4 $e |- ( ph -> X e. A ) $.
+    $( An isomorphism of equivalence relations sends an equivalence class onto
+       the class of the image of its representative. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    erimacl $p |- ( ph -> ( F " [ X ] R ) = [ ( F ` X ) ] S ) $=
+      ( cec cima cfv vz cv wcel wa simpr wb wf1o wf wiso isof1o syl f1of
+      fimassd sselda wi ccnv wceq f1ocnvfv2 sylan eleq1d bicomd wbr wf1 wss
+      f1of1 adantr f1ocnv ffvelcdmd ecss f1elima syl3anc wrel wer errel relelec
+      isorel syl12anc 3bitrd bitr4d ex mpd mpbid ssrdv mpbird eqssd )
+      AFGDLZMZGFNZELZAOWAWCAOPZWAQZWDWCQZAWERZWEWFAWESWGWDCQZWEWFTZAWACWDABCFVT
+      ABCFUAZBCFUBABCDEFUCZWJJBCDEFUDUEZBCFUFUEUGUHAWHWIUIZWEAWHWIAWHRZWEWDFUJZ
+      NZFNZWAQZWQWCQZWFWNWRWEWNWQWDWAAWJWHWQWDUKWLBCWDFULUMZUNUOWNWRWBWQEUPZWSW
+      NWRWPVTQZGWPDUPZXAWNBCFUQZWPBQZVTBURZWRXBTAXDWHAWJXDWLBCFUSUEUTWNCBWDWOAC
+      BWOUBZWHACBWOUAZXGAWJXHWLBCFVAUECBWOUFUEUTAWHSVBZAXFWHAGDBHVCUTBCFWPVTVDV
+      EWNDVFZXBXCTAXJWHABDVGXJHBDVHUEUTWPGDVIUEWNWKGBQZXEXCXATAWKWHJUTAXKWHKUTX
+      IBCGWPDEFVJVKVLWNEVFZWSXATAXLWHACEVGXLICEVHUEUTWQWBEVIUEVMWNWQWDWCWTUNVLV
+      NZUTVOVPVNVQAOWCWAAWFWEAWFRZWEWFAWFSXNWHWIAWCCWDAWBECIVCUHAWMWFXMUTVOVRVN
+      VQVS
+      $.
+  $}
+
+  ${
+    $d A u $.
+    $d A x $.
+    $d A y $.
+    $d B u $.
+    $d B x $.
+    $d B y $.
+    $d F u $.
+    $d F x $.
+    $d F y $.
+    $d R u $.
+    $d R x $.
+    $d R y $.
+    $d S u $.
+    $d S x $.
+    $d S y $.
+    $d ph u $.
+    $d ph x $.
+    $d ph y $.
+    $d u x $.
+    $d u y $.
+    $d x y $.
+    erqsf1o.h1 $e |- Q = ( x e. ( A /. R ) |-> ( F " x ) ) $.
+    erqsf1o.h2 $e |- ( ph -> R Er A ) $.
+    erqsf1o.h3 $e |- ( ph -> S Er B ) $.
+    erqsf1o.h4 $e |- ( ph -> A e. _V ) $.
+    erqsf1o.h5 $e |- ( ph -> B e. _V ) $.
+    erqsf1o.h6 $e |- ( ph -> F Isom R , S ( A , B ) ) $.
+    $( An isomorphism of equivalence relations induces a bijection on their
+       quotient sets by taking the image of each class. Proof prepared with AI
+       assistance from OpenAI Codex. (Contributed by Beckett Kaplinski,
+       23-Nov-2026.) $)
+    erqsf1o $p |- ( ph -> Q : ( A /. R ) -1-1-onto-> ( B /. S ) ) $=
+      ( vy.tru cqs cv cima ccnv wcel wa vu cec wceq wrex simpr elqsi syl cfv
+      simprr imaeq2d wer ad2antrr wiso simprl erimacl eqtrd cvv erex sylc wf
+      wf1o isof1o f1of ffvelcdmd ecelqsw syl2anc eqeltrd rexlimddv isocnv
+      f1ocnv wfo wss f1ofo adantr cpw qsss sseldd elpwid foimacnv eqtr2d wf1
+      f1of1 f1imacnv impbida f1o2d )
+      ABCFPZDGPZOHBQZRZHSZOQZRZEIAWIWGTZUAZWIUBQZFUCZUDZWJWHTUBCWOWNWRUBCUEAWNU
+      FUBCWIFUGUHWOWPCTZWRUAZUAZWJWPHUIZGUCZWHXAWJHWQRXCXAWIWQHWOWSWRUJUKXACDFG
+      HWPACFULZWNWTJUMADGULZWNWTKUMACDFGHUNZWNWTNUMWOWSWRUOZUPUQXAGURTZXBDTXCWH
+      TAXHWNWTAXEDURTXHKMDGURUSUTUMXACDWPHACDHVAZWNWTACDHVBZXIAXFXJNCDFGHVCUHZC
+      DHVDUHUMXGVEDXBGURVFVGVHVIAWLWHTZUAZWLWPGUCZUDZWMWGTUBDXMXLXOUBDUEAXLUFUB
+      DWLGUGUHXMWPDTZXOUAZUAZWMWPWKUIZFUCZWGXRWMWKXNRXTXRWLXNWKXMXPXOUJUKXRDCGF
+      WKWPAXEXLXQKUMAXDXLXQJUMADCGFWKUNZXLXQAXFYANCDFGHVJUHUMXMXPXOUOZUPUQXRFUR
+      TZXSCTXTWGTAYCXLXQAXDCURTYCJLCFURUSUTUMXRDCWPWKADCWKVAZXLXQADCWKVBZYDAXJY
+      EXKCDHVKUHDCWKVDUHUMYBVECXSFURVFVGVHVIAWNXLUAZUAZWIWMUDZWLWJUDZYGYHUAZWJH
+      WMRZWLYJWIWMHYGYHUFUKYGYKWLUDZYHYGCDHVLZWLDVMYLAYMYFAXJYMXKCDHVNUHVOYGWLD
+      YGWHDVPZWLAWHYNVMYFADGKVQVOAWNXLUJVRVSCDWLHVTVGVOWAYGYIUAZWMWKWJRZWIYOWLW
+      JWKYGYIUFUKYGYPWIUDZYIYGCDHWBZWICVMYQAYRYFAXJYRXKCDHWCUHVOYGWICYGWGCVPZWI
+      AWGYSVMYFACFJVQVOAWNXLUOVRVSCDWIHWDVGVOWAWEWF
+      $.
   $}
 
 $(
