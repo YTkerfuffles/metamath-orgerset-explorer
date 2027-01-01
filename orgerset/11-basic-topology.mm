@@ -2285,6 +2285,23 @@ $)
   $}
 
   ${
+    $d i x ph $.
+    $d i x I $.
+    $d i x J $.
+    $d i x X $.
+    riinrabcld.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    riinrabcld.2 $e |- ( ph -> A. i e. I { x e. X | ps } e. ( Clsd ` J ) ) $.
+    $( A family of closed conditions defines a closed subset of a space,
+      also for an empty family.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    riinrabcld $p |- ( ph -> { x e. X | A. i e. I ps } e. ( Clsd ` J ) ) $=
+      ( cuni crab ciin cin wral ccld cfv ctopon wcel wceq syl ineq1d eqcomd a1i
+      toponuni riinrab eqtrd ctop topontop eqid riincld syl2anc eqeltrrd ) AFJZ
+      DEBCGKZLZMZBDENCGKZFOPZAUPGUOMZUQAUSUPAGUMUOAFGQPRZGUMSHGFUDTUAUBUSUQSABD
+      GCEUEUCUFAFUGRZUNURRDENUPURRAUTVAHGFUHTIDEUNFUMUMUIUJUKUL $.
+  $}
+
+  ${
     $d A x $.  $d J x $.  $d X x $.
     iuncld.h1 $e |- X = U. J $.
     $( A finite indexed union of closed sets is closed.  (Contributed by
@@ -8622,6 +8639,35 @@ $)
   $}
 
   ${
+    $d u ph $.
+    $d u J $.
+    $d u S $.
+    $d u C $.
+    restopncls.1 $e |- ( ph -> J e. Top ) $.
+    restopncls.2 $e |- ( ph -> S C_ U. J ) $.
+    restopncls.3 $e |- ( ph -> C e. ( J |`t S ) ) $.
+    restopncls.4 $e |- ( ph -> C e. ( Clsd ` J ) ) $.
+    $( A relatively open subset that is closed in the ambient space
+      remains relatively open in the closure of the subspace.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    restopncls $p |- ( ph -> C e. ( J |`t ( ( cls ` J ) ` S ) ) ) $=
+      ( vu cin wceq cfv wcel ctop cvv wss syl syl2anc a1i adantr wrex ccl crest
+      cv co wb cuni uniexg ssexg elrest mpbid wa incom cdif c0 ccld eqid difopn
+      simpr opncld eqcomd eqtrd eqimssd inssdif0 reldisj clsss2 ssdifin0 sylibr
+      sylib sscls ssrind eqsstrd fvex elrestr syl3anc eqeltrrd ex rexlimdva mpd
+      eqssd ) ABIUDZCJZKZIDUAZBDCDUBLZLZUCUEZMZABDCUCUEMZWDGADNMZCOMZWIWDUFEACD
+      UGZPZWLOMZWKFAWJWNEDNUHQCWLOUIRIBCDNOUJRUKAWCWHIDAWADMZULZWCWHWPWCULZWAWF
+      JZBWGWQWRWFWAJZBWPWRWSKZWCAWTWOWTAWAWFUMSTTWQWSBWQWFWABUNZJUOKZWSBPWQWFWL
+      XAUNZPZXBWQXCDUPLZMZCXCPZXDWQWJXADMZXFWPWJWCAWJWOETZTZWQWOBXEMZXHWPWOWCAW
+      OUSZTWPXKWCAXKWOHTTWABDWLWLUQZURRXADWLXMUTRWQCXAJUOKZXGWQCWAJZBPXNWQXOBWQ
+      XOWBBWPXOWBKZWCAXPWOXPACWAUMSTTWQBWBWPWCUSVAVBZVCCWABVDVIWQWMXNXGUFWPWMWC
+      AWMWOFTTZCXAWLVEQUKXCCDWLXMVFRWFWLXAVGQWFWABVDVHWQBXOWSWQXOBXQVAWQCWFWAWQ
+      WJWMCWFPXJXRCDWLXMVJRVKVLVTVBWPWRWGMZWCWPWJWFOMZWOXSXIAXTWOXTACWEVMSTXLWA
+      WFDNOVNVOTVPVQVRVS $.
+  $}
+
+  ${
     $d A v $.  $d B v $.  $d C v $.  $d J v $.  $d V v $.
     $( If ` B ` is an open subset of the subspace base set ` A ` , then any
        subset of ` B ` is open iff it is open in ` A ` .  (Contributed by
@@ -12417,6 +12463,46 @@ $( Declare new symbol for Hausdorff space. $)
   $}
 
   ${
+    cnfipre.1 $e |- ( ph -> K e. Fre ) $.
+    cnfipre.2 $e |- ( ph -> F e. ( J Cn K ) ) $.
+    cnfipre.3 $e |- ( ph -> ran F e. Fin ) $.
+    $( For a continuous map with finite image into a T1 space, the inverse
+      image of any class is open.  The omitted values form a finite closed
+      set.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 1-Jan-2027.) $)
+    cnfipre $p |- ( ph -> ( `' F " A ) e. J ) $=
+      ( cuni cdif cima cin wceq wcel eqid syl cnvimainrn a1i wss eqtrd ccnv crn
+      wfun wf ccn cnf ffun eqcomd indif2 dfss2 sylib difeq1d dfin4 imaeq2d ccld
+      co frn cfv ct1 cfn difss sstrd diffi t1ficld syl3anc cldopn cnima syl2anc
+      eqeltrrd ) ACUAZEIZCUBZBJZJZKZVJBKZDAVOVJVLBLZKZVPAVOVJVLVNLZKZVRAVTVOACU
+      CZVTVOMADIZVKCUDZWAACDEUEUPNZWCGCDEWBVKWBOVKOZUFPZWBVKCUGPZVNCQPUHAVSVQVJ
+      AVSVLVMJZVQAVSVLVKLZVMJZWHVSWJMAVLVKVMUIRAWIVLVMAVLVKSZWIVLMAWCWKWFWBVKCU
+      QPZVLVKUJUKULTAVQWHVQWHMAVLBUMRUHTUNTAWAVRVPMWGBCQPTAWDVNENZVODNGAVMEUOUR
+      NZWMAEUSNVMVKSVMUTNZWNFAVMVLVKVMVLSAVLBVARWLVBAVLUTNWOHVLBVCPVMEVKWEVDVEV
+      MEVKWEVFPVNCDEVGVHVI $.
+  $}
+
+  ${
+    $d y ph $.
+    $d y K $.
+    $d y F $.
+    $d y J $.
+    cnfidis.1 $e |- ( ph -> K e. Fre ) $.
+    cnfidis.2 $e |- ( ph -> F e. ( J Cn K ) ) $.
+    cnfidis.3 $e |- ( ph -> ran F e. Fin ) $.
+    $( A continuous map with finite image into a T1 space is locally
+      constant.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    cnfidis $p |- ( ph -> F e. ( J Cn ~P U. K ) ) $=
+      ( vy.tru cuni cpw ccn co wcel wf eqid syl ctopon cfv cvv ct1 ccnv cv cima
+      wral wa cnf cnfipre adantr ralrimiva jca wb cntop1 toptopon2 sylib uniexg
+      ctop distopon iscn syl2anc mpbird ) ABCDIZJZKLMZCIZVABNZBUAHUBZUCCMZHVBUD
+      ZUEZAVEVHABCDKLMZVEFBCDVDVAVDOVAOUFPAVGHVBAVGVFVBMAVFBCDEFGUGUHUIUJACVDQR
+      MZVBVAQRMZVCVIUKACUPMZVKAVJVMFBCDULPCUMUNAVASMZVLADTMVNEDTUOPVASUQPHBCVBV
+      DVAURUSUT $.
+  $}
+
+  ${
     $d J m $.  $d J n $.  $d J x $.  $d J y $.  $d P m $.  $d P n $.
     $d P x $.  $d P y $.  $d Q m $.  $d Q n $.  $d Q y $.  $d X x $.
     $d X y $.  $d m n $.  $d m x $.  $d m y $.  $d n x $.  $d n y $.
@@ -14655,6 +14741,28 @@ $)
     CWQXDXEXFXGXIUWMUWOFUUNXHXJXKXSUWDUUKUUOXLXKXSXMXTXGFUWBUVOWOXKXNUUBUVR
     DUVOUUCYTUVOPUUAUVQAYTUVOXOXPXQXRYAYBXTYCYDYEYMBYIHUVFYPUUGYJYNBYFABUUJ
     UVAYGABUUJCDUVAYHYKYL $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x J $.
+    $d x A $.
+    $d x B $.
+    cmpcldin.1 $e |- ( ph -> J e. Top ) $.
+    cmpcldin.2 $e |- ( ph -> A C_ U. J ) $.
+    cmpcldin.3 $e |- ( ph -> ( J |`t A ) e. Comp ) $.
+    cmpcldin.4 $e |- ( ph -> B e. ( Clsd ` J ) ) $.
+    $( The intersection of a compact subspace with a closed set is compact
+      in the latter subspace.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    cmpcldin $p |- ( ph -> ( ( J |`t B ) |`t ( B i^i A ) ) e. Comp ) $=
+      ( vx.wal crest co cin ccmp ctop wcel wss ccld wceq cvv syl2anc inss1 cuni
+      cfv a1i restabs syl3anc inss2 uniexg syl ssexg cv wrex eqidd ineq1 eqeq2d
+      rspcev wb eqid restcld mpbird cmpcld eqeltrrd eqeltrd ) ADCJKCBLZJKZDVDJK
+      ZMADNOZVDCPZCDQUCZOZVEVFREVHACBUAUDHVDCDNVIUEUFADBJKZVDJKZVFMAVGVDBPZBSOZ
+      VLVFREVMACBUGUDABDUBZPZVOSOZVNFAVGVQEDNUHUIBVOSUJTVDBDNSUEUFAVKMOVDVKQUCO
+      ZVLMOGAVRVDIUKZBLZRZIVIULZAVJVDVDRZWBHAVDUMWAWCICVIVSCRVTVDVDVSCBUNUOUPTA
+      VGVPVRWBUQEFIVDBDVOVOURUSTUTVDVKVATVBVC $.
   $}
 
   ${
@@ -21399,6 +21507,25 @@ $)
   $}
 
   ${
+    $d k ph $.
+    $d k I $.
+    $d k R $.
+    $d k O $.
+    ptopnconstfi.1 $e |- ( ph -> I e. Fin ) $.
+    ptopnconstfi.2 $e |- ( ph -> R e. Top ) $.
+    ptopnconstfi.3 $e |- ( ph -> O e. R ) $.
+    $( A power of an open set is open in a finite topological power.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    ptopnconstfi $p |- ( ph -> X_ k e. I O e. ( Xt_ ` ( I X. { R } ) ) ) $=
+      ( csn cxp cfn ctop wcel wf fconst6g syl cv adantr wceq c0 simpr fvconst2g
+      wa cfv syl2anc eleqtrrd cdif cuni difid eleq2i mtbir pm2.21i adantl ptopn
+      noel ) ADECDBIJZKDFABLMZDLUPNGDBLOPFACQZDMZUCZEBURUPUDZAEBMUSHRUTUQUSVABS
+      AUQUSGRAUSUADBURLUBUEUFURDDUGZMZEVAUHSZAVCVDVCURTMURUOVBTURDUIUJUKULUMUN
+      $.
+  $}
+
+  ${
     $d A k $.  $d F k $.  $d V k $.  $d Y k $.  $d k ph $.
     ptopn2.h1 $e |- ( ph -> A e. V ) $.
     ptopn2.h2 $e |- ( ph -> F : A --> Top ) $.
@@ -23098,6 +23225,21 @@ $)
   $}
 
   ${
+    pwstopnd.1 $e |- ( ph -> R e. V ) $.
+    pwstopnd.2 $e |- ( ph -> I e. W ) $.
+    $( The topology of a power structure is the product topology of the
+      constant family.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    pwstopnd $p |- ( ph -> ( TopOpen ` ( R ^s I ) ) = ( Xt_ ` ( I X. { (
+      TopOpen ` R ) } ) ) ) $=
+      ( co ctopn cfv csn cxp cpt csca wcel wceq eqid syl2anc fveq2d cvv cpws wf
+      ccom cprds pwsval fvex a1i fconst6g syl ffnd prdstopn wfn topnfn fcoconst
+      eqtrd elexd ) ABCUAHZIJZICBKLZUCZMJZCBIJKLZMJAURBNJZUSUDHZIJZVAAUQVDIABDO
+      ZCEOUQVDPFGBVCCDEUQUQQVCQUERSAUSVCCVETEVDVDQVCTOABNUFUGGACDUSAVFCDUSUBFCB
+      DUHUIUJVEQUKUOAUTVBMAITULZBTOUTVBPVGAUMUGABDFUPICTBUNRSUO $.
+  $}
+
+  ${
     $d A r $.  $d A s $.  $d A u $.  $d A v $.  $d A w $.  $d A x $.
     $d B r $.  $d B s $.  $d B u $.  $d B v $.  $d B w $.  $d B x $.
     $d R r $.  $d R s $.  $d R u $.  $d R v $.  $d R w $.  $d R x $.
@@ -23612,6 +23754,101 @@ $)
       WNIWLUEJRZWTYJYKWNYJXPWLXQRZYKWNUQAXPYIYBWCZYJWLYCRZYLYJWIXBRZYNYJYIYOAYI
       WDWIGWETWIXBWKVBTYJYCXQWLAYCXQVDYIYFWCVKVLZWLJIVMSVNYJXPYLYKWTUQYMYPBWKWI
       DJIVOSVRWFWGVL $.
+  $}
+
+  ${
+    $d x y u ph $.
+    $d x y u R $.
+    $d x y u S $.
+    $d x y u T $.
+    $d x y u D $.
+    $d x y u V $.
+    $d x y u F $.
+    $d x y u A $.
+    txtubecnres.1 $e |- ( ph -> R e. Top ) $.
+    txtubecnres.2 $e |- ( ph -> S e. Top ) $.
+    txtubecnres.3 $e |- ( ph -> D C_ U. R ) $.
+    txtubecnres.4 $e |- ( ph -> ( R |`t D ) e. Comp ) $.
+    txtubecnres.5 $e |- ( ph -> F e. ( ( R tX S ) Cn T ) ) $.
+    txtubecnres.6 $e |- ( ph -> V e. T ) $.
+    txtubecnres.7 $e |- ( ph -> A e. U. S ) $.
+    txtubecnres.8 $e |- ( ph -> A. x e. D ( x F A ) e. V ) $.
+    $( A continuous map on a product which maps a compact slice into an
+      open set also maps a tube about that slice into the open set.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    txtubecnres $p |- ( ph -> E. u e. S ( A e. u /\ A. x e. D A. y e. u (
+      x F y ) e. V ) ) $=
+      ( wcel cv cuni cxp cres co wral crest wa wrex ctx ccn wss ssid a1i xpss12
+      syl2anc ctop wceq txuni sseqtrd cnrest cvv jca uniexg ssexg txrest restid
+      syl oveq2d eqtrd oveq1d eleqtrd simpr adantr ovres eleq1d ralbidva mpbird
+      eqid restuni raleqdv mpbid txtubecn eqcomd elssuni sseldd anbi2d rexbidva
+      bitrd ) ACEUAZTZBUAZDUAZJFHUBZUCZUDZUEZKTZDWJUFZBGFUGUEZUBZUFZUHZEHUIWKWL
+      WMJUEZKTZDWJUFZBFUFZUHZEHUIABCDEWTHIWPKOMAWPGHUJUEZWOUGUEZIUKUEZWTHUJUEZI
+      UKUEAJXIIUKUETWOXIUBZULWPXKTPAWOGUBZWNUCZXMAFXNULZWNWNULZWOXOULNXQAWNUMUN
+      FXNWNWNUOUPAGUQTZHUQTZXOXMURLMGHXNWNXNVSZWNVSZUSUPUTWOJXIIXMXMVSVAUPAXJXL
+      IUKAXJWTHWNUGUEZUJUEZXLAXRXSUHFVBTZWNVBTZUHXJYCURAXRXSLMVCAYDYEAXPXNVBTZY
+      DNAXRYFLGUQVDVHFXNVBVEUPAXSYEMHUQVDVHVCFWNGHUQUQVBVBVFUPAYBHWTUJAXSYBHURM
+      HUQWNYAVGVHVIVJVKVLQRAWLCWPUEZKTZBFUFZYHBXAUFAYIWLCJUEZKTZBFUFSAYHYKBFAWL
+      FTZUHZYGYJKYMYLCWNTZYGYJURAYLVMAYNYLRVNWLCFWNJVOUPVPVQVRAYHBFXAAXRXPFXAUR
+      LNFGXNXTVTUPZWAWBWCAXCXHEHAWJHTZUHZXBXGWKYQXBWSBFUFXGYQWSBXAFAXAFURYPAFXA
+      YOWDVNWAYQWSXFBFYQYLUHZWRXEDWJYRWMWJTZUHZWQXDKYTYLWMWNTWQXDURYRYLYSYQYLVM
+      VNYTWJWNWMYRWJWNULZYSYQUUAYLYQYPUUAAYPVMWJHWEVHVNVNYRYSVMWFWLWMFWNJVOUPVP
+      VQVQWIWGWHWB $.
+  $}
+
+  ${
+    $d x y u z ph $.
+    $d x y u z R $.
+    $d x y u z S $.
+    $d x y u z F $.
+    $d x y u z G $.
+    $d x y u z D $.
+    $d x y u z A $.
+    txtubedis.1 $e |- ( ph -> R e. Top ) $.
+    txtubedis.2 $e |- ( ph -> S e. Top ) $.
+    txtubedis.3 $e |- ( ph -> D C_ U. R ) $.
+    txtubedis.4 $e |- ( ph -> ( R |`t D ) e. Comp ) $.
+    txtubedis.5 $e |- ( ph -> F e. ( ( R tX S ) Cn ~P CC ) ) $.
+    txtubedis.6 $e |- ( ph -> G e. ( ( R tX S ) Cn ~P CC ) ) $.
+    txtubedis.7 $e |- ( ph -> A e. U. S ) $.
+    txtubedis.8 $e |- ( ph -> A. x e. D ( F ` <. x , A >. ) = ( G ` <. x ,
+      A >. ) ) $.
+    $( Two locally constant complex functions on a product which agree on
+      a compact slice agree on a tube about the slice.  Apply ~
+      txtubecnres to their difference with the discrete topology on the
+      complex numbers.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    txtubedis $p |- ( ph -> E. u e. S ( A e. u /\ A. x e. D A. y e. u ( F
+      ` <. x , y >. ) = ( G ` <. x , y >. ) ) ) $=
+      ( wcel adantr vz cv ctx co cuni cfv cmin cmpt cc0 csn wral wa wrex cop cc
+      wceq cpw cxp wf subf a1i cndisop 0cn snelpwi syl wb ovex elsng df-ov eqid
+      cvv fveq2 oveq12d wss simpr sseldd opelxpi syl2anc ctop eqidd jca istopon
+      ctopon sylibr txtopon toponuni eleqtrd cnex distopon cnf2 ffvelcdmd subcl
+      ccn syl3anc fvmptd3 eqtrd eqeq1d subeq0 bitrd ralbidva mpbird txtubecnres
+      elssuni anbi2d rexbidva mpbid ) ACEUBZSZBUBZDUBZUAGHUCUDZUEZUAUBZIUFZXMJU
+      FZUGUDZUHZUDZUIUJZSZDXGUKZBFUKZULZEHUMXHXIXJUNZIUFZYDJUFZUPZDXGUKZBFUKZUL
+      ZEHUMABCDEFGHUOUQZXQXSKLMNAUAUGIJXKOPUOUOURUOUGUSAUTVAVBAUIUOSZXSYKSYLAVC
+      VAUIUOVDVEQAXICXQUDZXSSZBFUKXICUNZIUFZYOJUFZUPZBFUKRAYNYRBFAXIFSZULZYNYMU
+      IUPZYRAYNUUAVFZYSAYMVKSZUUBUUCAXICXQVGVAYMUIVKVHVETYTUUAYPYQUGUDZUIUPZYRY
+      TYMUUDUIYTYMYOXQUFZUUDAYMUUFUPZYSUUGAXICXQVIVATYTUAYOXPUUDXLXQUOXQVJZXMYO
+      UPXNYPXOYQUGXMYOIVLXMYOJVLVMYTYOGUEZHUEZURZXLYTXIUUISZCUUJSZYOUUKSYTFUUIX
+      IAFUUIVNZYSMTAYSVOVPAUUMYSQTXICUUIUUJVQVRZAUUKXLUPZYSAXKUUKWCUFSZUUPAGUUI
+      WCUFSZHUUJWCUFSZUUQAGVSSZUUIUUIUPZULUURAUUTUVAKAUUIVTWAUUIGWBWDAHVSSZUUJU
+      UJUPZULUUSAUVBUVCLAUUJVTWAUUJHWBWDGHUUIUUJWEVRZUUKXKWFVEZTWGYTYPUOSZYQUOS
+      ZUUDUOSYTUUKUOYOIAUUKUOIUSZYSAUUQYKUOWCUFSZIXKYKWMUDZSUVHUVDAUOVKSZUVIUVK
+      AWHVAUOVKWIVEZOIXKYKUUKUOWJWNZTUUOWKZYTUUKUOYOJAUUKUOJUSZYSAUUQUVIJUVJSUV
+      OUVDUVLPJXKYKUUKUOWJWNZTUUOWKZYPYQWLVRWOWPWQYTUVFUVGUUEYRVFUVNUVQYPYQWRVR
+      WSWSWTXAXBAYCYJEHAXGHSZULZYBYIXHUVSYAYHBFUVSYSULZXTYGDXGUVTXJXGSZULZXTXRU
+      IUPZYGUVTXTUWCVFZUWAUVSUWDYSAUWDUVRAXRVKSZUWDUWEAXIXJXQVGVAXRUIVKVHVETTTU
+      WBUWCYEYFUGUDZUIUPZYGUWBXRUWFUIUWBXRYDXQUFZUWFUVTXRUWHUPZUWAUVSUWIYSAUWIU
+      VRUWIAXIXJXQVIVATTTUWBUAYDXPUWFXLXQUOUUHXMYDUPXNYEXOYFUGXMYDIVLXMYDJVLVMU
+      WBYDUUKXLUWBUULXJUUJSYDUUKSUWBFUUIXIUVTUUNUWAUVSUUNYSAUUNUVRMTTTUVTYSUWAU
+      VSYSVOTVPUWBXGUUJXJUVTXGUUJVNZUWAUVSUWJYSUVSUVRUWJAUVRVOXGHXCVETTUVTUWAVO
+      VPXIXJUUIUUJVQVRZUVTUUPUWAUVSUUPYSAUUPUVRUVETTTWGUWBYEUOSZYFUOSZUWFUOSUWB
+      UUKUOYDIUVTUVHUWAUVSUVHYSAUVHUVRUVMTTTUWKWKZUWBUUKUOYDJUVTUVOUWAUVSUVOYSA
+      UVOUVRUVPTTTUWKWKZYEYFWLVRWOWPWQUWBUWLUWMUWGYGVFUWNUWOYEYFWRVRWSWSWTWTXDX
+      EXF $.
   $}
 
   ${
@@ -25173,6 +25410,77 @@ $)
   $}
 
   ${
+    $d x y z ph $.
+    $d x y z J $.
+    $d x y z K $.
+    $d x y z X $.
+    $d x y z Y $.
+    $d A z $.
+    $d B z $.
+    $d C x $.
+    $d D y $.
+    txcnself.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    txcnself.2 $e |- ( ph -> K e. ( TopOn ` Y ) ) $.
+    txcnself.3 $e |- ( ph -> ( x e. X |-> A ) e. ( J Cn J ) ) $.
+    txcnself.4 $e |- ( ph -> ( y e. Y |-> B ) e. ( K Cn K ) ) $.
+    txcnself.5 $e |- ( x = ( 1st ` z ) -> A = C ) $.
+    txcnself.6 $e |- ( y = ( 2nd ` z ) -> B = D ) $.
+    $( Two continuous self-maps induce a continuous self-map of the
+      product by applying each map to its own coordinate.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    txcnself $p |- ( ph -> ( z e. ( X X. Y ) |-> <. C , D >. ) e. ( ( J tX
+      K ) Cn ( J tX K ) ) ) $=
+      ( cfv wcel ctx co cxp ctopon txtopon syl2anc cv c1st cres cmpt wceq simpr
+      ccn wa fvres mpteq2dva cnmptid tx1cn cnmpt11f eqeltrrd cnmpt11 c2nd tx2cn
+      syl cnmpt1t ) AFGHIJUAUBZIJKLUCZAIKUDSTZJLUDSTZVFVGUDSTMNIJKLUEUFZAFFUGZU
+      HSZCBGVFIIVGKVJAFVGVKUHVGUIZSZUJFVGVLUJVFIUMUBZAFVGVNVLAVKVGTZUNZVPVNVLUK
+      AVPULZVKVGUHUOVDUPAFVKVMVFVFIVGVJAFVFVGVJUQZAVHVIVMVOTMNIJKLURUFUSUTMOQVA
+      AFVKVBSZDEHVFJJVGLVJAFVGVKVBVGUIZSZUJFVGVTUJVFJUMUBZAFVGWBVTVQVPWBVTUKVRV
+      KVGVBUOVDUPAFVKWAVFVFJVGVJVSAVHVIWAWCTMNIJKLVCUFUSUTNPRVAVE $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x J $.
+    $d x K $.
+    $d x X $.
+    $d x Y $.
+    txproj1mpt.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    txproj1mpt.2 $e |- ( ph -> K e. ( TopOn ` Y ) ) $.
+    $( Continuity of the first projection written as a map.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    txproj1mpt $p |- ( ph -> ( x e. ( X X. Y ) |-> ( 1st ` x ) ) e. ( ( J
+      tX K ) Cn J ) ) $=
+      ( c1st cxp cres cv cfv cmpt ctx co ccn ctopon wcel syl2anc wf tx1cn simpr
+      txtopon cnf2 syl3anc feqmptd wa wceq fvres syl mpteq2dva eqtrd eqeltrrd )
+      AIEFJZKZBUOBLZIMZNZCDOPZCQPZAUPBUOUQUPMZNUSABUOEUPAUTUORMSZCERMSZUPVASZUO
+      EUPUAAVDDFRMSZVCGHCDEFUDTGAVDVFVEGHCDEFUBTZUPUTCUOEUEUFUGABUOVBURAUQUOSZU
+      HVHVBURUIAVHUCUQUOIUJUKULUMVGUN $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x J $.
+    $d x K $.
+    $d x X $.
+    $d x Y $.
+    txproj2mpt.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    txproj2mpt.2 $e |- ( ph -> K e. ( TopOn ` Y ) ) $.
+    $( Continuity of the second projection written as a map.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    txproj2mpt $p |- ( ph -> ( x e. ( X X. Y ) |-> ( 2nd ` x ) ) e. ( ( J
+      tX K ) Cn K ) ) $=
+      ( c2nd cxp cres cv cfv cmpt ctx co ccn ctopon wcel syl2anc wf tx2cn simpr
+      txtopon cnf2 syl3anc feqmptd wa wceq fvres syl mpteq2dva eqtrd eqeltrrd )
+      AIEFJZKZBUOBLZIMZNZCDOPZDQPZAUPBUOUQUPMZNUSABUOFUPAUTUORMSZDFRMSZUPVASZUO
+      FUPUAACERMSZVDVCGHCDEFUDTHAVFVDVEGHCDEFUBTZUPUTDUOFUEUFUGABUOVBURAUQUOSZU
+      HVHVBURUIAVHUCUQUOIUJUKULUMVGUN $.
+  $}
+
+  ${
     $d F x $.  $d J x $.  $d K x $.  $d L x $.  $d M x $.  $d X x $.
     $d ph x $.
     cnmpt12f.h1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
@@ -25488,6 +25796,45 @@ $)
     syl sseqtrd eqid cnrest syl2anc oveq1i eleqtrrdi eqeltrrd ) ABGCMZHNZBH
     CMEFOPZABGHCKQAUODHRPZFOPZUPAUNDFOPSHDTZUAUOURSLAHGUSKADGUBUCSGUSUDJGDU
     EUFUGHUNDFUSUSUHUIUJEUQFOIUKULUM $.
+  $}
+
+  ${
+    $d x k y ph $.
+    $d x k y F $.
+    $d x k y P $.
+    $d x k y J $.
+    $d x k y X $.
+    $d x k y I $.
+    $d x k y H $.
+    $d x k y V $.
+    $d A y $.
+    $d B x y $.
+    $d C x $.
+    ptcnself.1 $e |- P = ( Xt_ ` F ) $.
+    ptcnself.2 $e |- J = ( P |`t X ) $.
+    ptcnself.3 $e |- H = ( x e. X |-> ( k e. I |-> A ) ) $.
+    ptcnself.4 $e |- ( ph -> I e. V ) $.
+    ptcnself.5 $e |- ( ph -> F : I --> Top ) $.
+    ptcnself.6 $e |- ( ph -> X C_ U. P ) $.
+    ptcnself.7 $e |- ( ph -> H : X --> X ) $.
+    ptcnself.8 $e |- ( ( ph /\ k e. I ) -> ( F ` k ) e. ( TopOn ` B ) ) $.
+    ptcnself.9 $e |- ( ( ph /\ k e. I ) -> ( y e. B |-> C ) e. ( ( F ` k )
+      Cn ( F ` k ) ) ) $.
+    ptcnself.10 $e |- ( y = ( x ` k ) -> C = A ) $.
+    $( A self-map of a subspace of a product is continuous if it acts
+      separately by a continuous self-map in each coordinate.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    ptcnself $p |- ( ph -> H e. ( J Cn J ) ) $=
+      ( crest co ccn wcel cmpt wceq a1i ctopon cfv cuni wss ctop cpt wf syl2anc
+      pttop eqeltrd eqid toptopon sylib resttopon cv wa adantr ptpjcn cnmpt1res
+      simpr syl3anc cnmpt11 ptcn crn wb frn syl cnrest2 mpbid oveq2d eleqtrrd )
+      AJLGNUEUFZUGUFZLLUGUFAJLGUGUFZUHZJWDUHZAJBNHKCUIUIZWEJWHUJAQUKABCHIKLGMNO
+      ALWCNULUMZLWCUJAPUKZAGGUNZULUMUHZNWKUOZWCWIUHAGUPUHWLAGIUQUMZUPGWNUJAOUKA
+      KMUHZKUPIURZWNUPUHRSKIMUTUSVAGWKWKVBZVCVDZTNGWKVEUSVAZRSAHVFZKUHZVGZBWTBV
+      FUMZFECLWTIUMZXDNDALWIUHXAWSVHXBBXCGLXDWKNPAWLXAWRVHAWMXATVHXBWOWPXABWKXC
+      UIGXDUGUFUHAWOXARVHAWPXASVHAXAVKBKIWTGMWKWQOVIVLVJUBUCUDVMVNVAAWLJVONUOZW
+      MWFWGVPWRANNJURXEUANNJVQVRTNJLGWKVSVLVTALWCLUGWJWAWB $.
   $}
 
   ${
@@ -27511,6 +27858,70 @@ $( The relation "is homeomorphic to." $)
   $}
 
   ${
+    $d g z ph $.
+    $d g z J $.
+    $d g z U $.
+    $d g z P $.
+    $d g z V $.
+    $d g z S $.
+    nllycmpwit.1 $e |- ( ph -> J e. Top ) $.
+    nllycmpwit.2 $e |- ( ph -> U e. J ) $.
+    nllycmpwit.3 $e |- ( ph -> P e. U ) $.
+    nllycmpwit.4 $e |- ( ph -> V e. J ) $.
+    nllycmpwit.5 $e |- ( ph -> P e. V ) $.
+    nllycmpwit.6 $e |- ( ph -> ( J |`t S ) e. Comp ) $.
+    nllycmpwit.7 $e |- ( ph -> V C_ S ) $.
+    nllycmpwit.8 $e |- ( ph -> S C_ U ) $.
+    $( A compact subset of an open set containing an open neighborhood of
+      a point supplies a compact neighborhood inside the given open set.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    nllycmpwit $p |- ( ph -> E. z e. ( ( ( nei ` J ) ` { P } ) i^i ~P U )
+      ( J |`t z ) e. Comp ) $=
+      ( cbvex4vw.vg wcel crest wss syl2anc csn cnei cfv cpw cin co ccmp cv wrex
+      cuni wa elssuni syl sstrd jca wceq eleq2 sseq1 anbi12d rspcev ctop elunii
+      wb eqid isneip mpbir2and cvv elexd elpw2g mpbird elind oveq2 eleq1d ) ADC
+      UAFUBUCUCZEUDZUEZQFDRUFZUGQZFBUHZRUFZUGQZBVPUIAVNVODADVNQZDFUJZSZCPUHZQZW
+      EDSZUKZPFUIZADEWCOAEFQZEWCSIEFULUMUNAGFQCGQZGDSZUKZWIKAWKWLLNUOWHWMPGFWEG
+      UPWFWKWGWLWEGCUQWEGDURUSUTTAFVAQCWCQZWBWDWIUKVCHACEQWJWNJICEFVBTPCFDWCWCV
+      DVETVFADVOQZDESZOAEVGQWOWPVCAEFIVHDEVGVIUMVJVKMWAVRBDVPVSDUPVTVQUGVSDFRVL
+      VMUTT $.
+  $}
+
+  ${
+    $d x y s u z ph $.
+    $d x y s u z J $.
+    $d x y s u z K $.
+    $d x y s u z F $.
+    hmeonllycmp.1 $e |- ( ph -> F e. ( J Homeo K ) ) $.
+    hmeonllycmp.2 $e |- ( ph -> K e. N-Locally Comp ) $.
+    $( Local compactness is preserved by homeomorphisms.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    hmeonllycmp $p |- ( ph -> J e. N-Locally Comp ) $=
+      ( vz vy.tru vx.wal vu wcel cv co ccmp wa syl wss adantr simpr syl2anc csn
+      v.vs ctop crest cnei cfv cpw cin wrex wral cnlly chmeo hmeocn cntop1 cima
+      ccn w3a hmeoima cuni wfn eqid cnf ffn elssuni fnfvima syl3anc nlly2i ccnv
+      cnima elunii simp1d elpreimad hmeocnvcn simp3d imacmp simp2d imass2 elpwi
+      wf wceq wf1 hmeof1o f1of1 f1imacnv sseqtrd nllycmpwit rexlimdva ralrimiva
+      wf1o ex mpd jca isnlly sylibr ) ACUCKZCGLUDMNKGHLZUACUEUFUFILZUGUHUIZHWQU
+      JZICUJZOCNUKZKAWOWTABCDUPMKZWOABCDULMKZXBEBCDUMPZBCDUNPZAWSICAWQCKZOZWRHW
+      QXGWPWQKZOZWPBUFZJLZKZXKUBLZQZDXMUDMNKZUQZJDUIZUBBWQUOZUGZUIZWRXIDXAKZXRD
+      KZXJXRKZXTXGYAXHAYAXFFRRXIXCXFYBXGXCXHAXCXFERRXGXFXHAXFSRZWQBCDURTXIBCUSZ
+      UTZWQYEQZXHYCXGYFXHAYFXFAYEDUSZBVSZYFAXBYIXDBCDYEYHYEVAZYHVAZVBPYEYHBVCPR
+      RZXIXFYGYDWQCVDPZXGXHSZYEWQBWPVEVFNJUBXJXRDVGVFXIXQWRUBXSXIXMXSKZOZXPWRJD
+      YPXKDKZOZXPWRYRXPOZGWPBVHZXMUOZWQCYTXKUOZYRWOXPYPWOYQXIWOYOXGWOXHAWOXFXER
+      RRRRYRXFXPYPXFYQXIXFYOYDRRRYRXHXPYPXHYQXIXHYOYNRRRYSXBYQUUBCKYRXBXPYPXBYQ
+      XIXBYOXGXBXHAXBXFXDRRRRRYRYQXPYPYQSRXKBCDVITYSYEWPXKBYRYFXPYPYFYQXIYFYOYL
+      RRRYRWPYEKZXPYPUUCYQXIUUCYOXIXHXFUUCYNYDWPWQCVJTRRRYSXLXNXOYRXPSZVKVLYSYT
+      DCUPMKZXOCUUAUDMNKYRUUEXPYPUUEYQXIUUEYOXGUUEXHAUUEXFAXCUUEEBCDVMPRRRRRYSX
+      LXNXOUUDVNXMYTDCVOTYSXNUUBUUAQYSXLXNXOUUDVPXKXMYTVQPYSUUAYTXRUOZWQYSXMXRQ
+      ZUUAUUFQYSYOUUGYRYOXPYPYOYQXIYOSRRXMXRVRPXMXRYTVQPYRUUFWQVTZXPYPUUHYQXIUU
+      HYOXIYEYHBWAZYGUUHXGUUIXHAUUIXFAYEYHBWIZUUIAXCUUJEBCDYEYHYJYKWBPYEYHBWCPR
+      RYMYEYHWQBWDTRRRWEWFWJWGWGWKWHWHWLINHGCWMWN $.
+  $}
+
+  ${
     hmeocld.h1 $e |- X = U. J $.
     $( Homeomorphisms preserve closedness.  (Contributed by Jeff Madsen,
        2-Sep-2009.)  (Proof shortened by Mario Carneiro, 25-Aug-2015.) $)
@@ -28301,6 +28712,91 @@ $( The relation "is homeomorphic to." $)
     WGGWEZVUHWGULUAUBFGLXQWLXRIVUEVUEUUHZXSXLAVUIVUJUWAUEVUEVUFVAIJUKUJULUA
     UBUWJUEFCGIJLVUEVUKQRYTXFAVUIVUJDFVPUEVUEVUGVAIKUKUJULUAUBUXFUEFDGIKLVU
     EVUKQSYTXFUUEYQHUUIIUUFUUG $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v A $.
+    $d u v B $.
+    $d u v D $.
+    $d u v G $.
+    $d u v J $.
+    $d u v K $.
+    $d u v L $.
+    $d u v M $.
+    $d u v x $.
+    $d x ph $.
+    $d x D $.
+    $d x G $.
+    $d x J $.
+    $d x K $.
+    $d x L $.
+    $d x M $.
+    txhmeosnd.1 $e |- ( ph -> D e. ( J Homeo ( K tX L ) ) ) $.
+    txhmeosnd.2 $e |- ( ph -> G e. ( L Homeo M ) ) $.
+    txhmeosnd.3 $e |- ( ph -> D = ( x e. U. J |-> <. A , B >. ) ) $.
+    txhmeosnd.4 $e |- ( ph -> K e. Top ) $.
+    txhmeosnd.5 $e |- ( ph -> L e. Top ) $.
+    $( Compose a homeomorphism onto a binary product with a change of
+      coordinates in its second factor.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    txhmeosnd $p |- ( ph -> ( x e. U. J |-> <. A , ( G ` B ) >. ) e. ( J
+      Homeo ( K tX M ) ) ) $=
+      ( cfv co wcel eqid syl vu vv cuni cv cid cres cop cmpo ccom ctx chmeo ccn
+      cmpt wf ctopon toptopon sylib idhmeo txhmeo hmeoco syl2anc hmeocn feqmptd
+      ctop cnf adantr simpr fvco3d cvv opex a1i fvmpt2d fveq2d eqtrd wceq df-ov
+      wa eqcomd cxp ffvelcdmd eqeltrrd txuni opelxp simpld simprd opeq1d opeq2d
+      eleqtrrd fveq2 ovmpo fvresi mpteq2dva ) AUAHUCZIUCZUBUAUDZUEWMUFZPZUBUDZF
+      PZUGZUHZEUIZBGUCZCDFPZUGZUMZGHJUJQZUKQZAXBBXCBUDZXBPZUMXFABXCXGUCZXBAXBGX
+      GULQRZXCXKXBUNAXBXHRZXLAEGHIUJQZUKQRZXAXNXGUKQRXMKAUAUBWPFHIHJWMWNWMSZWNS
+      ZAHWMUOPRZWPHHUKQRAHVDRZXRNHWMXPUPUQHWMURTLUSEXAGXNXGUTVAZXBGXGVBTXBGXGXC
+      XKXCSZXKSVETVCABXCXJXEAXIXCRZVQZXJCWPPZXDUGZXEYCXJCDXAQZYEYCXJCDUGZXAPZYF
+      YCXJXIEPZXAPYHYCXCXNUCZXIXAEAXCYJEUNZYBAEGXNULQRZYKAXOYLKEGXNVBTEGXNXCYJY
+      AYJSVETVFZAYBVGZVHYCYIYGXAABXCYGEVIMAYGVIRZYBYOACDVJVKVFVLZVMVNYCYFYHAYFY
+      HVOZYBYQACDXAVPVKVFVRVNYCCWMRZDWNRZYFYEVOYCYRYSYCYGWMWNVSZRYRYSVQYCYGYJYT
+      YCYIYGYJYPYCXCYJXIEYMYNVTWAAYTYJVOZYBAXSIVDRUUANOHIWMWNXPXQWBVAVFWHCDWMWN
+      WCUQZWDZYCYRYSUUBWEUACDUBWMWNWTYEXAYDWSUGWOCVOWQYDWSWOCWPWIWFWRDVOWSXDYDW
+      RDFWIWGXASYDXDVJWJVAVNYCYDCXDYCYRYDCVOUUCWMCWKTWFVNWLVNXTWA $.
+  $}
+
+  ${
+    $d x r s t q ph $.
+    $d x r s t q F $.
+    $d x r s t q B $.
+    $d x r s t q C $.
+    $d x r s t q V $.
+    ptsplithmeo.1 $e |- ( ph -> ( B u. { C } ) e. V ) $.
+    ptsplithmeo.2 $e |- ( ph -> F : ( B u. { C } ) --> Top ) $.
+    ptsplithmeo.3 $e |- ( ph -> C e. ( B u. { C } ) ) $.
+    ptsplithmeo.4 $e |- ( ph -> -. C e. B ) $.
+    $( Split off one coordinate of a topological product by restriction to
+      the remaining indices and evaluation at the distinguished index.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    ptsplithmeo $p |- ( ph -> ( x e. U. ( Xt_ ` F ) |-> <. ( x |` B ) , (
+      x ` C ) >. ) e. ( ( Xt_ ` F ) Homeo ( ( Xt_ ` ( F |` B ) ) tX ( F `
+      C ) ) ) ) $=
+      ( vq cfv co chmeo wcel wceq ctop eqid syl2anc syl vt vr v.vs cuni cv cres
+      cpt csn cop cmpt ccnv ctx wa cvv eqidd adantr simpr opeq2d sneqd cun cixp
+      wf ptuni eleqtrrd fveq2 unieqd fvixp snex a1i fvmptd ixpfn fnressn eqcomd
+      wfn eqtrd wi ctopon ffvelcdm toptopon sylib pt1hmeo fveq2d oveq2d hmeof1o
+      wf1o ffn f1ocnvfv mpd mpteq2dva cmpo wn c0 disjsn sylibr ptunhmeo hmeocnv
+      cin ptuncnv wss ssun1 ssexg fssres pttop hmeocn cntop2 txhmeosnd eqeltrrd
+      ccn ) ABEUGLZUDZBUEZCUFZXKDUHZUFZUADELZUDZDUAUEZUIZUHZUJZUKZLZUIZUJBXJXLD
+      XKLZUIZUJXIECUFZUGLZXOULMNMABXJYCYEAXKXJOZUMZYBYDXLYIYDXTLZXNPZYBYDPZYIYJ
+      DYDUIZUHZXNYIUAYDXSYNXPXTUNAXTXTPYHAXTUOUPYIXQYDPZUMZXRYMYPXQYDDYIYOUQURU
+      SYIXKKCXMUTZKUEZELZUDZVAZOZDYQOZYDXPOZYIXKXJUUAAYHUQAUUAXJPZYHAYQFOZYQQEV
+      BZUUEGHKYQEXIFXIRZVCSUPVDZAUUCYHIUPZKYQYTDXPXKYRDPYSXOYRDEVEVFVGSZAYNUNOZ
+      YHUULAYMVHVIUPVJYIXNYNYIXKYQVNZUUCXNYNPYIUUBUUMUUIKYQYTXKVKTUUJYQDXKVLSVM
+      VOYIXPEXMUFZUGLZUDZXTWEZUUDYKYLVPAUUQYHAXTXOUUONMZOZUUQAXTXODXOUIUHZUGLZN
+      MUURAUADXOUVAYQXPUVARIAXOQOZXOXPVQLOAUUGUUCUVBHIYQQDEVRSXOXPXPRZVSVTWAAUU
+      OUVAXONAUUNUUTUGAEYQVNZUUCUUNUUTPAUUGUVDHYQQEWFTIYQDEVLSWBWCVDZXTXOUUOXPU
+      UPUVCUUPRZWDTUPUUKXPUUPYDXNXTWGSWHURWIABXLXNUBYGUDZUUPUCUBUEUCUEUTWJZUKZY
+      AXIYGUUOXOAUVHYGUUOULMZXINMOUVIXIUVJNMOAUBCXMUCYQEUVHXIYGUUOFUVGUUPUVGRZU
+      VFUUHYGRZUUORZUVHRZGHAYQUOZADCOWKCXMWQWLPJCDWMWNZWOUVHUVJXIWPTAUUSYAUUOXO
+      NMOUVEXTXOUUOWPTAUBCXMUCBYQEUVHXIYGUUOFUVGUUPUVKUVFUUHUVLUVMUVNGHUVOUVPWR
+      ACUNOZCQYFVBZYGQOACYQWSZUUFUVQUVSACXMWTVIZGCYQFXASAUUGUVSUVRHUVTYQQCEXBSC
+      YFUNXCSAXTXOUUOXHMOZUUOQOAUUSUWAUVEXTXOUUOXDTXTXOUUOXETXFXG $.
   $}
 
   ${
@@ -34533,6 +35029,78 @@ $)
   $}
 
   ${
+    $d x y j k ph $.
+    $d x y j k A $.
+    $d x y j k B $.
+    $d x y j k F $.
+    $d x y j k V $.
+    ptunnllycmp.1 $e |- ( ph -> ( A u. B ) e. V ) $.
+    ptunnllycmp.2 $e |- ( ph -> F : ( A u. B ) --> Top ) $.
+    ptunnllycmp.3 $e |- ( ph -> ( A i^i B ) = (/) ) $.
+    ptunnllycmp.4 $e |- ( ph -> ( Xt_ ` ( F |` A ) ) e. N-Locally Comp ) $.
+    ptunnllycmp.5 $e |- ( ph -> ( Xt_ ` ( F |` B ) ) e. N-Locally Comp ) $.
+    $( Local compactness of a product from local compactness on two
+      disjoint blocks of indices.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ptunnllycmp $p |- ( ph -> ( Xt_ ` F ) e. N-Locally Comp ) $=
+      ( vx.wal vy.tru vj vk cpt cfv cv co wcel eqid cres cuni cun cmpo ccnv ctx
+      chmeo eqidd ptunhmeo hmeocnv ccmp cnlly txcmp txnlly syl2anc hmeonllycmp
+      syl ) AKDBUAOPZUBZDCUAOPZUBZLKQLQUCUDZUEZDOPZURUTUFRZAVBVEVDUGRSVCVDVEUGR
+      SAKBCLBCUCZDVBVDURUTEUSVAUSTVATVDTURTUTTVBTFGAVFUHHUIVBVEVDUJUQAURUKULZSU
+      TVGSVEVGSIJUKURUTMNMQNQUMUNUOUP $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x F $.
+    $d x I $.
+    $d x C $.
+    ptsnnllycmp.1 $e |- ( ph -> F : I --> Top ) $.
+    ptsnnllycmp.2 $e |- ( ph -> C e. I ) $.
+    ptsnnllycmp.3 $e |- ( ph -> ( F ` C ) e. N-Locally Comp ) $.
+    $( Local compactness of a singleton subproduct.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    ptsnnllycmp $p |- ( ph -> ( Xt_ ` ( F |` { C } ) ) e. N-Locally Comp ) $=
+      ( vx.wal csn cres cpt cfv cop ccmp wcel ctop syl chmeo co eqid cnlly wceq
+      wfn wf ffn fnressn syl2anc fveq2d cuni cv cmpt ccnv ctopon toptopon sylib
+      nllytop pt1hmeo hmeocnv hmeonllycmp eqeltrd ) ACBIJZKLBBCLZMIZKLZNUAZAVAV
+      CKACDUCZBDOVAVCUBADPCUDVFEDPCUEQFDBCUFUGUHAHVBUIZBHUJMIUKZULZVDVBAVHVBVDR
+      SOVIVDVBRSOAHBVBVDDVGVDTFAVBPOZVBVGUMLOAVBVEOVJGNVBUPQVBVGVGTUNUOUQVHVBVD
+      URQGUSUT $.
+  $}
+
+  ${
+    $d x y z g ph $.
+    $d x y z g I $.
+    $d x y z g F $.
+    ptfinllycmp.1 $e |- ( ph -> I e. Fin ) $.
+    ptfinllycmp.2 $e |- ( ph -> F : I --> N-Locally Comp ) $.
+    $( A finite product of locally compact spaces is locally compact.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    ptfinllycmp $p |- ( ph -> ( Xt_ ` F ) e. N-Locally Comp ) $=
+      ( cres cpt cfv ccmp wceq wf fveq2d wcel a1i cvv syl2anc wss adantr ctop
+      c0 vx.wal vy.tru vz cbvex4vw.vg wfn ffn syl fnresdm csn cun reseq2 eleq1d
+      cnlly cv res0 cha f0 pthaus ptcmp hausllycmp eqeltrd cdif wa simpr simpld
+      0ex simprd eldif sylib snssd unssd cfn elexd ssexg nllytop fss fssres cin
+      wn ssriv disjsn ssun1 resabs1 ffvelcdm ptsnnllycmp ptunnllycmp findcard2d
+      sylibr ssun2 ex eqeltrrd ) ABCFZGHZBGHIUMZAWLBGABCUEZWLBJACWNBKZWOECWNBUF
+      UGCBUHUGLABUAUNZFZGHZWNMBTFZGHZWNMBUBUNZFZGHZWNMZBXBUCUNZUIZUJZFZGHZWNMZW
+      MWNMUACUBUCWQTJZWSXAWNXLWRWTGWQTBUKLULWQXBJZWSXDWNXMWRXCGWQXBBUKLULWQXHJZ
+      WSXJWNXNWRXIGWQXHBUKLULWQCJZWSWMWNXOWRWLGWQCBUKLULAXATGHZWNAWTTGWTTJABUON
+      LAXPUPMZXPIMZXPWNMATOMZTUPTKZXQXSAVFNZXTAUPUQNTTOURPAXSTITKZXRYAYBAIUQNTT
+      OUSPXPUTPVAAXBCQZXFCXBVBMZVCZVCZXEXKYFXEVCZXBXGXIOYFXHOMZXEYFXHCQZCOMZYHY
+      FXBXGCYFYCYDAYEVDZVEYFXFCYFXFCMZXFXBMVSZYFYDYLYMVCYFYCYDYKVGXFCXBVHVIZVEZ
+      VJVKZAYJYEACVLDVMRXHCOVNPRYFXHSXIKZXEYFCSBKZYIYQAYRYEAWPWNSQZYREYSAUDWNSI
+      UDUNVOVTNCWNSBVPPRZYPCSXHBVQPRYFXBXGVRTJZXEYFYMUUAYFYLYMYNVGXBXFWAWHRYGXI
+      XBFZGHZXDWNYFUUCXDJZXEAUUDYEAUUBXCGAXBXHQZUUBXCJUUEAXBXGWBNBXBXHWCUGLRRYF
+      XEVDVAYFXIXGFZGHZWNMXEYFUUGBXGFZGHZWNAUUGUUIJYEAUUFUUHGAXGXHQZUUFUUHJUUJA
+      XGXBWINBXGXHWCUGLRYFXFBCYTYOYFWPYLXFBHWNMAWPYEERYOCWNXFBWDPWEVARWFWJDWGWK
+      $.
+  $}
+
+  ${
     $d k ph $.
     $d k I $.
     $d k F $.
@@ -36385,6 +36953,93 @@ $)
   $}
 
   ${
+    $d x l ph $.
+    $d x l G $.
+    $d x l H $.
+    $d x l D $.
+    $d x l J $.
+    $d x l L $.
+    tgpghmcmprep.1 $e |- ( ph -> J e. ( G GrpHom H ) ) $.
+    tgpghmcmprep.2 $e |- ( ph -> L = ( `' J " { ( 0g ` H ) } ) ) $.
+    tgpghmcmprep.3 $e |- ( ph -> J : ( Base ` G ) -onto-> ( Base ` H ) ) $.
+    tgpghmcmprep.4 $e |- ( ph -> G e. TopGrp ) $.
+    tgpghmcmprep.5 $e |- ( ph -> H e. TopGrp ) $.
+    tgpghmcmprep.6 $e |- ( ph -> J e. ( ( TopOpen ` G ) Cn ( TopOpen ` H )
+      ) ) $.
+    tgpghmcmprep.7 $e |- ( ph -> D C_ ( Base ` G ) ) $.
+    tgpghmcmprep.8 $e |- ( ph -> ( ( TopOpen ` G ) |`t D ) e. Comp ) $.
+    tgpghmcmprep.9 $e |- ( ( ph /\ x e. ( Base ` G ) ) -> E. l e. L ( l (
+      +g ` G ) x ) e. D ) $.
+    $( A continuous surjective group homomorphism has compact target if
+      every coset of its kernel meets a fixed compact set.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    tgpghmcmprep $p |- ( ph -> ( TopOpen ` H ) e. Comp ) $=
+      ( cfv wcel adantr ctopn crest co ccmp cuni cres wfo ccn cima wfun cdm wss
+      cbs wf fof syl ffun fdm sseqtrrd fores syl2anc eqidd fimassd foima nfv cv
+      wceq wa cplusg wrex cghm c0g csn ccnv simpr eleqtrd wfn wb elpreima mpbid
+      simpld simprd elsnd ghmzeroaddl fnfvima syl3anc eqeltrrd ex rexlimdva mpd
+      ffnd funimassd eqsstrrd eqssd ctopon ctgp eqid tgptopon toponuni foeq123d
+      eqtrd sseqtrd cnrest cncmp ) ADUARZCUBUCZUDSCEUARZUEZFCUFZUGZXIXFXGUHUCSZ
+      XGUDSPACFCUIZXIUGZXJAFUJZCFUKZULXMADUMRZEUMRZFUNZXNAXPXQFUGZXRKXPXQFUOUPZ
+      XPXQFUQUPZACXPXOOAXRXOXPVGXTXPXQFURUPUSCFUTVAACCXLXHXIXIAXIVBACVBAXLXQXHA
+      XLXQAXPXQFCXTVCAXQFXPUIZXLAXSYBXQVGKXPXQFVDUPABXPXLFABVEYAABVFZXPSZVHZHVF
+      ZYCDVIRUCZCSZHGVJYCFRZXLSZQYEYHYJHGYEYFGSZVHZYHYJYLYHVHZYGFRZYIXLYLYNYIVG
+      YHYLFDEYFYCYEFDEVKUCSZYKAYOYDITTYLYFXPSZYFFRZEVLRZVMZSZYLYFFVNYSUIZSZYPYT
+      VHZYLYFGUUAYEYKVOYEGUUAVGZYKAUUDYDJTTVPYLFXPVQZUUBUUCVRYEUUEYKAUUEYDAXPXQ
+      FXTWKTTZXPYFYSFVSUPVTZWAYEYDYKAYDVOTYLYQYRYLYPYTUUGWBWCWDTYMUUECXPULZYHYN
+      XLSYLUUEYHUUFTYLUUHYHYEUUHYKAUUHYDOTTTYLYHVOXPCFYGWEWFWGWHWIWJWLWMWNAXGXQ
+      WORSZXQXHVGAEWPSUUIMEXGXQXGWQXQWQWRUPXQXGWSUPXAWTVTAFXEXGUHUCSCXEUEZULXKN
+      ACXPUUJOAXEXPWORSZXPUUJVGADWPSUUKLDXEXPXEWQXPWQWRUPXPXEWSUPXBCFXEXGUUJUUJ
+      WQXCVAXIXFXGCXHXHWQXDWF $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y G $.
+    $d x y H $.
+    $d x y J $.
+    $d x y A $.
+    $d x y F $.
+    $d x y D $.
+    tgpghmcmpimg.1 $e |- ( ph -> J e. ( G GrpHom H ) ) $.
+    tgpghmcmpimg.2 $e |- ( ph -> ran F = ( `' J " { ( 0g ` H ) } ) ) $.
+    tgpghmcmpimg.3 $e |- ( ph -> J : ( Base ` G ) -onto-> ( Base ` H ) ) $.
+    tgpghmcmpimg.4 $e |- ( ph -> H e. TopGrp ) $.
+    tgpghmcmpimg.5 $e |- ( ph -> J e. ( ( TopOpen ` G ) Cn ( TopOpen ` H )
+      ) ) $.
+    tgpghmcmpimg.6 $e |- ( ph -> F : A --> ( Base ` G ) ) $.
+    tgpghmcmpimg.7 $e |- ( ph -> A. x e. ( Base ` G ) E. y e. A ( x ( -g `
+      G ) ( F ` y ) ) e. D ) $.
+    tgpghmcmpimg.8 $e |- ( ph -> ( ( TopOpen ` G ) |`t D ) e. Comp ) $.
+    $( A continuous surjective group homomorphism has compact target if
+      subtracting elements of its parametrized kernel brings every point
+      into a fixed compact set.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    tgpghmcmpimg $p |- ( ph -> ( TopOpen ` H ) e. Comp ) $=
+      ( cfv wcel adantr ctopn cima crest co ccmp cbs crn wss imassrn a1i wfn cv
+      cuni wral wfo wf fof syl ffnd csg wrex r19.21bi wceq cghm simpr ffvelcdmd
+      wa c0g eqid ghmsub syl3anc csn fnfvelrn syl2anc eleqtrd wb elpreima mpbid
+      ccnv simprd elsnd oveq2d eqtrd cgrp ctgp tgpgrp ghmgrp1 grpsubcl fnfvimad
+      grpsubid1 eqeltrrd rexlimdva mpd ralrimiva fnfvrnss eqssd ctopon tgptopon
+      ex forn toponuni ctop topontop restid ccn imacmp ) AHUARZIEUBZUCUDZXGUEAX
+      IXGXGUMZUCUDZXGAXHXJXGUCAXHHUFRZXJAXHIUGZXLAXHXMXHXMUHAIEUIUJAIGUFRZUKZBU
+      LZIRZXHSZBXNUNXMXHUHAXNXLIAXNXLIUOZXNXLIUPZLXNXLIUQURZUSZAXRBXNAXPXNSZVGZ
+      XPDULZFRZGUTRZUDZESZDCVAZXRAYJBXNPVBYDYIXRDCYDYECSZVGZYIXRYLYIVGZYHIRZXQX
+      HYLYNXQVCYIYLYNXQHVHRZHUTRZUDZXQYLYNXQYFIRZYPUDZYQYLIGHVDUDSZYCYFXNSZYNYS
+      VCYDYTYKAYTYCJTTYDYCYKAYCVEZTZYLCXNYEFYDCXNFUPZYKAUUDYCOTTYDYKVEZVFZXNGHX
+      PIYGYPYFXNVIZYGVIZYPVIZVJVKYLYRYOXQYPYLYRYOYLUUAYRYOVLZSZYLYFIVSUUJUBZSZU
+      UAUUKVGZYLYFFUGZUULYLFCUKZYKYFUUOSYDUUPYKAUUPYCACXNFOUSTTUUECYEFVMVNYDUUO
+      UULVCZYKAUUQYCKTTVOYLXOUUMUUNVPYDXOYKAXOYCYBTTZXNYFUUJIVQURVRVTWAWBWCYLHW
+      DSZXQXLSZYQXQVCYDUUSYKAUUSYCAHWESZUUSMHWFURTTYDUUTYKYDXNXLXPIAXTYCYATUUBV
+      FTXLHYPXQYOXLVIZYOVIUUIWJVNWCTYMXNYHEIYLXOYIUURTYLYHXNSZYIYLGWDSZYCUUAUVC
+      YDUVDYKAUVDYCAYTUVDJGHIWGURTTUUCUUFXNGYGXPYFUUGUUHWHVKTYLYIVEWIWKWSWLWMWN
+      BXNXHIWOVNWPAXSXMXLVCLXNXLIWTURWCAXGXLWQRSZXLXJVCAUVAUVEMHXGXLXGVIUVBWRUR
+      ZXLXGXAURWCWBAXGXBSZXKXGVCAUVEUVGUVFXLXGXCURXGXBXJXJVIXDURWCAIGUARZXGXEUD
+      SUVHEUCUDUESXIUESNQEIUVHXGXFVNWK $.
+  $}
+
+  ${
     $d t ph $.
     $d t d A $.
     $d t d B $.
@@ -36438,6 +37093,243 @@ $)
       AIEVITZJWJWLEBXOXEXFXORZVJSVKVLAYAXOWJOYBWJEXOXEYCVMTJVNAWNWJVOFWJVPZXOFO
       ZXPWOOAWJWJWNAWJWJWNVQWJWJWNVRABCEYBJVSWJWJWNVTTWCAFEWAMOZYDAFEWDMOYFLFEW
       BTZWJFEXEWETAYFYEYGFEXOYCWFTWJFWNXOWGWHWIVB $.
+  $}
+
+  ${
+    $d j x y u t d ph $.
+    $d j x y u t d N $.
+    $d j x y u t d G $.
+    tgpcoslocal.1 $e |- ( ph -> G e. TopGrp ) $.
+    tgpcoslocal.2 $e |- ( ph -> ( TopOpen ` G ) e. Haus ) $.
+    tgpcoslocal.3 $e |- ( ph -> N e. ( TopOpen ` G ) ) $.
+    tgpcoslocal.4 $e |- ( ph -> ( ( TopOpen ` G ) |`t N ) e. Comp ) $.
+    tgpcoslocal.5 $e |- ( ph -> N e. ( NrmSGrp ` G ) ) $.
+    $( A Hausdorff topological group with a compact open normal subgroup
+      is locally compact.  Use the open cover by its cosets.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    tgpcoslocal $p |- ( ph -> ( TopOpen ` G ) e. N-Locally Comp ) $=
+      ( vy.tru vu vd cfv ccmp wcel cv crest co wa eqid adantr vt vj ctopn cnlly
+      vx.wal clly ctop wrex cuni wral ctopon ctgp tgptopon topontop cplusg cmpt
+      cbs syl cima crab simpr wceq toponuni eleqtrrd oveq2 eleq1d elrab2 sylibr
+      jca tgpcosbasic simpld sylib simprd cha resthaus syl2anc hausllycmp eleq2
+      cnsg anbi12d rspcev ralrimiva nllyrest islly2 mpbir2and nllyidm eleqtrdi
+      ) ABUCLZMUDZUFZWIAWHWJNWHUGNZIOZJOZNZWHWMPQZWINZRZJWHUHZIWHUIZUJAWHBUQLZU
+      KLNZWKABULNZXADBWHWTWHSWTSUMURZWTWHUNURAWRIWSAWLWSNZRZUAWTWLUAOBUOLQUPCUS
+      ZWHNZWLXFNZWHXFPQZWINZRZWRXEXGXIMNZXEXFWHKOZPQZMNZKWHUTZNZXGXLRXEXQXHXEWL
+      UAXPBCKXPSZAXBXDDTXEWLWSWTAXDVAAWTWSVBZXDAXAXSXCWTWHVCURTVDACXPNZXDACWHNZ
+      WHCPQZMNZRXTAYAYCFGVIXOYCKCWHXPXMCVBXNYBMXMCWHPVEVFXRVGVHTACBVSLNXDHTVJZV
+      KXOXLKXFWHXPXMXFVBXNXIMXMXFWHPVEVFXRVGVLZVKZXEXHXJXEXQXHYDVMXEXIVNNZXLXJX
+      EWHVNNZXGYGAYHXDETYFXFWHWHVOVPXEXGXLYEVMXIVQVPVIWQXKJXFWHWMXFVBZWNXHWPXJW
+      MXFWLVRYIWOXIWIWMXFWHPVEVFVTWAVPWBAUEWIIJUBWHWSAUBOZWINZUEOZYJNZRZRZYKYMY
+      JYLPQWINYOYKYMAYNVAZVKYOYKYMYPVMMYLYJWCVPWSSWDWEMWFWG $.
+  $}
+
+  ${
+    $d x y z u d t ph $.
+    $d x y z u d t F $.
+    $d x y z u d t G $.
+    $d x y z u d t N $.
+    $d x y z u d t Y $.
+    $d x y z u d t V $.
+    tgpcoscn.1 $e |- ( ph -> G e. TopGrp ) $.
+    tgpcoscn.2 $e |- ( ph -> F : ( Base ` G ) --> Y ) $.
+    tgpcoscn.3 $e |- ( ph -> Y e. V ) $.
+    tgpcoscn.4 $e |- ( ph -> N e. ( TopOpen ` G ) ) $.
+    tgpcoscn.5 $e |- ( ph -> ( ( TopOpen ` G ) |`t N ) e. Comp ) $.
+    tgpcoscn.6 $e |- ( ph -> N e. ( NrmSGrp ` G ) ) $.
+    tgpcoscn.7 $e |- ( ( ( ph /\ x e. ( Base ` G ) ) /\ y e. N ) -> ( F `
+      ( x ( +g ` G ) y ) ) = ( F ` x ) ) $.
+    $( A function constant on left cosets of a compact open normal
+      subgroup is continuous into the discrete topology.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    tgpcoscn $p |- ( ph -> F e. ( ( TopOpen ` G ) Cn ~P Y ) ) $=
+      ( vz cfv wcel cv wceq vu vt vd ctopn cbs ctgp ctopon eqid tgptopon syl wa
+      cplusg cmpt cima wral wrex crest ccmp crab adantr simpr jca eleq1d elrab2
+      co oveq2 sylibr cnsg tgpcosbasic simpld sylib simprd csubg nsgsubg subgss
+      wss sseldd ovex fvmpt fveq2d eqtrd ralrimiva wfn fnmpti a1i eqeq1d ralima
+      wb fveq2 syl2anc mpbird id eleq2d raleqdv anbi12d rspcev cndisloc ) ABPUA
+      DEUDQZGEUEQZHAEUFRZWRWSUGQRIEWRWSWRUHWSUHZUIUJJKABSZWSRZUKZUBWSXBUBSZEULQ
+      ZVEZUMZFUNZWRRZXBXIRZPSZDQZXBDQZTZPXIUOZUKZXBUASZRZXOPXRUOZUKZUAWRUPXDXJW
+      RXIUQVEZURRZXDXIWRUCSZUQVEZURRZUCWRUSZRZXJYCUKXDYHXKXDXBUBYGEFUCYGUHZAWTX
+      CIUTAXCVAAFYGRZXCAFWRRZWRFUQVEZURRZUKYJAYKYMLMVBYFYMUCFWRYGYDFTYEYLURYDFW
+      RUQVFVCYIVDVGUTAFEVHQRZXCNUTVIZVJYFYCUCXIWRYGYDXITYEYBURYDXIWRUQVFVCYIVDV
+      KVJXDXKXPXDYHXKYOVLXDXPCSZXHQZDQZXNTZCFUOZXDYSCFXDYPFRZUKZYRXBYPXFVEZDQXN
+      UUBYQUUCDUUBYPWSRYQUUCTUUBFWSYPXDFWSVPZUUAAUUDXCAFEVMQRZUUDAYNUUENFEVNUJW
+      SFEXAVOUJUTZUTXDUUAVAVQUBYPXGUUCWSXHXEYPXBXFVFXHUHZXBYPXFVRVSUJVTOWAWBXDX
+      HWSWCZUUDXPYTWHAUUHXCUUHAUBWSXGXHXBXEXFVRUUGWDWEUTUUFXOYSPWSFCXHXLYQTXMYR
+      XNXLYQDWIWFWGWJWKVBYAXQUAXIWRXRXITZXSXKXTXPUUIXRXIXBUUIWLZWMUUIXOPXRXIUUJ
+      WNWOWPWJWQ $.
+  $}
+
+  ${
+    $d x y o k d ph $.
+    $d x y o k d G $.
+    $d x y o k d H $.
+    $d x y o k d B $.
+    $d x y o k d P $.
+    $d x y o k d J $.
+    tgpabelbasis.1 $e |- ( ph -> G e. TopGrp ) $.
+    tgpabelbasis.2 $e |- ( ph -> H e. Abel ) $.
+    tgpabelbasis.3 $e |- ( ph -> ( Base ` G ) = ( Base ` H ) ) $.
+    tgpabelbasis.4 $e |- ( ph -> ( +g ` G ) = ( +g ` H ) ) $.
+    tgpabelbasis.5 $e |- ( ph -> ( TopOpen ` G ) = J ) $.
+    tgpabelbasis.6 $e |- ( ph -> P = ( 0g ` H ) ) $.
+    tgpabelbasis.7 $e |- ( ph -> J e. Haus ) $.
+    tgpabelbasis.8 $e |- ( ph -> J e. 2ndc ) $.
+    tgpabelbasis.9 $e |- ( ph -> B e. J ) $.
+    tgpabelbasis.10 $e |- ( ph -> ( J |`t B ) e. Comp ) $.
+    tgpabelbasis.11 $e |- ( ph -> B e. ( SubGrp ` H ) ) $.
+    tgpabelbasis.12 $e |- ( ( ( ph /\ o e. J ) /\ P e. o ) -> E. k e. ( {
+      d e. J | ( J |`t d ) e. Comp } i^i ( SubGrp ` H ) ) k C_ o ) $.
+    $( Transport the compact open subgroup basis and the designated
+      subgroup of an abelian group to a structure with the same base and
+      group law.  The transported subgroups are normal.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      29-Dec-2026.) $)
+    tgpabelbasis $p |- ( ph -> ( ( G e. Abel /\ ( TopOpen ` G ) e. Haus /\
+      ( TopOpen ` G ) e. 2ndc ) /\ B e. ( { d e. ( TopOpen ` G ) | ( (
+      TopOpen ` G ) |`t d ) e. Comp } i^i ( NrmSGrp ` G ) ) /\ A. o e. (
+      TopOpen ` G ) ( ( 0g ` G ) e. o -> E. k e. ( { d e. ( TopOpen ` G )
+      | ( ( TopOpen ` G ) |`t d ) e. Comp } i^i ( NrmSGrp ` G ) ) k C_ o )
+      ) ) $=
+      ( vx.wal vy.tru cabl wcel ctopn cfv cha c2ndc w3a cv crest ccmp crab cnsg
+      co cin c0g wss wrex wi wral cbs eqidd cplusg oveqd adantr ablpropd mpbird
+      wceq wa eqeltrd 3jca eleqtrrd oveq1d jca oveq2 eleq1d elrab sylibr ablnsg
+      csubg syl ctgp cgrp tgpgrp ablgrp subgpropd eqtrd grpidpropd eqcomd simpr
+      elin eqeltrrd eleqtrd ex mpd wb rabeqbidv ineq12d rexeqdv ralrimiva ) AFU
+      DUEZFUFUGZUHUEZXDUIUEZUJBXDIUKZULUPZUMUEZIXDUNZFUOUGZUQZUEZFURUGZEUKZUEZD
+      UKXOUSZDXLUTZVAZEXDVBAXCXEXFAXCGUDUEZKAUBFVCUGZUCFGAYAVDZLAUBUKZUCUKZFVEU
+      GZUPYCYDGVEUGZUPVJYCYAUEYDYAUEVKAYEYFYCYDMVFVGZVHVIZAXDHUHNPVLAXDHUINQVLV
+      MABXJUEZBXKUEZVKXMAYIYJABXDUEZXDBULUPZUMUEZVKYIAYKYMABHXDRNVNAYLHBULUPUMA
+      XDHBULNVOSVLVPXIYMIBXDXGBVJXHYLUMXGBXDULVQVRVSVTABGWBUGZXKTAXKFWBUGZYNAXC
+      XKYOVJYHFWAWCAFGAFWDUEFWEUEJFWFWCAXTGWEUEKGWGWCLMWHWIZVNVPBXJXKWMVTAXSEXD
+      AXOXDUEZVKZXPXRYRXPVKZXRXQDHXGULUPZUMUEZIHUNZYNUQZUTZYSCXOUEZUUDYSXNCXOYR
+      XNCVJZXPAUUFYQAXNGURUGZCAUBYAUCFGYBLYGWJACUUGOWKWIVGVGYRXPWLWNYRUUEUUDVAZ
+      XPYRXOHUEZUUHYRXOXDHAYQWLAXDHVJYQNVGWOAUUIUUHVAYQAUUIUUHAUUIVKUUEUUDUAWPW
+      PVGWQVGWQYRXRUUDWRZXPAUUJYQAXQDXLUUCAXJUUBXKYNAXIUUAIXDHNAXHYTUMAXDHXGULN
+      VOVRWSYPWTXAVGVGVIWPXBVM $.
+  $}
+
+  ${
+    $d x y u ph $.
+    $d x y u G $.
+    $d x y u F $.
+    $d x y u D $.
+    tgpcndistube.1 $e |- ( ph -> G e. TopGrp ) $.
+    tgpcndistube.2 $e |- ( ph -> F e. ( ( TopOpen ` G ) Cn ~P CC ) ) $.
+    tgpcndistube.3 $e |- ( ph -> D C_ ( Base ` G ) ) $.
+    tgpcndistube.4 $e |- ( ph -> ( ( TopOpen ` G ) |`t D ) e. Comp ) $.
+    $( For a locally constant complex function on a topological group,
+      sufficiently small right translations preserve its values throughout
+      a given compact set.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    tgpcndistube $p |- ( ph -> E. u e. ( TopOpen ` G ) ( ( 0g ` G ) e. u
+      /\ A. x e. D A. y e. u ( F ` ( x ( +g ` G ) y ) ) = ( F ` x ) ) ) $=
+      ( cfv wcel wceq wa co syl syl2anc adantr eqtrd c0g cv cop cplusf ccom cbs
+      c1st cxp cres wral ctopn wrex cplusg ctop ctgp tgptopon topontop toponuni
+      ctopon eqid cuni sseqtrd ctx ccn cpw tgpcn cnco tx1cn cgrp tgpgrp grpidcl
+      cc eleqtrd txtopon cnf2 syl3anc wss simpr sseldd opelxpi fvco3d df-ov a1i
+      wf eqcomd plusfval fveq2d grprid fvresd op1stg ralrimiva elssuni sseqtrrd
+      txtubedis eqeq12d ralbidva anbi2d rexbidva mpbid ) AGUALZDUBZMZBUBZCUBZUC
+      ZFGUDLZUEZLZXEFUGGUFLZXIUHZUIZUEZLZNZCXAUJZBEUJZOZDGUKLZULXBXCXDGUMLZPZFL
+      ZXCFLZNZCXAUJZBEUJZOZDXRULABWTCDEXRXRXGXLAXRXIUSLMZXRUNMAGUOMZYGHGXRXIXRU
+      TZXIUTZUPQZXIXRUQQZYLAEXIXRVAZJAYGXIYMNZYKXIXRURQZVBKAXFXRXRVCPZXRVDPZMZF
+      XRVLVEZVDPMZXGYPYSVDPZMAYHYRHXFGXRYIXFUTZVFQZIXFFYPXRYSVGRAXKYQMZYTXLUUAM
+      AYGYGUUDYKYKXRXRXIXIVHRZIXKFYPXRYSVGRAWTXIYMAGVIMZWTXIMZAYHUUFHGVJQZXIGWT
+      YJWTUTZVKQZYOVMAXCWTUCZXGLZUUKXLLZNBEAXCEMZOZUULYBUUMUUOUULXCWTXSPZFLZYBU
+      UOUULUUKXFLZFLUUQUUOXJXIUUKFXFAXJXIXFWDZUUNAYPXJUSLMZYGYRUUSAYGYGUUTYKYKX
+      RXRXIXIVNRZYKUUCXFYPXRXJXIVOVPZSUUOXCXIMZUUGUUKXJMUUOEXIXCAEXIVQZUUNJSAUU
+      NVRVSZAUUGUUNUUJSZXCWTXIXIVTRZWAUUOUURUUPFUUOUURXCWTXFPZUUPUUOUVHUURAUVHU
+      URNZUUNUVIAXCWTXFWBWCSWEUUOUVCUUGUVHUUPNUVEUVFXIXSXFGXCWTYJXSUTZUUBWFRTWG
+      TUUOUUPXCFUUOUUFUVCUUPXCNAUUFUUNUUHSUVEXIXSGXCWTYJUVJUUIWHRWGTUUOUUMYBUUO
+      UUMUUKXKLZFLYBUUOXJXIUUKFXKAXJXIXKWDZUUNAUUTYGUUDUVLUVAYKUUEXKYPXRXJXIVOV
+      PZSUVGWAUUOUVKXCFUUOUVKUUKUGLZXCUUOUUKXJUGUVGWIUUOUVCUUGUVNXCNUVEUVFXCWTX
+      IXIWJRTWGTWETWKWNAXQYFDXRAXAXRMZOZXPYEXBUVPXOYDBEUVPUUNOZXNYCCXAUVQXDXAMZ
+      OZXHYAXMYBUVSXHXEXFLZFLYAUVSXJXIXEFXFUVQUUSUVRUVPUUSUUNAUUSUVOUVBSSSUVSUV
+      CXDXIMZXEXJMUVSEXIXCUVQUVDUVRUVPUVDUUNAUVDUVOJSSSUVQUUNUVRUVPUUNVRSVSZUVS
+      XAXIXDUVQXAXIVQZUVRUVPUWCUUNUVPXAYMXIUVPUVOXAYMVQAUVOVRXAXRWLQAYNUVOYOSWM
+      SSUVQUVRVRVSZXCXDXIXIVTRZWAUVSUVTXTFUVSUVTXCXDXFPZXTUVSUWFUVTUVQUWFUVTNZU
+      VRUVPUWGUUNAUWGUVOUWGAXCXDXFWBWCSSSWEUVSUVCUWAUWFXTNUWBUWDXIXSXFGXCXDYJUV
+      JUUBWFRTWGTUVSXMXEXKLZFLYBUVSXJXIXEFXKUVQUVLUVRUVPUVLUUNAUVLUVOUVMSSSUWEW
+      AUVSUWHXCFUVSUWHXEUGLZXCUVSXEXJUGUWEWIUVSUVCUWAUWIXCNUWBUWDXCXDXIXIWJRTWG
+      TWOWPWPWQWRWS $.
+  $}
+
+  ${
+    $d o k d i j u x y p q ph $.
+    $d o k d i j u x y p q G $.
+    $d o k d i j u x y p q F $.
+    tgpcndisnb.1 $e |- ( ph -> G e. TopGrp ) $.
+    tgpcndisnb.2 $e |- ( ph -> F e. ( ( TopOpen ` G ) Cn ~P CC ) ) $.
+    tgpcndisnb.3 $e |- ( ph -> ( ( TopOpen ` G ) |`t ( F supp 0 ) ) e.
+      Comp ) $.
+    tgpcndisnb.4 $e |- ( ph -> A. o e. ( TopOpen ` G ) ( ( 0g ` G ) e. o
+      -> E. k e. ( { d e. ( TopOpen ` G ) | ( ( TopOpen ` G ) |`t d ) e.
+      Comp } i^i ( NrmSGrp ` G ) ) k C_ o ) ) $.
+    $( On a topological group with a neighborhood basis of compact open
+      normal subgroups at the identity, a locally constant complex
+      function with compact support is constant on the cosets of some such
+      subgroup.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    tgpcndisnb $p |- ( ph -> E. k e. ( { d e. ( TopOpen ` G ) | ( (
+      TopOpen ` G ) |`t d ) e. Comp } i^i ( NrmSGrp ` G ) ) A. x e. ( Base
+      ` G ) A. y e. k ( F ` ( x ( +g ` G ) y ) ) = ( F ` x ) ) $=
+      ( cfv cv wcel co wceq wral cc adantr vu vi vj vp vq cplusg csupp wa ctopn
+      c0g cc0 wrex cbs crest ccmp crab cnsg cin cdm wss suppssdm a1i wfn ctopon
+      wf cpw ccn ctgp eqid tgptopon syl cvv cnex distopon cnf2 syl3anc ffn fndm
+      sseqtrd tgpcndistube simpr simpld eleq2 sseq2 rexbidv imbi12d rspcdva mpd
+      wi cgrp tgpgrp csubg elin2d nsgsubg 0cn simprd oveq1 fveq2d fveq2 eqeq12d
+      ralbidv cbvralvw oveq2 eqeq1d bitri sylib grpsupptr ralrimiva ex reximdva
+      ralbii rexlimdva ) AGUJMZUANZOZUBNZUCNZGUFMZPZFMZXPFMZQZUCXNRZUBFUKUGPZRZ
+      UHZUAGUIMZULBNZCNZXRPFMYHFMQZCDNZRZBGUMMZRZDYGHNUNPUOOHYGUPZGUQMZURZULZAU
+      BUCUAYDFGIJAYDFUSZYMYDYSUTAFUKVAVBAFYMVCZYSYMQAYMSFVEZYTAYGYMVDMOZSVFZSVD
+      MOZFYGUUCVGPOUUAAGVHOZUUBIGYGYMYGVIYMVIVJVKASVLOZUUDUUFAVMVBSVLVNVKJFYGUU
+      CYMSVOVPYMSFVQVKZYMFVRVKVSKVTAYFYRUAYGAXNYGOZUHZYFYRUUIYFUHZYKXNUTZDYQULZ
+      YRUUJXOUULUUJXOYEUUIYFWAZWBUUIXOUULWIZYFUUIXMENZOZYKUUOUTZDYQULZWIZUUNEYG
+      XNUUOXNQZUUPXOUURUULUUOXNXMWCUUTUUQUUKDYQUUOXNYKWDWEWFAUUSEYGRUUHLTAUUHWA
+      WGTWHUUJUUKYNDYQUUJYKYQOZUHZUUKYNUVBUUKUHZYLBYMUVCYHYMOZUHZYJCYKUVEYIYKOZ
+      UHXNUDUEFGYKSYHYIUKUVEGWJOZUVFUVCUVGUVDUVBUVGUUKUUJUVGUVAUUIUVGYFAUVGUUHA
+      UUEUVGIGWKVKTTTTTTUVEYKGWLMOZUVFUVCUVHUVDUVBUVHUUKUVBYKYPOUVHUVBYOYPYKUUJ
+      UVAWAWMYKGWNVKTTTUVEYTUVFUVCYTUVDUVBYTUUKUUJYTUVAUUIYTYFAYTUUHUUGTTTTTTUV
+      EUKSOZUVFUVCUVIUVDUVBUVIUUKUUJUVIUVAUUIUVIYFAUVIUUHUVIAWOVBTTTTTTUVEUUKUV
+      FUVCUUKUVDUVBUUKWATTUVEUDNZUENZXRPZFMZUVJFMZQZUEXNRZUDYDRZUVFUVCUVQUVDUVB
+      UVQUUKUUJUVQUVAUUJYEUVQUUJXOYEUUMWPYEUVJXQXRPZFMZUVNQZUCXNRZUDYDRUVQYCUWA
+      UBYDUDXPUVJQZYBUVTUCXNUWBXTUVSYAUVNUWBXSUVRFXPUVJXQXRWQWRXPUVJFWSWTXAXBUW
+      AUVPUDYDUVTUVOUCXNUEXQUVKQZUVSUVMUVNUWCUVRUVLFXQUVKUVJXRXCWRXDXBXKXEXFTTT
+      TUVEUVDUVFUVCUVDWATUVEUVFWAXGXHXHXIXJWHXIXLWH $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y G $.
+    $d x y F $.
+    tgpcharghm.1 $e |- ( ph -> G e. TopGrp ) $.
+    tgpcharghm.2 $e |- ( ph -> F e. ( ( TopOpen ` G ) Cn ( TopOpen ` CCfld
+      ) ) ) $.
+    tgpcharghm.3 $e |- ( ( ph /\ x e. ( Base ` G ) ) -> ( ( F ` x ) e. CC
+      /\ ( abs ` ( F ` x ) ) = 1 ) ) $.
+    tgpcharghm.4 $e |- ( ( ph /\ ( x e. ( Base ` G ) /\ y e. ( Base ` G )
+      ) ) -> ( F ` ( x ( +g ` G ) y ) ) = ( ( F ` x ) x. ( F ` y ) ) ) $.
+    $( A continuous complex-valued function of modulus one taking sums to
+      products is a homomorphism into the multiplicative group of nonzero
+      complex numbers.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    tgpcharghm $p |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s ( CC
+      \ { 0 } ) ) ) ) $=
+      ( cfv cmul ccnfld cc cc0 eqid cvv wcel wceq syl wa cplusg cmgp cdif cress
+      csn co cbs cnfldbas cnfld0 cndrng drngui unitgrpbas difexg ax-mp cnfldmul
+      cnex mgpplusg ressplusg ctgp cgrp tgpgrp cabl cnmgpabl a1i ablgrp cv wral
+      wfn wf ctopn cuni ccn cnf ffnd ctopon tgptopon toponuni fneq2d mpbird wne
+      cabs simpld clt wbr 0lt1 adantr simprd breqtrrd absgt0 jca eldifsn sylibr
+      c1 wb ralrimiva ffnfv isghmd ) ABCEUAJZKELUBJZMNUEZUCZUDUFZDEUGJZXAXCOZLX
+      AXBMLNUHUIUJUKXBOZULWROXAPQZKXBUAJRMPQXFUPMWTPUMUNXAKWSXBPXELKWSWSOUOUQUR
+      UNAEUSQZEUTQFEVASAXBVBQZXBUTQXHAXBXEVCVDXBVESADXCVHZBVFZDJZXAQZBXCVGZTXCX
+      ADVIAXIXMAXIDEVJJZVKZVHAXOLVJJZVKZDADXNXPVLUFQXOXQDVIGDXNXPXOXQXOOXQOVMSV
+      NAXCXODAXNXCVOJQZXCXORAXGXRFEXNXCXNOXDVPSXCXNVQSVRVSAXLBXCAXJXCQZTZXKMQZX
+      KNVTZTXLXTYAYBXTYAXKWAJZWMRZHWBZXTYBNYCWCWDZXTNWMYCWCANWMWCWDZXSYGAWEVDWF
+      XTYAYDHWGWHXTYAYBYFWNYEXKWISVSWJXKMNWKWLWOWJBXCXADWPWLIWQ $.
   $}
 
   ${
@@ -36774,6 +37666,80 @@ $)
     XBWMWBBIGZXBXBWMRVTXJWABVETXBBWMXEWSUPUQURVTWMXIGWABWMWFXDWSVFTVGVJVHWB
     XCWEVIZAVCXGWKWHVSXFWBXKWQAWBWQWQWEXAVKWRVLXHAWEWGWFXBVMVNVOCWEWGACWFBD
     XDVPWTVQVR $.
+  $}
+
+  ${
+    $d x a u ph $.
+    $d x a u G $.
+    tgpisoldis.1 $e |- ( ph -> G e. TopGrp ) $.
+    tgpisoldis.2 $e |- ( ph -> { ( 0g ` G ) } e. ( TopOpen ` G ) ) $.
+    $( A topological group with isolated identity is discrete.  Translate
+      the open singleton by each group element.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    tgpisoldis $p |- ( ph -> ( TopOpen ` G ) = ~P ( Base ` G ) ) $=
+      ( vu va vx.wal cv csn wceq cfv wcel wa simpr co eqid adantr syl2anc eqtrd
+      syl cbs wrex cab wss ctopon cpw cplusg cmpt c0g cima ccn wf ctgp tgptopon
+      ctopn chmeo tgplacthmeo hmeocn cnf2 syl3anc tgpgrp grpidcl fnimasnd oveq2
+      ffnd cgrp fvmpt grprid sneqd hmeoima eqeltrrd eqeltrd ex rexlimdva abssdv
+      ovex dissneq ) AEHZFHZIZJZFBUAKZUBZEUCZBUOKZUDWEWBUEKLZWEWBUFJAWCEWEAWAVR
+      WELZFWBAVSWBLZMZWAWGWIWAMVRVTWEWIWANWIVTWELWAWIGWBVSGHZBUGKZOZUHZBUIKZIZU
+      JZVTWEWIWPWNWMKZIVTWIWBWNWMWIWBWBWMWIWFWFWMWEWEUKOLZWBWBWMULAWFWHABUMLZWF
+      CBWEWBWEPZWBPZUNTZQZXCWIWMWEWEUPOLZWRWIWSWHXDAWSWHCQAWHNZGVSWKWMBWEWBWMPZ
+      XAWKPZWTUQRZWMWEWEURTWMWEWEWBWBUSUTVEAWNWBLZWHABVFLZXIAWSXJCBVATZWBBWNXAW
+      NPZVBTQZVCWIWQVSWIWQVSWNWKOZVSWIXIWQXNJXMGWNWLXNWBWMWJWNVSWKVDXFVSWNWKVPV
+      GTWIXJWHXNVSJAXJWHXKQXEWBWKBVSWNXAXGXLVHRSVISWIXDWOWELZWPWELXHAXOWHDQWOWM
+      WEWEVJRVKQVLVMVNVOXBFWBWEEWDWDPVQR $.
+  $}
+
+  ${
+    subgisoldis.1 $e |- ( ph -> G e. TopGrp ) $.
+    subgisoldis.2 $e |- ( ph -> S e. ( SubGrp ` G ) ) $.
+    subgisoldis.3 $e |- ( ph -> { ( 0g ` G ) } e. ( ( TopOpen ` G ) |`t S
+      ) ) $.
+    $( A subgroup of a topological group is discrete in the subspace
+      topology if its identity is isolated.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    subgisoldis $p |- ( ph -> ( ( TopOpen ` G ) |`t S ) = ~P S ) $=
+      ( ctopn cfv crest co cress cpw wceq eqid ctgp wcel c0g csn syl eqtrd cbs
+      resstopn a1i csubg subgtgp syl2anc subg0 sneqd eleqtrd tgpisoldis subgbas
+      eqeltrrd pweqd eqcomd ) ACGHZBIJZCBKJZUAHZLZBLZAUPUQGHZUSUPVAMABUQUOCUQNZ
+      UONUBUCZAUQACOPBCUDHPZUQOPDEBCUQVBUEUFAUQQHZRZUPVAACQHZRVFUPAVGVEAVDVGVEM
+      EBCUQVGVBVGNUGSUHFULVCUIUJTAUTUSABURAVDBURMEBCUQVBUKSUMUNT $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x G $.
+    $d x H $.
+    $d x F $.
+    $d x U $.
+    ghmisoldis.1 $e |- ( ph -> F e. ( G GrpHom H ) ) $.
+    ghmisoldis.2 $e |- ( ph -> H e. TopGrp ) $.
+    ghmisoldis.3 $e |- ( ph -> U e. ( TopOpen ` H ) ) $.
+    ghmisoldis.4 $e |- ( ( ph /\ x e. ( Base ` G ) ) -> ( ( F ` x ) e. U
+      <-> x = ( 0g ` G ) ) ) $.
+    $( A group homomorphism into a topological group is injective and has
+      discrete image if an open set pulls back to the singleton identity.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    ghmisoldis $p |- ( ph -> ( F : ( Base ` G ) -1-1-> ( Base ` H ) /\ ( (
+      TopOpen ` H ) |`t ran F ) = ~P ran F ) ) $=
+      ( cfv wceq c0g wcel wa csn cvv syl eqid eqtrd cbs wf1 ctopn crn crest cpw
+      co cv wi wral simpr cin fvex a1i snidg cima ccnv wfun wfn cghm ghmf fnfun
+      wf ffnd funimacnv eqcomd fncnvima2 eqidd rabeqbidva ghmgrp1 grpidcl rabsn
+      crab cgrp imaeq2d fnimasnd ghmid sneqd eleqtrrd elin sylib simpld eqeltrd
+      adantr wb mpbid ex ralrimiva ghmf1 mpbird csubg ghmrn elrestr subgisoldis
+      syl3anc eqeltrrd jca ) AEUAKZFUAKZDUBZFUCKZDUDZUEUGZXBUFLAWTBUHZDKZFMKZLZ
+      XDEMKZLZUIZBWRUJZAXJBWRAXDWRNZOZXGXIXMXGOZXECNZXIXNXEXFCXMXGUKXMXFCNZXGAX
+      PXLAXPXFXBNZAXFCXBULZNXPXQOAXFXFPZXRAXFQNZXFXSNXTAFMUMUNXFQUORAXRXHDKZPZX
+      SAXRDXHPZUPZYBAXRDDUQCUPZUPZYDAYFXRADURZYFXRLADWRUSZYGAWRWSDADEFUTUGNZWRW
+      SDVCGEFDWRWSWRSZWSSZVARVDZWRDVBRCDVERVFAYEYCDAYEXIBWRVMZYCAYEXOBWRVMZYMAY
+      HYEYNLYLBWRCDVGRAXOXIBWRWRAWRVHJVITAXHWRNZYMYCLAEVNNZYOAYIYPGEFDVJRWREXHY
+      JXHSZVKRZBWRXHVLRTVOTAWRXHDYLYRVPTAYAXFAYIYAXFLGEFDXHXFYQXFSZVQRVRTZVSXFC
+      XBVTWAWBWDWDWCXMXOXIWEXGJWDWFWGWHAYIWTXKWEGBWRWSEFDXHXFYJYKYQYSWIRWJAXBFH
+      AYIXBFWKKZNZGEFDWLRZAXRXSXCYTAXAQNZUUBCXANXRXCNUUDAFUCUMUNUUCICXBXAQUUAWM
+      WOWPWNWQ $.
   $}
 
   ${
@@ -37292,6 +38258,27 @@ $)
   $}
 
   ${
+    subgdiscld.1 $e |- ( ph -> G e. TopGrp ) $.
+    subgdiscld.2 $e |- ( ph -> ( TopOpen ` G ) e. Haus ) $.
+    subgdiscld.3 $e |- ( ph -> S e. ( SubGrp ` G ) ) $.
+    subgdiscld.4 $e |- ( ph -> ( ( TopOpen ` G ) |`t S ) = ~P S ) $.
+    $( A discrete subgroup of a Hausdorff topological group is closed.
+      Its closure is a subgroup in which the identity is still isolated,
+      so the closure too is discrete.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    subgdiscld $p |- ( ph -> S e. ( Clsd ` ( TopOpen ` G ) ) ) $=
+      ( ctopn cfv ccld wcel crest co wss eqid syl wceq syl2anc cpw eleqtrrd ccl
+      ctop cuni cbs ctopon ctgp tgptopon topontop csubg subgss toponuni sseqtrd
+      clscld sscls elpwd clssubg c0g csn subg0cl snelpwi cha tgphaus restopncls
+      wb mpbid subgisoldis fveq2d discld eqtrd restcldr ) ABCHIZUAIIZVKJIZKZBVK
+      VLLMZJIZKBVMKAVKUBKZBVKUCZNZVNAVKCUDIZUEIKZVQACUFKZWADCVKVTVKOZVTOZUGPZVT
+      VKUHPZABVTVRABCUIIZKZBVTNFVTBCWDUJPAWAVTVRQWEVTVKUKPULZBVKVRVROZUMRABVLSZ
+      VPABVLWGFAVQVSBVLNWFWIBVKVRWJUNRUOAVPWKJIZWKAVOWKJAVLCDAWBWHVLWGKZDFBCVKW
+      CUPRZACUQIZURZBVKWFWIAWPBSZVKBLMAWOBKZWPWQKAWHWRFBCWOWOOZUSPWOBUTPGTAVKVA
+      KZWPVMKZEAWBWTXAVDDCVKWOWSWCVBPVEVCVFVGAWMWLWKQWNVLWGVHPVITVLBVKVJR $.
+  $}
+
+  ${
     tgpt1.h1 $e |- J = ( TopOpen ` G ) $.
     $( Hausdorff and T1 are equivalent for topological groups.
        (Contributed by Mario Carneiro, 18-Sep-2015.) $)
@@ -37590,6 +38577,60 @@ $)
   $}
 
   ${
+    $d x ph $.
+    $d x G $.
+    $d x H $.
+    $d x F $.
+    $d x Y $.
+    qustgpmap.1 $e |- H = ( G /s ( G ~QG Y ) ) $.
+    qustgpmap.2 $e |- F = ( x e. ( Base ` G ) |-> [ x ] ( G ~QG Y ) ) $.
+    qustgpmap.3 $e |- ( ph -> G e. TopGrp ) $.
+    qustgpmap.4 $e |- ( ph -> Y e. ( NrmSGrp ` G ) ) $.
+    $( The canonical projection to a quotient topological group is a
+      continuous surjective homomorphism.  Identify the quotient topology
+      and its kernel.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    qustgpmap $p |- ( ph -> ( ( F e. ( G GrpHom H ) /\ F : ( Base ` G )
+      -onto-> ( Base ` H ) /\ F e. ( ( TopOpen ` G ) Cn ( TopOpen ` H ) )
+      ) /\ ( ( TopOpen ` H ) = ( ( TopOpen ` G ) qTop F ) /\ Y = ( `' F "
+      { ( 0g ` H ) } ) ) ) ) $=
+      ( co wcel cfv ccn wceq eqid syl cvv ctgp jca cghm cbs wfo ctopn w3a cqtop
+      ccnv c0g csn cima wa cnsg qusghm wfn crn cqg cqs wf cqus a1i eqidd quslem
+      ovex fof ffnd forn qusbas eqtrd df-fo sylibr ctopon qtopid syl2anc qusval
+      tgptopon imastopn oveq2d eleqtrrd 3jca qusker eqcomd ) ACDEUAKLZDUBMZEUBM
+      ZCUCZCDUDMZEUDMZNKZLZUEWGWFCUFKZOZFCUGEUHMZUIUJZOZUKAWBWEWIAFDULMLZWBJBCD
+      EWCFWCPZGHUMQACWCUNZCUOZWDOZUKWEAWQWSAWCWCDFUPKZUQZCAWCXACUCZWCXACURABWTD
+      ECWCRSEDWTUSKOAGUTZAWCVAZHWTRLADFUPVCUTZIVBZWCXACVDQVEZAWRXAWDAXBWRXAOXFW
+      CXACVFQAWTDEWCRSXCXDXEIVGVHTWCWDCVIVJACWFWJNKZWHAWFWCVKMLZWQCXHLADSLXIIDW
+      FWCWFPZWPVOQXGCWFWCVLVMAWGWJWFNAXADECWFWGWCSABWTDECWCRSXCXDHXEIVNXDXFIXJW
+      GPVPZVQVRVSAWKWNXKAWMFAWOWMFOJBCFDEWCWLWPHGWLPVTQWATT $.
+  $}
+
+  ${
+    $d x z ph $.
+    $d x z G $.
+    $d x z B $.
+    $d x z N $.
+    tgpsubgsat.1 $e |- ( ph -> G e. TopGrp ) $.
+    tgpsubgsat.2 $e |- ( ph -> B e. ( NrmSGrp ` G ) ) $.
+    tgpsubgsat.3 $e |- ( ph -> N e. ( NrmSGrp ` G ) ) $.
+    tgpsubgsat.4 $e |- ( ph -> N C_ B ) $.
+    $( A normal subgroup is saturated for the projection modulo a smaller
+      normal subgroup.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    tgpsubgsat $p |- ( ph -> ( `' ( x e. ( Base ` G ) |-> [ x ] ( G ~QG N
+      ) ) " ( ( x e. ( Base ` G ) |-> [ x ] ( G ~QG N ) ) " B ) ) = B ) $=
+      ( vz cbs cfv cv co cec cima wceq wcel eqid syl cqg cmpt ccnv cqus c0g csn
+      ctopn cqtop cghm wfo ccn wa eceq1 cbvmptv qustgpmap simprd imaeq2d simpld
+      w3a wss simp2d cgrp ctgp cnsg qustgp syl2anc grpidcl snssi foimacnv eqtrd
+      tgpgrp eqcomd nsgrefsat ) ABCDECGHIABDKLZBMZDCUANZOZUBZUCZVRCPZPVSDVPUDNZ
+      UELZUFZPZCAVTWCVSAVTVRWDPZWCACWDVRAWAUGLZDUGLZVRUHNQZCWDQZAVRDWAUINRZVNWA
+      KLZVRUJZVRWGWFUKNRZUSZWHWIULZAJVRDWACWASZBVNVQJJMZVPOVOWQVPUMUNFGUOZUPUPZ
+      UQAWLWCWKUTZWEWCQAWJWLWMAWNWOWRURVAAWBWKRZWTAWAVBRZXAAWAVCRZXBADVCRCDVDLR
+      XCFGDWACWPVEVFWAVKTWKWAWBWKSWBSVGTWBWKVHTVNWKWCVRVIVFVJUQACWDWSVLVJVM $.
+  $}
+
+  ${
     $d I f $.  $d I g $.  $d I k $.  $d I x $.  $d I z $.  $d R f $.
     $d R g $.  $d R k $.  $d R x $.  $d R z $.  $d S k $.  $d V k $.
     $d W k $.  $d W x $.  $d W z $.  $d Y f $.  $d Y g $.  $d Y k $.
@@ -37667,6 +38708,332 @@ $)
     YEALXRXRXIAXGXRXRXIUFXPXRGXIYLXISZWRUTWSALXRUURYDAXNXRNZVTMXRBCDXIEFXNG
     HAUUQUUTITACENUUTJTAXMUUTXOTYLUUSAUUTWHXAXBXCAXJYGXJQUUOWPXDGXIXJYKUUSX
     EXF $.
+  $}
+
+  ${
+    pwstgpd.1 $e |- ( ph -> R e. TopGrp ) $.
+    pwstgpd.2 $e |- ( ph -> I e. W ) $.
+    $( A power of a topological group is a topological group.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    pwstgpd $p |- ( ph -> ( R ^s I ) e. TopGrp ) $=
+      ( cpws co csca cfv csn cxp cprds ctgp wcel wceq eqid pwsval syl2anc cvv
+      fvex a1i wf fconst6g syl prdstgpd eqeltrd ) ABCGHZBIJZCBKLZMHZNABNOZCDOUH
+      UKPEFBUICNDUHUHQUIQRSAUJUICTDUKUKQFUITOABIUAUBAULCNUJUCECBNUDUEUFUG $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x R $.
+    $d x S $.
+    $d x T $.
+    xpstgpd.1 $e |- T = ( R Xs. S ) $.
+    xpstgpd.2 $e |- ( ph -> R e. TopGrp ) $.
+    xpstgpd.3 $e |- ( ph -> S e. TopGrp ) $.
+    $( The binary product of two topological groups is a topological
+      group.  Subtraction is continuous in both components.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    xpstgpd $p |- ( ph -> T e. TopGrp ) $=
+      ( vx.wal wcel cfv ctx co ccn syl syl2anc c1st c2nd cmpt eqid wceq csg w3a
+      cgrp ctps ctgp tgpgrp xpsgrp tgptps xpstps cbs cxp cv cop grpsubf feqmptd
+      ctopn wf xpsbas xpeq12d mpteq1d eqcomd eqtrd wa simpr fveq2d df-ov adantr
+      1st2nd2 a1i xp1st xp2nd xpssubpair mpteq2dva ctopon tgptopon txtopon cres
+      txproj1mpt cnmpt11f eqeltrrd txproj2mpt tgpsubcn cnmpt12f cnmpt1t eqeltrd
+      fvres tx1cn tx2cn xpstopn oveq12d eleqtrrd 3jca istgp2 sylibr ) ADUCIZDUD
+      IZDUAJZDUPJZWRKLZWRMLZIZUBDUEIAWOWPXAABUCIZCUCIZWOABUEIZXBFBUFNZACUEIZXCG
+      CUFNZBCDEUGOZABUDIZCUDIZWPAXDXIFBUHNZAXFXJGCUHNZBCDEUIOAWQBUPJZCUPJZKLZXO
+      KLZXOMLZWTAWQHBUJJZCUJJZUKZXTUKZHULZPJZPJZYBQJZPJZBUAJZLZYCQJZYEQJZCUAJZL
+      ZUMZRZXQAWQHYAYBWQJZRZYNAWQHDUJJZYQUKZYORZYPAHYRYQWQAWOYRYQWQUQXHYQDWQYQS
+      WQSZUNNUOAYPYSAHYAYRYOAXTYQXTYQABCDUEUEXRXSEXRSZXSSZFGURZUUCUSUTVAVBAHYAY
+      OYMAYBYAIZVCZYOYCYEWQLZYMUUEYOYCYEUMZWQJZUUFUUEYBUUGWQUUEUUDYBUUGTAUUDVDZ
+      YBXTXTVHNVEUUEUUFUUHUUFUUHTUUEYCYEWQVFVIVAVBUUEBCDYCYEEAXBUUDXEVGAXCUUDXG
+      VGUUEUUDYCXTIZUUIYBXTXTVJNZUUEUUDYEXTIZUUIYBXTXTVKNZVLVBVMVBAHYHYLXPXMXNY
+      AAXOXTVNJIZUUNXPYAVNJIAXMXRVNJIZXNXSVNJIZUUNAXDUUOFBXMXRXMSZUUAVONZAXFUUP
+      GCXNXSXNSZUUBVONZXMXNXRXSVPOZUVAXOXOXTXTVPOZAHYDYFYGXPXMXMXMYAUVBAHYAYCPX
+      TVQZJZRHYAYDRXPXMMLZAHYAUVDYDUUEUUJUVDYDTUUKYCXTPWFNVMAHYCUVCXPXOXMYAUVBA
+      HXOXOXTXTUVAUVAVRZAUUOUUPUVCXOXMMLIUURUUTXMXNXRXSWGOZVSVTAHYAYEUVCJZRHYAY
+      FRUVEAHYAUVHYFUUEUULUVHYFTUUMYEXTPWFNVMAHYEUVCXPXOXMYAUVBAHXOXOXTXTUVAUVA
+      WAZUVGVSVTAXDYGXMXMKLXMMLIFBXMYGUUQYGSWBNWCAHYIYJYKXPXNXNXNYAUVBAHYAYCQXT
+      VQZJZRHYAYIRXPXNMLZAHYAUVKYIUUEUUJUVKYITUUKYCXTQWFNVMAHYCUVJXPXOXNYAUVBUV
+      FAUUOUUPUVJXOXNMLIUURUUTXMXNXRXSWHOZVSVTAHYAYEUVJJZRHYAYJRUVLAHYAUVNYJUUE
+      UULUVNYJTUUMYEXTQWFNVMAHYEUVJXPXOXNYAUVBUVIUVMVSVTAXFYKXNXNKLXNMLIGCXNYKU
+      USYKSWBNWCWDWEAWSXPWRXOMAWRXOWRXOKAXIXJWRXOTXKXLBCDXMXNWREUUQUUSWRSZWIOZU
+      VPWJUVPWJWKWLDWRWQUVOYTWMWN $.
+  $}
+
+  ${
+    $d x y t ph $.
+    $d x y t R $.
+    $d x y t S $.
+    $d x y t T $.
+    $d x y t F $.
+    xpsinj1.1 $e |- T = ( R Xs. S ) $.
+    xpsinj1.2 $e |- ( ph -> R e. TopGrp ) $.
+    xpsinj1.3 $e |- ( ph -> S e. TopGrp ) $.
+    xpsinj1.4 $e |- F = ( t e. ( Base ` R ) |-> <. t , ( 0g ` S ) >. ) $.
+    $( The canonical inclusion of the first factor in a product of
+      topological groups is a continuous group homomorphism.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    xpsinj1 $p |- ( ph -> ( F e. ( R GrpHom T ) /\ F e. ( ( TopOpen ` R )
+      Cn ( TopOpen ` T ) ) ) ) $=
+      ( co wcel cfv ccn eqid ctgp syl cop adantr wceq vx.wal vy.tru cghm cplusg
+      ctopn cbs cgrp tgpgrp xpstgpd cv c0g wa cxp simpr grpidcl opelxpd eleqtrd
+      xpsbas fmptd id eqidd opeq12d simpld simprd grpcl syl3anc fvmptd3 grplidd
+      eqcomd eqtrd eqeltrd xpsadd oveq12d isghmd cuni cid cres cmpt ctop ctopon
+      csn a1i tgptopon istopon fvresd fvi fvconst2g syl2anc mpteq12dva ctx idcn
+      sylib cnconst2 txcnmpt ctps tgptps xpstopn oveq2d eleqtrrd jca ) AFCEUCKL
+      FCUEMZEUEMZNKZLAUAUBCUDMZEUDMZCEFCUFMZEUFMZXFOZXGOXDOZXEOZACPLZCUGLZHCUHQ
+      ZAEPLEUGLACDEGHIUIEUHQABXFBUJZDUKMZRZXGFAXNXFLZULZXPXFDUFMZUMZXGXRXNXOXFX
+      SAXQUNZAXOXSLZXQADUGLZYBADPLZYCIDUHQZXSDXOXSOZXOOZUOQZSZUPAXTXGTZXQACDEPP
+      XFXSGXHYFHIURZSUQJUSAUAUJZXFLZUBUJZXFLZULZULZYLYNXDKZFMZYLXORZYNXORZXEKZY
+      LFMZYNFMZXEKZYQYSYRXOXODUDMZKZRZUUBYQYSYRXORZUUHYQBYRXPUUIXFFXGJXNYRTZXNY
+      RXOXOUUJUTUUJXOVAVBYQXLYMYOYRXFLAXLYPXMSYQYMYOAYPUNZVCZYQYMYOUUKVDZXFXDCY
+      LYNXHXIVEVFZYQUUIXTXGYQYRXOXFXSUUNAYBYPYHSZUPAYJYPYKSZUQVGYQUUHUUIYQYRYRU
+      UGXOYQYRVAYQXSUUFDXOXOYFUUFOZYGAYCYPYESUUOVHZVBVIVJYQUUBUUHYQYLXOYNXOCDXE
+      EXDUUFPPXFXSGXHYFAXKYPHSAYDYPISUULUUOUUMUUOUUNYQUUGXOXSUURUUOVKXIUUQXJVLV
+      IVJYQUUEUUBYQUUCYTUUDUUAXEYQBYLXPYTXFFXGJXNYLTZXNYLXOXOUUSUTUUSXOVAVBUULY
+      QYTXTXGYQYLXOXFXSUULUUOUPUUPUQVGYQBYNXPUUAXFFXGJXNYNTZXNYNXOXOUUTUTUUTXOV
+      AVBUUMYQUUAXTXGYQYNXOXFXSUUMUUOUPUUPUQVGVMVIVJVNAFBXAVOZXNVPXFVQZMZXNXFXO
+      WAUMZMZRZVRZXCAFBXFXPVRZUVGFUVHTAJWBABXFXPUVAUVFAXAVSLZXFUVATZAXAXFVTMLZU
+      VIUVJULAXKUVKHCXAXFXAOZXHWCQZXFXAWDWLVDXRUVFXPXRUVCXNUVEXOXRUVCXNVPMZXNXR
+      XNXFVPYAWEXRXQUVNXNTYAXNXFWFQVJXRYBXQUVEXOTYIYAXFXOXNXSWGWHVBVIWIVJAUVGXA
+      XADUEMZWJKZNKZXCAUVBXAXANKLZUVDXAUVONKLZUVGUVQLAUVKUVRUVMXAXFWKQAUVKUVOXS
+      VTMLZYBUVSUVMAYDUVTIDUVOXSUVOOZYFWCQYHXOXAUVOXFXSWMVFBXAUVOXAUVBUVDUVGUVA
+      UVAOUVGOWNWHAXBUVPXANACWOLZDWOLZXBUVPTAXKUWBHCWPQAYDUWCIDWPQCDEXAUVOXBGUV
+      LUWAXBOWQWHWRWSVKWT $.
+  $}
+
+  ${
+    $d x y t ph $.
+    $d x y t R $.
+    $d x y t S $.
+    $d x y t T $.
+    $d x y t F $.
+    xpsinj2.1 $e |- T = ( R Xs. S ) $.
+    xpsinj2.2 $e |- ( ph -> R e. TopGrp ) $.
+    xpsinj2.3 $e |- ( ph -> S e. TopGrp ) $.
+    xpsinj2.4 $e |- F = ( t e. ( Base ` S ) |-> <. ( 0g ` R ) , t >. ) $.
+    $( The canonical inclusion of the second factor in a product of
+      topological groups is a continuous group homomorphism.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    xpsinj2 $p |- ( ph -> ( F e. ( S GrpHom T ) /\ F e. ( ( TopOpen ` S )
+      Cn ( TopOpen ` T ) ) ) ) $=
+      ( co wcel cfv ccn eqid ctgp syl cop adantr wceq vx.wal vy.tru cghm cplusg
+      ctopn cbs cgrp tgpgrp xpstgpd c0g cv wa cxp grpidcl simpr opelxpd eleqtrd
+      xpsbas fmptd eqidd id opeq12d simpld simprd grpcl syl3anc fvmptd3 grplidd
+      eqcomd eqtrd eqeltrd xpsadd oveq12d isghmd cuni csn cres cmpt ctop ctopon
+      cid a1i tgptopon istopon fvconst2g syl2anc fvresd fvi mpteq12dva cnconst2
+      sylib ctx idcn txcnmpt ctps tgptps xpstopn oveq2d eleqtrrd jca ) AFDEUCKL
+      FDUEMZEUEMZNKZLAUAUBDUDMZEUDMZDEFDUFMZEUFMZXFOZXGOXDOZXEOZADPLZDUGLZIDUHQ
+      ZAEPLEUGLACDEGHIUIEUHQABXFCUJMZBUKZRZXGFAXOXFLZULZXPCUFMZXFUMZXGXRXNXOXSX
+      FAXNXSLZXQACUGLZYAACPLZYBHCUHQZXSCXNXSOZXNOZUNQZSZAXQUOZUPAXTXGTZXQACDEPP
+      XSXFGYEXHHIURZSUQJUSAUAUKZXFLZUBUKZXFLZULZULZYLYNXDKZFMZXNYLRZXNYNRZXEKZY
+      LFMZYNFMZXEKZYQYSXNXNCUDMZKZYRRZUUBYQYSXNYRRZUUHYQBYRXPUUIXFFXGJXOYRTZXNX
+      NXOYRUUJXNUTUUJVAVBYQXLYMYOYRXFLAXLYPXMSYQYMYOAYPUOZVCZYQYMYOUUKVDZXFXDDY
+      LYNXHXIVEVFZYQUUIXTXGYQXNYRXSXFAYAYPYGSZUUNUPAYJYPYKSZUQVGYQUUHUUIYQUUGXN
+      YRYRYQXSUUFCXNXNYEUUFOZYFAYBYPYDSUUOVHZYQYRUTVBVIVJYQUUBUUHYQXNYLXNYNCDXE
+      EUUFXDPPXSXFGYEXHAYCYPHSAXKYPISUUOUULUUOUUMYQUUGXNXSUURUUOVKUUNUUQXIXJVLV
+      IVJYQUUEUUBYQUUCYTUUDUUAXEYQBYLXPYTXFFXGJXOYLTZXNXNXOYLUUSXNUTUUSVAVBUULY
+      QYTXTXGYQXNYLXSXFUUOUULUPUUPUQVGYQBYNXPUUAXFFXGJXOYNTZXNXNXOYNUUTXNUTUUTV
+      AVBUUMYQUUAXTXGYQXNYNXSXFUUOUUMUPUUPUQVGVMVIVJVNAFBXAVOZXOXFXNVPUMZMZXOWA
+      XFVQZMZRZVRZXCAFBXFXPVRZUVGFUVHTAJWBABXFXPUVAUVFAXAVSLZXFUVATZAXAXFVTMLZU
+      VIUVJULAXKUVKIDXAXFXAOZXHWCQZXFXAWDWKVDXRUVFXPXRUVCXNUVEXOXRYAXQUVCXNTYHY
+      IXFXNXOXSWEWFXRUVEXOWAMZXOXRXOXFWAYIWGXRXQUVNXOTYIXOXFWHQVJVBVIWIVJAUVGXA
+      CUEMZXAWLKZNKZXCAUVBXAUVONKLZUVDXAXANKLZUVGUVQLAUVKUVOXSVTMLZYAUVRUVMAYCU
+      VTHCUVOXSUVOOZYEWCQYGXNXAUVOXFXSWJVFAUVKUVSUVMXAXFWMQBUVOXAXAUVBUVDUVGUVA
+      UVAOUVGOWNWFAXBUVPXANACWOLZDWOLZXBUVPTAYCUWBHCWPQAXKUWCIDWPQCDEUVOXAXBGUW
+      AUVLXBOWQWFWRWSVKWT $.
+  $}
+
+  ${
+    $d k ph $.
+    $d k I $.
+    $d k R $.
+    tgpftop.1 $e |- ( ph -> R : I --> TopGrp ) $.
+    $( The topologies of a family of topological groups form a family of
+      topologies.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    tgpftop $p |- ( ph -> ( TopOpen o. R ) : I --> Top ) $=
+      ( vk ctopn ccom wfn cv cfv ctop wcel wral wa wf cvv topnfn a1i ctgp syl
+      wss ssv fssd fnfco syl2anc adantr simpr fvco3d ctps ffvelcdmd tgptps eqid
+      tpstop eqeltrd ralrimiva jca ffnfv sylibr ) AFBGZCHZEIZUSJZKLZECMZNCKUSOA
+      UTVDAFPHZCPBOUTVEAQRACSPBDSPUAASUBRUCPCFBUDUEAVCECAVACLZNZVBVABJZFJZKVGCS
+      VAFBACSBOVFDUFZAVFUGZUHVGVHUILZVIKLVGVHSLVLVGCSVABVJVKUJVHUKTVIVHVIULUMTU
+      NUOUPECKUSUQUR $.
+  $}
+
+  ${
+    $d h t ph $.
+    $d h t K $.
+    $d h t R $.
+    $d h t I $.
+    $d h t F $.
+    $d h t V $.
+    prdsonecn.1 $e |- F = ( t e. ( Base ` ( R ` K ) ) |-> ( h e. I |-> if
+      ( h = K , t , ( 0g ` ( R ` h ) ) ) ) ) $.
+    prdsonecn.2 $e |- ( ph -> I e. V ) $.
+    prdsonecn.3 $e |- ( ph -> R : I --> TopGrp ) $.
+    prdsonecn.4 $e |- ( ph -> K e. I ) $.
+    $( The inclusion of one factor into a product of topological groups is
+      continuous for the product topology.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    prdsonecn $p |- ( ph -> F e. ( ( TopOpen ` ( R ` K ) ) Cn ( Xt_ ` (
+      TopOpen o. R ) ) ) ) $=
+      ( cfv cmpt ctopn ccn eqid ctgp wcel adantr cbs cv wceq c0g cif cpt co a1i
+      ccom ctopon ffvelcdmd tgptopon syl tgpftop simpr iftrued mpteq2dv cnmptid
+      wa fveq2d oveq2d eleqtrrd eqeltrd wn iffalsed wf tgpgrp grpidcl pm2.61dan
+      cgrp cnmptc fvco3d ptcn ) AEBGCMZUAMZDFDUBZGUCZBUBZVPCMZUDMZUEZNNZVNOMZOC
+      UIZUFMZPUGEWBUCAIUHABWADWDFWCWEHVOWEQAVNRSWCVOUJMSZAFRGCKLUKVNWCVOWCQVOQU
+      LUMZJACFKUNAVPFSZUSZBVOWANZWCVSOMZPUGZWCVPWDMZPUGWIVQWJWLSWIVQUSZWJBVOVRN
+      ZWLWNBVOWAVRWNVQVRVTWIVQUOZUPUQWNWOWCWCPUGWLWNBWCVOWIWFVQAWFWHWGTZTURWNWK
+      WCWCPWNVSVNOWNVPGCWPUTUTVAVBVCWIVQVDZUSZWJBVOVTNWLWSBVOWAVTWSVQVRVTWIWRUO
+      VEUQWSBVTWCWKVOVSUAMZWIWFWRWQTWIWKWTUJMSZWRWIVSRSZXAWIFRVPCAFRCVFWHKTZAWH
+      UOZUKZVSWKWTWKQWTQZULUMTWIVTWTSZWRWIVSVJSZXGWIXBXHXEVSVGUMWTVSVTXFVTQVHUM
+      TVKVCVIWIWMWKWCPWIFRVPOCXCXDVLVAVBVMVC $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x S $.
+    $d x R $.
+    $d x B $.
+    $d x C $.
+    $d x P $.
+    $d x Q $.
+    $d x T $.
+    $d x D $.
+    $d x V $.
+    $d x W $.
+    prdssplithmeo.1 $e |- P = ( S Xs_ R ) $.
+    prdssplithmeo.2 $e |- Q = ( S Xs_ ( R |` B ) ) $.
+    prdssplithmeo.3 $e |- T = ( Q Xs. ( R ` C ) ) $.
+    prdssplithmeo.4 $e |- D = ( x e. ( Base ` P ) |-> <. ( x |` B ) , ( x
+      ` C ) >. ) $.
+    prdssplithmeo.5 $e |- ( ph -> ( B u. { C } ) e. V ) $.
+    prdssplithmeo.6 $e |- ( ph -> S e. W ) $.
+    prdssplithmeo.7 $e |- ( ph -> R : ( B u. { C } ) --> TopGrp ) $.
+    prdssplithmeo.8 $e |- ( ph -> C e. ( B u. { C } ) ) $.
+    prdssplithmeo.9 $e |- ( ph -> -. C e. B ) $.
+    $( Restriction and evaluation split a product of topological groups
+      into a binary product by a homeomorphism.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    prdssplithmeo $p |- ( ph -> D e. ( ( TopOpen ` P ) Homeo ( TopOpen ` T
+      ) ) ) $=
+      ( ctopn ccom cpt cfv cres ctx co chmeo cuni cv cop cmpt cbs wceq a1i wcel
+      ctopon ctgp csn cun prdstgpd eqid tgptopon syl toponuni ffnd unieqd eqtrd
+      prdstopn mpteq1d tgpftop ptsplithmeo eqeltrd ctps cvv ssun1 ssexg syl2anc
+      wss wf fssres tgptps ffvelcdmd xpstopn resco fveq2d eqcomd fvco3d oveq12d
+      eleqtrrd ) AEUBHUCZUDUEZWLCUFZUDUEZDWLUEZUGUHZUIUHZFUBUEZJUBUEZUIUHAEBWMU
+      JZBUKZCUFDXBUEULZUMZWRAEBFUNUEZXCUMZXDEXFUOAPUPABXEXAXCAXEWSUJZXAAWSXEURU
+      EUQZXEXGUOAFUSUQXHAHICDUTZVAZLKFMQRSVBFWSXEWSVCZXEVCVDVEXEWSVFVEAWSWMAHIX
+      JWSLKFMRQAXJUSHSVGXKVJZVHVIVKVIABCDWLKQAHXJSVLTUAVMVNAWSWMWTWQUIXLAWTGUBU
+      EZDHUEZUBUEZUGUHZWQAGVOUQZXNVOUQZWTXPUOAGUSUQXQAHCUFZICLVPGNACXJVTZXJKUQC
+      VPUQXTACXIVQUPZQCXJKVRVSZRAXJUSHWAXTCUSXSWASYAXJUSCHWBVSZVBGWCVEAXNUSUQXR
+      AXJUSDHSTWDXNWCVEGXNJXMXOWTOXMVCZXOVCWTVCWEVSAXMWOXOWPUGAXMUBXSUCZUDUEZWO
+      AXSICXMLVPGNRYBACUSXSYCVGYDVJAWOYFAWNYEUDWNYEUOAUBHCWFUPWGWHVIAWPXOAXJUSD
+      UBHSTWIWHWJVIWJWK $.
+  $}
+
+  ${
+    $d x y w ph $.
+    $d x y w P $.
+    $d x y w Q $.
+    $d x y w T $.
+    $d x y w B $.
+    $d x y w C $.
+    $d x y w R $.
+    $d x y w S $.
+    $d x y w V $.
+    $d x y w W $.
+    $d x y w D $.
+    prdssplitgim.1 $e |- P = ( S Xs_ R ) $.
+    prdssplitgim.2 $e |- Q = ( S Xs_ ( R |` B ) ) $.
+    prdssplitgim.3 $e |- T = ( Q Xs. ( R ` C ) ) $.
+    prdssplitgim.4 $e |- D = ( x e. ( Base ` P ) |-> <. ( x |` B ) , ( x `
+      C ) >. ) $.
+    prdssplitgim.5 $e |- ( ph -> ( B u. { C } ) e. V ) $.
+    prdssplitgim.6 $e |- ( ph -> S e. W ) $.
+    prdssplitgim.7 $e |- ( ph -> R : ( B u. { C } ) --> TopGrp ) $.
+    prdssplitgim.8 $e |- ( ph -> C e. ( B u. { C } ) ) $.
+    prdssplitgim.9 $e |- ( ph -> -. C e. B ) $.
+    $( Restriction and evaluation split a product of topological groups
+      into a binary product by a group isomorphism.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    prdssplitgim $p |- ( ph -> D e. ( P GrpIso T ) ) $=
+      ( vy.tru vw cghm co wcel cbs cfv wf1o cgim cplusg eqid ctgp cgrp prdstgpd
+      wa csn cun tgpgrp syl cvv wss ssun1 a1i ssexg syl2anc wf fssres ffvelcdmd
+      cres xpstgpd ctopn cuni chmeo prdssplithmeo wceq ctopon tgptopon toponuni
+      hmeof1o wb f1oeq23 mpbird f1of cv cop adantr simpr reseq1d fveq1d opeq12d
+      cmpt simpld simprd grpcl syl3anc opex fvmptd wfn ffnd cxp xpsbas eleqtrrd
+      eqeltrrd opelxp sylib prdsresadd prdsplusgfval eqtrd c1st c2nd xpsaddpair
+      fveq2d resexg fvex op1stg oveq12d op2ndg eqcomd isghmd jca isgim sylibr )
+      AEFJUDUEUFZFUGUHZJUGUHZEUIZUPEFJUJUEUFAYDYGAUBUCFUKUHZJUKUHZFJEYEYFYEULZY
+      FULZYHULZYIULAFUMUFZFUNUFZAHICDUQZURZLKFMQRSUOZFUSUTZAJUMUFZJUNUFAGDHUHZJ
+      OAHCVJZICLVAGNACYPVBZYPKUFZCVAUFUUBACYOVCVDZQCYPKVEVFRAYPUMHVGUUBCUMUUAVG
+      SUUDYPUMCHVHVFUOZAYPUMDHSTVIZVKZJUSUTAYGYEYFEVGZAYGFVLUHZVMZJVLUHZVMZEUIZ
+      AEUUIUUKVNUEUFUUMABCDEFGHIJKLMNOPQRSTUAVOEUUIUUKUUJUULUUJULUULULVTUTAYEUU
+      JVPZYFUULVPZYGUUMWAAUUIYEVQUHUFZUUNAYMUUPYQFUUIYEUUIULYJVRUTYEUUIVSUTAUUK
+      YFVQUHUFZUUOAYSUUQUUGJUUKYFUUKULYKVRUTYFUUKVSUTYEUUJYFUULEWBVFWCZYEYFEWDU
+      TZAUBWEZYEUFZUCWEZYEUFZUPZUPZUUTUVBYHUEZEUHZUUTCVJZUVBCVJZGUKUHZUEZDUUTUH
+      ZDUVBUHZYTUKUHZUEZWFZUUTEUHZUVBEUHZYIUEZUVEUVGUVFCVJZDUVFUHZWFZUVPUVEBUVF
+      BWEZCVJZDUWCUHZWFZUWBYEEVAAEBYEUWFWLVPZUVDUWGAPVDWGZUVEUWCUVFVPZUPZUWDUVT
+      UWEUWAUWJUWCUVFCUVEUWIWHZWIUWJDUWCUVFUWKWJWKUVEYNUVAUVCUVFYEUFAYNUVDYRWGZ
+      UVEUVAUVCAUVDWHZWMZUVEUVAUVCUWMWNZYEYHFUUTUVBYJYLWOWPAUWBVAUFZUVDUWPAUVTU
+      WAWQVDWGWRUVEUVTUVKUWAUVOUVECFGHIYPKLUUTUVBMNAUUCUVDQWGZAILUFUVDRWGZAHYPW
+      SUVDAYPUMHSWTWGZAUUBUVDUUDWGUWLAGUNUFZUVDAGUMUFUWTUUEGUSUTZWGZUWNUWOUVEUV
+      HGUGUHZUFZUVLYTUGUHZUFZUVEUVHUVLWFZUXCUXEXAZUFUXDUXFUPUVEUVQUXGUXHUVEBUUT
+      UWFUXGYEEVAUWHUVEUWCUUTVPZUPZUWDUVHUWEUVLUXJUWCUUTCUVEUXIWHZWIUXJDUWCUUTU
+      XKWJWKUWNAUXGVAUFZUVDUXLAUVHUVLWQVDWGWRZUVEUVQYFUXHUVEYEYFUUTEAUUHUVDUUSW
+      GZUWNVIAUXHYFVPUVDAGYTJUNUNUXCUXEOUXCULUXEULUXAAYTUMUFYTUNUFZUUFYTUSUTZXB
+      WGZXCZXDUVHUVLUXCUXEXEXFWMUVEUVIUXCUFZUVMUXEUFZUVEUVIUVMWFZUXHUFUXSUXTUPU
+      VEUVRUYAUXHUVEBUVBUWFUYAYEEVAUWHUVEUWCUVBVPZUPZUWDUVIUWEUVMUYCUWCUVBCUVEU
+      YBWHZWIUYCDUWCUVBUYDWJWKUWOAUYAVAUFZUVDUYEAUVIUVMWQVDWGWRZUVEUVRYFUXHUVEY
+      EYFUVBEUXNUWOVIUXQXCZXDUVIUVMUXCUXEXEXFWMXGUVEYEYHHIUUTUVBYPDLKFMYJUWRUWQ
+      UWSUWNUWOYLADYPUFUVDTWGXHWKXIUVEUVSUVPUVEUVSUVQXJUHZUVRXJUHZUVJUEZUVQXKUH
+      ZUVRXKUHZUVNUEZWFUVPUVEGYTJUVQUVROUXBAUXOUVDUXPWGUXRUYGXLUVEUYJUVKUYMUVOU
+      VEUYHUVHUYIUVIUVJUVEUYHUXGXJUHZUVHUVEUVQUXGXJUXMXMUVEUVHVAUFZUVLVAUFZUYNU
+      VHVPUVEUVAUYOUWNUUTCYEXNUTZAUYPUVDUYPADUUTXOVDWGZUVHUVLVAVAXPVFXIUVEUYIUY
+      AXJUHZUVIUVEUVRUYAXJUYFXMUVEUVIVAUFZUVMVAUFZUYSUVIVPUVEUVCUYTUWOUVBCYEXNU
+      TZAVUAUVDVUAADUVBXOVDWGZUVIUVMVAVAXPVFXIXQUVEUYKUVLUYLUVMUVNUVEUYKUXGXKUH
+      ZUVLUVEUVQUXGXKUXMXMUVEUYOUYPVUDUVLVPUYQUYRUVHUVLVAVAXRVFXIUVEUYLUYAXKUHZ
+      UVMUVEUVRUYAXKUYFXMUVEUYTVUAVUEUVMVPVUBVUCUVIUVMVAVAXRVFXIXQWKXIXSXIXTUUR
+      YAYEYFFJEYJYKYBYC $.
+  $}
+
+  ${
+    $d k ph $.
+    $d k P $.
+    $d k I $.
+    $d k S $.
+    $d k W $.
+    $d k R $.
+    prdsregular.1 $e |- P = ( S Xs_ R ) $.
+    prdsregular.2 $e |- ( ph -> I e. Fin ) $.
+    prdsregular.3 $e |- ( ph -> S e. W ) $.
+    prdsregular.4 $e |- ( ph -> R : I --> TopGrp ) $.
+    prdsregular.5 $e |- ( ( ph /\ k e. I ) -> ( ( TopOpen ` ( R ` k ) ) e.
+      Haus /\ ( TopOpen ` ( R ` k ) ) e. 2ndc /\ ( TopOpen ` ( R ` k ) )
+      e. N-Locally Comp ) ) $.
+    $( A finite product of locally compact second-countable Hausdorff
+      groups has the same three topological properties.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    prdsregular $p |- ( ph -> ( ( TopOpen ` P ) e. Haus /\ ( TopOpen ` P )
+      e. 2ndc /\ ( TopOpen ` P ) e. N-Locally Comp ) ) $=
+      ( ctopn cfv cha wcel c2ndc wf wa eqeltrd ccmp ccom cpt cfn ctgp ffnd eqid
+      cnlly prdstopn wfn wral ctop tgpftop adantr simpr fvco3d simp1d ralrimiva
+      cv jca ffnfv sylibr pthaus syl2anc com cdom wbr fict simp2d pt2ndc simp3d
+      syl ptfinllycmp 3jca ) ABMNZOPVOQPVOUAUHZPAVOMCUBZUCNZOACDFVOGUDBHJIAFUEC
+      KUFVOUGUIZAFUDPZFOVQRZVROPIAVQFUJZEUSZVQNZOPZEFUKZSWAAWBWFAFULVQACFKUMUFZ
+      AWEEFAWCFPZSZWDWCCNMNZOWIFUEWCMCAFUECRWHKUNAWHUOUPZWIWJOPZWJQPZWJVPPZLUQT
+      URUTEFOVQVAVBFVQUDVCVDTAVOVRQVSAVRVQFVRUGAVTFVEVFVGIFVHVLAWBWDQPZEFUKZSFQ
+      VQRAWBWPWGAWOEFWIWDWJQWKWIWLWMWNLVITURUTEFQVQVAVBVJTAVOVRVPVSAVQFIAWBWDVP
+      PZEFUKZSFVPVQRAWBWRWGAWQEFWIWDWJVPWKWIWLWMWNLVKTURUTEFVPVQVAVBVMTVN $.
   $}
 
 $(
@@ -51541,6 +52908,65 @@ $)
     $d u v W $.
     $d u v X $.
     $d u v Y $.
+    abvulmax1add.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvulmax1add.2 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvulmax1add.3 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvulmax1add.4 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    $( The maximum of one and an ultrametric absolute value is
+      submultiplicative under addition.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvulmax1add $p |- ( ph -> if ( ( W ` ( X ( +g ` Q ) Y ) ) <_ 1 , 1 ,
+      ( W ` ( X ( +g ` Q ) Y ) ) ) <_ ( if ( ( W ` X ) <_ 1 , 1 , ( W ` X
+      ) ) x. if ( ( W ` Y ) <_ 1 , 1 , ( W ` Y ) ) ) ) $=
+      ( cfv c1 cle wbr cif cr wcel eqid syl2anc cplusg co cmul 1re a1i cabv cbs
+      wa abvcl ifcld remulcl max1prod simp2d simp3d abvuladdbound simp1d jca wb
+      cgrp crg abvrcl syl ringgrp grpcl syl3anc maxle mpbird ) AFGDUALZUBZELZMN
+      OMVJPFELZMNOZMVKPZGELZMNOZMVNPZUCUBZNOZVJVQNOZMVQNOZUHZAVSVTABCDVQEFGHIJK
+      AVMQRVPQRVQQRZAVLMVKQMQRZAUDUEZAEDUFLZRZFDUGLZRZVKQRHJWEWGDEFWESZWGSZUITZ
+      UJAVOMVNQWDAWFGWGRZVNQRHKWEWGDEGWIWJUITZUJVMVPUKTZAVTVKVQNOZVNVQNOZAVKVNW
+      KWMULZUMAVTWOWPWQUNUOAVTWOWPWQUPUQAVJQRZWCWBVRWAURAWFVIWGRZWRHADUSRZWHWLW
+      SADUTRZWTAWFXAHWEDEWIVAVBDVCVBJKWGVHDFGWJVHSVDVEWEWGDEVIWIWJUITWDWNVJMVQV
+      FVEVG $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v X $.
+    $d u v Y $.
+    abvulmax1sub.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvulmax1sub.2 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q )
+      ( ( W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v
+      ) ) <_ ( W ` v ) ) ) $.
+    abvulmax1sub.3 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvulmax1sub.4 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    $( The maximum of one and an ultrametric absolute value at a
+      difference is bounded by the product of the two corresponding
+      maxima.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvulmax1sub $p |- ( ph -> if ( ( W ` ( X ( -g ` Q ) Y ) ) <_ 1 , 1 ,
+      ( W ` ( X ( -g ` Q ) Y ) ) ) <_ ( if ( ( W ` X ) <_ 1 , 1 , ( W ` X
+      ) ) x. if ( ( W ` Y ) <_ 1 , 1 , ( W ` Y ) ) ) ) $=
+      ( cfv c1 cle wbr cif cr wcel eqid syl2anc csg co cmul wa 1re a1i cabv cbs
+      abvcl ifcld remulcl max1prod simp2d simp3d abvulbound simp1d jca cgrp crg
+      wb abvrcl syl ringgrp grpsubcl syl3anc maxle mpbird ) AFGDUALZUBZELZMNOMV
+      JPFELZMNOZMVKPZGELZMNOZMVNPZUCUBZNOZVJVQNOZMVQNOZUDZAVSVTABCDVQEFGHIJKAVM
+      QRVPQRVQQRZAVLMVKQMQRZAUEUFZAEDUGLZRZFDUHLZRZVKQRHJWEWGDEFWESZWGSZUITZUJA
+      VOMVNQWDAWFGWGRZVNQRHKWEWGDEGWIWJUITZUJVMVPUKTZAVTVKVQNOZVNVQNOZAVKVNWKWM
+      ULZUMAVTWOWPWQUNUOAVTWOWPWQUPUQAVJQRZWCWBVRWAUTAWFVIWGRZWRHADURRZWHWLWSAD
+      USRZWTAWFXAHWEDEWIVAVBDVCVBJKWGDVHFGWJVHSVDVEWEWGDEVIWIWJUITWDWNVJMVQVFVE
+      VG $.
+  $}
+
+  ${
+    $d u v ph $.
+    $d u v Q $.
+    $d u v W $.
+    $d u v X $.
+    $d u v Y $.
     $d u v Z $.
     $d u v R $.
     abvmetulbound.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
@@ -51695,6 +53121,51 @@ $)
       VHBVADEFVFQZVHQZVAQUDUEAVEVCCAVCVDAVGVIVCRPGHVFVHBDEVKVLUFSZAVGVJVDRPGIVF
       VHBDFVKVLUFSZUIVMJAVEVCTUBNVCOAVDTVCVNTRPAUJUKVMAVGVIULVCOUSGHVFVHBDEVKVL
       UMSLUNAVCAVCVMUOUPUQKURUT $.
+  $}
+
+  ${
+    abvmetzero.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvmetzero.2 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    $( The distance from zero in the metric induced by an absolute value
+      is the absolute value.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvmetzero $p |- ( ph -> ( ( 0g ` Q ) ( W o. ( -g ` Q ) ) X ) = ( W `
+      X ) ) $=
+      ( c0g cfv csg ccom co cbs cmet wcel wceq cabv eqid abvmet syl eqtrd cgrp
+      abvrcl ringgrpd grpidcl metsym syl3anc abvmetval grpsubid1 syl2anc fveq2d
+      crg ) ABGHZDCBIHZJZKZDULUMKZCHZDCHAUODULUNKZUQAUNBLHZMHNZULUSNZDUSNZUOURO
+      ACBPHZNZUTEVCBCUMUSUSQZVCQZUMQZRSABUANZVAABAVDBUKNEVCBCVFUBSUCZUSBULVEULQ
+      ZUDSZFULDUNUSUEUFABCDULEFVKUGTAUPDCAVHVBUPDOVIFUSBUMDULVEVJVGUHUIUJT $.
+  $}
+
+  ${
+    $d b j ph $.
+    $d b j B $.
+    $d b j W $.
+    $d b j Q $.
+    $d b j R $.
+    $d b j U $.
+    $d b j Z $.
+    $d b j Y $.
+    abvmulnb.1 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvmulnb.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvmulnb.3 $e |- ( ph -> R e. RR+ ) $.
+    abvmulnb.4 $e |- ( ph -> { j e. ( Base ` Q ) | ( ( 0g ` Q ) ( W o. (
+      -g ` Q ) ) j ) <_ R } C_ U ) $.
+    abvmulnb.5 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvmulnb.6 $e |- ( ph -> ( W ` Z ) <_ R ) $.
+    abvmulnb.7 $e |- ( ph -> Y e. B ) $.
+    $( A set containing a closed ball about zero contains each dilate of
+      the closed unit ball by a scalar whose absolute value does not
+      exceed the radius.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvmulnb $p |- ( ph -> ( Z ( .r ` Q ) Y ) e. U ) $=
+      ( cfv cle wcel c0g cv csg ccom co wbr cbs crab cmulr wceq oveq2 eqid cabv
+      breq1d crg abvrcl syl c1 wa abvballclb sylib simpld ringcld abvmetzero cr
+      crp rpre simprd abvmulunit eqbrtrd elrabd sseldd ) ACUARZFUBZGCUCRUDZUEZD
+      SUFZFCUGRZUHEIHCUIRZUEZNAVQVMVTVOUEZDSUFFVTVRVNVTUJVPWADSVNVTVMVOUKUNAVRC
+      VSIHVRULVSULAGCUMRZTCUOTLWBCGWBULUPUQOAHVRTZHGRURSUFZAHBTWCWDUSQBCGHJKUTV
+      AZVBZVCZAWAVTGRDSACGVTLWGVDACDGIHLOWFADVFTDVETMDVGUQPAWCWDWEVHVIVJVKVL $.
   $}
 
   ${
@@ -53291,6 +54762,99 @@ $)
   $}
 
   ${
+    abvmulnear.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvmulnear.2 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvmulnear.3 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvmulnear.4 $e |- ( ph -> A e. ( Base ` Q ) ) $.
+    abvmulnear.5 $e |- ( ph -> C e. ( Base ` Q ) ) $.
+    abvmulnear.6 $e |- ( ph -> R e. RR+ ) $.
+    abvmulnear.7 $e |- ( ph -> ( Y ( W o. ( -g ` Q ) ) C ) < 1 ) $.
+    abvmulnear.8 $e |- ( ph -> ( X ( W o. ( -g ` Q ) ) A ) < ( ( R / 2 ) /
+      ( ( W ` Y ) + 1 ) ) ) $.
+    abvmulnear.9 $e |- ( ph -> ( Y ( W o. ( -g ` Q ) ) C ) < ( ( R / 2 ) /
+      ( ( W ` X ) + 1 ) ) ) $.
+    $( Estimate the distance between two products for an absolute value.
+      Insert the intermediate product of the first and last factors and
+      bound the absolute value of the last factor by one plus that of the
+      second.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvmulnear $p |- ( ph -> ( ( X ( .r ` Q ) Y ) ( W o. ( -g ` Q ) ) ( A
+      ( .r ` Q ) C ) ) < R ) $=
+      ( co wcel cr cmulr cfv csg ccom caddc cbs cmet cabv abvmet syl crg abvrcl
+      eqid ringcld metcl syl3anc readdcl syl2anc crp rpre w3a cle wbr mettri c2
+      3jca cdiv clt rphalfcld cmul abvdistmull c1 abvcl remulcl abvge0 ge0p1rpd
+      cc0 metge0 lep1 lemul1ad ltmuldiv2d mpbird lelttrd abvdistmulr abvmetzero
+      eqbrtrd c0g cgrp ringgrpd grpidcl eqbrtrrd breqtrd 1re a1i ltled leadd2dd
+      oveq1d letrd ltadd12dd cc wceq rpcn 2halves ) AGHDUAUBZRZBCXDRZFDUCUBZUDZ
+      RZXEGCXDRZXHRZXJXFXHRZUERZEAXHDUFUBZUGUBSZXEXNSZXFXNSZXITSAFDUHUBZSZXOIXR
+      DFXGXNXNUMZXRUMZXGUMUIUJZAXNDXDGHXTXDUMZAXSDUKSIXRDFYAULUJZJKUNZAXNDXDBCX
+      TYCYDLMUNZXEXFXHXNUOUPAXKTSZXLTSZXMTSAXOXPXJXNSZYGYBYEAXNDXDGCXTYCYDJMUNZ
+      XEXJXHXNUOUPZAXOYIXQYHYBYJYFXJXFXHXNUOUPZXKXLUQURAEUSSZETSNEUTUJAXOXPXQYI
+      VAXIXMVBVCYBAXPXQYIYEYFYJVFXEXFXJXHXNVDURAXMEVEVGRZYNUERZEVHAXKXLYNYNYKYL
+      AYNUSSYNTSAENVIYNUTUJZYPAXKGFUBZHCXHRZVJRZYNVHADFHCGIKMJVKAYSYQVLUERZYRVJ
+      RZYNAYQTSZYRTSZYSTSAXSGXNSZUUBIJXRXNDFGYAXTVMURZAXOHXNSZCXNSZUUCYBKMHCXHX
+      NUOUPZYQYRVNURAYTTSZUUCUUATSAYTUSSUUIAYQUUEAXSUUDVQYQVBVCIJXRXNDFGYAXTVOU
+      RVPZYTUTUJZUUHYTYRVNURYPAYQYTYRUUEUUKUUHAXOUUFUUGVQYRVBVCYBKMHCXHXNVRUPAU
+      UBYQYTVBVCUUEYQVSUJVTAUUAYNVHVCYRYNYTVGRVHVCQAYRYNYTUUHYPUUJWAWBWCWFAXLCF
+      UBZGBXHRZVJRZYNVHADFGBCIJLMWDAUUNHFUBZVLUERZUUMVJRZYNAUULTSZUUMTSZUUNTSAX
+      SUUGUURIMXRXNDFCYAXTVMURZAXOUUDBXNSZUUSYBJLGBXHXNUOUPZUULUUMVNURAUUPTSZUU
+      SUUQTSAUUPUSSUVCAUUOAXSUUFUUOTSZIKXRXNDFHYAXTVMURZAXSUUFVQUUOVBVCIKXRXNDF
+      HYAXTVOURVPZUUPUTUJZUVBUUPUUMVNURYPAUULUUPUUMUUTUVGUVBAXOUUDUVAVQUUMVBVCY
+      BJLGBXHXNVRUPAUULUUOYRUERZUUPUUTAUVDUUCUVHTSUVEUUHUUOYRUQURUVGAUULDWGUBZH
+      XHRZYRUERZUVHVBAUVICXHRZUULUVKVBADFCIMWEAXOUVIXNSZUUGUUFVAUVLUVKVBVCYBAUV
+      MUUGUUFADWHSUVMADYDWIXNDUVIXTUVIUMWJUJMKVFUVICHXHXNVDURWKAUVJUUOYRUEADFHI
+      KWEWQWLAYRVLUUOUUHVLTSAWMWNZUVEAYRVLUUHUVNOWOWPWRVTAUUQYNVHVCUUMYNUUPVGRV
+      HVCPAUUMYNUUPUVBYPUVFWAWBWCWFWSAEWTSZYOEXAAYMUVONEXBUJEXCUJWLWC $.
+  $}
+
+  ${
+    $d x y z w u v ph $.
+    $d x y z w u v Q $.
+    $d x y z w u v W $.
+    abvmulcn.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    $( Joint continuity of multiplication for the metric induced by an
+      absolute value.  The multiplication operation is restricted to the
+      product of the base set with itself.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvmulcn $p |- ( ph -> ( +f ` ( mulGrp ` Q ) ) e. ( ( ( MetOpen ` ( W
+      o. ( -g ` Q ) ) ) tX ( MetOpen ` ( W o. ( -g ` Q ) ) ) ) Cn (
+      MetOpen ` ( W o. ( -g ` Q ) ) ) ) ) $=
+      ( vw cfv co wcel cv clt wbr wa crp eqid syl c1 adantr simpr cr syl2anc vu
+      vx.wal vy.tru vv vz cmgp cplusf csg ccom cmopn ctx ccn cbs cxp wf wi wral
+      wrex cmnd crg cabv abvrcl ringmgp mgpbas mndplusf c2 cdiv caddc rphalfcld
+      1rp a1i abvcl cc0 cle abvge0 ge0p1rpd rpdivcld rpsmall4 mgpplusg plusfval
+      cmulr wceq oveq12d cmet abvmet metcl syl3anc rpre simprd lttrd abvmulnear
+      simpld eqbrtrd ex ralrimiva reximdva mpd jca cxmet w3a wb metxmet txmetcn
+      3jca mpbird ) ABUFFZUGFZCBUHFZUIZUJFZXJUKGXJULGHZBUMFZXLUNXLXGUOZUBIZUAIZ
+      XIGZEIZJKZUCIZUDIZXIGZXQJKZLZXNXSXGGZXOXTXGGZXIGZUEIZJKZUPZUDXLUQZUAXLUQZ
+      EMURZUEMUQZUCXLUQZUBXLUQZLZAXMYOAXFUSHZXMABUTHZYQACBVAFZHZYRDYSBCYSNZVBOB
+      XFXFNZVCOXLXGXFXLBXFUUBXLNZVDZXGNZVEOAYNUBXLAXNXLHZLZYMUCXLUUGXSXLHZLZYLU
+      EMUUIYGMHZLZXQPJKZUULLZXQYGVFVGGZXSCFZPVHGZVGGZJKZXQUUNXNCFZPVHGZVGGZJKZL
+      ZLZEMURYLUUKPPUUQUVAEUUIPMHZUUJUUGUVEUUHAUVEUUFUVEAVJVKQQQZUVFUUKUUNUUPUU
+      KYGUUIUUJRZVIZUUKUUOUUKYTUUHUUOSHUUIYTUUJUUGYTUUHAYTUUFDQQQZUUIUUHUUJUUGU
+      UHRQZYSXLBCXSUUAUUCVLTUUKYTUUHVMUUOVNKUVIUVJYSXLBCXSUUAUUCVOTVPVQZUUKUUNU
+      UTUVHUUKUUSUUKYTUUFUUSSHUVIUUIUUFUUJUUGUUFUUHAUUFRQQZYSXLBCXNUUAUUCVLTUUK
+      YTUUFVMUUSVNKUVIUVLYSXLBCXNUUAUUCVOTVPVQZVRUUKUVDYKEMUUKXQMHZLZUVDYKUVOUV
+      DLZYJUAXLUVPXOXLHZLZYIUDXLUVRXTXLHZLZYCYHUVTYCLZYFXNXSBWAFZGZXOXTUWBGZXIG
+      YGJUWAYDUWCYEUWDXIUWAUUFUUHYDUWCWBUVTUUFYCUVRUUFUVSUVPUUFUVQUVOUUFUVDUUKU
+      UFUVNUVLQQQQQZUVTUUHYCUVRUUHUVSUVPUUHUVQUVOUUHUVDUUKUUHUVNUVJQQQQQZXLUWBX
+      GXFXNXSUUDBUWBXFUUBUWBNVSZUUEVTTUWAUVQUVSYEUWDWBUVTUVQYCUVRUVQUVSUVPUVQRQ
+      QZUVTUVSYCUVRUVSRQZXLUWBXGXFXOXTUUDUWGUUEVTTWCUWAXOXTBYGCXNXSUVTYTYCUVRYT
+      UVSUVPYTUVQUVOYTUVDUUKYTUVNUVIQQQQQZUWEUWFUWHUWIUVTUUJYCUVRUUJUVSUVPUUJUV
+      QUVOUUJUVDUUKUUJUVNUVGQQQQQUWAYAXQPUWAXIXLWDFHZUUHUVSYASHUWAYTUWKUWJYSBCX
+      HXLUUCUUAXHNWEZOZUWFUWIXSXTXIXLWFWGZUWAUVNXQSHUVTUVNYCUVRUVNUVSUVPUVNUVQU
+      VOUVNUVDUUKUVNRQQQQXQWHOZUVTPSHZYCUVRUWPUVSUVPUWPUVQUVOUWPUVDUUKUWPUVNUUK
+      UVEUWPUVFPWHOQQQQQUWAXRYBUVTYCRZWIZUVTUULYCUVRUULUVSUVPUULUVQUVPUULUULUVP
+      UUMUVCUVOUVDRZWLWLQQQWJUWAXPXQUUQUWAUWKUUFUVQXPSHUWMUWEUWHXNXOXIXLWFWGUWO
+      UVTUUQSHZYCUVRUWTUVSUVPUWTUVQUVOUWTUVDUUKUWTUVNUUKUUQMHUWTUVKUUQWHOQQQQQU
+      WAXRYBUWQWLUVTUURYCUVRUURUVSUVPUURUVQUVPUURUVBUVPUUMUVCUWSWIZWLQQQWJUWAYA
+      XQUVAUWNUWOUVTUVASHZYCUVRUXBUVSUVPUXBUVQUVOUXBUVDUUKUXBUVNUUKUVAMHUXBUVMU
+      VAWHOQQQQQUWRUVTUVBYCUVRUVBUVSUVPUVBUVQUVPUURUVBUXAWIQQQWJWKWMWNWOWOWNWPW
+      QWOWOWOWRAXIXLWSFHZUXCUXCWTXKYPXAAUXCUXCUXCAUWKUXCAYTUWKDUWLOXIXLXBOZUXDU
+      XDXDUBUCUEEUDUAXIXIXIXGXJXJXJXLXLXLXJNZUXEUXEXCOXE $.
+  $}
+
+  ${
     $d x y z ph $.
     $d x y z Q $.
     $d x y z W $.
@@ -53435,6 +54999,78 @@ $)
   $}
 
   ${
+    $d z b ph $.
+    $d z b W $.
+    $d z b Q $.
+    $d z b B $.
+    $d z b Y $.
+    abvballpre.1 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvballpre.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvballpre.3 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvballpre.4 $e |- ( ph -> ( W ` Y ) e. RR+ ) $.
+    $( The inverse image of the closed unit ball under multiplication by
+      an element of positive absolute value is a closed ball of reciprocal
+      radius.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvballpre $p |- ( ph -> ( `' ( z e. ( Base ` Q ) |-> ( z ( .r ` Q ) Y
+      ) ) " B ) = { z e. ( Base ` Q ) | ( W ` z ) <_ ( 1 / ( W ` Y ) ) } ) $=
+      ( cfv co wcel c1 cle wbr eqid a1i adantr cbs cv cmulr cmpt ccnv cima crab
+      cdiv wceq mptpreima wa cmul abvballclb crg cabv abvrcl syl ringcl syl3anc
+      wb simpr biantrurd bicomd bitrd abvmul breq1d abvcl syl2anc 1re lemuldivd
+      cr crp rabbidva eqtrd ) ACDUALZCUBZFDUCLZMZUDZUEBUFZVRBNZCVOUGZVPELZOFELZ
+      UHMPQZCVOUGVTWBUIACVOVRBVSVSRUJSAWAWECVOAVPVONZUKZWAWCWDULMZOPQZWEWGWAVRE
+      LZOPQZWIWGWAVRVONZWKUKZWKAWAWMUTZWFWNABDEVRGHUMSTWGWKWMWGWLWKWGDUNNZWFFVO
+      NZWLAWOWFAEDUOLZNZWOIWQDEWQRZUPUQTAWFVAZAWPWFJTZVODVQVPFVORZVQRZURUSVBVCV
+      DWGWJWHOPWGWRWFWPWJWHUIAWRWFITZWTXAWQVODVQEVPFWSXBXCVEUSVFVDWGWCOWDWGWRWF
+      WCVKNXDWTWQVODEVPWSXBVGVHAOVKNZWFXEAVISTAWDVLNWFKTVJVDVMVN $.
+  $}
+
+  ${
+    $d z b ph $.
+    $d z b Q $.
+    $d z b W $.
+    $d z b B $.
+    $d z b Y $.
+    abvballpreunit.1 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvballpreunit.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvballpreunit.3 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvballpreunit.4 $e |- ( ph -> ( W ` Y ) = 1 ) $.
+    $( The unit ball is its own preimage under multiplication by an
+      element of absolute value one.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    abvballpreunit $p |- ( ph -> ( `' ( z e. ( Base ` Q ) |-> ( z ( .r ` Q
+      ) Y ) ) " B ) = B ) $=
+      ( cfv co c1 cle wbr crab cdiv wceq eqtrd cbs cv cmulr cmpt ccnv cima wcel
+      crp 1rp a1i eqeltrd abvballpre oveq2d rpcnd div1 syl breq2d rabbidv fveq2
+      cc breq1d cbvrabv eqcomd ) ACDUALZCUBZFDUCLMUDUEBUFZGUBZELZNOPZGVDQZBAVFV
+      EELZNOPZCVDQZVJAVFVKNFELZRMZOPZCVDQVMABCDEFGHIJAVNNUHKNUHUGAUIUJZUKULAVPV
+      LCVDAVONVKOAVONNRMZNAVNNNRKUMANUTUGVRNSANVQUNNUOUPTUQURTVMVJSAVLVICVDGVEV
+      GSVKVHNOVEVGEUSVAVBUJTABVJBVJSAHUJVCT $.
+  $}
+
+  ${
+    $d z b ph $.
+    $d z b W $.
+    $d z b Q $.
+    $d z b B $.
+    $d z b Y $.
+    abvballpreopn.1 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvballpreopn.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvballpreopn.3 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvballpreopn.4 $e |- ( ph -> ( W ` Y ) e. RR+ ) $.
+    abvballpreopn.5 $e |- ( ph -> B e. ( MetOpen ` ( W o. ( -g ` Q ) ) ) ) $.
+    $( When the closed unit ball is open so are the closed balls of
+      reciprocal absolute value radius.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvballpreopn $p |- ( ph -> { z e. ( Base ` Q ) | ( W ` z ) <_ ( 1 / (
+      W ` Y ) ) } e. ( MetOpen ` ( W o. ( -g ` Q ) ) ) ) $=
+      ( cbs cfv cv cmulr co cmpt ccnv wcel cima c1 cdiv cle wbr crab ccom cmopn
+      csg abvballpre ccn abvcnmulr cnima syl2anc eqeltrrd ) ACDMNZCOZFDPNQRZSBU
+      AZUQENUBFENUCQUDUECUPUFEDUINUGUHNZABCDEFGHIJKUJAURUTUTUKQTBUTTUSUTTACDEFI
+      JULLBURUTUTUMUNUO $.
+  $}
+
+  ${
     $d z ph $.
     $d z A $.
     $d z Q $.
@@ -53485,6 +55121,47 @@ $)
       GWTVCZVDVFVGAXGWGVHWCTZXNXCXDVIXMAWCWCWGVJXQABWCWFWCWGAWDWCRZVKCVLRZXREWC
       RZWFWCRAXSXRAXJXSFXICDXLVMSVNAXRVQAXTXRXPVNCWEWCWDEWRXBVOVPWGOVRWCWCWGVSS
       XOWCWGWPWOXEVTVPWAWB $.
+  $}
+
+  ${
+    abvunitdata.1 $e |- G = { <. ( Base ` ndx ) , ( Base ` ( ( mulGrp ` Q
+      ) |`s ( Unit ` Q ) ) ) >. , <. ( +g ` ndx ) , ( +g ` ( ( mulGrp ` Q
+      ) |`s ( Unit ` Q ) ) ) >. , <. ( TopSet ` ndx ) , ( ( MetOpen ` ( W
+      o. ( -g ` Q ) ) ) |`t ( Unit ` Q ) ) >. } $.
+    abvunitdata.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    $( Underlying set, multiplication and topology of the unit group with
+      the topology induced by an absolute value.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    abvunitdata $p |- ( ph -> ( ( Unit ` Q ) = ( Base ` G ) /\ ( .r ` Q )
+      = ( +g ` G ) /\ ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) |`t ( Unit ` Q )
+      ) = ( TopOpen ` G ) ) ) $=
+      ( cfv cbs wceq cplusg crest co eqid a1i cvv wcel fvex syl eqtrd wss cmulr
+      cui ccom cmopn ctopn cmgp cress unitgrpbas topgrpbas mgpplusg topgrpplusg
+      csg ressplusg cts cpw cuni ctopon cxmet cmet cabv abvmet mopntopon unitss
+      metxmet syl2anc toponuni eqcomd eqimssd sspwuni sylibr restid2 topgrptset
+      resttopon oveq12d topnval 3jca ) ABUBGZCHGZIBUAGZCJGZIDBULGZUCZUDGZVQKLZC
+      UEGZIAVQBUFGZVQUGLZHGZVRVQWHIABVQWGVQMZWGMZUHNAWHOPZWHVRIWKAWGHQNWHWGJGZW
+      DCOEUIRSZAVSWLVTAVQOPZVSWLIWNABUBQNZVQVSWFWGOWJBVSWFWFMVSMUJUMRAWLOPZWLVT
+      IWPAWGJQNWHWLWDCOEUKRSAWDCUNGZVRKLZWEAWDWDVQKLZWRAWSWDAWNWDVQUOTZWSWDIWOA
+      WDUPZVQTWTAXAVQAVQXAAWDVQUQGZPZVQXAIAWCBHGZUQGPZVQXDTZXCAWBXDURGPZXEAWBXD
+      USGPZXGADBUTGZPXHFXIBDWAXDXDMZXIMWAMVARWBXDVDRWBWCXDWCMVBRXFAXDBVQXJWIVCN
+      VQWCXDVMVEZVQWDVFRVGVHWDVQVIVJVQWDOVKVEVGAWDWQVQVRKAXCWDWQIXKWHWLWDCXBEVL
+      RWMVNSWRWEIAVRWQCVRMWQMVONSVP $.
+  $}
+
+  ${
+    abvunitrp.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvunitrp.2 $e |- ( ph -> Q e. DivRing ) $.
+    abvunitrp.3 $e |- ( ph -> X e. ( Unit ` Q ) ) $.
+    $( The absolute value of a unit in a division ring is positive.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    abvunitrp $p |- ( ph -> ( W ` X ) e. RR+ ) $=
+      ( cfv cabv wcel cbs cr c0g wne cui wa cdr wb eqid drngunit simpld syl2anc
+      syl mpbid abvcl cc0 clt wbr simprd abvgt0 syl3anc elrpd ) ADCHZACBIHZJZDB
+      KHZJZUMLJEAUQDBMHZNZADBOHZJZUQUSPZGABQJVAVBRFUPBUTDURUPSZUTSURSZTUCUDZUAZ
+      UNUPBCDUNSZVCUEUBAUOUQUSUFUMUGUHEVFAUQUSVEUIUNUPBCDURVGVCVDUJUKUL $.
   $}
 
   ${
@@ -53557,6 +55234,66 @@ $)
       cxmet ctopon cmet abvmet metxmet mopntopon abvsubcn topgrpbuild ) ACBDBGH
       ZIZJHZEUJJKABLMZBNMADBOHZMZULFUMBDUMPZQRBSRAUJBTHZUAHMZUKUPUBHMAUJUPUCHMZ
       UQAUNURFUMBDUIUPUPPUOUIPUDRUJUPUERUJUKUPUKPUFRABDFUGUH $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z G $.
+    $d z W $.
+    $d z Q $.
+    $d z Y $.
+    abvadddilgim.1 $e |- G = { <. ( Base ` ndx ) , ( Base ` Q ) >. , <. (
+      +g ` ndx ) , ( +g ` Q ) >. , <. ( TopSet ` ndx ) , ( MetOpen ` ( W
+      o. ( -g ` Q ) ) ) >. } $.
+    abvadddilgim.2 $e |- ( ph -> Q e. Field ) $.
+    abvadddilgim.3 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvadddilgim.4 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvadddilgim.5 $e |- ( ph -> Y =/= ( 0g ` Q ) ) $.
+    $( Right multiplication by a nonzero element of an absolute valued
+      field is a topological automorphism of the additive group.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    abvadddilgim $p |- ( ph -> ( ( z e. ( Base ` Q ) |-> ( z ( .r ` Q ) Y
+      ) ) e. ( G GrpIso G ) /\ ( z e. ( Base ` Q ) |-> ( z ( .r ` Q ) Y )
+      ) e. ( ( TopOpen ` G ) Homeo ( TopOpen ` G ) ) ) ) $=
+      ( cbs cfv co wcel chmeo wceq syl cvv eqid cmulr cmpt cgim ctopn ctgp cgrp
+      cv csg ccom abvaddtgp simpld tgpgrp fvex a1i cplusg topgrpbas topgrpplusg
+      cmopn fldrmulgim gimtransport wa fldcrngd adantr simpr crngcomd mpteq2dva
+      cui c0g wne jca cdr wb flddrngd drngunit mpbird abvmulhmeo simprd oveq12d
+      ccrg eleqtrrd eqeltrd ) ABCLMZBUGZFCUAMZNZUBZDDUCNOWFDUDMZWGPNZOACWFDADUE
+      OZDUFOAWIWGECUHMUIURMZQZACDEGIUJZUKDULRAWBSOZWBDLMQWMACLUMUNWBCUOMZWJDSGU
+      PRAWNSOZWNDUOMQWOACUOUMUNWBWNWJDSGUQRABCFHJKUSUTAWFBWBFWCWDNZUBZWHABWBWEW
+      PAWCWBOZVAWBCWDWCFWBTZWDTACVSOWRACHVBVCAWRVDAFWBOZWRJVCVEVFAWQWJWJPNWHAFB
+      CEIAFCVGMZOZWTFCVHMZVIZVAZAWTXDJKVJACVKOXBXEVLACHVMWBCXAFXCWSXATXCTVNRVOV
+      PAWGWJWGWJPAWIWKWLVQZXFVRVTWAVJ $.
+  $}
+
+  ${
+    $d b z ph $.
+    $d b z W $.
+    $d b z Q $.
+    $d b z Y $.
+    $d b z C $.
+    abvballpredil.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvballpredil.2 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    abvballpredil.3 $e |- ( ph -> ( W ` Y ) e. RR+ ) $.
+    abvballpredil.4 $e |- ( ph -> C e. RR ) $.
+    $( Preimage of a closed ball about zero under right multiplication.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    abvballpredil $p |- ( ph -> ( `' ( z e. ( Base ` Q ) |-> ( z ( .r ` Q
+      ) Y ) ) " { b e. ( Base ` Q ) | ( W ` b ) <_ C } ) = { z e. ( Base `
+      Q ) | ( W ` z ) <_ ( C / ( W ` Y ) ) } ) $=
+      ( cfv co cle wbr crab wcel wceq eqid adantr cbs cmulr cmpt ccnv cima cdiv
+      cv mptpreima a1i wa cmul wb fveq2d breq1d elrab crg cabv abvrcl syl simpr
+      id ringcl syl3anc biantrurd bitr4d abvmul bitrd cr abvcl syl2anc rabbidva
+      crp lemuldivd eqtrd ) ABDUALZBUGZFDUBLZMZUCZUDGUGZELZCNOZGVOPZUEZVRWCQZBV
+      OPZVPELZCFELZUFMNOZBVOPWDWFRABVOVRWCVSVSSUHUIAWEWIBVOAVPVOQZUJZWEWGWHUKMZ
+      CNOZWIWKWEVRELZCNOZWMWKWEVRVOQZWOUJZWOAWEWQULZWJWRAWBWOGVRVOVTVRRZWAWNCNW
+      SVTVREWSVAUMUNUOUITWKWPWOWKDUPQZWJFVOQZWPAWTWJAEDUQLZQZWTHXBDEXBSZURUSTAW
+      JUTZAXAWJITZVODVQVPFVOSZVQSZVBVCVDVEWKWNWLCNWKXCWJXAWNWLRAXCWJHTZXEXFXBVO
+      DVQEVPFXDXGXHVFVCUNVGWKWGCWHWKXCWJWGVHQXIXEXBVODEVPXDXGVIVJACVHQWJKTAWHVL
+      QWJJTVMVGVKVN $.
   $}
 
   ${
@@ -58399,6 +60136,96 @@ $)
   $}
 
   ${
+    $d w x z u p k ph $.
+    $d w x z u p k X $.
+    $d w x z u p k J $.
+    $d w x z u p k V $.
+    $d w x z u p k U $.
+    $d w x z u p k F $.
+    $d w x z u p k C $.
+    cndisrecpatch.1 $e |- ( ph -> J e. Haus ) $.
+    cndisrecpatch.2 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    cndisrecpatch.3 $e |- ( ph -> V e. J ) $.
+    cndisrecpatch.4 $e |- ( ph -> ( J |`t V ) e. Comp ) $.
+    cndisrecpatch.5 $e |- ( ph -> V C_ U ) $.
+    cndisrecpatch.6 $e |- ( ph -> U C_ X ) $.
+    cndisrecpatch.7 $e |- ( ph -> C e. ( ( J |`t U ) Cn ( TopOpen ` CCfld
+      ) ) ) $.
+    cndisrecpatch.8 $e |- ( ph -> ran C e. Fin ) $.
+    cndisrecpatch.9 $e |- ( ( ph /\ k e. V ) -> ( C ` k ) =/= 0 ) $.
+    cndisrecpatch.10 $e |- F = ( w e. X |-> if ( w e. V , ( 1 / ( C ` w )
+      ) , 0 ) ) $.
+    $( Take the reciprocal of a continuous complex function with finite
+      image on a compact open subset of its domain, and extend by zero.
+      The result is locally constant with compact support.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    cndisrecpatch $p |- ( ph -> ( F e. ( J Cn ~P CC ) /\ ( J |`t ( F supp
+      0 ) ) e. Comp ) ) $=
+      ( adantr vx.wal vz vu vp cc cpw ccn co wcel cc0 csupp crest cvv cv c1 cfv
+      ccmp cdiv cif wa wf ctopon ccnfld ctopn resttopon syl2anc eqid cnfldtopon
+      wss a1i cnf2 syl3anc simpr sseldd ffvelcdmd wne wceq fveq2 wral ralrimiva
+      neeq1d rspcdva reccld wn 0cnd ifclda cnex wrex ccnv csn cima cin topontop
+      fmptd ctop syl ct1 cha cnfldhaus crn cfn cnfipre elrestr haustop toponuni
+      haust1 cuni uniexg eqeltrd restabs eleqtrd restopn2 mpbid simpld wfn ffnd
+      wb preimafvsnel elind id eleq12d fveq12d oveq12d ifbieq12d toponss simprd
+      eqidd fvmptd3 iftrued eqtrd eqcomd jca eleq2 raleq anbi12d rspcev eldifad
+      cdif eldifbd iffalsed elin fniniseg oveq2d difeq1d sseqtrd hauscmp cldopn
+      sylib eqeltrrd eldif sylibr pm2.61dan cndisloc cndissupp suppss cmpcldssd
+      ccld ) AFGUEUFUGUHUIGFUJUKUHZULUHUQUIAUAUBUCFGUMIUEKABIBUNZHUIZUOUUSCUPZU
+      RUHZUJUSZUEFAUUSIUIZUTZUUTUVBUJUEUVEUUTUTZUVAUVFDUEUUSCUVEDUECVAZUUTAUVGU
+      VDAGDULUHZDVBUPUIZVCVDUPZUEVBUPUIZCUVHUVJUGUHUIZUVGAGIVBUPUIZDIVIUVIKODGI
+      VEVFZUVKAUVJUVJVGZVHVJPCUVHUVJDUEVKVLZTTUVFHDUUSUVEHDVIZUUTAUVQUVDNTTUVEU
+      UTVMZVNVOUVFEUNZCUPZUJVPZUVAUJVPEHUUSUVSUUSVQUVTUVAUJUVSUUSCVRWAUVEUWAEHV
+      SZUUTAUWBUVDAUWAEHRVTZTTUVRWBWCUVEUUTWDUTWEWFSWNZUEUMUIAWGVJZAUAUNZIUIZUT
+      ZUWFHUIZUWFUCUNZUIZUBUNZFUPZUWFFUPZVQZUBUWJVSZUTZUCGWHZUWHUWIUTZCWIUWFCUP
+      ZWJZWKZHWLZGUIZUWFUXCUIZUWOUBUXCVSZUTZUWRUWSUXDUXCHVIZUWSUXCGHULUHZUIZUXD
+      UXHUTZUWSUXCUVHHULUHZUXIUWSUVHWOUIZHGUIZUXBUVHUIUXCUXLUIUWHUXMUWIAUXMUWGA
+      UVIUXMUVNDUVHWMWPZTTUWHUXNUWIAUXNUWGLTTZUWSUXACUVHUVJUWHUVJWQUIZUWIAUXQUW
+      GAUVJWRUIZUXQUXRAUVJUVOWSVJUVJXFWPTTUWHUVLUWIAUVLUWGPTTUWHCWTXAUIZUWIAUXS
+      UWGQTTXBUXBHUVHWOGXCVLUWSGWOUIZUVQDUMUIZUXLUXIVQUWHUXTUWIAUXTUWGAGWRUIZUX
+      TJGXDWPZTTZUWHUVQUWIAUVQUWGNTZTZUWHUYAUWIAUYAUWGADUVHXGZUMAUVIDUYGVQUVNDU
+      VHXEWPAUXMUYGUMUIUXOUVHWOXHWPXITTHDGWOUMXJVLXKUWSUXTUXNUXJUXKXQUYDUXPHUXC
+      GXLVFXMXNUWSUXEUXFUWSUXBHUWFUWSCDXOZUWFDUIUWFUXBUIUWHUYHUWIAUYHUWGADUECUV
+      PXPTTZUWSHDUWFUYFUWHUWIVMZVNDCUWFXRVFUYJXSUWSUWOUBUXCUWSUWLUXCUIZUTZUWMUW
+      IUOUWTURUHZUJUSZUWNUYLUWMUYMUYNUYLUWMUOUWLCUPZURUHZUYMUYLUWMUWLHUIZUYPUJU
+      SZUYPUYLBUWLUVCUYRIFUESUUSUWLVQZUUTUYQUVBUJUYPUJUYSUUSUWLHHUYSXTZUYSHYGYA
+      UYSUOUOUVAUYOURUYSUOYGUYSUUSUWLCCUYSCYGUYTYBYCUYSUJYGYDZUYLHIUWLUWSHIVIZU
+      YKUWHVUBUWIAVUBUWGAUVMUXNVUBKLHGIYEVFZTTTUYLUWLUXBUIZUYQUYLUYKVUDUYQUTUWS
+      UYKVMUWLUXBHUUAUUHZYFZVNUYLUYQUYPUJUEUYLUYQUTZUYOVUGDUEUWLCUYLUVGUYQUWSUV
+      GUYKUWHUVGUWIAUVGUWGUVPTZTZTTVUGHDUWLUYLUVQUYQUWSUVQUYKUYFTTUYLUYQVMZVNVO
+      VUGUWAUYOUJVPZEHUWLUVSUWLVQUVTUYOUJUVSUWLCVRWAZUYLUWBUYQUWSUWBUYKUWHUWBUW
+      IAUWBUWGUWCTZTZTTVUJWBWCUYLUYQWDZUTWEWFYHUYLUYQUYPUJVUFYIYJUYLUYOUWTUOURU
+      YLUWLDUIZUYOUWTVQZUYLVUDVUPVUQUTZUYLVUDUYQVUEXNUYLUYHVUDVURXQUWSUYHUYKUYI
+      TDUWTUWLCUUBWPXMYFUUCYJUYLUYNUYMUWSUYNUYMVQUYKUWSUWIUYMUJUYJYITYKYJUYLUWN
+      UYNUWSUWNUYNVQZUYKUWSBUWFUVCUYNIFUESUUSUWFVQZUUTUWIUVBUJUYMUJVUTUUSUWFHHV
+      UTXTZVUTHYGYAVUTUOUOUVAUWTURVUTUOYGVUTUUSUWFCCVUTCYGVVAYBYCVUTUJYGYDZUWHU
+      WGUWIAUWGVMZTUWSUWIUYMUJUEUWSUWIUTZUWTVVDDUEUWFCUWSUVGUWIVUITVVDHDUWFUWSU
+      VQUWIUYFTUWSUWIVMZVNVOVVDUWAUWTUJVPZEHUWFUVSUWFVQUVTUWTUJUVSUWFCVRWAZUWSU
+      WBUWIVUNTVVEWBWCUWSUWIWDZUTWEWFYHTYKYJVTYLUWQUXGUCUXCGUWJUXCVQUWKUXEUWPUX
+      FUWJUXCUWFYMUWOUBUWJUXCYNYOYPVFUWHVVHUTZIHYRZGUIZUWFVVJUIZUWOUBVVJVSZUTZU
+      WRUWHVVKVVHAVVKUWGAGXGZHYRZVVJGAVVOIHAIVVOAUVMIVVOVQKIGXEWPZYKUUDAHGUUQUP
+      UIZVVPGUIAUYBHVVOVIUXIUQUIVVRJAHIVVOVUCVVQUUEZMHGVVOVVOVGZUUFVLHGVVOVVTUU
+      GWPUUITTVVIVVLVVMVVIUWGVVHUTVVLVVIUWGVVHUWHUWGVVHVVCTZUWHVVHVMZYLUWFIHUUJ
+      UUKVVIUWOUBVVJVVIUWLVVJUIZUTZUWMUYNUWNVWDUWMUJUYNVWDUWMUJUJVWDUWMUYRUJVWD
+      BUWLUVCUYRIFUESVUAVWDUWLIHVVIVWCVMZYQVWDUYQUYPUJUEVWDUYQUTZUYOVWFDUEUWLCV
+      WDUVGUYQVVIUVGVWCUWHUVGVVHVUHTZTTVWFHDUWLVWDUVQUYQVVIUVQVWCUWHUVQVVHUYETZ
+      TTVWDUYQVMZVNVOVWFUWAVUKEHUWLVULVWDUWBUYQVVIUWBVWCUWHUWBVVHVUMTZTTVWIWBWC
+      VWDVUOUTWEWFYHVWDUYQUYPUJVWDUWLIHVWEYSYTYJVWDUJYGYJVWDUYNUJVVIUYNUJVQVWCV
+      VIUWIUYMUJVWBYTTYKYJVWDUWNUYNVVIVUSVWCVVIBUWFUVCUYNIFUESVVBVWAVVIUWIUYMUJ
+      UEVVIUWIUTZUWTVWKDUEUWFCVVIUVGUWIVWGTVWKHDUWFVVIUVQUWIVWHTVVIUWIVMZVNVOVW
+      KUWAVVFEHUWFVVGVVIUWBUWIVWJTVWLWBWCVVIVVHUTWEWFYHTYKYJVTYLUWQVVNUCVVJGUWJ
+      VVJVQUWKVVLUWPVVMUWJVVJUWFYMUWOUBUWJVVJYNYOYPVFUULUUMZAUURHGUYCVVSMAFGUMU
+      EIUEUJKVWMUWEAWEUUNAIUEUDFHUJUWDAUDUNZVVJUIZUTZVWNFUPVWNHUIZUOVWNCUPZURUH
+      ZUJUSZUJVWPBVWNUVCVWTIFUESUUSVWNVQZUUTVWQUVBUJVWSUJVXAUUSVWNHHVXAXTZVXAHY
+      GYAVXAUOUOUVAVWRURVXAUOYGVXAUUSVWNCCVXACYGVXBYBYCVXAUJYGYDVWPVWNIHAVWOVMZ
+      YQVWPVWQVWSUJUEVWPVWQUTZVWRVXDDUEVWNCVWPUVGVWQAUVGVWOUVPTTVXDHDVWNVWPUVQV
+      WQAUVQVWONTTVWPVWQVMZVNVOVXDUWAVWRUJVPEHVWNUVSVWNVQUVTVWRUJUVSVWNCVRWAVWP
+      UWBVWQAUWBVWOUWCTTVXEWBWCVWPVWQWDUTWEWFYHVWPVWQVWSUJVWPVWNIHVXCYSYTYJUUOU
+      UPYL $.
+  $}
+
+  ${
     cnopndiffi.1 $e |- ( ph -> D e. ( TopOpen ` CCfld ) ) $.
     cnopndiffi.2 $e |- ( ph -> S C_ CC ) $.
     cnopndiffi.3 $e |- ( ph -> S e. Fin ) $.
@@ -61237,6 +63064,260 @@ $)
   $}
 
   ${
+    $d x y z ph $.
+    $d x y z J $.
+    $d x y z K $.
+    $d x y z X $.
+    $d x y z Y $.
+    $d x y z F $.
+    $d x y z G $.
+    txcmtensor.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    txcmtensor.2 $e |- ( ph -> K e. ( TopOn ` Y ) ) $.
+    txcmtensor.3 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    txcmtensor.4 $e |- ( ph -> G e. ( K Cn ( TopOpen ` CCfld ) ) ) $.
+    $( The product of two continuous complex functions in separate
+      variables is continuous on the product space.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    txcmtensor $p |- ( ph -> ( x e. ( X X. Y ) |-> ( ( F ` ( 1st ` x ) )
+      x. ( G ` ( 2nd ` x ) ) ) ) e. ( ( J tX K ) Cn ( TopOpen ` CCfld ) )
+      ) $=
+      ( vy.tru vz cv cfv co cc ctopon wcel c1st c2nd cmul ctx ctopn cxp txtopon
+      ccnfld syl2anc txproj1mpt cnmpt11f txproj2mpt cnfldtopon a1i ccn mpomulcn
+      eqid cmpo oveq12 cnmpt12 ) ABBOZUAPZCPZVAUBPZDPZMNMOZNOZUCQZVCVEUCQEFUDQZ
+      UHUEPZVJVJGHUFZRRAEGSPTFHSPTVIVKSPTIJEFGHUGUIZABVBCVIEVJVKVLABEFGHIJUJKUK
+      ABVDDVIFVJVKVLABEFGHIJULLUKVJRSPTAVJVJUQZUMUNZVNMRRNVHURVJVJUDQVJUOQTAMNV
+      JVMUPUNVFVCVGVEUCUSUT $.
+  $}
+
+  ${
+    $d x y z w ph $.
+    $d x y z w X $.
+    $d x y z w Y $.
+    $d x y z w J $.
+    $d x y z w K $.
+    $d x y z w F $.
+    $d x y z w G $.
+    cnmpomul.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    cnmpomul.2 $e |- ( ph -> K e. ( TopOn ` Y ) ) $.
+    cnmpomul.3 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cnmpomul.4 $e |- ( ph -> G e. ( K Cn ( TopOpen ` CCfld ) ) ) $.
+    $( The product of two continuous complex-valued functions of separate
+      variables is continuous on the product space.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cnmpomul $p |- ( ph -> ( x e. X , y e. Y |-> ( ( F ` x ) x. ( G ` y )
+      ) ) e. ( ( J tX K ) Cn ( TopOpen ` CCfld ) ) ) $=
+      ( vz vw cv cfv cmul co cc ccnfld ctopn cnmpt1st cnmpt21f ctopon wcel eqid
+      cnmpt2nd cnfldtopon a1i cmpo ctx ccn mpomulcn oveq12 cnmpt22 ) ABBPZDQZCP
+      ZEQZCNONPZOPZRSZURUTRSFGUAUBQZVDVDTHITJKABUQCDFGFVDHIJKABCFGHIJKUCLUDABUS
+      CEFGGVDHIJKABCFGHIJKUHMUDVDTUEQUFAVDVDUGZUIUJZVFNTTOVCUKVDVDULSVDUMSUFANO
+      VDVEUNUJVAURVBUTRUOUP $.
+  $}
+
+  ${
+    $d x y z ph $.
+    $d x y z K $.
+    $d x y z L $.
+    $d x y z T $.
+    $d x y z F $.
+    $d x y z G $.
+    $d x y z H $.
+    xpstensorcn.1 $e |- T = ( K Xs. L ) $.
+    xpstensorcn.2 $e |- ( ph -> K e. TopGrp ) $.
+    xpstensorcn.3 $e |- ( ph -> L e. TopGrp ) $.
+    xpstensorcn.4 $e |- ( ph -> H = ( x e. ( Base ` T ) |-> ( ( F ` ( 1st
+      ` x ) ) x. ( G ` ( 2nd ` x ) ) ) ) ) $.
+    xpstensorcn.5 $e |- ( ph -> F e. ( ( TopOpen ` K ) Cn ( TopOpen `
+      CCfld ) ) ) $.
+    xpstensorcn.6 $e |- ( ph -> G e. ( ( TopOpen ` L ) Cn ( TopOpen `
+      CCfld ) ) ) $.
+    $( Continuity of a tensor of two continuous complex functions on a
+      binary product of topological groups.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    xpstensorcn $p |- ( ph -> H e. ( ( TopOpen ` T ) Cn ( TopOpen ` CCfld
+      ) ) ) $=
+      ( vy.tru cfv co eqid cc wcel vz cbs cxp cv c1st c2nd cmul cmpt ccnfld ccn
+      ctopn xpsbas mpteq1d eqcomd eqtrd ctx ctopon tgptopon syl txtopon syl2anc
+      ctgp txproj1mpt cnmpt11f txproj2mpt cnfldtopon cmpo mpomulcn cnmpt12 ctps
+      a1i oveq12 wceq tgptps xpstopn oveq1d eleqtrrd eqeltrd ) AFBGUBPZHUBPZUCZ
+      BUDZUEPZDPZWBUFPZEPZUGQZUHZCUKPZUIUKPZUJQZAFBCUBPZWGUHZWHLAWHWMABWAWLWGAG
+      HCVBVBVSVTIVSRZVTRZJKULUMUNUOAWHGUKPZHUKPZUPQZWJUJQWKABWDWFOUAOUDZUAUDZUG
+      QZWGWRWJWJWJWASSAWPVSUQPTZWQVTUQPTZWRWAUQPTAGVBTZXBJGWPVSWPRZWNURUSZAHVBT
+      ZXCKHWQVTWQRZWOURUSZWPWQVSVTUTVAZABWCDWRWPWJWAXJABWPWQVSVTXFXIVCMVDABWEEW
+      RWQWJWAXJABWPWQVSVTXFXIVENVDWJSUQPTAWJWJRZVFVKZXLOSSUAXAVGWJWJUPQWJUJQTAO
+      UAWJXKVHVKWSWDWTWFUGVLVIAWIWRWJUJAGVJTZHVJTZWIWRVMAXDXMJGVNUSAXGXNKHVNUSG
+      HCWPWQWIIXEXHWIRVOVAVPVQVR $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x K $.
+    $d x L $.
+    $d x T $.
+    $d x F $.
+    $d x G $.
+    $d x H $.
+    xpstensorpos.1 $e |- T = ( K Xs. L ) $.
+    xpstensorpos.2 $e |- ( ph -> K e. TopGrp ) $.
+    xpstensorpos.3 $e |- ( ph -> L e. TopGrp ) $.
+    xpstensorpos.4 $e |- ( ph -> H = ( x e. ( Base ` T ) |-> ( ( F ` ( 1st
+      ` x ) ) x. ( G ` ( 2nd ` x ) ) ) ) ) $.
+    xpstensorpos.5 $e |- ( ph -> F : ( Base ` K ) --> RR+ ) $.
+    xpstensorpos.6 $e |- ( ph -> G : ( Base ` L ) --> RR+ ) $.
+    $( The tensor of positive weights is positive.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    xpstensorpos $p |- ( ph -> H : ( Base ` T ) --> RR+ ) $=
+      ( cbs cfv crp wf wcel adantr cv c1st c2nd cmul co cmpt wa simpr wceq ctgp
+      cxp eqid xpsbas eleqtrrd xp1st syl ffvelcdmd xp2nd rpmulcld fmpttd mpbird
+      feq1d ) ACOPZQFRVCQBVCBUAZUBPZDPZVDUCPZEPZUDUEZUFZRABVCVIQAVDVCSZUGZVFVHV
+      LGOPZQVEDAVMQDRVKMTVLVDVMHOPZUKZSZVEVMSVLVDVCVOAVKUHAVOVCUIVKAGHCUJUJVMVN
+      IVMULVNULJKUMTUNZVDVMVNUOUPUQVLVNQVGEAVNQERVKNTVLVPVGVNSVQVDVMVNURUPUQUSU
+      TAVCQFVJLVBVA $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x K $.
+    $d x L $.
+    $d x T $.
+    $d x F $.
+    $d x G $.
+    $d x H $.
+    $d x C $.
+    $d x X $.
+    $d x Y $.
+    xpstensorle.1 $e |- T = ( K Xs. L ) $.
+    xpstensorle.2 $e |- ( ph -> K e. TopGrp ) $.
+    xpstensorle.3 $e |- ( ph -> L e. TopGrp ) $.
+    xpstensorle.4 $e |- ( ph -> H = ( x e. ( Base ` T ) |-> ( ( F ` ( 1st
+      ` x ) ) x. ( G ` ( 2nd ` x ) ) ) ) ) $.
+    xpstensorle.5 $e |- ( ph -> F : ( Base ` K ) --> RR+ ) $.
+    xpstensorle.6 $e |- ( ph -> G : ( Base ` L ) --> RR+ ) $.
+    xpstensorle.7 $e |- ( ph -> C e. RR+ ) $.
+    xpstensorle.8 $e |- ( ph -> X e. ( Base ` T ) ) $.
+    xpstensorle.9 $e |- ( ph -> Y e. ( Base ` T ) ) $.
+    xpstensorle.10 $e |- ( ph -> ( F ` ( ( 1st ` X ) ( -g ` K ) ( 1st ` Y
+      ) ) ) <_ ( ( C x. ( F ` ( 1st ` Y ) ) ) x. ( F ` ( 1st ` X ) ) ) ) $.
+    xpstensorle.11 $e |- ( ph -> ( G ` ( ( 2nd ` X ) ( -g ` L ) ( 2nd ` Y
+      ) ) ) <_ ( ( G ` ( 2nd ` Y ) ) x. ( G ` ( 2nd ` X ) ) ) ) $.
+    $( Combine difference estimates for two positive weights when the
+      second estimate has constant one.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    xpstensorle $p |- ( ph -> ( H ` ( X ( -g ` T ) Y ) ) <_ ( ( C x. ( H `
+      Y ) ) x. ( H ` X ) ) ) $=
+      ( csg cfv co c1st c2nd cmul cle cv cbs cvv wceq fveq2 fveq2d oveq12d cgrp
+      adantl wcel ctgp xpstgpd tgpgrp syl eqid grpsubcl syl3anc ovex a1i fvmptd
+      cop xpsbas eleqtrrd xpssubpair xp1st xp2nd op1stg syl2anc eqtrd op2ndg cr
+      cxp crp ffvelcdmd rpmulcld rpre rpge0 lemul1ad lemul2ad letrd rpcnd mul4d
+      cc0 wbr mulassd oveq1d oveq2d eqcomd breqtrd eqbrtrd ) AJKDUCUDZUEZGUDZJU
+      FUDZKUFUDZHUCUDZUEZEUDZJUGUDZKUGUDZIUCUDZUEZFUDZUHUEZCKGUDZUHUEZJGUDZUHUE
+      ZUIAXBXAUFUDZEUDZXAUGUDZFUDZUHUEZXMABXABUJZUFUDZEUDZYCUGUDZFUDZUHUEZYBDUK
+      UDZGULOYCXAUMZYHYBUMAYJYEXSYGYAUHYJYDXREYCXAUFUNUOYJYFXTFYCXAUGUNUOUPURAD
+      UQUSZJYIUSKYIUSXAYIUSADUTUSYKAHIDLMNVADVBVCSTYIDWTJKYIVDWTVDVEVFYBULUSAXS
+      YAUHVGVHVIAXSXGYAXLUHAXRXFEAXRXFXKVJZUFUDZXFAXAYLUFAHIDJKLAHUTUSHUQUSZMHV
+      BVCZAIUTUSIUQUSZNIVBVCZAJYIHUKUDZIUKUDZWAZSAHIDUTUTYRYSLYRVDZYSVDZMNVKZVL
+      ZAKYIYTTUUCVLZVMZUOAXFYRUSZXKYSUSZYMXFUMAYNXCYRUSZXDYRUSZUUGYOAJYTUSZUUIU
+      UDJYRYSVNVCZAKYTUSZUUJUUEKYRYSVNVCZYRHXEXCXDUUAXEVDVEVFZAYPXHYSUSZXIYSUSZ
+      UUHYQAUUKUUPUUDJYRYSVOVCZAUUMUUQUUEKYRYSVOVCZYSIXJXHXIUUBXJVDVEVFZXFXKYRY
+      SVPVQVRUOAXTXKFAXTYLUGUDZXKAXAYLUGUUFUOAUUGUUHUVAXKUMUUOUUTXFXKYRYSVSVQVR
+      UOUPVRAXMCXDEUDZUHUEZXCEUDZUHUEZXIFUDZXHFUDZUHUEZUHUEZXQUIAXMUVEXLUHUEZUV
+      IAXMWBUSXMVTUSAXGXLAYRWBXFEPUUOWCZAYSWBXKFQUUTWCZWDXMWEVCAUVJWBUSUVJVTUSA
+      UVEXLAUVCUVDACUVBRAYRWBXDEPUUNWCZWDZAYRWBXCEPUULWCZWDZUVLWDUVJWEVCAUVIWBU
+      SUVIVTUSAUVEUVHUVPAUVFUVGAYSWBXIFQUUSWCZAYSWBXHFQUURWCZWDZWDUVIWEVCAXGUVE
+      XLAXGWBUSXGVTUSUVKXGWEVCAUVEWBUSZUVEVTUSUVPUVEWEVCZAXLWBUSZXLVTUSUVLXLWEV
+      CZAUWBWLXLUIWMUVLXLWFVCUAWGAXLUVHUVEUWCAUVHWBUSUVHVTUSUVSUVHWEVCUWAAUVTWL
+      UVEUIWMUVPUVEWFVCUBWHWIAUVICUVBUVFUHUEZUHUEZUVDUVGUHUEZUHUEZXQAUVIUVCUVFU
+      HUEZUWFUHUEUWGAUVCUVDUVFUVGAUVCUVNWJAUVDUVOWJAUVFUVQWJZAUVGUVRWJWKAUWHUWE
+      UWFUHACUVBUVFACRWJAUVBUVMWJUWIWNWOVRAXQUWGAXOUWEXPUWFUHAXNUWDCUHABKYHUWDY
+      IGULOYCKUMZYHUWDUMAUWJYEUVBYGUVFUHUWJYDXDEYCKUFUNUOUWJYFXIFYCKUGUNUOUPURT
+      UWDULUSAUVBUVFUHVGVHVIWPABJYHUWFYIGULOYCJUMZYHUWFUMAUWKYEUVDYGUVGUHUWKYDX
+      CEYCJUFUNUOUWKYFXHFYCJUGUNUOUPURSUWFULUSAUVDUVGUHVGVHVIUPWQVRWRWS $.
+  $}
+
+  ${
+    $d x y m h a b c ph $.
+    $d x y m h a b c T $.
+    $d x y m h a b c K $.
+    $d x y m h a b c L $.
+    $d x y m h a b c F $.
+    $d x y m h a b c G $.
+    $d x y m h a b c H $.
+    $d x y m h a b c U $.
+    $d x y m h a b c V $.
+    $d x y m h a b c Z $.
+    $d x y m h a b c N $.
+    xpstensorbound.1 $e |- T = ( K Xs. L ) $.
+    xpstensorbound.2 $e |- ( ph -> K e. TopGrp ) $.
+    xpstensorbound.3 $e |- ( ph -> L e. TopGrp ) $.
+    xpstensorbound.4 $e |- ( ph -> H = ( x e. ( Base ` T ) |-> ( ( F ` (
+      1st ` x ) ) x. ( G ` ( 2nd ` x ) ) ) ) ) $.
+    xpstensorbound.5 $e |- ( ph -> F : ( Base ` K ) --> RR+ ) $.
+    xpstensorbound.6 $e |- ( ph -> G : ( Base ` L ) --> RR+ ) $.
+    xpstensorbound.7 $e |- ( ph -> Z = ( x e. ( Base ` T ) |-> ( ( U ` (
+      1st ` x ) ) x. ( V ` ( 2nd ` x ) ) ) ) ) $.
+    xpstensorbound.8 $e |- ( ph -> U e. ( ( TopOpen ` K ) Cn ( TopOpen `
+      CCfld ) ) ) $.
+    xpstensorbound.9 $e |- ( ph -> V e. ( ( TopOpen ` L ) Cn ( TopOpen `
+      CCfld ) ) ) $.
+    xpstensorbound.10 $e |- ( ph -> N e. NN0 ) $.
+    xpstensorbound.11 $e |- ( ph -> E. a e. RR+ A. m e. ( Base ` K ) ( ( (
+      F ` m ) ^ N ) x. ( abs ` ( U ` m ) ) ) <_ a ) $.
+    xpstensorbound.12 $e |- ( ph -> E. b e. RR+ A. h e. ( Base ` L ) ( ( (
+      G ` h ) ^ N ) x. ( abs ` ( V ` h ) ) ) <_ b ) $.
+    $( A product of two continuous functions in separate variables
+      satisfies a polynomial decay bound for the product weight.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    xpstensorbound $p |- ( ph -> ( Z e. ( ( TopOpen ` T ) Cn ( TopOpen `
+      CCfld ) ) /\ E. c e. RR+ A. y e. ( Base ` T ) ( ( ( H ` y ) ^ N ) x.
+      ( abs ` ( Z ` y ) ) ) <_ c ) ) $=
+      ( ctopn cfv ccnfld ccn co wcel cv cexp cabs cmul cle wbr wral xpstensorcn
+      cbs crp wrex wa adantr simpr simpld rpmulcld c1st c2nd cc cmpt wceq fveq2
+      fveq2d oveq12d adantl cxp ctgp eqid xpsbas eleqtrrd xp1st ffvelcdmd rpcnd
+      wf syl xp2nd mulcld fvmptd oveq1d ctopon tgptopon cnfldtopon cnf2 syl3anc
+      a1i cn0 mulexpd absmuld eqtrd cz nn0z rpexpcld abscld recn mul4d remulcld
+      cr cc0 rpge0 absge0 mulge0d breq1d simprd rspcdva lemul1ad lemul2ad letrd
+      rpre eqbrtrd ralrimiva breq2 ralbidv rspcev syl2anc rexlimddv jca ) AODUK
+      ULUMUKULZUNUOUPCUQZJULZMURUOZYNOULZUSULZUTUOZRUQZVAVBZCDVEULZVCZRVFVGZABD
+      ENOKLSTUAUEUFUGVDAGUQZHULZMURUOZUUEEULZUSULZUTUOZPUQZVAVBZGKVEULZVCZUUDPV
+      FUIAUUKVFUPZUUNVHZVHZFUQZIULZMURUOZUURNULZUSULZUTUOZQUQZVAVBZFLVEULZVCZUU
+      DQVFAUVGQVFVGUUPUJVIUUQUVDVFUPZUVGVHZVHZUUKUVDUTUOZVFUPYSUVKVAVBZCUUBVCZU
+      UDUVJUUKUVDUVJUUOUUNUUQUUPUVIAUUPVJVIZVKZUVJUVHUVGUUQUVIVJZVKZVLUVJUVLCUU
+      BUVJYNUUBUPZVHZYSYNVMULZHULZMURUOZUVTEULZUSULZUTUOZYNVNULZIULZMURUOZUWFNU
+      LZUSULZUTUOZUTUOZUVKVAUVSYSUWBUWHUTUOZUWDUWJUTUOZUTUOZUWLUVSYSUWAUWGUTUOZ
+      MURUOZUWCUWIUTUOZUSULZUTUOUWOUVSYPUWQYRUWSUTUVSYOUWPMURUVSBYNBUQZVMULZHUL
+      ZUWTVNULZIULZUTUOZUWPUUBJVOUVJJBUUBUXEVPVQZUVRUUQUXFUVIAUXFUUPUBVIVIVIUWT
+      YNVQZUXEUWPVQUVSUXGUXBUWAUXDUWGUTUXGUXAUVTHUWTYNVMVRZVSUXGUXCUWFIUWTYNVNV
+      RZVSVTWAUVJUVRVJZUVSUWAUWGUVSUWAUVSUUMVFUVTHUVJUUMVFHWJZUVRUUQUXKUVIAUXKU
+      UPUCVIVIVIUVSYNUUMUVFWBZUPZUVTUUMUPUVSYNUUBUXLUXJUVJUXLUUBVQZUVRUUQUXNUVI
+      AUXNUUPAKLDWCWCUUMUVFSUUMWDZUVFWDZTUAWEVIVIVIWFZYNUUMUVFWGWKZWHZWIZUVSUWG
+      UVSUVFVFUWFIUVJUVFVFIWJZUVRUUQUYAUVIAUYAUUPUDVIVIVIUVSUXMUWFUVFUPUXQYNUUM
+      UVFWLWKZWHZWIZWMWNWOUVSYQUWRUSUVSBYNUXAEULZUXCNULZUTUOZUWRUUBOVOUVJOBUUBU
+      YGVPVQZUVRUUQUYHUVIAUYHUUPUEVIVIVIUXGUYGUWRVQUVSUXGUYEUWCUYFUWIUTUXGUXAUV
+      TEUXHVSUXGUXCUWFNUXIVSVTWAUXJUVSUWCUWIUVSUUMVOUVTEUVJUUMVOEWJZUVRUUQUYIUV
+      IAUYIUUPAKUKULZUUMWPULUPZYMVOWPULUPZEUYJYMUNUOUPUYIAKWCUPUYKTKUYJUUMUYJWD
+      UXOWQWKUYLAYMYMWDWRXAZUFEUYJYMUUMVOWSWTVIVIVIUXRWHZUVSUVFVOUWFNUVJUVFVONW
+      JZUVRUUQUYOUVIAUYOUUPALUKULZUVFWPULUPZUYLNUYPYMUNUOUPUYOALWCUPUYQUALUYPUV
+      FUYPWDUXPWQWKUYMUGNUYPYMUVFVOWSWTVIVIVIUYBWHZWMWNVSVTUVSUWQUWMUWSUWNUTUVS
+      UWAUWGMUXTUYDUVJMXBUPZUVRUUQUYSUVIAUYSUUPUHVIVIVIXCUVSUWCUWIUYNUYRXDVTXEU
+      VSUWBUWHUWDUWJUVSUWBUVSUWAMUXSUVJMXFUPZUVRUUQUYTUVIAUYTUUPAUYSUYTUHMXGWKV
+      IVIVIZXHZWIUVSUWHUVSUWGMUYCVUAXHZWIUVSUWDXMUPUWDVOUPUVSUWCUYNXIZUWDXJWKUV
+      SUWJXMUPUWJVOUPUVSUWIUYRXIZUWJXJWKXKXEUVSUWLUUKUWKUTUOUVKUVSUWEUWKUVSUWBU
+      WDUVSUWBVFUPUWBXMUPVUBUWBYDWKVUDXLZUVSUWHUWJUVSUWHVFUPZUWHXMUPVUCUWHYDWKZ
+      VUEXLZXLUVSUUKUWKUVSUUOUUKXMUPUVJUUOUVRUVOVIZUUKYDWKZVUIXLUVSUUKUVDVUKUVS
+      UVHUVDXMUPUVJUVHUVRUVQVIUVDYDWKZXLUVSUWEUUKUWKVUFVUKVUIUVSUWHUWJVUHVUEUVS
+      VUGXNUWHVAVBVUCUWHXOWKUVSUWIVOUPXNUWJVAVBUYRUWIXPWKXQUVSUULUWEUUKVAVBGUUM
+      UVTUUEUVTVQZUUJUWEUUKVAVUMUUGUWBUUIUWDUTVUMUUFUWAMURUUEUVTHVRWOVUMUUHUWCU
+      SUUEUVTEVRVSVTXRUVJUUNUVRUVJUUOUUNUVNXSVIUXRXTYAUVSUWKUVDUUKVUIVULVUKUVSU
+      UOXNUUKVAVBVUJUUKXOWKUVSUVEUWKUVDVAVBFUVFUWFUURUWFVQZUVCUWKUVDVAVUNUUTUWH
+      UVBUWJUTVUNUUSUWGMURUURUWFIVRWOVUNUVAUWIUSUURUWFNVRVSVTXRUVJUVGUVRUVJUVHU
+      VGUVPXSVIUYBXTYBYCYEYFUUCUVMRUVKVFYTUVKVQUUAUVLCUUBYTUVKYSVAYGYHYIYJYKYKY
+      L $.
+  $}
+
+  ${
     unitcubeprojcn.1 $e |- J = ( TopOpen ` CCfld ) $.
     unitcubeprojcn.2 $e |- K = ( ( J |`t ( 0 [,] 1 ) ) tX ( ( J |`t ( 0
       [,] 1 ) ) tX ( J |`t ( 0 [,] 1 ) ) ) ) $.
@@ -61989,6 +64070,37 @@ $)
       DJUPCCDUQSUQTJKUPUBCUCAVCUDACSRVCHUFUGUHUIABDUQEFGAJCFVBDSGVBSUJMRAVBVBTU
       KULHUMIUNUO $.
   $}
+
+  ${
+    $d x y ph $.
+    $d x y F $.
+    $d x y J $.
+    $d x y X $.
+    cnrmax1.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    cnrmax1.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cnrmax1.3 $e |- ( ph -> F : X --> RR ) $.
+    $( Taking the maximum of a continuous real-valued function and one
+      gives a continuous positive function.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnrmax1 $p |- ( ph -> ( ( x e. X |-> if ( ( F ` x ) <_ 1 , 1 , ( F ` x
+      ) ) ) e. ( J Cn ( TopOpen ` CCfld ) ) /\ ( x e. X |-> if ( ( F ` x )
+      <_ 1 , 1 , ( F ` x ) ) ) : X --> RR+ ) ) $=
+      ( cfv c1 cmpt ccnfld co wcel caddc c2 cr a1i cc cc0 vy.tru cv cle wbr cif
+      ctopn ccn crp wf cmin cabs cdiv wceq ffvelcdmda 1re adantr absmax syl2anc
+      wa mpteq2dva eqid cnfldadd ctgp ctmd cnfldtgp tgptmd syl feqmptd eqeltrrd
+      ctopon cnfldtopon recn cnmptc cnmpt1plusg cneg negsub neg1cn cioo crn ctg
+      abscn cnreccval cnmpt11f wne 2cn 2ne0 oveq1 cnmpt11 eqeltrd clt ifcld 0re
+      divccn 0lt1 max2 ltletrd jca elrp sylibr fmpttd ) ABEBUBZCIZJUCUDZJXBUEZK
+      ZDLUFIZUGMZNEUHXEUIAXEBEXBJOMZXBJUJMZUKIZOMZPULMZKXGABEXDXLAXAENZUSZXBQNZ
+      JQNZXDXLUMAEQXACHUNZAXPXMXPAUORZUPZXBJUQURUTABXKUAUBZPULMZUAXLDXFXFESFABX
+      HXJOLXFDEXFVAZVBALVCNZLVDNYCAVERLVFVGZFABXBJOLXFDEYBVBYDFACBEXBKXGABEQCHV
+      HGVIZABJDXFESFXFSVJINAXFYBVKRZAXPJSNZXRJVLVGZVMVNABXIUKDXFXFEFABEXBJVOZOM
+      ZKBEXIKXGABEYJXIXNXBSNZYGYJXIUMXNXOYKXQXBVLVGAYGXMYHUPXBJVPURUTABXBYIOLXF
+      DEYBVBYDFYEABYIDXFESFYFYISNAVQRVMVNVIAUKXFUKXFVRVSVTIZUGMNAXFYLYBYLVAWARW
+      BWCVNYFAPSNZPTWDZUASYAKXFXFUGMNYMAWERYNAWFRUAPXFYBWMURXTXKPULWGWHWIABEXDU
+      HXNXDQNZTXDWJUDZUSXDUHNXNYOYPXNXCJXBQXSXQWKZXNTJXDATQNZXMYRAWLRUPXSYQATJW
+      JUDZXMYSAWNRUPXNXOXPJXDUCUDXQXSXBJWOURWPWQXDWRWSWTWQ $.
+  $}
   ${
     $d t ph $.
     $d t J $.
@@ -62054,6 +64166,166 @@ $)
       COWOKVSAWHWPWLSAWPVEZVFWQXHXFKWQWOLDFULCACULRWPWKSADCVGWPACODWNVBSAFCVGWP
       ACOFAWDWFFWGRCOFPGWIIFEWECOUSUTZVBSXIVHVKTWQWSXCACOWODWNVIZACOWOFXJVIVLTW
       QXDVJWTLJVMTWQWTWQWTWQWSXKVNVOVPTWQXAWTWQCOWOKDAWMWPWNSXIVFVQTVR $.
+  $}
+
+  ${
+    $d y ph $.
+    $d y A $.
+    $d y F $.
+    $d y W $.
+    $d y D $.
+    ofmulind.1 $e |- ( ph -> A e. _V ) $.
+    ofmulind.2 $e |- ( ph -> W : A --> CC ) $.
+    ofmulind.3 $e |- ( ph -> F = ( y e. A |-> if ( y e. D , 1 , 0 ) ) ) $.
+    $( Pointwise multiplication by the indicator of a set restricts a
+      complex function to that set and extends the restriction by zero.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    ofmulind $p |- ( ph -> ( F oF x. W ) = ( y e. A |-> if ( y e. D , ( W
+      ` y ) , 0 ) ) ) $=
+      ( cmul co wcel c1 cc0 cif cc a1i syl adantr wceq cof cv cfv cmpt cvv recn
+      cr 1re 0cn ifcl syl2anc wa wf simpr ffvelcdmd feqmptd offval2 ovif mullid
+      mul02 ifeq12d eqtrd mpteq2dva ) AEFJUAKCBCUBZDLZMNOZVDFUCZJKZUDCBVEVGNOZU
+      DACBVFVGJEFUEPPGAVFPLZVDBLZAMPLZNPLZVJAMUGLZVLVNAUHQMUFRVMAUIQVEMNPUJUKSA
+      VKULZBPVDFABPFUMVKHSAVKUNUOZIACBPFHUPUQACBVHVIVOVHVEMVGJKZNVGJKZOZVIAVHVS
+      TZVKVTAVEMNVGJURQSVOVEVQVGVRNVOVGPLZVQVGTVPVGUSRVOWAVRNTVPVGUTRVAVBVCVB
+      $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x A $.
+    $d x C $.
+    $d x F $.
+    $d x W $.
+    $d x H $.
+    ofmulscale.1 $e |- ( ph -> A e. _V ) $.
+    ofmulscale.2 $e |- ( ph -> F : A --> CC ) $.
+    ofmulscale.3 $e |- ( ph -> W : A --> CC ) $.
+    ofmulscale.4 $e |- ( ph -> C e. CC ) $.
+    ofmulscale.5 $e |- ( ( ph /\ x e. A ) -> ( H ` x ) = ( C x. ( F ` x )
+      ) ) $.
+    ofmulscale.6 $e |- ( ph -> H : A --> CC ) $.
+    $( Pull a constant scalar out of the first factor of a pointwise
+      product of complex functions.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ofmulscale $p |- ( ph -> ( H oF x. W ) = ( x e. A |-> ( C x. ( ( F oF
+      x. W ) ` x ) ) ) ) $=
+      ( cmul co cfv cvv cc wcel adantr cof cv wf wfn ffn syl offvalfv wa oveq1d
+      cmpt wceq simpr ffvelcdmd mulass syl3anc jca fnfvof syl2anc eqcomd oveq2d
+      eqtrd mpteq2dva ) AFGNUAZOBCBUBZFPZVDGPZNOZUJBCDVDEGVCOPZNOZUJABCNFGQHACR
+      FUCFCUDMCRFUEUFACRGUCZGCUDZJCRGUEUFZUGABCVGVIAVDCSZUHZVGDVDEPZVFNOZNOZVIV
+      NVGDVONOZVFNOZVQVNVEVRVFNLUIVNDRSZVORSVFRSVSVQUKAVTVMKTVNCRVDEACREUCZVMIT
+      AVMULZUMVNCRVDGAVJVMJTWBUMDVOVFUNUOVAVNVPVHDNVNVHVPVNECUDZVKUHZCQSZVMUHVH
+      VPUKAWDVMAWCVKAWAWCICREUEUFVLUPTVNWEVMAWEVMHTWBUPCNEGQVDUQURUSUTVAVBVA $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x F $.
+    $d x W $.
+    $d x V $.
+    $d x A $.
+    ofmulsupp.1 $e |- ( ph -> A e. _V ) $.
+    ofmulsupp.2 $e |- ( ph -> F : A --> CC ) $.
+    ofmulsupp.3 $e |- ( ph -> W : A --> CC ) $.
+    ofmulsupp.4 $e |- ( ph -> V : A --> CC ) $.
+    ofmulsupp.5 $e |- ( ( ph /\ x e. ( F supp 0 ) ) -> ( W ` x ) = ( V ` x
+      ) ) $.
+    $( Weights agreeing on the support of a complex function give the same
+      pointwise product with it.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ofmulsupp $p |- ( ph -> ( F oF x. W ) = ( F oF x. V ) ) $=
+      ( cmul co cc syl wcel cc0 wceq adantr eqtrd cof cfv cmpt cvv wfn offvalfv
+      cv wf ffn wa simpr oveq1d ffvelcdmd mul02 eqcomd csupp wne neqned jca 0cn
+      wn wb a1i elsuppfn syl3anc mpbird wi ex mpd oveq2d pm2.61dan mpteq2dva )
+      ADFLUAZMZBCBUGZDUBZVOEUBZLMZUCZDEVMMZAVNBCVPVOFUBZLMZUCVSABCLDFUDGACNDUHD
+      CUEZHCNDUIOZACNFUHZFCUEICNFUIOUFABCWBVRAVOCPZUJZVPQRZWBVRRWGWHUJZWBQVRWIW
+      BQWALMZQWIVPQWALWGWHUKZULWIWANPZWJQRWGWLWHWGCNVOFAWEWFISAWFUKZUMSWAUNOTWI
+      VRQWIVRQVQLMZQWIVPQVQLWKULWIVQNPZWNQRWGWOWHWGCNVOEACNEUHZWFJSWMUMSVQUNOTU
+      OTWGWHVAZUJZWAVQVPLWRVODQUPMPZWAVQRZWRWSWFVPQUQZUJZWRWFXAWGWFWQWMSWRVPQWG
+      WQUKURUSWGWSXBVBZWQAXCWFAWCCUDPQNPZXCWDGXDAUTVCVODUDNCQVDVESSVFWGWSWTVGZW
+      QAXEWFAWSWTKVHSSVIVJVKVLTAVTVSABCLDEUDGWDAWPECUEJCNEUIOUFUOT $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x F $.
+    $d x W $.
+    $d x C $.
+    $d x A $.
+    ofmulconstsupp.1 $e |- ( ph -> A e. _V ) $.
+    ofmulconstsupp.2 $e |- ( ph -> F : A --> CC ) $.
+    ofmulconstsupp.3 $e |- ( ph -> W : A --> CC ) $.
+    ofmulconstsupp.4 $e |- ( ph -> C e. CC ) $.
+    ofmulconstsupp.5 $e |- ( ( ph /\ x e. ( F supp 0 ) ) -> ( W ` x ) = C
+      ) $.
+    $( Replace a weight constant on the support of a complex function by
+      the corresponding scalar.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ofmulconstsupp $p |- ( ph -> ( W oF x. F ) = ( x e. A |-> ( C x. ( F `
+      x ) ) ) ) $=
+      ( cmul co cc syl wcel wa cc0 wceq adantr cof cv cfv cmpt cvv wfn offvalfv
+      wf ffn simpr oveq2d ffvelcdmd mul01 eqtrd eqcomd csupp wne neqned jca 0cn
+      wn wb a1i elsuppfn syl3anc mpbird wi ex mpd oveq1d pm2.61dan mpteq2dva )
+      AFELUAMBCBUBZFUCZVMEUCZLMZUDBCDVOLMZUDABCLFEUEGACNFUHZFCUFICNFUIOACNEUHEC
+      UFZHCNEUIOZUGABCVPVQAVMCPZQZVORSZVPVQSWBWCQZVPRVQWDVPVNRLMZRWDVORVNLWBWCU
+      JZUKWDVNNPZWERSWBWGWCWBCNVMFAVRWAITAWAUJZULTVNUMOUNWDVQRWDVQDRLMZRWDVORDL
+      WFUKWDDNPZWIRSWBWJWCAWJWAJTTDUMOUNUOUNWBWCVAZQZVNDVOLWLVMERUPMPZVNDSZWLWM
+      WAVORUQZQZWLWAWOWBWAWKWHTWLVORWBWKUJURUSWBWMWPVBZWKAWQWAAVSCUEPRNPZWQVTGW
+      RAUTVCVMEUENCRVDVETTVFWBWMWNVGZWKAWSWAAWMWNKVHTTVIVJVKVLUN $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x F $.
+    $d x W $.
+    $d x A $.
+    ofmulonesupp.1 $e |- ( ph -> A e. _V ) $.
+    ofmulonesupp.2 $e |- ( ph -> F : A --> CC ) $.
+    ofmulonesupp.3 $e |- ( ph -> W : A --> CC ) $.
+    ofmulonesupp.4 $e |- ( ( ph /\ x e. ( F supp 0 ) ) -> ( W ` x ) = 1 ) $.
+    $( A weight equal to one on the support leaves the function unchanged.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    ofmulonesupp $p |- ( ph -> ( W oF x. F ) = F ) $=
+      ( cmul cof co cv cfv cmpt c1 1cnd wcel cc eqtrd ofmulconstsupp wa wceq wf
+      adantr simpr ffvelcdmd mullid syl mpteq2dva feqmptd eqcomd ) AEDJKLZBCBMZ
+      DNZOZDAUMBCPUOJLZOUPABCPDEFGHAQIUAABCUQUOAUNCRZUBZUOSRUQUOUCUSCSUNDACSDUD
+      URGUEAURUFUGUOUHUIUJTADUPABCSDGUKULT $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z W $.
+    $d z A $.
+    $d z F $.
+    $d z G $.
+    $d z H $.
+    ofmulbasic.1 $e |- ( ph -> W e. _V ) $.
+    ofmulbasic.2 $e |- ( ph -> A C_ W ) $.
+    ofmulbasic.3 $e |- ( ph -> F : W --> CC ) $.
+    ofmulbasic.4 $e |- ( ph -> G : W --> CC ) $.
+    ofmulbasic.5 $e |- ( ph -> H = ( F oF x. G ) ) $.
+    ofmulbasic.6 $e |- ( ph -> A. z e. A ( F ` z ) = 1 ) $.
+    ofmulbasic.7 $e |- ( ph -> A. z e. A ( G ` z ) = 1 ) $.
+    ofmulbasic.8 $e |- ( ph -> A. z e. W ( -. z e. A -> ( F ` z ) = 0 ) ) $.
+    $( Multiplying a function that is one on a set and zero elsewhere by a
+      function equal to one there preserves both values.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    ofmulbasic $p |- ( ph -> ( A. z e. A ( H ` z ) = 1 /\ A. z e. W ( -. z
+      e. A -> ( H ` z ) = 0 ) ) ) $=
+      ( c1 wceq cc0 cmul adantr cv cfv wral wcel wn wi wa co cof fveq1d wfn cvv
+      cc wf ffn syl sselda fnfvof syl2anc eqtrd r19.21bi oveq12d 1cnd ralrimiva
+      jca mullidd simpr imp oveq1d ffvelcdmd mul02d ex ) ACUAZFUBZPQZCBUCVMBUDZ
+      UEZVNRQZUFZCGUCAVOCBAVPUGZVNPPSUHZPVTVNVMDUBZVMEUBZSUHZWAVTVNVMDESUIUHZUB
+      ZWDVTVMFWEAFWEQZVPLTUJVTDGUKZEGUKZUGZGULUDZVMGUDZUGZWFWDQZVTWHWIVTGUMDUNZ
+      WHAWOVPJTGUMDUOZUPVTGUMEUNZWIAWQVPKTGUMEUOZUPVEVTWKWLAWKVPHTABGVMIUQVEGSD
+      EULVMURZUSUTVTWBPWCPSAWBPQCBMVAAWCPQCBNVAVBUTAWAPQVPAPAVCVFTUTVDAVSCGAWLU
+      GZVQVRWTVQUGZVNRWCSUHZRXAVNWDXBWTVNWDQVQWTVNWFWDWTVMFWEAWGWLLTUJWTWJWMWNW
+      TWHWIWTWOWHAWOWLJTWPUPWTWQWIAWQWLKTZWRUPVEWTWKWLAWKWLHTAWLVGZVEWSUSUTTXAW
+      BRWCSWTVQWBRQZAVQXEUFCGOVAVHVIUTWTXBRQVQWTWCWTGUMVMEXCXDVJVKTUTVLVDVE $.
   $}
 
 
@@ -63503,6 +65775,41 @@ $)
   $}
 
   ${
+    $d k j ph $.
+    $d k j F $.
+    $d k j W $.
+    $d k j X $.
+    $d k j Y $.
+    climcndil.1 $e |- ( ph -> W C_ CC ) $.
+    climcndil.2 $e |- ( ph -> 0 e. W ) $.
+    climcndil.3 $e |- ( ph -> F e. ( W -cn-> CC ) ) $.
+    climcndil.4 $e |- ( ph -> X e. W ) $.
+    climcndil.5 $e |- ( ph -> Y e. CC ) $.
+    climcndil.6 $e |- ( ph -> A. k e. NN ( ( 1 / k ) x. X ) e. W ) $.
+    $( Limit of a continuous function along reciprocal dilations, with a
+      fixed factor.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    climcndil $p |- ( ph -> ( k e. NN |-> ( ( F ` ( ( 1 / k ) x. X ) ) x.
+      Y ) ) ~~> ( ( F ` 0 ) x. Y ) ) $=
+      ( cn c1 cdiv co cmul cfv wcel cc vj cv cmpt cc0 cli ccom nnuz cz r19.21bi
+      cvv 1z a1i fmpttd wa 1cnd adantr sseldd simpr nncnd nnne0d div23d mullidd
+      eqcomd oveq1d eqtrd mpteq2dva wbr divcnv syl eqbrtrd climcncf mptex ccncf
+      nnex wf cncff fco syl2anc ffvelcdmd eqid eqidd id oveq12d fveq12d eleq12d
+      wceq cbvralvw sylib mulcld fvmptd3 mulcomd fvco3d fveq2d oveq2d climmulc2
+      wral climcl breqtrd ) ABMNBUBZOPZEQPZCRZFQPZUCZFUDCRZQPXEFQPUEAXEFUACBMXA
+      UCZUFZXDNUJMUGNUHSAUKULZADTUDCXFNMUGXHIABMXADAXADSZBMLUIUMZAXFBMEWSOPZUCZ
+      UDUEABMXAXKAWSMSZUNZXANEQPZWSOPZXKXNXPXAXNNEWSANTSXMAUOUPAETSZXMADTEGJUQZ
+      UPZXNWSAXMURZUSXNWSXTUTVAVCXNXOEWSOXNEXSVBVDVEVFAXQXLUDUEVGXREBVHVIVJHVKZ
+      KXDUJSABMXCVNVLULAUAUBZMSZUNZMTYBXGAMTXGVOZYCADTCVOZMDXFVOZYEACDTVMPSYFID
+      TCVPVIZXJMDTCXFVQVRUPAYCURZVSYDYBXDRZFNYBOPZEQPZCRZQPZFYBXGRZQPYDYJYMFQPZ
+      YNYDBYBXCYPMXDTXDVTWSYBWFZXBYMFFQYQXAYLCCYQCWAYQWTYKEEQYQNNWSYBOYQNWAYQWB
+      WCYQEWAWCZWDYQFWAWCYIYDYMFYDDTYLCAYFYCYHUPAYLDSZUAMAXIBMWPYSUAMWPLXIYSBMU
+      AYQXAYLDDYRYQDWAWEWGWHUIZVSZAFTSYCKUPZWIWJYDYMFUUAUUBWKVEYDYMYOFQYDYOYMYD
+      YOYBXFRZCRYMYDMDYBCXFAYGYCXJUPYIWLYDUUCYLCYDBYBXAYLMXFDXFVTYRYIYTWJWMVEVC
+      WNVEWOAFXEKAXGXEUEVGXETSYAXEXGWQVIWKWR $.
+  $}
+
+  ${
     $d w x $.  $d w y $.  $d w z $.  $d x y $.  $d x z $.  $d y z $.
     $( Absolute value is continuous.  (Contributed by Paul Chapman,
        21-Oct-2007.)  (Revised by Mario Carneiro, 28-Apr-2014.) $)
@@ -63929,6 +66236,62 @@ $)
       a1i eleqtrd cnco syl2anc ) ABCEFGZHIZJKUCUCHIZJKBLUDJDAKMMNIZUEKUFJAOSUFU
       EPAUCUCQRSTBKCUCUCUAUB $.
   $}
+
+  ${
+    $d t ph $.
+    $d t ps $.
+    $d t P $.
+    $d t Z $.
+    $d t J $.
+    cnpjcjif.1 $e |- ( ph -> ( t e. Z |-> ( t ` P ) ) e. ( J Cn ( TopOpen
+      ` CCfld ) ) ) $.
+    cnpjcjif.2 $e |- ( ph -> J e. ( TopOn ` Z ) ) $.
+    $( A fixed choice of a continuous complex coordinate or its conjugate
+      defines a continuous map.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnpjcjif $p |- ( ph -> ( t e. Z |-> if ( ps , ( t ` P ) , ( * ` ( t `
+      P ) ) ) ) e. ( J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( cfv ccj cmpt wcel wa wceq mpteq2dv adantl adantr eqeltrd cc a1i cif ccn
+      cv ccnfld ctopn co iftrue wn iffalse ccom wf cjf cvv eqidd fvmpt2d ctopon
+      fvex eqid cnfldtopon syl3anc ffvelcdmd eqeltrrd cofmpt cncjcomp pm2.61dan
+      cnf2 simpr ) ABCFBDCUCZIZVIJIZUAZKZEUDUEIZUBUFZLABMVLCFVIKZVNBVLVONABCFVK
+      VIBVIVJUGOPAVOVNLZBGQRABUHZMVLCFVJKZVNVQVLVRNAVQCFVKVJBVIVJUIOPAVRVNLVQAJ
+      VOUJVRVNACFVISSJSSJUKAULTAVHFLZMZVHVOIVISACFVIVOUMAVOUNAVIUMLZVSWAADVHUQT
+      QUOVTFSVHVOAFSVOUKZVSAEFUPILVMSUPILZVPWBHWCAVMVMURUSTGVOEVMFSVFUTQAVSVGVA
+      VBVCAVOEGVDVBQRVE $.
+  $}
+
+  ${
+    $d x z ph $.
+    $d x z I $.
+    $d x z V $.
+    $d x z B $.
+    $d x z A $.
+    $d x z D $.
+    ptcjpaircld.1 $e |- ( ph -> I e. V ) $.
+    ptcjpaircld.2 $e |- ( ph -> B C_ ( CC ^m I ) ) $.
+    ptcjpaircld.3 $e |- ( ph -> A e. I ) $.
+    ptcjpaircld.4 $e |- ( ph -> D e. I ) $.
+    $( The condition that one coordinate of a complex tuple be the
+      conjugate of another is closed in any subspace of the product.  The
+      indices may coincide.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ptcjpaircld $p |- ( ph -> { x e. B | ( x ` D ) = ( * ` ( x ` A ) ) }
+      e. ( Clsd ` ( ( Xt_ ` ( I X. { ( TopOpen ` CCfld ) } ) ) |`t B ) ) ) $=
+      ( vz cfv ccj wceq co cc ctopon wcel eqid cv cmpt ccom cin cdm crab ccnfld
+      ctopn csn cxp cpt crest ccld wfn ccn cmap wss cnfldtopon a1i pttoponconst
+      wf syl2anc resttopon ptpjcnsub cnf2 syl3anc ffnd cncjcomp fndmin eqidd wa
+      simpr fveq1 fvmpt adantr fvco3d fveq2d eqtrd eqeq12d rabeqbidva cnfldhaus
+      fvex syl cha hauseqlcld eqeltrrd ) ALDELUAZMZUBZNLDCWGMZUBZUCZUDUEZEBUAZM
+      ZCWNMZNMZOZBDUFZFUGUHMZUIUJUKMZDULPZUMMAWMWNWIMZWNWLMZOZBDUFZWSAWIDUNWLDU
+      NWMXFOADQWIAXBDRMSZWTQRMSZWIXBWTUOPZSDQWIVAAXAQFUPPZRMSZDXJUQXGAFGSXHXKHX
+      HAWTWTTZURUSZFWTXAGQXATUTVBIDXAXJVCVBZXMALFDWTEGQHXMIKVDZWIXBWTDQVEVFVGAD
+      QWLAXGXHWLXISDQWLVAXNXMAWKXBALFDWTCGQHXMIJVDZVHZWLXBWTDQVEVFVGBDWIWLVIVBA
+      XEWRBDDADVJAWNDSZVKZXCWOXDWQXSXRXCWOOAXRVLZLWNWHWODWIEWGWNVMWITEWNWBVNWCX
+      SXDWNWKMZNMWQXSDQWNNWKADQWKVAZXRAXGXHWKXISYBXNXMXPWKXBWTDQVEVFVOXTVPXSYAW
+      PNXSXRYAWPOXTLWNWJWPDWKCWGWNVMWKTCWNWBVNWCVQVRVSVTVRAWIWLXBWTWTWDSAWTXLWA
+      USXOXQWEWF $.
+  $}
   ${
     $d j n ph $.
     $d j n J $.
@@ -64193,6 +66556,80 @@ $)
   $}
 
   ${
+    $d x y ph $.
+    $d x y J $.
+    $d x y X $.
+    $d x y F $.
+    $d x y N $.
+    cncpowmpt.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    cncpowmpt.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncpowmpt.3 $e |- ( ph -> N e. NN0 ) $.
+    $( A nonnegative integer power of a continuous complex function is
+      continuous.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cncpowmpt $p |- ( ph -> ( x e. X |-> ( ( F ` x ) ^ N ) ) e. ( J Cn (
+      TopOpen ` CCfld ) ) ) $=
+      ( vy.tru cv cfv cexp co ccnfld cc cmpt ccn ctopon wcel wf eqid cnfldtopon
+      ctopn a1i syl3anc feqmptd eqeltrrd ccncf cn0 expcncf syl cncfcn1 eleqtrdi
+      cnf2 oveq1 cnmpt11 ) ABBKCLZJKZEMNZJUREMNDOUDLZVAFPGACBFURQDVARNZABFPCADF
+      SLTVAPSLTZCVBTFPCUAGVCAVAVAUBZUCUEZHCDVAFPUOUFUGHUHVEAJPUTQZPPUINZVAVARNA
+      EUJTVFVGTIJEUKULVAVDUMUNUSUREMUPUQ $.
+  $}
+
+  ${
+    $d x y z w ph $.
+    $d x y z w J $.
+    $d x y z w X $.
+    $d x y z w F $.
+    $d x y z w N $.
+    $d x y z w A $.
+    $d x y z w B $.
+    cncscalepow.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    cncscalepow.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncscalepow.3 $e |- ( ph -> N e. NN0 ) $.
+    cncscalepow.4 $e |- ( ph -> A e. CC ) $.
+    cncscalepow.5 $e |- ( ph -> B e. CC ) $.
+    $( Scale a continuous complex function before taking a nonnegative
+      integer power and multiply the result by a constant.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cncscalepow $p |- ( ph -> ( x e. X |-> ( ( ( A x. ( F ` x ) ) ^ N ) x.
+      B ) ) e. ( J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( vz vw vy.tru cv cmul co cc cfv cexp ccnfld cncscalempt ctopon wcel eqid
+      ctopn cnfldtopon a1i cmpt ccncf ccn cn0 expcncf syl cncfcn1 oveq1 cnmpt11
+      eleqtrdi cnmptc cmpo ctx mpomulcn oveq12 cnmpt12 ) ABCBQEUARSZGUBSZDNONQZ
+      OQZRSZVHDRSFUCUHUAZVLVLHTTIABVGPQZGUBSZPVHFVLVLHTIABCHEFILJUDVLTUEUAUFAVL
+      VLUGZUIUJZAPTVNUKZTTULSZVLVLUMSAGUNUFVQVRUFKPGUOUPVLVOUQUTVMVGGUBURUSABDF
+      VLHTIVPMVAVPVPNTTOVKVBVLVLVCSVLUMSUFANOVLVOVDUJVIVHVJDRVEVF $.
+  $}
+
+  ${
+    $d x z ph $.
+    $d x z J $.
+    $d x z X $.
+    $d x z F $.
+    $d x z N $.
+    cncpowrec.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    cncpowrec.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cncpowrec.3 $e |- ( ph -> N e. NN0 ) $.
+    cncpowrec.4 $e |- ( ph -> F : X --> RR+ ) $.
+    $( The reciprocal of a nonnegative integer power of a continuous
+      positive real function is continuous as a complex function.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cncpowrec $p |- ( ph -> ( z e. X |-> ( 1 / ( ( F ` z ) ^ N ) ) ) e. (
+      J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( vx.wal c1 cv cfv cexp co cmpt cdiv wcel crp ccnfld ctopn ccn eqid fveq2
+      wa wceq oveq1d simpr ffvelcdmda cn0 cz adantr syl rpexpcld fvmptd3 oveq2d
+      nn0z mpteq2dva fmpttd cncpowmpt cr wss rpssre cnccreval cnrprec cnreccval
+      a1i fssd eqeltrrd ) ABFLBMZKFKMZCNZEOPZQZNZRPZQZBFLVKCNZEOPZRPZQDUAUBNUCP
+      ABFVQWAAVKFSZUFZVPVTLRWCKVKVNVTFVOTVOUDVLVKUGVMVSEOVLVKCUEUHAWBUIWCVSEAFT
+      VKCJUJWCEUKSZEULSZAWDWBIUMEURZUNUOUPUQUSAVRDABVODFGAKFVNTAVLFSZUFZVMEAFTV
+      LCJUJWHWDWEAWDWGIUMWFUNUOUTZAFVODAKCDEFGHIVAAFTVBVOWITVBVCAVDVHVIVEVFVGVJ
+      $.
+  $}
+
+  ${
     $d A x $.  $d B x $.  $d ph x $.
     cnmptre.h1 $e |- R = ( TopOpen ` CCfld ) $.
     cnmptre.h2 $e |- J = ( ( topGen ` ran (,) ) |`t A ) $.
@@ -64238,6 +66675,127 @@ $)
       UPZXBWPWLMWQYEWNIWOWLEYEXSXTAXSYDFRZYCTAYDUQZVTYEHWPWKWQIWLIWLQWJWPDJWAYE
       XSYDWPIOZYFYGXRWNCEWOYAYBWBSZYEYHXMWQIOYIYEDADWCOYDGRUTWPDVASWDWEWFWEAEXA
       OXEWMXAOACEFWGXQEWLWSWTWTWHSWI $.
+  $}
+
+  ${
+    $d x z ph $.
+    $d x z F $.
+    $d x z J $.
+    $d x z X $.
+    $d x z N $.
+    cnrmax1inv.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    cnrmax1inv.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cnrmax1inv.3 $e |- ( ph -> F : X --> RR ) $.
+    cnrmax1inv.4 $e |- ( ph -> N e. NN0 ) $.
+    $( The reciprocal power of the maximum of one and a continuous
+      real-valued function is continuous and positive.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cnrmax1inv $p |- ( ph -> ( ( z e. X |-> ( 1 / ( if ( ( F ` z ) <_ 1 ,
+      1 , ( F ` z ) ) ^ N ) ) ) e. ( J Cn ( TopOpen ` CCfld ) ) /\ ( z e.
+      X |-> ( 1 / ( if ( ( F ` z ) <_ 1 , 1 , ( F ` z ) ) ^ N ) ) ) : X
+      --> RR+ ) ) $=
+      ( vx.wal c1 cfv cle wbr co wcel crp cr cc0 cv cexp cdiv cmpt ccnfld ctopn
+      cif ccn wf eqid wceq fveq2 breq1d ifbieq2d simpr clt 1re ffvelcdmda ifcld
+      wa a1i 0re 0lt1 max2 syl2anc ltletrd elrp sylibr fvmptd3 oveq1d mpteq2dva
+      jca oveq2d cnrmax1 simpld simprd cncpowrec eqeltrrd cn0 nn0z syl rpexpcld
+      cz adantr rpreccl fmpttd ) ABFLBUAZCMZLNOZLWHUGZEUBPZUCPZUDZDUEUFMUHPZQFR
+      WMUIABFLWGKFKUAZCMZLNOZLWPUGZUDZMZEUBPZUCPZUDWMWNABFXBWLAWGFQZUTZXAWKLUCX
+      DWTWJEUBXDKWGWRWJFWSRWSUJWOWGUKZWQWIWPWHLXEWPWHLNWOWGCULZUMXFUNAXCUOXDWJS
+      QZTWJUPOZUTWJRQXDXGXHXDWILWHSLSQZXDUQVAZAFSWGCIURZUSZXDTLWJTSQXDVBVAXJXLT
+      LUPOXDVCVAXDWHSQXILWJNOXKXJWHLVDVEVFVLWJVGVHZVIVJVMVKABWSDEFGAWSWNQZFRWSU
+      IZAKCDFGHIVNZVOJAXNXOXPVPVQVRABFWLRXDWKRQWLRQXDWJEXMXDEVSQZEWCQAXQXCJWDEV
+      TWAWBWKWEWAWFVL $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x Q $.
+    $d x W $.
+    abvmax1.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    $( The local height obtained by taking the maximum of an absolute
+      value and one is continuous and positive.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    abvmax1 $p |- ( ph -> ( ( x e. ( Base ` Q ) |-> if ( ( W ` x ) <_ 1 ,
+      1 , ( W ` x ) ) ) e. ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) Cn (
+      TopOpen ` CCfld ) ) /\ ( x e. ( Base ` Q ) |-> if ( ( W ` x ) <_ 1 ,
+      1 , ( W ` x ) ) ) : ( Base ` Q ) --> RR+ ) ) $=
+      ( csg cfv ccom cmopn cbs cxmet wcel ctopon cmet cabv abvmet syl mopntopon
+      eqid metxmet abvrealcn cnreccval cr wf abvf cnrmax1 ) ABDDCFGZHZIGZCJGZAU
+      HUJKGLZUIUJMGLAUHUJNGLZUKADCOGZLZULEUMCDUGUJUJSZUMSZUGSPQUHUJTQUHUIUJUISR
+      QADUIACDEUAUBAUNUJUCDUDEUMUJCDUPUOUEQUF $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z Q $.
+    $d z W $.
+    abvinvcube.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    $( The inverse cube of the local height is continuous and positive.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    abvinvcube $p |- ( ph -> ( ( z e. ( Base ` Q ) |-> ( 1 / ( if ( ( W `
+      z ) <_ 1 , 1 , ( W ` z ) ) ^ 3 ) ) ) e. ( ( MetOpen ` ( W o. ( -g `
+      Q ) ) ) Cn ( TopOpen ` CCfld ) ) /\ ( z e. ( Base ` Q ) |-> ( 1 / (
+      if ( ( W ` z ) <_ 1 , 1 , ( W ` z ) ) ^ 3 ) ) ) : ( Base ` Q ) -->
+      RR+ ) ) $=
+      ( csg cfv ccom cmopn c3 cbs wcel ctopon cmet cabv eqid abvmet syl metxmet
+      cxmet mopntopon abvrealcn cnreccval cr wf abvf cn0 3nn0 a1i cnrmax1inv )
+      ABDDCFGZHZIGZJCKGZAULUNTGLZUMUNMGLAULUNNGLZUOADCOGZLZUPEUQCDUKUNUNPZUQPZU
+      KPQRULUNSRULUMUNUMPUARADUMACDEUBUCAURUNUDDUEEUQUNCDUTUSUFRJUGLAUHUIUJ $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y N $.
+    cnabsmax1pow.1 $e |- ( ph -> N e. NN0 ) $.
+    $( Every nonnegative integral power of the maximum of one and the
+      complex absolute value is continuous and positive.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cnabsmax1pow $p |- ( ph -> ( ( x e. CC |-> ( if ( ( abs ` x ) <_ 1 , 1
+      , ( abs ` x ) ) ^ N ) ) e. ( ( TopOpen ` CCfld ) Cn ( TopOpen `
+      CCfld ) ) /\ ( x e. CC |-> ( if ( ( abs ` x ) <_ 1 , 1 , ( abs ` x )
+      ) ^ N ) ) : CC --> RR+ ) ) $=
+      ( vy.tru cc cabs cfv c1 cle wbr cexp co cmpt wcel crp wf cr cc0 a1i ctopn
+      cv cif ccnfld ccn wa eqid wceq fveq2 breq1d ifbieq2d simpr clt 1re abscld
+      ifcld 0re 0lt1 max2 syl2anc ltletrd jca elrp sylibr fvmptd3 oveq1d ctopon
+      mpteq2dva cnfldtopon cioo crn ctg cnreccval absf cnrmax1 simpld cncpowmpt
+      abscn eqeltrrd cn0 cz adantr nn0z syl rpexpcld fmpttd ) ABFBUBZGHZIJKZIWH
+      UCZCLMZNZUDUAHZWMUEMZOFPWLQABFWGEFEUBZGHZIJKZIWPUCZNZHZCLMZNWLWNABFXAWKAW
+      GFOZUFZWTWJCLXCEWGWRWJFWSPWSUGWOWGUHZWQWIWPWHIXDWPWHIJWOWGGUIZUJXEUKAXBUL
+      ZXCWJROZSWJUMKZUFWJPOXCXGXHXCWIIWHRIROZXCUNTZXCWGXFUOZUPZXCSIWJSROXCUQTXJ
+      XLSIUMKXCURTXCWHROXIIWJJKXKXJWHIUSUTVAVBWJVCVDZVEVFVHABWSWMCFWMFVGHOAWMWM
+      UGZVITZAWSWNOFPWSQAEGWMFXOAGWMGWMVJVKVLHZUEMOAWMXPXNXPUGVRTVMFRGQAVNTVOVP
+      DVQVSABFWKPXCWJCXMXCCVTOZCWAOAXQXBDWBCWCWDWEWFVB $.
+  $}
+
+  ${
+    $d z x ph $.
+    $d z x N $.
+    cnabsmax1cube.1 $e |- ( ph -> N e. NN0 ) $.
+    $( Continuity and positivity of the reciprocal cube of a power of the
+      maximum of one and the complex absolute value.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cnabsmax1cube $p |- ( ph -> ( ( z e. CC |-> ( 1 / ( ( if ( ( abs ` z )
+      <_ 1 , 1 , ( abs ` z ) ) ^ N ) ^ 3 ) ) ) e. ( ( TopOpen ` CCfld ) Cn
+      ( TopOpen ` CCfld ) ) /\ ( z e. CC |-> ( 1 / ( ( if ( ( abs ` z ) <_
+      1 , 1 , ( abs ` z ) ) ^ N ) ^ 3 ) ) ) : CC --> RR+ ) ) $=
+      ( vx.wal cc c1 cabs cfv cle wbr cexp co c3 cdiv wcel crp cr cc0 a1i ctopn
+      cv cif cmpt ccnfld ccn wf wa wceq eqidd adantr fveq2 breq1d oveq1d adantl
+      ifbieq2d simpr clt 1re abscld ifcld 0lt1 max2 syl2anc ltletrd elrp sylibr
+      0re jca cn0 nn0z syl rpexpcld fvmptd oveq2d mpteq2dva ctopon cnabsmax1pow
+      cz eqid cnfldtopon simpld 3nn0 simprd cncpowrec eqeltrrd rpreccl fmpttd )
+      ABFGBUBZHIZGJKZGWJUCZCLMZNLMZOMZUDZUEUAIZWQUFMZPFQWPUGABFGWIEFEUBZHIZGJKZ
+      GWTUCZCLMZUDZIZNLMZOMZUDWPWRABFXGWOAWIFPZUHZXFWNGOXIXEWMNLXIEWIXCWMFXDQAX
+      DXDUIXHAXDUJUKWSWIUIZXCWMUIXIXJXBWLCLXJXAWKWTWJGXJWTWJGJWSWIHULZUMXKUPUNU
+      OAXHUQZXIWLCXIWLRPZSWLURKZUHWLQPXIXMXNXIWKGWJRGRPZXIUSTZXIWIXLUTZVAZXISGW
+      LSRPXIVHTXPXRSGURKXIVBTXIWJRPXOGWLJKXQXPWJGVCVDVEVIWLVFVGXICVJPZCVSPAXSXH
+      DUKCVKVLVMZVNUNVOVPABXDWQNFWQFVQIPAWQWQVTWATAXDWRPZFQXDUGZAECDVRZWBNVJPZA
+      WCTZAYAYBYCWDWEWFABFWOQXIWNQPWOQPXIWMNXTXIYDNVSPAYDXHYEUKNVKVLVMWNWGVLWHV
+      I $.
   $}
 
   ${
@@ -64374,6 +66932,36 @@ $)
   $}
 
   ${
+    powdecaycmp.1 $e |- ( ph -> A e. RR ) $.
+    powdecaycmp.2 $e |- ( ph -> 0 <_ A ) $.
+    powdecaycmp.3 $e |- ( ph -> X e. RR+ ) $.
+    powdecaycmp.4 $e |- ( ph -> Y e. RR+ ) $.
+    powdecaycmp.5 $e |- ( ph -> D e. RR+ ) $.
+    powdecaycmp.6 $e |- ( ph -> C e. RR ) $.
+    powdecaycmp.7 $e |- ( ph -> N e. NN0 ) $.
+    powdecaycmp.8 $e |- ( ph -> ( ( X ^ N ) x. A ) <_ C ) $.
+    powdecaycmp.9 $e |- ( ph -> Y <_ ( D x. X ) ) $.
+    $( Transfer a power decay bound to a second positive weight using an
+      upper bound for the ratio of the weights.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    powdecaycmp $p |- ( ph -> A <_ ( ( ( D ^ N ) x. C ) x. ( 1 / ( Y ^ N )
+      ) ) ) $=
+      ( co cr wcel syl cexp cmul cdiv c1 cle wbr crp nn0z rpexpcld rpre remulcl
+      cn0 cz syl2anc cc0 rpge0 leexp1ad cc wceq mulexp syl3anc breqtrd lemul1ad
+      recn mulass lemul2ad letrd lemuldiv2d mpbid wne rpne0 divrecd ) ABDEUAQZC
+      UBQZGEUAQZUCQZVNUDVOUCQUBQUEAVOBUBQZVNUEUFBVPUEUFAVQVMFEUAQZBUBQZUBQZVNAV
+      ORSZBRSZVQRSAVOUGSZWAAGEKAEULSZEUMSNEUHTZUIZVOUJTZHVOBUKUNAVMRSZVSRSZVTRS
+      AVMUGSZWHADELWEUIZVMUJTZAVRRSZWBWIAVRUGSWMAFEJWEUIVRUJTZHVRBUKUNZVMVSUKUN
+      AWHCRSVNRSZWLMVMCUKUNZAVQVMVRUBQZBUBQZVTUEAVOWRBWGAWHWMWRRSWLWNVMVRUKUNHI
+      AVODFUBQZEUAQZWRUEAGWTEAGUGSZGRSKGUJTADRSZFRSZWTRSADUGSXCLDUJTZAFUGSXDJFU
+      JTZDFUKUNNAXBUOGUEUFKGUPTPUQADURSZFURSZWDXAWRUSAXCXGXEDVDTAXDXHXFFVDTNDFE
+      UTVAVBVCAVMURSZVRURSZBURSZWSVTUSAWHXIWLVMVDTAWMXJWNVRVDTAWBXKHBVDTVMVRBVE
+      VAVBAVSCVMWOMWLAWJUOVMUEUFWKVMUPTOVFVGABVNVOHWQWFVHVIAVNVOAWPVNURSWQVNVDT
+      AWAVOURSWGVOVDTAWCVOUOVJWFVOVKTVLVB $.
+  $}
+
+  ${
     absdecaydil.1 $e |- ( ph -> A e. CC ) $.
     absdecaydil.2 $e |- ( ph -> A =/= 0 ) $.
     absdecaydil.3 $e |- ( ph -> N e. NN0 ) $.
@@ -64422,6 +67010,427 @@ $)
       VAAFGJKUHUAZUCAUTVEVIAVCVDAFJUAZAGKUAZUDZUCAVGABCLMUEUFAVBVEUTVJVMVIAUSDV
       HIAEHUIUJAFGJKUKULAVFUTVCTRZUTVDTRZSRVGUQAUTVCVDAUTVIUMAVCVKUMAVDVLUMUNAV
       NVOBCAUTVCVIVKUCAUTVDVIVLUCABLUFACMUFNOUOUPUR $.
+  $}
+
+  ${
+    absdecaysuc.1 $e |- ( ph -> X e. CC ) $.
+    absdecaysuc.2 $e |- ( ph -> Y e. CC ) $.
+    absdecaysuc.3 $e |- ( ph -> Z e. CC ) $.
+    absdecaysuc.4 $e |- ( ph -> N e. NN0 ) $.
+    absdecaysuc.5 $e |- ( ph -> C e. RR+ ) $.
+    absdecaysuc.6 $e |- ( ph -> ( ( abs ` X ) x. ( abs ` Y ) ) <_ ( abs `
+      Z ) ) $.
+    absdecaysuc.7 $e |- ( ph -> ( ( ( abs ` X ) ^ N ) x. ( abs ` Z ) ) <_
+      C ) $.
+    $( Increase the exponent in a polynomial decay estimate by
+      transferring a factor of the absolute value to an auxiliary bound.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    absdecaysuc $p |- ( ph -> ( ( ( abs ` X ) ^ ( N + 1 ) ) x. ( abs ` Y )
+      ) <_ C ) $=
+      ( cabs cfv co cmul cc wcel cr c1 caddc cexp cle abscl recnd expp1d oveq1d
+      syl reexpcld mulass syl3anc eqtrd remulcld rpred absge0d expge0d lemul2ad
+      wceq letrd eqbrtrd ) ADNOZCUAUBPUCPZENOZQPZVBCUCPZVBVDQPZQPZBUDAVEVFVBQPZ
+      VDQPZVHAVCVIVDQAVBCAVBADRSVBTSGDUEUIZUFZJUGUHAVFRSVBRSVDRSVJVHUSAVFAVBCVK
+      JUJZUFVLAVDAERSVDTSHEUEUIZUFVFVBVDUKULUMAVHVFFNOZQPBAVFVGVMAVBVDVKVNUNZUN
+      AVFVOVMAFRSVOTSIFUEUIZUNABKUOAVGVOVFVPVQVMAVBCVKJADGUPUQLURMUTVA $.
+  $}
+
+  ${
+    absdecayzero.1 $e |- ( ph -> X e. CC ) $.
+    absdecayzero.2 $e |- ( ph -> Y e. CC ) $.
+    absdecayzero.3 $e |- ( ph -> ( abs ` Y ) <_ C ) $.
+    $( An absolute bound gives polynomial decay of order zero.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    absdecayzero $p |- ( ph -> ( ( ( abs ` X ) ^ 0 ) x. ( abs ` Y ) ) <_ C
+      ) $=
+      ( cabs cfv cc0 cexp co cmul c1 cc wcel cr abscl syl recnd cle oveq1d wceq
+      exp0d mullid eqtrd eqbrtrd ) ACHIZJKLZDHIZMLZUJBUAAUKNUJMLZUJAUINUJMAUHAU
+      HACOPUHQPECRSTUDUBAUJOPULUJUCAUJADOPUJQPFDRSTUJUESUFGUG $.
+  $}
+
+  ${
+    $d j g ph $.
+    $d j g D $.
+    $d j g A $.
+    $d j g C $.
+    $d j g N $.
+    $d j g X $.
+    $d j g Y $.
+    absdecayaux.1 $e |- ( ph -> X e. CC ) $.
+    absdecayaux.2 $e |- ( ph -> Y e. CC ) $.
+    absdecayaux.3 $e |- ( ph -> D C_ ( CC ^m A ) ) $.
+    absdecayaux.4 $e |- ( ph -> N e. NN0 ) $.
+    absdecayaux.5 $e |- ( ph -> C e. RR+ ) $.
+    absdecayaux.6 $e |- ( ph -> X e. A ) $.
+    absdecayaux.7 $e |- ( ph -> A. j e. D ( ( ( abs ` X ) ^ N ) x. ( abs `
+      ( j ` X ) ) ) <_ C ) $.
+    absdecayaux.8 $e |- ( ph -> E. g e. D ( ( abs ` X ) x. ( abs ` Y ) )
+      <_ ( abs ` ( g ` X ) ) ) $.
+    $( A bound uniform over a family can use a different member at each
+      point in ~ absdecaysuc .  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    absdecayaux $p |- ( ph -> ( ( ( abs ` X ) ^ ( N + 1 ) ) x. ( abs ` Y )
+      ) <_ C ) $=
+      ( co wcel adantr cabs cfv cmul cv cle wrex c1 caddc cexp wa cc cmap simpr
+      wbr wss sseldd elmaprd ffvelcdmd cn0 wceq fveq1 fveq2d oveq2d breq1d wral
+      crp rspcdva absdecaysuc ex rexlimdva mpd ) AHUAUBZIUAUBZUCRHCUDZUBZUAUBZU
+      EUNZCEUFVLGUGUHRUIRVMUCRDUEUNZQAVQVRCEAVNESZUJZVQVRVTVQUJDGHIVOVTHUKSZVQA
+      WAVSJTTVTIUKSZVQAWBVSKTTVTVOUKSVQVTBUKHVNVTBUKVNVTEUKBULRZVNAEWCUOVSLTAVS
+      UMZUPUQAHBSVSOTURTVTGUSSZVQAWEVSMTTVTDVFSZVQAWFVSNTTVTVQUMVTVLGUIRZVPUCRZ
+      DUEUNZVQVTWGHFUDZUBZUAUBZUCRZDUEUNZWIFEVNWJVNUTZWMWHDUEWOWLVPWGUCWOWKVOUA
+      HWJVNVAVBVCVDAWNFEVEVSPTWDVGTVHVIVJVK $.
+  $}
+
+  ${
+    $d f x g j y ph $.
+    $d f x g j y A $.
+    $d f x g j y B $.
+    $d f x g j y C $.
+    $d f x g j y D $.
+    $d f x g j y N $.
+    absdecaylift.1 $e |- ( ph -> A C_ CC ) $.
+    absdecaylift.2 $e |- ( ph -> B C_ ( CC ^m A ) ) $.
+    absdecaylift.3 $e |- ( ph -> D C_ ( CC ^m A ) ) $.
+    absdecaylift.4 $e |- ( ph -> N e. NN0 ) $.
+    absdecaylift.5 $e |- ( ph -> C e. RR+ ) $.
+    absdecaylift.6 $e |- ( ph -> A. j e. D A. y e. A ( ( ( abs ` y ) ^ N )
+      x. ( abs ` ( j ` y ) ) ) <_ C ) $.
+    absdecaylift.7 $e |- ( ph -> A. f e. B A. x e. A E. g e. D ( ( abs ` x
+      ) x. ( abs ` ( f ` x ) ) ) <_ ( abs ` ( g ` x ) ) ) $.
+    $( Uniform polynomial decay of one family gives decay of the next
+      order for a second family when the first family bounds the second
+      multiplied by the absolute value of the argument.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    absdecaylift $p |- ( ph -> A. f e. B A. x e. A ( ( ( abs ` x ) ^ ( N +
+      1 ) ) x. ( abs ` ( f ` x ) ) ) <_ C ) $=
+      ( cfv adantr cv cabs c1 caddc co cexp cmul cle wbr wral wcel wa wss simpr
+      cc sseldd cmap elmaprd ffvelcdmd cn0 crp wceq fveq2 oveq1d fveq2d oveq12d
+      wf breq1d r19.21bi rspcdva ralrimiva wrex absdecayaux ) ABUAZUBSZKUCUDUEU
+      FUEVNFUAZSZUBSZUGUEHUHUIZBCUJFDAVPDUKZULZVSBCWAVNCUKZULZCGHIJKVNVQWCCUOVN
+      WACUOUMZWBAWDVTLTTWAWBUNZUPWCCUOVNVPWACUOVPVGWBWACUOVPWADUOCUQUEZVPADWFUM
+      VTMTAVTUNUPURTWEUSWAIWFUMZWBAWGVTNTTWAKUTUKZWBAWHVTOTTWAHVAUKZWBAWIVTPTTW
+      EWCVOKUFUEZVNJUAZSZUBSZUGUEZHUHUIZJIWCWKIUKZULEUAZUBSZKUFUEZWQWKSZUBSZUGU
+      EZHUHUIZWOECVNWQVNVBZXBWNHUHXDWSWJXAWMUGXDWRVOKUFWQVNUBVCVDXDWTWLUBWQVNWK
+      VCVEVFVHWCXCECUJZJIWAXEJIUJZWBAXFVTQTTVIWCWBWPWETVJVKWAVOVRUGUEVNGUASUBSU
+      HUIGIVLZBCAXGBCUJFDRVIVIVMVKVK $.
+  $}
+
+  ${
+    $d f x ph $.
+    $d f x A $.
+    $d f x B $.
+    $d f x C $.
+    absdecayinit.1 $e |- ( ph -> A C_ CC ) $.
+    absdecayinit.2 $e |- ( ph -> B C_ ( CC ^m A ) ) $.
+    absdecayinit.3 $e |- ( ph -> A. f e. B A. x e. A ( abs ` ( f ` x ) )
+      <_ C ) $.
+    $( A uniformly bounded family has uniform decay of order zero.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    absdecayinit $p |- ( ph -> A. f e. B A. x e. A ( ( ( abs ` x ) ^ 0 )
+      x. ( abs ` ( f ` x ) ) ) <_ C ) $=
+      ( cv cabs cfv co cle wbr wral wcel wa cc adantr cc0 cexp wss simpr sseldd
+      cmul wf cmap elmaprd ffvelcdmd r19.21bi absdecayzero ralrimiva ) ABJZKLUA
+      UBMUNEJZLZKLZUFMFNOZBCPEDAUODQZRZURBCUTUNCQZRZFUNUPVBCSUNUTCSUCZVAAVCUSGT
+      TUTVAUDZUEVBCSUNUOUTCSUOUGVAUTCSUOUTDSCUHMZUOADVEUCUSHTAUSUDUEUITVDUJUTUQ
+      FNOZBCAVFBCPEDIUKUKULUMUM $.
+  $}
+
+  ${
+    $d b d f g x c j y u v w ph $.
+    $d b d f g x c j y u v w A $.
+    $d b d f g x c j y u v w B $.
+    $d b d f g x c j y u v w S $.
+    $d b d f g x c j y u v w N $.
+    absdecayindlem.1 $e |- ( ph -> A C_ CC ) $.
+    absdecayindlem.2 $e |- ( ph -> B C_ ( CC ^m A ) ) $.
+    absdecayindlem.3 $e |- ( ph -> S C_ ~P ( CC ^m A ) ) $.
+    absdecayindlem.4 $e |- ( ph -> N e. NN0 ) $.
+    absdecayindlem.5 $e |- ( ph -> E. d e. S A. f e. B A. x e. A E. g e. d
+      ( ( abs ` x ) x. ( abs ` ( f ` x ) ) ) <_ ( abs ` ( g ` x ) ) ) $.
+    absdecayindlem.6 $e |- ( ph -> A. b e. S E. c e. RR+ A. f e. b A. x e.
+      A ( ( ( abs ` x ) ^ N ) x. ( abs ` ( f ` x ) ) ) <_ c ) $.
+    $( The induction step for uniform polynomial decay over a collection
+      of families.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    absdecayindlem $p |- ( ph -> E. c e. RR+ A. f e. B A. x e. A ( ( ( abs
+      ` x ) ^ ( N + 1 ) ) x. ( abs ` ( f ` x ) ) ) <_ c ) $=
+      ( cabs wral eqidd vv vu vw vy.tru vj cv cfv cmul co cle wbr wrex c1 caddc
+      cexp crp wceq fveq12d oveq12d breq12d rexeqbidv raleqbidv cbvralvw rexbii
+      id sylib ralbii cbvrexvw wcel raleq rexbidv adantr simpr rspcdva wss cmap
+      wa cc cpw sseldd elpwid cn0 fveq1 fveq2d oveq2d breq1d fveq2 oveq1d bitri
+      ralbidv absdecaylift ex reximdva mpd rexlimdva ) AUAUFZRUGZWPUBUFZUGZRUGZ
+      UHUIZWPUCUFZUGZRUGZUJUKZUCKUFZULZUACSZUBDSZKGULZBUFZRUGZHUMUNUIUOUIXKEUFZ
+      UGZRUGZUHUIJUFZUJUKBCSEDSZJUPULZAXAWPFUFZUGZRUGZUJUKZFXFULZUACSZUBDSZKGUL
+      ZXJAXLXKWRUGZRUGZUHUIZXKXSUGZRUGZUJUKZFXFULZBCSZUBDSZKGULZYFAXLXOUHUIZYKU
+      JUKZFXFULZBCSZEDSZKGULYPPUUAYOKGYTYNEDUBXMWRUQZYSYMBCCUUBCTZUUBYRYLFXFXFU
+      UBXFTUUBYQYIYKYKUJUUBXLXLXOYHUHUUBXLTUUBXNYGRRUUBRTUUBXKXKXMWRUUBVEUUBXKT
+      URURZUSUUBYKTUTVAVBVCVDVFYOYEKGYNYDUBDYMYCBCUAXKWPUQZYLYBFXFXFUUEXFTUUEYI
+      XAYKYAUJUUEXLWQYHWTUHUUEXKWPRRUUERTZUUEVEZURZUUEYGWSRRUUFUUEXKWPWRWRUUEWR
+      TUUGURURZUSUUEYJXTRRUUFUUEXKWPXSXSUUEXSTUUGURURUTVAVCVGVDVFYEXIKGYDXHUBDY
+      CXGUACYBXEFXFUCXSXBUQZXAXAYAXDUJUUJXATUUJXTXCRRUUJRTUUJWPWPXSXBUUJVEUUJWP
+      TURURUTVHVGVGVDVFAXIXRKGAXFGVIZVQZXIXRUULXIVQZWQHUOUIZWTUHUIZXPUJUKZUACSZ
+      UBXFSZJUPULZXRUULUUSXIUULXLHUOUIZYHUHUIZXPUJUKZBCSZUBXFSZJUPULZUUSUULUUTX
+      OUHUIZXPUJUKZBCSZEXFSZJUPULZUVEUULUVHEIUFZSZJUPULZUVJIGXFUVKXFUQUVLUVIJUP
+      UVHEUVKXFVJVKAUVMIGSUUKQVLAUUKVMZVNUVIUVDJUPUVHUVCEXFUBUUBUVGUVBBCCUUCUUB
+      UVFUVAXPXPUJUUBUUTUUTXOYHUHUUBUUTTUUDUSUUBXPTUTVBVCVDVFUVDUURJUPUVCUUQUBX
+      FUVBUUPBCUAUUEUVAUUOXPXPUJUUEUUTUUNYHWTUHUUEXLWQHHUOUUHUUEHTUSUUIUSUUEXPT
+      UTVCVGVDVFVLUUMUURXQJUPUUMXPUPVIZVQZUURXQUVPUURVQZBCDUDEFXPXFUEHUVPCVRVOZ
+      UURUUMUVRUVOUULUVRXIAUVRUUKLVLVLVLVLUVPDVRCVPUIZVOZUURUUMUVTUVOUULUVTXIAU
+      VTUUKMVLVLVLVLUVPXFUVSVOZUURUUMUWAUVOUULUWAXIUULXFUVSUULGUVSVSZXFAGUWBVOU
+      UKNVLUVNVTWAVLVLVLUVPHWBVIZUURUUMUWCUVOUULUWCXIAUWCUUKOVLVLVLVLUVPUVOUURU
+      UMUVOVMVLUVQUVIUDUFZRUGZHUOUIZUWDUEUFZUGZRUGZUHUIZXPUJUKZUDCSZUEXFSZUVQUU
+      NWPXMUGZRUGZUHUIZXPUJUKZUACSZEXFSZUVIUVQUURUWSUVPUURVMUUQUWRUBXFEWRXMUQZU
+      UPUWQUACCUWTCTZUWTUUOUWPXPXPUJUWTUUNUUNWTUWOUHUWTUUNTUWTWSUWNRRUWTRTUWTWP
+      WPWRXMUWTVEUWTWPTURURZUSUWTXPTUTVBVCVFUWRUVHEXFUWQUVGUACBWPXKUQZUWPUVFXPX
+      PUJUXCUUNUUTUWOXOUHUXCWQXLHHUOUXCWPXKRRUXCRTZUXCVEZURZUXCHTUSUXCUWNXNRRUX
+      DUXCWPXKXMXMUXCXMTUXEURURZUSUXCXPTUTVCVGVFUVIUUTXKUWGUGZRUGZUHUIZXPUJUKZB
+      CSZUEXFSUWMUVHUXLEXFUEXMUWGUQZUVGUXKBCUXMUVFUXJXPUJUXMXOUXIUUTUHUXMXNUXHR
+      XKXMUWGWCWDWEWFWJVCUXLUWLUEXFUXKUWKBCUDXKUWDUQZUXJUWJXPUJUXNUUTUWFUXIUWIU
+      HUXNXLUWEHUOXKUWDRWGWHUXNUXHUWHRXKUWDUWGWGWDUSWFVCVGWIVFUVQYQXKXBUGZRUGZU
+      JUKZUCXFULZBCSZEDSZUUAUVQWQUWOUHUIZXDUJUKZUCXFULZUACSZEDSZUXTUVQXIUYEUVPX
+      IUURUUMXIUVOUULXIVMVLVLXHUYDUBDEUWTXGUYCUACCUXAUWTXEUYBUCXFXFUWTXFTUWTXAU
+      YAXDXDUJUWTWQWQWTUWOUHUWTWQTUXBUSUWTXDTUTVAVBVCVFUYDUXSEDUYCUXRUACBUXCUYB
+      UXQUCXFXFUXCXFTUXCUYAYQXDUXPUJUXCWQXLUWOXOUHUXFUXGUSUXCXCUXORRUXDUXCWPXKX
+      BXBUXCXBTUXEURURUTVAVCVGVFUXSYTEDUXRYSBCUXQYRUCXFFXBXSUQZYQYQUXPYKUJUYFYQ
+      TUYFUXOYJRRUYFRTUYFXKXKXBXSUYFVEUYFXKTURURUTVHVGVGVFWKWLWMWNWLWOWN $.
+  $}
+
+  ${
+    $d b d s f g x c i n o p u v ph $.
+    $d b d s f g x c i n o p u v A $.
+    $d b d s f g x c i n o p u v S $.
+    $d b d s f g x c i n o p u v N $.
+    absdecayfam.1 $e |- ( ph -> A C_ CC ) $.
+    absdecayfam.2 $e |- ( ph -> S C_ ~P ( CC ^m A ) ) $.
+    absdecayfam.3 $e |- ( ph -> A. b e. S E. c e. RR+ A. f e. b A. x e. A
+      ( abs ` ( f ` x ) ) <_ c ) $.
+    absdecayfam.4 $e |- ( ph -> A. b e. S E. d e. S A. f e. b A. x e. A E.
+      g e. d ( ( abs ` x ) x. ( abs ` ( f ` x ) ) ) <_ ( abs ` ( g ` x ) )
+      ) $.
+    $( A collection of uniformly bounded families of complex functions has
+      uniform polynomial decay of every order in each family if
+      multiplication by the absolute value of the argument is bounded
+      pointwise by members of another family in the collection.  The
+      bounding member may depend on the argument.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    absdecayfam $p |- ( ( ph /\ N e. NN0 ) -> A. b e. S E. c e. RR+ A. f
+      e. b A. x e. A ( ( ( abs ` x ) ^ N ) x. ( abs ` ( f ` x ) ) ) <_ c ) $=
+      ( cabs cle wral crp wrex eqidd vn vi vv vu vp vo v.vs cv cfv cexp co cmul
+      wbr c1 caddc wceq oveq2 oveq1d breq1d ralbidv rexbidv wcel wa r19.21bi id
+      cc0 fveq12d breq12d raleqbidv cbvralvw rexbii sylib ralbii cc adantr cmap
+      wss cpw simpr sseldd elpwid absdecayinit reximdva mpd ralrimiva cn0 biidd
+      ex rexeqbidv cbvrexvw oveq12d wi raleq rspcdva absdecayindlem nn0indd ) A
+      BUHZOUIZUAUHZUJUKZWQDUHZUIZOUIZULUKZIUHZPUMZBCQZDHUHZQZIRSZHFQWRVFUJUKZXC
+      ULUKZXEPUMZBCQZDXHQZIRSZHFQWRUBUHZUJUKZXCULUKZXEPUMZBCQZDXHQZIRSZHFQZWRXQ
+      UNUOUKZUJUKZXCULUKZXEPUMZBCQZDXHQZIRSZHFQZWRGUJUKZXCULUKZXEPUMZBCQZDXHQZI
+      RSZHFQUAGUBWSVFUPZXJXPHFYSXIXOIRYSXGXNDXHYSXFXMBCYSXDXLXEPYSWTXKXCULWSVFW
+      RUJUQURUSUTUTVAUTWSXQUPZXJYCHFYTXIYBIRYTXGYADXHYTXFXTBCYTXDXSXEPYTWTXRXCU
+      LWSXQWRUJUQURUSUTUTVAUTWSYEUPZXJYKHFUUAXIYJIRUUAXGYIDXHUUAXFYHBCUUAXDYGXE
+      PUUAWTYFXCULWSYEWRUJUQURUSUTUTVAUTWSGUPZXJYRHFUUBXIYQIRUUBXGYPDXHUUBXFYOB
+      CUUBXDYNXEPUUBWTYMXCULWSGWRUJUQURUSUTUTVAUTAXPHFAXHFVBZVCZUCUHZUDUHZUIZOU
+      IZXEPUMZUCCQZUDXHQZIRSZXPUUDWQUUFUIZOUIZXEPUMZBCQZUDXHQZIRSZUULUUDXCXEPUM
+      ZBCQZDXHQZIRSZUURAUVBHFMVDUVAUUQIRUUTUUPDXHUDXAUUFUPZUUSUUOBCCUVCCTZUVCXC
+      UUNXEXEPUVCXBUUMOOUVCOTUVCWQWQXAUUFUVCVEUVCWQTVGVGZUVCXETVHVIVJVKVLUUQUUK
+      IRUUPUUJUDXHUUOUUIBCUCWQUUEUPZUUNUUHXEXEPUVFUUMUUGOOUVFOTZUVFWQUUEUUFUUFU
+      VFUUFTUVFVEZVGVGZUVFXETVHVJVMVKVLUUDUUKXOIRUUDXERVBZVCZUUKXOUVKUUKVCZBCXH
+      DXEUVKCVNVQZUUKUUDUVMUVJAUVMUUCKVOVOVOUVKXHVNCVPUKZVQZUUKUUDUVOUVJUUDXHUV
+      NUUDFUVNVRZXHAFUVPVQZUUCLVOAUUCVSVTWAVOVOUVLUUEXAUIZOUIZXEPUMZUCCQZDXHQZU
+      VAUVLUUKUWBUVKUUKVSUUJUWAUDXHDUUFXAUPZUUIUVTUCCCUWCCTZUWCUUHUVSXEXEPUWCUU
+      GUVROOUWCOTUWCUUEUUEUUFXAUWCVEUWCUUETVGVGZUWCXETZVHVIVJVLUWAUUTDXHUVTUUSU
+      CCBUUEWQUPZUVSXCXEXEPUWGUVRXBOOUWGOTZUWGUUEWQXAXAUWGXATUWGVEZVGVGZUWGXETZ
+      VHVJVMVLWBWHWCWDWEAXQWFVBZVCZYDVCZUUEOUIZXQUJUKZUUHULUKZUEUHZPUMZUCCQZUDU
+      FUHZQZUERSZUFFQZYLUWNXRUUNULUKZUWRPUMZBCQZUDUXAQZUERSZUFFQZUXDUWNXSUWRPUM
+      ZBCQZDUXAQZUERSZUFFQZUXJUWNYADUXAQZIRSZUFFQZUXOUWNYDUXRUWMYDVSYCUXQHFUFXH
+      UXAUPZYBUXPIRRUXSRTUXSYAYADXHUXAUXSVEUXSYAWGVIWIVJVLUXQUXNUFFUXPUXMIRUEXE
+      UWRUPZYAUXLDUXAUXAUXTUXATUXTXTUXKBCCUXTCTUXTXSXSXEUWRPUXTXSTUXTVEVHVIVIWJ
+      VMVLUXNUXIUFFUXMUXHUERUXLUXGDUXAUDUVCUXKUXFBCCUVDUVCXSUXEUWRUWRPUVCXRXRXC
+      UUNULUVCXRTUVEWKUVCUWRTVHVIVJVKVMVLUXIUXCUFFUXHUXBUERUXGUWTUDUXAUXFUWSBCU
+      CUVFUXEUWQUWRUWRPUVFXRUWPUUNUUHULUVFWRUWOXQXQUJUVFWQUUEOOUVGUVHVGUVFXQTWK
+      UVIWKUVFUWRTVHVJVMVKVMVLUWMUXDYLWLYDUWMUXDYLUWMUXDVCZYIDUGUHZQZIRSZUGFQYL
+      UYAUYDUGFUYAUYBFVBZVCZBCUYBDEFXQHIJUYAUVMUYEUWMUVMUXDAUVMUWLKVOVOVOUYFUYB
+      UVNUYFFUVPUYBUYAUVQUYEUWMUVQUXDAUVQUWLLVOVOVOZUYAUYEVSZVTWAUYGUYAUWLUYEUW
+      MUWLUXDAUWLVSVOVOUYFWRXCULUKWQEUHUIOUIPUMEJUHSBCQZDXHQZJFSZUYIDUYBQZJFSHF
+      UYBXHUYBUPUYJUYLJFUYIDXHUYBWMVAUYAUYKHFQZUYEUWMUYMUXDAUYMUWLNVOVOVOUYHWNU
+      YFUWPUVSULUKZXEPUMZUCCQZDXHQZIRSZHFQZYDUYFUWQXEPUMZUCCQZUDXHQZIRSZHFQZUYS
+      UYFUWTUDXHQZUERSZHFQZVUDUYFUXDVUGUYAUXDUYEUWMUXDVSVOUXCVUFUFFHUXAXHUPZUXB
+      VUEUERRVUHRTVUHUWTUWTUDUXAXHVUHVEVUHUWTWGVIWIVJVLVUFVUCHFVUEVUBUERIUWRXEU
+      PZUWTVUAUDXHXHVUIXHTVUIUWSUYTUCCCVUICTVUIUWQUWQUWRXEPVUIUWQTVUIVEVHVIVIWJ
+      VMVLVUCUYRHFVUBUYQIRVUAUYPUDXHDUWCUYTUYOUCCCUWDUWCUWQUYNXEXEPUWCUWPUWPUUH
+      UVSULUWCUWPTUWEWKUWFVHVIVJVKVMVLUYRYCHFUYQYBIRUYPYADXHUYOXTUCCBUWGUYNXSXE
+      XEPUWGUWPXRUVSXCULUWGUWOWRXQXQUJUWGUUEWQOOUWHUWIVGUWGXQTWKUWJWKUWKVHVJVMV
+      KVMVLWOWEUYDYKUGFHUYBXHUPUYCYJIRYIDUYBXHWMVAVJVLWHVOWDWP $.
+  $}
+
+  ${
+    absdecaydiff.1 $e |- ( ph -> X e. CC ) $.
+    absdecaydiff.2 $e |- ( ph -> Y e. CC ) $.
+    absdecaydiff.3 $e |- ( ph -> Z e. CC ) $.
+    absdecaydiff.4 $e |- ( ph -> C e. RR+ ) $.
+    absdecaydiff.5 $e |- ( ph -> ( ( abs ` X ) x. C ) <_ 1 ) $.
+    absdecaydiff.6 $e |- ( ph -> ( C x. Z ) = ( Y - -u Y ) ) $.
+    $( A normalized difference with opposite values controls
+      multiplication by the absolute value of the argument when the step
+      times the absolute value is at most one.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    absdecaydiff $p |- ( ph -> ( ( abs ` X ) x. ( abs ` Y ) ) <_ ( abs ` Z
+      ) ) $=
+      ( cabs cfv cmul co cc wcel cr c2 eqtrd abscl syl remulcld absge0d cle 2re
+      rpred a1i c1 wbr 1le2 lemulge12d recnd absmuld rpge0d absidd oveq1d caddc
+      eqcomd cneg cmin subnegd 2timesd fveq2d cc0 0le2 breqtrrd lemul2ad mulass
+      wceq syl3anc 1re lemul1ad mullid breqtrd eqbrtrd letrd ) ACLMZDLMZNOVRBEL
+      MZNOZNOZVTAVRVSACPQVRRQFCUAUBZADPQVSRQGDUAUBZUCAVRWAWCABVTABIUGZAEPQVTRQH
+      EUAUBZUCZUCWFAVSWAVRWDWGWCACFUDAVSSVSNOZWAUEAVSSWDSRQAUFUHZADGUDUISUEUJAU
+      KUHULAWASDNOZLMZWHAWABENOZLMZWKAWMWAAWMBLMZVTNOWAABEABWEUMZHUNAWNBVTNABWE
+      ABIUOUPUQTUSAWLWJLAWLDDUROZWJAWLDDUTVAOWPKADDGGVBTAWJWPADGVCUSTVDTAWKSLMZ
+      VSNOWHASDASWIUMGUNAWQSVSNASWIVESUEUJAVFUHUPUQTTVGVHAWBVRBNOZVTNOZVTUEAWSW
+      BAVRPQBPQVTPQZWSWBVJAVRWCUMWOAVTWFUMZVRBVTVIVKUSAWSUIVTNOZVTUEAWRUIVTAVRB
+      WCWEUCUIRQAVLUHWFAEHUDJVMAWTXBVTVJXAVTVNUBVOVPVQ $.
+  $}
+
+  ${
+    absdecaysmall.1 $e |- ( ph -> X e. CC ) $.
+    absdecaysmall.2 $e |- ( ph -> Y e. CC ) $.
+    absdecaysmall.3 $e |- ( ph -> ( abs ` X ) <_ 1 ) $.
+    $( Inside the closed unit disk the function itself supplies the bound
+      for one additional factor of the absolute value.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    absdecaysmall $p |- ( ph -> ( ( abs ` X ) x. ( abs ` Y ) ) <_ ( abs `
+      Y ) ) $=
+      ( cabs cfv cmul co c1 cle cc wcel cr abscl syl 1re a1i absge0d wceq recnd
+      lemul1ad mullid breqtrd ) ABGHZCGHZIJKUGIJZUGLAUFKUGABMNUFONDBPQKONARSACM
+      NUGONECPQZACETFUCAUGMNUHUGUAAUGUIUBUGUDQUE $.
+  $}
+
+  ${
+    $d a g y ph $.
+    $d a g y A $.
+    $d a g y F $.
+    $d a g y D $.
+    $d a g y X $.
+    $d a g y U $.
+    $d a g y P $.
+    absdecaymodpt.1 $e |- ( ph -> A C_ CC ) $.
+    absdecaymodpt.2 $e |- ( ph -> D C_ ( CC ^m A ) ) $.
+    absdecaymodpt.3 $e |- ( ph -> F : A --> CC ) $.
+    absdecaymodpt.4 $e |- ( ph -> F e. D ) $.
+    absdecaymodpt.5 $e |- ( ph -> X e. A ) $.
+    absdecaymodpt.6 $e |- ( ph -> ( -. ( abs ` X ) <_ 1 -> E. a e. U ( (
+      abs ` a ) e. RR+ /\ ( ( abs ` X ) x. ( abs ` a ) ) <_ 1 /\ ( a P X )
+      = -u 1 ) ) ) $.
+    absdecaymodpt.7 $e |- ( ph -> A. a e. U E. g e. D A. y e. A ( ( abs `
+      a ) x. ( g ` y ) ) = ( ( F ` y ) - ( ( a P y ) x. ( F ` y ) ) ) ) $.
+    $( A phase equal to minus one at the chosen point gives a pointwise
+      bound by a normalized modulation difference outside the unit disk.
+      Use the original function inside the disk.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    absdecaymodpt $p |- ( ph -> E. g e. D ( ( abs ` X ) x. ( abs ` ( F ` X
+      ) ) ) <_ ( abs ` ( g ` X ) ) ) $=
+      ( cmul co adantr cabs cfv c1 cle wbr cv wrex wa cc sseldd ffvelcdmd simpr
+      wcel absdecaysmall wceq fveq2d breq2d rspcev syl2anc wn crp cneg w3a cmin
+      fveq1 wral r19.21bi wf cmap wss elmaprd simp1d simp2d fveq2 oveq2 oveq12d
+      oveq2d eqeq12d simp3d oveq1d mulm1d eqtrd absdecaydiff reximdva rexlimdva
+      rspcdva ex mpd syld imp pm2.61dan ) AIUAUBZUCUDUEZWLIHUBZUAUBZRSZIDUFZUBZ
+      UAUBZUDUEZDEUGZAWMUHZHEUMZWPWOUDUEZXAAXCWMNTXBIWNAIUIUMZWMABUIIKOUJZTAWNU
+      IUMZWMABUIIHMOUKZTAWMULUNWTXDDHEWQHUOZWSWOWPUDXIWRWNUAIWQHVEUPUQURUSAWMUT
+      ZXAAXJJUFZUAUBZVAUMZWLXLRSUCUDUEZXKIFSZUCVBZUOZVCZJGUGXAPAXRXAJGAXKGUMZUH
+      ZXRXAXTXRUHZXLCUFZWQUBZRSZYBHUBZXKYBFSZYERSZVDSZUOZCBVFZDEUGZXAXTYKXRAYKJ
+      GQVGTYAYJWTDEYAWQEUMZUHZYJWTYMYJUHZXLIWNWRYMXEYJYAXEYLXTXEXRAXEXSXFTTTTYM
+      XGYJYAXGYLXTXGXRAXGXSXHTTTTZYNBUIIWQYMBUIWQVHYJYMBUIWQYMEUIBVISZWQYAEYPVJ
+      ZYLXTYQXRAYQXSLTTTYAYLULUJVKTYMIBUMZYJYAYRYLXTYRXRAYRXSOTTTTZUKYMXMYJYAXM
+      YLYAXMXNXQXTXRULZVLTTYMXNYJYAXNYLYAXMXNXQYTVMTTYNXLWRRSZWNXOWNRSZVDSZWNWN
+      VBZVDSYNYIUUAUUCUOCBIYBIUOZYDUUAYHUUCUUEYCWRXLRYBIWQVNVQUUEYEWNYGUUBVDYBI
+      HVNZUUEYFXOYEWNRYBIXKFVOUUFVPVPVRYMYJULYSWFYNUUBUUDWNVDYNUUBXPWNRSUUDYNXO
+      XPWNRYMXQYJYAXQYLYAXMXNXQYTVSTTVTYNWNYOWAWBVQWBWCWGWDWHWGWEWIWJWK $.
+  $}
+
+  ${
+    $d a g y f x ph $.
+    $d a g y f x A $.
+    $d a g y f x B $.
+    $d a g y f x D $.
+    $d a g y f x U $.
+    $d a g y f x P $.
+    absdecaymod.1 $e |- ( ph -> A C_ CC ) $.
+    absdecaymod.2 $e |- ( ph -> D C_ ( CC ^m A ) ) $.
+    absdecaymod.3 $e |- ( ph -> B C_ D ) $.
+    absdecaymod.4 $e |- ( ph -> A. x e. A ( -. ( abs ` x ) <_ 1 -> E. a e.
+      U ( ( abs ` a ) e. RR+ /\ ( ( abs ` x ) x. ( abs ` a ) ) <_ 1 /\ ( a
+      P x ) = -u 1 ) ) ) $.
+    absdecaymod.5 $e |- ( ph -> A. f e. B A. a e. U E. g e. D A. y e. A (
+      ( abs ` a ) x. ( g ` y ) ) = ( ( f ` y ) - ( ( a P y ) x. ( f ` y )
+      ) ) ) $.
+    $( Normalized modulation differences give the domination condition of
+      ~ absdecayfam when the kernel attains minus one at a sufficiently
+      small parameter.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    absdecaymod $p |- ( ph -> A. f e. B A. x e. A E. g e. D ( ( abs ` x )
+      x. ( abs ` ( f ` x ) ) ) <_ ( abs ` ( g ` x ) ) ) $=
+      ( cv cfv co adantr cabs cmul cle wbr wrex wral wcel wa cc wss cmap sseldd
+      wf simpr elmaprd c1 crp cneg wceq w3a r19.21bi adantlr cmin absdecaymodpt
+      wn wi ralrimiva ) ABQZUARZVHFQZRUARUBSVHGQZRUARUCUDGHUEZBCUFFDAVJDUGZUHZV
+      LBCVNVHCUGZUHCEGHIJVJVHKVNCUIUJZVOAVPVMLTTVNHUICUKSZUJZVOAVRVMMTZTVNCUIVJ
+      UMVOVNCUIVJVNHVQVJVSVNDHVJADHUJVMNTAVMUNULZULUOTVNVJHUGVOVTTVNVOUNAVOVIUP
+      UCUDVEKQZUARZUQUGVIWBUBSUPUCUDWAVHISUPURUSUTKJUEVFZVMAWCBCOVAVBVNWBEQZVKR
+      UBSWDVJRZWAWDISWEUBSVCSUSECUFGHUEKJUFZVOAWFFDPVATVDVGVG $.
+  $}
+
+  ${
+    $d x y f g b c d a u v w h ph $.
+    $d x y f g b c d a u v w h A $.
+    $d x y f g b c d a u v w h P $.
+    $d x y f g b c d a u v w h S $.
+    $d x y f g b c d a u v w h U $.
+    $d x y f g b c d a u v w h N $.
+    absdecaymodfam.1 $e |- ( ph -> A C_ CC ) $.
+    absdecaymodfam.2 $e |- ( ph -> S C_ ~P ( CC ^m A ) ) $.
+    absdecaymodfam.3 $e |- ( ph -> A. b e. S E. c e. RR+ A. f e. b A. x e.
+      A ( abs ` ( f ` x ) ) <_ c ) $.
+    absdecaymodfam.4 $e |- ( ph -> A. x e. A ( -. ( abs ` x ) <_ 1 -> E. a
+      e. U ( ( abs ` a ) e. RR+ /\ ( ( abs ` x ) x. ( abs ` a ) ) <_ 1 /\
+      ( a P x ) = -u 1 ) ) ) $.
+    absdecaymodfam.5 $e |- ( ph -> A. b e. S E. d e. S ( b C_ d /\ A. u e.
+      b A. h e. U E. v e. d A. w e. A ( ( abs ` h ) x. ( v ` w ) ) = ( ( u
+      ` w ) - ( ( h P w ) x. ( u ` w ) ) ) ) ) $.
+    $( Uniform decay of all orders from uniformly bounded families closed
+      under normalized modulation differences.  For each family one larger
+      family must contain all the differences, with a common bound
+      independent of the step.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    absdecaymodfam $p |- ( ( ph /\ N e. NN0 ) -> A. b e. S E. c e. RR+ A.
+      f e. b A. x e. A ( ( ( abs ` x ) ^ N ) x. ( abs ` ( f ` x ) ) ) <_ c
+      ) $=
+      ( cbvex4vw.vg vy.tru cv cabs cfv cmul co cle wbr wrex wral wcel cmin wceq
+      wa wss r19.21bi cc adantr cmap cpw simpr sseldd elpwid simpld c1 crp cneg
+      wn w3a wi simprd eqidd fveq12d oveq12d raleqbidv rexeqbidv cbvralvw sylib
+      id eqeq12d ralbii cbvrexvw rexbii absdecaymod ex reximdva mpd absdecayfam
+      ralrimiva ) ABCGUBILNOPQRSABUDZUEUFZWLGUDZUFUEUFUGUHWLUBUDZUFUEUFUIUJUBPU
+      DZUKBCULGNUDZULZPIUKZNIAWQIUMZUPZWQWPUQZKUDZUEUFZDUDZEUDZUFZUGUHZXEFUDZUF
+      ZXCXEHUHZXJUGUHZUNUHZUOZDCULZEWPUKZKJULZFWQULZUPZPIUKZWSAXTNIUAURXAXSWRPI
+      XAWPIUMZUPZXSWRYBXSUPZBCWQUCGUBWPHJMYBCUSUQZXSXAYDYAAYDWTQUTUTUTYCWPUSCVA
+      UHZYCIYEVBZWPYBIYFUQZXSXAYGYAAYGWTRUTUTUTYBYAXSXAYAVCUTVDVEYCXBXRYBXSVCZV
+      FYBWMVGUIUJVJMUDZUEUFZVHUMWMYJUGUHVGUIUJYIWLHUHVGVIUOVKMJUKVLBCULZXSXAYKY
+      AAYKWTTUTUTUTYCYJXEWOUFZUGUHZXEWNUFZYIXEHUHZYNUGUHZUNUHZUOZDCULZUBWPUKZMJ
+      ULZGWQULZYJUCUDZWOUFZUGUHZUUCWNUFZYIUUCHUHZUUFUGUHZUNUHZUOZUCCULZUBWPUKZM
+      JULZGWQULYCYJXGUGUHZYQUOZDCULZEWPUKZMJULZGWQULZUUBYCXHYNXKYNUGUHZUNUHZUOZ
+      DCULZEWPUKZKJULZGWQULZUUSYCXRUVFYCXBXRYHVMXQUVEFWQGXIWNUOZXPUVDKJJUVGJVNU
+      VGXOUVCEWPWPUVGWPVNUVGXNUVBDCCUVGCVNUVGXHXHXMUVAUVGXHVNUVGXJYNXLUUTUNUVGX
+      EXEXIWNUVGWAUVGXEVNVOZUVGXKXKXJYNUGUVGXKVNUVHVPVPWBVQVRVQVSVTUVEUURGWQUVD
+      UUQKJMXCYIUOZUVCUUPEWPWPUVIWPVNUVIUVBUUODCCUVICVNUVIXHUUNUVAYQUVIXDYJXGXG
+      UGUVIXCYIUEUEUVIUEVNUVIWAZVOUVIXGVNVPUVIYNYNUUTYPUNUVIYNVNZUVIXKYOYNYNUGU
+      VIXCYIXEXEHUVJUVIXEVNVPUVKVPVPWBVQVRVSWCVTUURUUAGWQUUQYTMJUUPYSEWPUBXFWOU
+      OZUUOYRDCCUVLCVNUVLUUNYMYQYQUVLYJYJXGYLUGUVLYJVNUVLXEXEXFWOUVLWAUVLXEVNVO
+      VPUVLYQVNWBVQWDWCWCVTUUAUUMGWQYTUULMJYSUUKUBWPYRUUJDCUCXEUUCUOZYMUUEYQUUI
+      UVMYJYJYLUUDUGUVMYJVNUVMXEUUCWOWOUVMWOVNUVMWAZVOVPUVMYNUUFYPUUHUNUVMXEUUC
+      WNWNUVMWNVNUVNVOZUVMYOUUGYNUUFUGUVMYIYIXEUUCHUVMYIVNUVNVPUVOVPVPWBVSWEWCW
+      CVTWFWGWHWIWKWJ $.
   $}
 
   ${
@@ -65278,6 +68287,42 @@ $)
   $}
 
   ${
+    $d i j k l x s t ph $.
+    $d i j k l x s t A $.
+    cnredilco.1 $e |- ( ph -> A e. RR ) $.
+    $( Dilation by a real scalar on the complex plane acts by the same
+      dilation on both real coordinates.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    cnredilco $p |- ( ph -> ( ( s e. RR , t e. RR |-> ( s + ( _i x. t ) )
+      ) o. ( i e. RR , j e. RR |-> <. ( ( x e. RR |-> ( A x. x ) ) ` i ) ,
+      ( ( x e. RR |-> ( A x. x ) ) ` j ) >. ) ) = ( ( x e. CC |-> ( A x. x
+      ) ) o. ( s e. RR , t e. RR |-> ( s + ( _i x. t ) ) ) ) ) $=
+      ( cr cv ci cmul co cfv cc wcel wa adantr wceq eqtrd vl vk caddc cmpo cmpt
+      cop ccom cxp wf wfn wf1o eqid cnref1o a1i syl eqidd simpr remulcld fmpttd
+      f1of simpld ffvelcdmd simprd opelxpd fmpod fcod recnd mulcld df-ov fvco3d
+      ffn eqcomd fveq2d opeq12d opex ovmpoa oveq2 fvmptd3 cnreopval oveq2d cneg
+      id c1 csqrt sqrtm1 neg1cn sqrtcl eqeltrd adddid mul12d eqfnovd ) AUAIIUBE
+      IIDEJKDJLMUCMUDZFIIGFJZBICBJZLMZUEZNZGJZWPNZUFZUDZUGZBOWOUEZWLUGZAIIUHZOX
+      BUIXBXEUJAXEXEOWLXAAXEOWLUKZXEOWLUIZXFAEDWLWLULUMUNXEOWLUTUOZAFIIGWTXEXAA
+      XAUPAWMIPZWRIPZQZQZWQWSIIXLIIWMWPAIIWPUIXKABIWOIAWNIPZQCWNACIPZXMHRAXMUQU
+      RUSRZXLXIXJAXKUQZVAVBXLIIWRWPXOXLXIXJXPVCVBVDVEZVFXEOXBVKUOAXEOXDUIXDXEUJ
+      AXEOOXCWLABOWOOAWNOPZQCWNACOPZXRACHVGZRAXRUQVHUSXHVFXEOXDVKUOAUAJZIPZUBJZ
+      IPZQZQZYAYCXBMZCYALMZKCYCLMZLMZUCMZYAYCXDMZYFYGYHYIUFZWLNZYKYFYGYAYCUFZXA
+      NZWLNZYNYFYGYOXBNZYQAYGYRSZYEYSAYAYCXBVIUNRYFXEXEYOWLXAAXEXEXAUIYEXQRYFYA
+      YCIIYFYBYDAYEUQZVAZYFYBYDYTVCZVDZVJTYFYPYMWLYFYPYAWPNZYCWPNZUFZYMYFYPYAYC
+      XAMZUUFYFUUGYPAUUGYPSZYEUUHAYAYCXAVIUNRVLYFYEUUGUUFSYTFYAYCGIIWTUUFXAWMYA
+      SZWRYCSZQZWQUUDWSUUEUUKWMYAWPUUKUUIUUJUUKWBZVAVMUUKWRYCWPUUKUUIUUJUULVCVM
+      VNXAULUUDUUEVOVPUOTYFUUDYHUUEYIYFBYAWOYHIWPIWPULZWNYACLVQUUAYFCYAAXNYEHRZ
+      UUAURZVRYFBYCWOYIIWPIUUMWNYCCLVQUUBYFCYCUUNUUBURZVRVNTVMTYFYHYIDEUUOUUPVS
+      TYFYLYKYFYLYHCKYCLMZLMZUCMZYKYFYLCYAUUQUCMZLMZUUSYFYLCYOWLNZLMZUVAYFYLUVB
+      XCNZUVCYFYLYOXDNZUVDAYLUVESZYEUVFAYAYCXDVIUNRYFXEOYOXCWLAXGYEXHRZUUCVJTYF
+      BUVBWOUVCOXCOXCULWNUVBCLVQYFXEOYOWLUVGUUCVBZYFCUVBAXSYEXTRZUVHVHVRTYFUVBU
+      UTCLYFYAYCDEUUAUUBVSVTTYFCYAUUQUVIYFYAUUAVGYFKYCAKOPYEAKWCWAZWDNZOKUVKSAW
+      EUNAUVJOPZUVKOPUVLAWFUNUVJWGUOWHRZYFYCUUBVGZVHWITYFUURYJYHUCYFCKYCUVIUVMU
+      VNWJVTTVLTWK $.
+  $}
+
+  ${
     $d F u $.  $d F z $.  $d J u $.  $d J x $.  $d J y $.  $d J z $.
     $d R u $.  $d R z $.  $d T u $.  $d T x $.  $d T y $.  $d T z $.
     $d X u $.  $d X x $.  $d X y $.  $d X z $.  $d u x $.  $d u y $.
@@ -65396,6 +68441,49 @@ $)
     CUXNUXFVWKHUXBUXFHUAVJPUXHUXBSUXGUXEUVGYRYFYNEUXBUXHHUVHYIUVIUVJUVKUVLU
     VMUVNUVOUWOUWGUWFUWHUWNUWGUWHUWMUWGENUDIAUWKBUDNNIUDMUVPVVPUVQQVRQUVRZC
     DVWMUWKXDUWKUVSQZVWNUVTUWCZFGVWMWTVWOWTUWAYTUWBUWDUWE $.
+  $}
+
+  ${
+    $d z t r ph $.
+    $d z t r M $.
+    cncdiskcmp.1 $e |- ( ph -> M e. RR ) $.
+    $( A closed disk about the origin in the complex plane is compact.
+      For a negative radius the disk is empty.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cncdiskcmp $p |- ( ph -> ( ( TopOpen ` CCfld ) |`t { z e. CC | ( abs `
+      z ) <_ M } ) e. Comp ) $=
+      ( vt vr cfv cv cabs cle wbr cc crab co wcel cr wa cc0 a1i eqid ctopn ccmp
+      ccnfld crest ccld wral wrex cmin ccom eqidd adantr simpr cnmetval subid1d
+      0cn fveq2d eqtrd breq1d rabeqbidva cxmet cxr cnxmet syl cnfldtopn syl3anc
+      rexr blcld eqeltrrd wceq fveq2 elrab sylib simprd ralrimiva breq2 ralbidv
+      rspcev syl2anc jca wss wb ssrab2 cnheibor mpbird ) AUCUAGZBHZIGZCJKZBLMZU
+      DNZUBOZWIWEUEGZOZEHZIGZFHZJKZEWIUFZFPUGZQZAWMWSARWFIUHUIZNZCJKZBLMZWIWLAX
+      CWHBLLALUJAWFLOZQZXBWGCJXFXBWFRUHNZIGWGXFRWFARLOZXEXHAUOSZUKAXEULZUMXFXGW
+      FIXFWFXJUNUPUQURUSAXALUTGOZXHCVAOZXDWLOXKAVBSXIACPOZXLDCVFVCBXARCXDWELWEW
+      ETZVDXDTVGVEVHAXMWOCJKZEWIUFZWSDAXOEWIAWNWIOZQZWNLOZXOXRXQXSXOQAXQULWHXOB
+      WNLWFWNVIWGWOCJWFWNIVJURVKVLVMVNWRXPFCPWPCVIWQXOEWIWPCWOJVOVPVQVRVSAWILVT
+      ZWKWTWAXTAWHBLWBSEWJWEWIFXNWJTWCVCWD $.
+  $}
+
+  ${
+    $d z k ph $.
+    $d z k M $.
+    $d z k I $.
+    $d z k V $.
+    ptcndiskcmp.1 $e |- ( ph -> I e. V ) $.
+    ptcndiskcmp.2 $e |- ( ph -> M e. RR ) $.
+    $( A product of closed complex disks of a common radius is compact in
+      the product topology.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ptcndiskcmp $p |- ( ph -> ( ( Xt_ ` ( I X. { ( TopOpen ` CCfld ) } ) )
+      |`t X_ k e. I { z e. CC | ( abs ` z ) <_ M } ) e. Comp ) $=
+      ( cv cfv cc cvv ctop wcel a1i syl adantr crest co ccmp cabs cle wbr ctopn
+      crab ccnfld csn wf ctopon eqid cnfldtopon topontop fconst6g cnex rabex wa
+      cxp wceq simpr fvconst2g syl2anc oveq1d cncdiskcmp eqeltrd ptboxcmp ) ABI
+      UAJEUBUCZBKUEZCDUFUDJZUGUQZDFLGAVHMNZDMVIUHAVHKUIJNZVJVKAVHVHUJUKOKVHULPZ
+      DVHMUMPAVGLNZCIZDNZVMAVFBKUNUOOQAVOUPZVNVIJZVGRSVHVGRSZTVPVQVHVGRVPVJVOVQ
+      VHURAVJVOVLQAVOUSDVHVNMUTVAVBAVRTNVOABEHVCQVDVE $.
   $}
 
   ${
@@ -65592,6 +68680,38 @@ $)
   $}
 
   ${
+    $d x y b ph $.
+    $d x y b A $.
+    $d x y b J $.
+    $d x y b F $.
+    cnsuppbound.1 $e |- ( ph -> J e. ( TopOn ` A ) ) $.
+    cnsuppbound.2 $e |- ( ph -> A e. _V ) $.
+    cnsuppbound.3 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cnsuppbound.4 $e |- ( ph -> ( J |`t ( F supp 0 ) ) e. Comp ) $.
+    $( A continuous complex function of compact support is bounded on its
+      whole domain.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    cnsuppbound $p |- ( ph -> E. b e. RR+ A. x e. A ( abs ` ( F ` x ) ) <_
+      b ) $=
+      ( cle wbr cabs cfv cc0 wa wcel a1i cc adantr vy.tru c1 cv ccom csupp wral
+      co crp wrex ccnfld ctopn ccn cioo crn ctg eqid abscn cnco syl2anc cdm wss
+      cuni suppssdm wfn wceq wf ctopon cnfldtopon cnf2 syl3anc ffn fndm sseqtrd
+      toponuni bndthcmp1 simpr fveq2d abs0 eqtrd rpge0d eqbrtrd wn fvco3d fveq2
+      syl breq1d simprd wne neqned jca cvv 0cn elsuppfn mpbird rspcdva eqbrtrrd
+      wb pm2.61dan ralrimiva ex reximdva mpd ) AUBFUCZKLZUAUCZMDUDZNZXCKLZUADOU
+      EUGZUFZPZFUHUIBUCZDNZMNZXCKLZBCUFZFUHUIAUAXIXFEFADEUJUKNZULUGQZMXQUMUNUON
+      ZULUGQZXFEXSULUGQIXTAXQXSXQUPZXSUPUQRDMEXQXSURUSAXICEVBZAXIDUTZCXIYCVAADO
+      VCRADCVDZYCCVEACSDVFZYDAECVGNQZXQSVGNQZXRYEGYGAXQYAVHRIDEXQCSVIVJZCSDVKWE
+      ZCDVLWEVMAYFCYBVEGCEVNWEVMJVOAXKXPFUHAXCUHQZPZXKXPYKXKPZXOBCYLXLCQZPZXMOV
+      EZXOYNYOPZXNOXCKYPXNOMNZOYPXMOMYNYOVPVQYNYQOVEZYOYLYRYMYKYRXKAYRYJYRAVRRT
+      TTTVSYNOXCKLZYOYLYSYMYKYSXKYKXCAYJVPVTTTTWAYNYOWBZPZXLXFNZXNXCKUUACSXLMDY
+      NYEYTYLYEYMYKYEXKAYEYJYHTTTTYNYMYTYLYMVPTZWCUUAXHUUBXCKLUAXIXLXEXLVEXGUUB
+      XCKXEXLXFWDWFYNXJYTYLXJYMYLXDXJYKXKVPWGTTUUAXLXIQZYMXMOWHZPZUUAYMUUEUUCUU
+      AXMOYNYTVPWIWJYNUUDUUFWQZYTYLUUGYMYKUUGXKAUUGYJAYDCWKQOSQZUUGYIHUUHAWLRXL
+      DWKSCOWMVJTTTTWNWOWPWRWSWTXAXB $.
+  $}
+
+  ${
     $d x J $.  $d x A $.  $d x F $.  $d x ph $.
     $d r b y ph $.
     $d r b y J $.
@@ -65720,6 +68840,128 @@ $)
       UTUWHUUSLYMUUTUWHUVELYMYNYOYPVHUVLUWCUDUNUOZUUMAVVHUVKAUCDUWAUDIJYQSSYRAU
       BUUKFUWAUAACFHYSAUUKDYTZUWBUUKVVIUUBADOUUCWHAVVIUVHUWBAUVHVKDUYDUUAVUGXQU
       UDJUUEYR $.
+  $}
+
+  ${
+    $d r v y ph $.
+    $d r v y G $.
+    $d r v y W $.
+    $d r v y N $.
+    $d r v y Q $.
+    $d r v y F $.
+    abvtestbound.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvtestbound.2 $e |- ( ph -> G e. ( ( MetOpen ` ( W o. ( -g ` Q ) ) )
+      Cn ~P CC ) ) $.
+    abvtestbound.3 $e |- ( ph -> ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) |`t (
+      G supp 0 ) ) e. Comp ) $.
+    abvtestbound.4 $e |- ( ph -> N e. NN0 ) $.
+    abvtestbound.5 $e |- ( ph -> F = ( y e. ( Base ` Q ) |-> if ( ( W ` y
+      ) <_ 1 , 1 , ( W ` y ) ) ) ) $.
+    $( Uniform bound for a locally constant test of compact support
+      multiplied by a power of the local weight.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    abvtestbound $p |- ( ph -> E. r e. RR+ A. v e. ( Base ` Q ) ( ( ( F `
+      v ) ^ N ) x. ( abs ` ( G ` v ) ) ) <_ r ) $=
+      ( cfv co cle wbr c1 wcel cv cexp cabs cmul cif cbs wral wrex abvtestdecay
+      wa crp wi simpr a1i cmpt wceq adantr fveq2 breq1d ifbieq2d adantl cc0 clt
+      1re cabv eqid abvcl syl2anc ifcld 0re 0lt1 max2 ltletrd jca sylibr fvmptd
+      cr elrp oveq1d sylibrd ralimdva reximdva mpd ) ACUAZHOZGUBPWDFOUCOZUDPIUA
+      ZQRZWESQRZSWEUEZGUBPZWFUDPZWGQRZUJZCDUFOZUGZIUKUHWDEOZGUBPZWFUDPZWGQRZCWO
+      UGZIUKUHACDFGHIJKLMUIAWPXAIUKAWGUKTZUJZWNWTCWOXCWDWOTZUJZWNWMWTWNWMULXEWH
+      WMUMUNXEWSWLWGQXEWRWKWFUDXEWQWJGUBXEBWDBUAZHOZSQRZSXGUEZWJWOEUKXCEBWOXIUO
+      UPZXDAXJXBNUQUQXFWDUPZXIWJUPXEXKXHWIXGWESXKXGWESQXFWDHURZUSXLUTVAXCXDUMZX
+      EWJVQTZVBWJVCRZUJWJUKTXEXNXOXEWISWEVQSVQTZXEVDUNZXEHDVEOZTZXDWEVQTZXCXSXD
+      AXSXBJUQUQXMXRWODHWDXRVFWOVFVGVHZVIZXEVBSWJVBVQTXEVJUNXQYBVBSVCRXEVKUNXEX
+      TXPSWJQRYAXQWESVLVHVMVNWJVRVOVPVSVSUSVTWAWBWC $.
+  $}
+
+  ${
+    $d b u v r x j l a p k ph $.
+    $d b u v r x j l a p k Q $.
+    $d b u v r x j l a p k T $.
+    $d b u v r x j l a p k W $.
+    $d b u v r x j l a p k S $.
+    abvcmpnb.1 $e |- T = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvcmpnb.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvcmpnb.3 $e |- ( ph -> A. u e. ( Base ` Q ) A. v e. ( Base ` Q ) ( (
+      W ` ( u ( -g ` Q ) v ) ) <_ ( W ` u ) \/ ( W ` ( u ( -g ` Q ) v ) )
+      <_ ( W ` v ) ) ) $.
+    abvcmpnb.4 $e |- ( ph -> S C_ ( Base ` Q ) ) $.
+    abvcmpnb.5 $e |- ( ph -> ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) |`t S )
+      e. Comp ) $.
+    $( For an ultrametric absolute value, the products of a compact set
+      with some neighborhood of zero lie in the closed unit ball.  Take a
+      ball whose radius is the reciprocal of a positive upper bound on the
+      compact set.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvcmpnb $p |- ( ph -> E. k e. ( MetOpen ` ( W o. ( -g ` Q ) ) ) ( (
+      0g ` Q ) e. k /\ A. a e. S A. p e. k ( a ( .r ` Q ) p ) e. T ) ) $=
+      ( cle cfv wcel adantr vr vx.wal vj vl c1 cv wbr wral wa crp wrex cmulr co
+      c0g csg ccom cmopn abvrealcn cuni ctopon wceq cxmet cmet cabv eqid abvmet
+      cbs metxmet mopntopon toponuni sseqtrd bndthcmp1 cdiv eleq2 raleq ralbidv
+      syl crab anbi12d oveq2 breq1d cbvrabv wo cgrp crg abvrcl ringgrpd grpidcl
+      simpr rpreccl abvmetballopn met0 syl2anc cr rprege0 simprd eqbrtrd elrabd
+      cc0 wss sseldd elrab sylib simpld ringcld cmul abvmul syl3anc rpre abvge0
+      abvcl fveq2 rspcdva abvmetzero eqbrtrrd lemul12ad wne rpcn rpne0d breqtrd
+      cc recid jca abvballclb sylibr ralrimiva rspcedvdw ex rexlimdva mpd ) AUE
+      UAUFZQUGZUBUFZHRZYKQUGZUBEUHZUIZUAUJUKDUNRZGUFZSZJUFZIUFZDULRZUMZFSZIYSUH
+      ZJEUHZUIZGHDUORZUPZUQRZUKZAUBEHUUKUAADHMURAEDVGRZUUKUSZOAUUKUUMUTRSZUUMUU
+      NVAAUUJUUMVBRSZUUOAUUJUUMVCRSZUUPAHDVDRZSZUUQMUURDHUUIUUMUUMVEZUURVEZUUIV
+      EVFZVQUUJUUMVHVQUUJUUKUUMUUKVEVIVQUUMUUKVJVQVKPVLAYQUULUAUJAYKUJSZUIZYQUU
+      LUVDYQUIZUUHYRYRUCUFZUUJUMZUEYKVMUMZQUGZUCUUMVRZSZUUEIUVJUHZJEUHZUIGUVJUU
+      KYSUVJVAZYTUVKUUGUVMYSUVJYRVNUVNUUFUVLJEUUEIYSUVJVOVPVSUVEUVJBCYRDUVHHUDU
+      VIYRUDUFZUUJUMZUVHQUGUCUUMUDUVFUVOVAUVGUVPUVHQUVFUVOYRUUJVTWAWBUVDUUSYQAU
+      USUVCMTTZUVDCUFZBUFZUUIUMHRZUVRHRQUGUVTUVSHRQUGWCBUUMUHCUUMUHZYQAUWAUVCNT
+      TUVEDWDSYRUUMSZUVEDUVEUUSDWESZUVQUURDHUVAWFZVQWGUUMDYRUUTYRVEWHVQZUVEUVCU
+      VHUJSZUVDUVCYQAUVCWITZYKWJVQZWKUVEUVKUVMUVEUVIYRYRUUJUMZUVHQUGUCYRUUMUVFY
+      RVAUVGUWIUVHQUVFYRYRUUJVTWAUWEUVEUWIWSUVHQUVEUUQUWBUWIWSVAUVEUUSUUQUVQUVB
+      VQUWEYRUUJUUMWLWMUVEUVHWNSZWSUVHQUGZUVEUWFUWJUWKUIUWHUVHWOVQWPWQWRUVEUVLJ
+      EUVEUUAESZUIZUUEIUVJUWMUUBUVJSZUIZUUDUUMSZUUDHRZUEQUGZUIUUEUWOUWPUWRUWOUU
+      MDUUCUUAUUBUUTUUCVEZUWOUUSUWCUWMUUSUWNUVEUUSUWLUVQTTZUWDVQUWMUUAUUMSZUWNU
+      WMEUUMUUAUVEEUUMWTZUWLUVDUXBYQAUXBUVCOTTTUVEUWLWIZXATZUWOUUBUUMSZYRUUBUUJ
+      UMZUVHQUGZUWOUWNUXEUXGUIUWMUWNWIUVIUXGUCUUBUUMUVFUUBVAUVGUXFUVHQUVFUUBYRU
+      UJVTWAXBXCZXDZXEUWOUWQYKUVHXFUMZUEQUWOUWQUUAHRZUUBHRZXFUMZUXJQUWOUUSUXAUX
+      EUWQUXMVAUWTUXDUXIUURUUMDUUCHUUAUUBUVAUUTUWSXGXHUWOUXKYKUXLUVHUWOUUSUXAUX
+      KWNSUWTUXDUURUUMDHUUAUVAUUTXKWMUWMYKWNSZUWNUVEUXNUWLUVEUVCUXNUWGYKXIVQTTU
+      WOUUSUXEUXLWNSUWTUXIUURUUMDHUUBUVAUUTXKWMUWMUWJUWNUVEUWJUWLUVEUWFUWJUWHUV
+      HXIVQTTUWOUUSUXAWSUXKQUGUWTUXDUURUUMDHUUAUVAUUTXJWMUWOUUSUXEWSUXLQUGUWTUX
+      IUURUUMDHUUBUVAUUTXJWMUWMUXKYKQUGZUWNUWMYOUXOUBEUUAYMUUAVAYNUXKYKQYMUUAHX
+      LWAUVEYPUWLUVEYLYPUVDYQWIWPTUXCXMTUWOUXFUXLUVHQUWODHUUBUWTUXIXNUWOUXEUXGU
+      XHWPXOXPWQUWMUXJUEVAZUWNUVEUXPUWLUVEYKYASZYKWSXQUXPUVEUVCUXQUWGYKXRVQUVEY
+      KUWGXSYKYBWMTTXTYCFDHUUDKLYDYEYFYFYCYGYHYIYJ $.
+  $}
+
+  ${
+    $d x t y ph $.
+    $d x t y W $.
+    $d x t y Q $.
+    $d x t y G $.
+    $d x t y N $.
+    $d x t y F $.
+    $d x t y X $.
+    abvbasicbound.1 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvbasicbound.2 $e |- ( ph -> N e. NN0 ) $.
+    abvbasicbound.3 $e |- ( ph -> F = ( y e. ( Base ` Q ) |-> if ( ( W ` y
+      ) <_ 1 , 1 , ( W ` y ) ) ) ) $.
+    abvbasicbound.4 $e |- ( ph -> G = ( t e. ( Base ` Q ) |-> if ( ( W ` t
+      ) <_ 1 , 1 , 0 ) ) ) $.
+    abvbasicbound.5 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    $( The uniform bound can be taken to be one for the basic test.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    abvbasicbound $p |- ( ph -> ( ( ( F ` X ) ^ N ) x. ( abs ` ( G ` X ) )
+      ) <_ 1 ) $=
+      ( cfv c1 cle wbr cc0 wcel vx.wal cexp co cabs cmul cif cbs cmpt crp fveq2
+      cv wceq breq1d ifbieq2d adantl cr clt wa 1re a1i cabv abvcl syl2anc ifcld
+      eqid 0re 0lt1 max2 ltletrd jca sylibr fvmptd oveq1d fveq1d fveq2d oveq12d
+      elrp ifbid cbvmptv abvbasicdecay eqbrtrd ) AIEOZGUBUCZIFOZUDOZUEUCIHOZPQR
+      ZPWFUFZGUBUCZICDUGOZCUKZHOZPQRZPSUFZUHZOZUDOZUEUCPQAWCWIWEWQUEAWBWHGUBABI
+      BUKZHOZPQRZPWSUFZWHWJEUILWRIULZXAWHULAXBWTWGWSWFPXBWSWFPQWRIHUJZUMXCUNUON
+      AWHUPTZSWHUQRZURWHUITAXDXEAWGPWFUPPUPTZAUSUTZAHDVAOZTIWJTWFUPTZJNXHWJDHIX
+      HVEWJVEVBVCZVDZASPWHSUPTAVFUTXGXKSPUQRAVGUTAXIXFPWHQRXJXGWFPVHVCVIVJWHVQV
+      KVLVMAWDWPUDAIFWOMVNVOVPAUADWOGHIJNKCWJWNUAUAUKZHOZPQRZPSUFWKXLULZWMXNPSX
+      OWLXMPQWKXLHUJUMVRVSVTWA $.
   $}
 
   ${
@@ -67057,6 +70299,358 @@ $)
   $}
 
   ${
+    $d r k ph $.
+    $d r k B $.
+    $d r k P $.
+    $d r k F $.
+    $d r k G $.
+    $d r k Y $.
+    prdstensorval.1 $e |- ( ph -> G = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensorval.2 $e |- ( ph -> Y e. ( Base ` P ) ) $.
+    $( Evaluate a pure tensor at a tuple.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    prdstensorval $p |- ( ph -> ( G ` Y ) = prod_ k e. B ( ( F ` k ) ` ( Y
+      ` k ) ) ) $=
+      ( cv cfv cprod cbs cvv wceq wcel fveq1 fveq2d adantr prodeq2dv adantl a1i
+      prodex fvmptd ) AHGBDKZHKZLZUFELZLZDMZBUFGLZUILZDMZCNLFOIUGGPZUKUNPAUOBUJ
+      UMDUOUJUMPUFBQUOUHULUIUFUGGRSTUAUBJUNOQABUMDUDUCUE $.
+  $}
+
+  ${
+    $d r k ph $.
+    $d r k P $.
+    $d r k R $.
+    $d r k B $.
+    $d r k F $.
+    $d r k S $.
+    $d r k U $.
+    $d r k G $.
+    prdstensorcn.1 $e |- P = ( S Xs_ R ) $.
+    prdstensorcn.2 $e |- ( ph -> B e. Fin ) $.
+    prdstensorcn.3 $e |- ( ph -> S e. U ) $.
+    prdstensorcn.4 $e |- ( ph -> R : B --> TopGrp ) $.
+    prdstensorcn.5 $e |- ( ph -> G = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensorcn.6 $e |- ( ( ph /\ k e. B ) -> ( F ` k ) e. ( ( TopOpen `
+      ( R ` k ) ) Cn ( TopOpen ` CCfld ) ) ) $.
+    $( A pure tensor of continuous complex functions on a finite product
+      of topological groups is continuous.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    prdstensorcn $p |- ( ph -> G e. ( ( TopOpen ` P ) Cn ( TopOpen ` CCfld
+      ) ) ) $=
+      ( cfv ctopn eqid adantr cbs cv cprod cmpt ccnfld ccn nfv ctgp wcel ctopon
+      co cfn prdstgpd tgptopon syl ccom cpt cuni wceq toponuni wfn ffn prdstopn
+      wa unieqd eqtrd mpteq1d ctop tgpftop ptpjcn syl3anc fvco3d eqcomd oveq12d
+      wf simpr eleqtrrd eqeltrd cnmpt11f fprodcn ) AIJCUAQZBGUBZJUBQZWBHQZQZGUC
+      UDCRQZUERQZUFUKOAJBWEGWFWGWAAGUGWGSACUHUIWFWAUJQUIZADEBFULCKLMNUMCWFWAWFS
+      ZWASUNUOZLAWBBUIZVDZJWCWDWFWBDQRQZWGWAAWHWKWJTWLJWAWCUDJRDUPZUQQZURZWCUDZ
+      WFWMUFUKZWLJWAWPWCAWAWPUSWKAWAWFURZWPAWHWAWSUSWJWAWFUTUOAWFWOADEBWFFULCKM
+      LABUHDVOZDBVANBUHDVBUOWIVCZVEVFTVGWLWQWOWBWNQZUFUKZWRWLBULUIZBVHWNVOZWKWQ
+      XCUIAXDWKLTAXEWKADBNVITAWKVPZJBWNWBWOULWPWPSWOSVJVKWLWFWOWMXBUFAWFWOUSWKX
+      ATWLXBWMWLBUHWBRDAWTWKNTXFVLVMVNVQVRPVSVTVR $.
+  $}
+
+  ${
+    $d r k z ph $.
+    $d r k z P $.
+    $d r k z R $.
+    $d r k z B $.
+    $d r k z F $.
+    $d r k z S $.
+    $d r k z U $.
+    $d r k z G $.
+    $d r k z D $.
+    $d r k z T $.
+    $d r k z N $.
+    $d r k z Y $.
+    prdstensorinv.1 $e |- P = ( S Xs_ R ) $.
+    prdstensorinv.2 $e |- ( ph -> B e. Fin ) $.
+    prdstensorinv.3 $e |- ( ph -> S e. U ) $.
+    prdstensorinv.4 $e |- ( ph -> R : B --> TopGrp ) $.
+    prdstensorinv.5 $e |- ( ph -> G = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensorinv.6 $e |- ( ph -> T = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( D ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensorinv.7 $e |- ( ph -> N e. NN0 ) $.
+    prdstensorinv.8 $e |- ( ph -> Y e. ( Base ` P ) ) $.
+    prdstensorinv.9 $e |- ( ( ph /\ k e. B ) -> ( F ` k ) : ( Base ` ( R `
+      k ) ) --> RR+ ) $.
+    prdstensorinv.10 $e |- ( ( ph /\ k e. B ) -> A. z e. ( Base ` ( R ` k
+      ) ) ( ( D ` k ) ` z ) = ( 1 / ( ( ( F ` k ) ` z ) ^ N ) ) ) $.
+    $( Reciprocal powers commute with finite pure tensors of positive
+      functions.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    prdstensorinv $p |- ( ph -> ( ( G ` Y ) e. RR+ /\ ( T ` Y ) = ( 1 / (
+      ( G ` Y ) ^ N ) ) ) ) $=
+      ( cfv crp wcel c1 cexp co cdiv wceq cv cprod prdstensorval cbs cfn adantr
+      wa eqid wf wfn ffn syl simpr prdsbasprj ffvelcdmd fprodrpcl eqeltrd fveq2
+      ctgp oveq1d oveq2d eqeq12d rspcdva prodeq2dv eqtrd fprodinvpow eqcomd jca
+      ) ANLUFZUGUHNHUFZUIWBMUJUKZULUKZUMAWBBJUNZNUFZWFKUFZUFZJUOZUGABEJKLNOTUCU
+      PZABWIJQAWFBUHZUTZWFFUFUQUFZUGWGWHUDWMEUQUFZFGNBWFIUREPWOVAAGIUHWLRUSABUR
+      UHWLQUSWMBVLFVBZFBVCAWPWLSUSBVLFVDVEANWOUHWLUCUSAWLVFVGZVHZVIVJAWCUIWJMUJ
+      UKZULUKZWEAWCBUIWIMUJUKZULUKZJUOZWTAWCBWGWFDUFZUFZJUOXCABEJDHNOUAUCUPABXE
+      XBJWMCUNZXDUFZUIXFWHUFZMUJUKZULUKZUMXEXBUMCWNWGXFWGUMZXGXEXJXBXFWGXDVKXKX
+      IXAUIULXKXHWIMUJXFWGWHVKVMVNVOUEWQVPVQVRABWIJMUBQWRVSVRAWEWTAWDWSUIULAWBW
+      JMUJWKVMVNVTVRWA $.
+  $}
+
+  ${
+    $d r k t ph $.
+    $d r k t P $.
+    $d r k t R $.
+    $d r k t B $.
+    $d r k t F $.
+    $d r k t S $.
+    $d r k t U $.
+    $d r k t G $.
+    $d r k t X $.
+    $d r k t Y $.
+    prdstensorle.1 $e |- P = ( S Xs_ R ) $.
+    prdstensorle.2 $e |- ( ph -> B e. Fin ) $.
+    prdstensorle.3 $e |- ( ph -> S e. U ) $.
+    prdstensorle.4 $e |- ( ph -> R : B --> TopGrp ) $.
+    prdstensorle.5 $e |- ( ph -> G = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensorle.6 $e |- ( ph -> X e. ( Base ` P ) ) $.
+    prdstensorle.7 $e |- ( ph -> Y e. ( Base ` P ) ) $.
+    prdstensorle.8 $e |- ( ( ph /\ k e. B ) -> ( F ` k ) : ( Base ` ( R `
+      k ) ) --> RR+ ) $.
+    prdstensorle.9 $e |- ( ( ph /\ k e. B ) -> C e. RR+ ) $.
+    prdstensorle.10 $e |- ( ( ph /\ k e. B ) -> ( ( F ` k ) ` ( ( X ` k )
+      ( -g ` ( R ` k ) ) ( Y ` k ) ) ) <_ ( ( C x. ( ( F ` k ) ` ( Y ` k )
+      ) ) x. ( ( F ` k ) ` ( X ` k ) ) ) ) $.
+    $( Multiply coordinate bounds for the weight of a difference in a
+      finite product of topological groups.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    prdstensorle $p |- ( ph -> ( prod_ k e. B C e. RR+ /\ ( G ` ( X ( -g `
+      P ) Y ) ) <_ ( ( prod_ k e. B C x. ( G ` Y ) ) x. ( G ` X ) ) ) ) $=
+      ( vt cprod crp wcel csg cfv cmul cle wbr fprodrpcl cgrp cbs ctgp prdstgpd
+      co cv cfn tgpgrp syl eqid grpsubcl syl3anc prdstensorval nfv wa cr adantr
+      wfn ffn simpr prdsbasprj ffvelcdmd rpre cc0 rpge0 rpmulcld wss ssriv fssd
+      wf prdssubgfval fveq2d eqbrtrd fprodle rpcnd fprodmul eqcomd oveq2d eqtrd
+      a1i oveq12d breqtrd jca ) ABCHUEZUFUGKLDUHUIZURZJUIZWQLJUIZUJURZKJUIZUJUR
+      ZUKULABCHOUBUMAWTBHUSZWSUIZXEIUIZUIZHUEZXDUKABDHIJWSMRADUNUGZKDUOUIZUGZLX
+      KUGZWSXKUGZADUPUGXJAEFBGUTDNOPQUQDVAVBSTXKDWRKLXKVCZWRVCVDVEZVFAXIBCXELUI
+      ZXGUIZUJURZXEKUIZXGUIZUJURZHUEZXDUKABXHYBHAHVGOAXEBUGZVHZXHUFUGZXHVIUGYEX
+      EEUIZUOUIZUFXFXGUAYEXKEFWSBXEGUTDNXOAFGUGYDPVJZABUTUGYDOVJZYEBUPEWCZEBVKA
+      YKYDQVJBUPEVLVBZAXNYDXPVJAYDVMZVNVOZXHVPVBYEYFVQXHUKULYNXHVRVBYEYBUFUGYBV
+      IUGYEXSYAYECXRUBYEYHUFXQXGUAYEXKEFLBXEGUTDNXOYIYJYLAXMYDTVJZYMVNVOZVSZYEY
+      HUFXTXGUAYEXKEFKBXEGUTDNXOYIYJYLAXLYDSVJZYMVNVOZVSYBVPVBYEXHXTXQYGUHUIURZ
+      XGUIYBUKYEXFYTXGYEDEFKLBXEUTGNYJYIABUNEWCYDABUPUNEQUPUNVTAUDUPUNUDUSVAWAW
+      MWBVJYMYRYOWDWEUCWFWGAYCBXSHUEZBYAHUEZUJURXDABXSYAHOYEXSYQWHYEYAYSWHWIAUU
+      AXBUUBXCUJAUUAWQBXRHUEZUJURXBABCXRHOYECUBWHYEXRYPWHWIAUUCXAWQUJAXAUUCABDH
+      IJLMRTVFWJWKWLAXCUUBABDHIJKMRSVFWJWNWLWOWFWP $.
+  $}
+
+  ${
+    $d k r ph $.
+    $d k r B $.
+    $d k r P $.
+    $d k r F $.
+    $d k r G $.
+    $d k r H $.
+    $d k r T $.
+    $d k r Y $.
+    $d k r V $.
+    prdstensoreq.1 $e |- ( ph -> G = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensoreq.2 $e |- ( ph -> T = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( H ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensoreq.3 $e |- ( ph -> Y e. ( Base ` P ) ) $.
+    prdstensoreq.4 $e |- ( ph -> V e. ( Base ` P ) ) $.
+    prdstensoreq.5 $e |- ( ( ph /\ k e. B ) -> ( ( F ` k ) ` ( Y ` k ) ) =
+      ( ( H ` k ) ` ( V ` k ) ) ) $.
+    $( Two tensors on a product agree at points with the same local factor
+      values.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    prdstensoreq $p |- ( ph -> ( G ` Y ) = ( T ` V ) ) $=
+      ( cfv cprod prdstensorval eqtrd cv prodeq2dv eqcomd ) AJGQZBEUAZIQUEHQQZE
+      RZIDQZAUDBUEJQUEFQQZERUGABCEFGJKLNSABUIUFEPUBTAUHUGABCEHDIKMOSUCT $.
+  $}
+
+  ${
+    $d k r ph $.
+    $d k r B $.
+    $d k r P $.
+    $d k r R $.
+    $d k r S $.
+    $d k r U $.
+    $d k r F $.
+    $d k r G $.
+    prdstensorfn.1 $e |- P = ( S Xs_ R ) $.
+    prdstensorfn.2 $e |- ( ph -> B e. Fin ) $.
+    prdstensorfn.3 $e |- ( ph -> S e. U ) $.
+    prdstensorfn.4 $e |- ( ph -> R : B --> TopGrp ) $.
+    prdstensorfn.5 $e |- ( ph -> G = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensorfn.6 $e |- ( ( ph /\ k e. B ) -> ( F ` k ) : ( Base ` ( R `
+      k ) ) --> CC ) $.
+    $( A finite tensor of complex functions is a complex function on the
+      product.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    prdstensorfn $p |- ( ph -> G : ( Base ` P ) --> CC ) $=
+      ( cfv cc wf adantr cbs cv cprod cmpt wcel wa cfn adantlr eqid wfn ffn syl
+      ctgp simpr prdsbasprj ffvelcdmd fprodcl fmptd feq1d mpbird ) ACUAQZRISVAR
+      JVABGUBZJUBZQZVBHQZQZGUCZUDZSAJVAVGRVHAVCVAUEZUFZBVFGABUGUEZVILTZVJVBBUEZ
+      UFZVBDQUAQZRVDVEAVMVORVESVIPUHVNVADEVCBVBFUGCKVAUIVJEFUEZVMAVPVIMTTVJVKVM
+      VLTVNBUMDSZDBUJVJVQVMAVQVINTTBUMDUKULVJVIVMAVIUNTVJVMUNUOUPUQVHUIURAVARIV
+      HOUSUT $.
+  $}
+
+  ${
+    $d k r ph $.
+    $d k r B $.
+    $d k r P $.
+    $d k r R $.
+    $d k r S $.
+    $d k r U $.
+    $d k r F $.
+    $d k r G $.
+    $d k r L $.
+    $d k r T $.
+    $d k r H $.
+    $d k r V $.
+    $d k r Y $.
+    prdstensormul.1 $e |- P = ( S Xs_ R ) $.
+    prdstensormul.2 $e |- ( ph -> B e. Fin ) $.
+    prdstensormul.3 $e |- ( ph -> S e. U ) $.
+    prdstensormul.4 $e |- ( ph -> R : B --> TopGrp ) $.
+    prdstensormul.5 $e |- ( ph -> G = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensormul.6 $e |- ( ph -> T = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( L ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensormul.7 $e |- ( ph -> V = ( r e. ( Base ` P ) |-> prod_ k e. B
+      ( ( H ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensormul.8 $e |- ( ( ph /\ k e. B ) -> ( F ` k ) : ( Base ` ( R `
+      k ) ) --> CC ) $.
+    prdstensormul.9 $e |- ( ( ph /\ k e. B ) -> ( L ` k ) : ( Base ` ( R `
+      k ) ) --> CC ) $.
+    prdstensormul.10 $e |- ( ( ph /\ k e. B ) -> ( H ` k ) = ( ( F ` k )
+      oF x. ( L ` k ) ) ) $.
+    prdstensormul.11 $e |- ( ph -> Y e. ( Base ` P ) ) $.
+    $( Multiplication of finite tensors is computed by multiplying the
+      local functions.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    prdstensormul $p |- ( ph -> ( V ` Y ) = ( ( G ` Y ) x. ( T ` Y ) ) ) $=
+      ( cfv cv cprod cmul co prdstensorval wcel wa cof fveq1d cbs wfn cvv cc wf
+      wceq ffn syl jca fvex a1i adantr cfn eqid simpr prdsbasprj fnfvof syl2anc
+      ctgp eqtrd prodeq2dv ffvelcdmd fprodmul oveq12d eqcomd ) ANMUGZBHUHZNUGZW
+      CIUGZUGZHUIZBWDWCLUGZUGZHUIZUJUKZNJUGZNFUGZUJUKZAWBBWFWIUJUKZHUIZWKAWBBWD
+      WCKUGZUGZHUIWPABCHKMNOUBUFULABWRWOHAWCBUMZUNZWRWDWEWHUJUOUKZUGZWOWTWDWQXA
+      UEUPWTWEWCDUGZUQUGZURZWHXDURZUNXDUSUMZWDXDUMZUNXBWOVBWTXEXFWTXDUTWEVAXEUC
+      XDUTWEVCVDWTXDUTWHVAXFUDXDUTWHVCVDVEWTXGXHAXGWSXGAXCUQVFVGVHWTCUQUGZDENBW
+      CGVICPXIVJAEGUMWSRVHABVIUMWSQVHWTBVODVAZDBURAXJWSSVHBVODVCVDANXIUMWSUFVHA
+      WSVKVLZVEXDUJWEWHUSWDVMVNVPVQVPABWFWIHQWTXDUTWDWEUCXKVRWTXDUTWDWHUDXKVRVS
+      VPAWNWKAWLWGWMWJUJABCHIJNOTUFULABCHLFNOUAUFULVTWAVP $.
+  $}
+
+  ${
+    $d r k ph $.
+    $d r k P $.
+    $d r k R $.
+    $d r k B $.
+    $d r k S $.
+    $d r k U $.
+    $d r k F $.
+    $d r k G $.
+    $d r k T $.
+    $d r k H $.
+    $d r k N $.
+    $d r k Y $.
+    prdstensordecay.1 $e |- P = ( S Xs_ R ) $.
+    prdstensordecay.2 $e |- ( ph -> B e. Fin ) $.
+    prdstensordecay.3 $e |- ( ph -> S e. U ) $.
+    prdstensordecay.4 $e |- ( ph -> R : B --> TopGrp ) $.
+    prdstensordecay.5 $e |- ( ph -> G = ( r e. ( Base ` P ) |-> prod_ k e.
+      B ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensordecay.6 $e |- ( ph -> T = ( r e. ( Base ` P ) |-> prod_ k e.
+      B ( ( H ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensordecay.7 $e |- ( ph -> N e. NN0 ) $.
+    prdstensordecay.8 $e |- ( ph -> Y e. ( Base ` P ) ) $.
+    prdstensordecay.9 $e |- ( ( ph /\ k e. B ) -> ( F ` k ) : ( Base ` ( R
+      ` k ) ) --> RR+ ) $.
+    prdstensordecay.10 $e |- ( ( ph /\ k e. B ) -> ( H ` k ) : ( Base ` (
+      R ` k ) ) --> CC ) $.
+    prdstensordecay.11 $e |- ( ( ph /\ k e. B ) -> D e. RR+ ) $.
+    prdstensordecay.12 $e |- ( ( ph /\ k e. B ) -> ( ( ( ( F ` k ) ` ( Y `
+      k ) ) ^ N ) x. ( abs ` ( ( H ` k ) ` ( Y ` k ) ) ) ) <_ D ) $.
+    $( Combine local polynomial decay estimates on a finite product of
+      topological groups.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    prdstensordecay $p |- ( ph -> ( prod_ k e. B D e. RR+ /\ ( ( ( G ` Y )
+      ^ N ) x. ( abs ` ( T ` Y ) ) ) <_ prod_ k e. B D ) ) $=
+      ( cprod crp wcel cfv cexp co cabs cmul cle wbr cv wa cbs eqid adantr ctgp
+      cfn wf wfn ffn syl simpr prdsbasprj ffvelcdmd cc fproddecay prdstensorval
+      simpld oveq1d fveq2d oveq12d simprd eqbrtrd jca ) ABCIUHZUIUJZNKUKZMULUMZ
+      NGUKZUNUKZUOUMZWBUPUQAWCBIURZNUKZWIJUKZUKZIUHZMULUMZBWJWILUKZUKZIUHZUNUKZ
+      UOUMZWBUPUQZABWLWPCIMQUBAWIBUJZUSZWIEUKUTUKZUIWJWKUDXBDUTUKZEFNBWIHVDDPXD
+      VAAFHUJXARVBABVDUJXAQVBXBBVCEVEZEBVFAXEXASVBBVCEVGVHANXDUJXAUCVBAXAVIVJZV
+      KXBXCVLWJWOUEXFVKUFUGVMZVOAWHWSWBUPAWEWNWGWRUOAWDWMMULABDIJKNOTUCVNVPAWFW
+      QUNABDILGNOUAUCVNVQVRAWCWTXGVSVTWA $.
+  $}
+
+  ${
+    $d k i d a v y r ph $.
+    $d k i d a v y r B $.
+    $d k i d a v y r R $.
+    $d k i d a v y r P $.
+    $d k i d a v y r S $.
+    $d k i d a v y r U $.
+    $d k i d a v y r G $.
+    $d k i d a v y r T $.
+    $d k i d a v y r F $.
+    $d k i d a v y r H $.
+    $d k i d a v y r N $.
+    prdstensorbound.1 $e |- P = ( S Xs_ R ) $.
+    prdstensorbound.2 $e |- ( ph -> B e. Fin ) $.
+    prdstensorbound.3 $e |- ( ph -> S e. U ) $.
+    prdstensorbound.4 $e |- ( ph -> R : B --> TopGrp ) $.
+    prdstensorbound.5 $e |- ( ph -> G = ( r e. ( Base ` P ) |-> prod_ k e.
+      B ( ( F ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensorbound.6 $e |- ( ph -> T = ( r e. ( Base ` P ) |-> prod_ k e.
+      B ( ( H ` k ) ` ( r ` k ) ) ) ) $.
+    prdstensorbound.7 $e |- ( ph -> N e. NN0 ) $.
+    prdstensorbound.8 $e |- ( ( ph /\ k e. B ) -> ( F ` k ) : ( Base ` ( R
+      ` k ) ) --> RR+ ) $.
+    prdstensorbound.9 $e |- ( ( ph /\ k e. B ) -> ( H ` k ) : ( Base ` ( R
+      ` k ) ) --> CC ) $.
+    prdstensorbound.10 $e |- ( ( ph /\ k e. B ) -> E. a e. RR+ A. v e. (
+      Base ` ( R ` k ) ) ( ( ( ( F ` k ) ` v ) ^ N ) x. ( abs ` ( ( H ` k
+      ) ` v ) ) ) <_ a ) $.
+    $( Uniform polynomial decay of a finite tensor from the corresponding
+      estimates on each factor.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    prdstensorbound $p |- ( ph -> E. a e. RR+ A. y e. ( Base ` P ) ( ( ( G
+      ` y ) ^ N ) x. ( abs ` ( T ` y ) ) ) <_ a ) $=
+      ( vd vi crp cv wf cfv cexp co cabs cmul cle wbr cbs wral wa wrex cfn wcel
+      wex ralrimiva fveq2 fveq2d fveq1d oveq1d oveq12d breq1d raleqbidv rexbidv
+      cbvralvw sylib breq2 ralbidv ac6sfi syl2anc cprod adantr simpld ffvelcdmd
+      wceq simpr fprodrpcl ctgp cmpt cn0 adantlr cc breq12d simprd rspcdva eqid
+      wfn ffn syl prdsbasprj prdstensordecay rspcev exlimddv ) ABUIUGUJZUKZDUJZ
+      UHUJZKULZULZNUMUNZXFXGMULZULZUOULZUPUNZXGXDULZUQURZDXGFULZUSULZUTZUHBUTZV
+      AZCUJZLULNUMUNYBHULUOULUPUNZPUJZUQURZCEUSULZUTZPUIVBZUGABVCVDZXNYDUQURZDX
+      RUTZPUIVBZUHBUTZYAUGVERAXFJUJZKULZULZNUMUNZXFYNMULZULZUOULZUPUNZYDUQURZDY
+      NFULZUSULZUTZPUIVBZJBUTYMAUUFJBUFVFUUFYLJBUHYNXGWEZUUEYKPUIUUGUUBYJDUUDXR
+      UUGUUCXQUSYNXGFVGVHUUGUUAXNYDUQUUGYQXJYTXMUPUUGYPXINUMUUGXFYOXHYNXGKVGVIV
+      JUUGYSXLUOUUGXFYRXKYNXGMVGVIVHVKVLVMVNVOVPYKXSUHBUIPUGYDXOWEYJXPDXRYDXOXN
+      UQVQVRVSVTAYAVAZBYNXDULZJWAZUIVDZYCUUJUQURZCYFUTZYHUUHBUUIJAYIYARWBZUUHYN
+      BVDZVAZBUIYNXDUUHXEUUOUUHXEXTAYAWFZWCWBUUHUUOWFZWDZWGUUHUULCYFUUHYBYFVDZV
+      AZUUKUULUVABUUIEFGHIJKLMNYBOQUUHYIUUTUUNWBZUUHGIVDZUUTAUVCYASWBWBZUUHBWHF
+      UKZUUTAUVEYATWBWBZUUHLOYFBYNOUJULZYOULJWAWIWEZUUTAUVHYAUAWBWBUUHHOYFBUVGY
+      RULJWAWIWEZUUTAUVIYAUBWBWBUUHNWJVDZUUTAUVJYAUCWBWBUUHUUTWFZUUHUUOUUDUIYOU
+      KZUUTAUUOUVLYAUDWKWKUUHUUOUUDWLYRUKZUUTAUUOUVMYAUEWKWKUUHUUOUUIUIVDUUTUUS
+      WKUVAUUOVAZUUAUUIUQURZYNYBULZYOULZNUMUNZUVPYRULZUOULZUPUNZUUIUQURDUUDUVPX
+      FUVPWEZUUAUWAUUIUQUWBYQUVRYTUVTUPUWBYPUVQNUMXFUVPYOVGVJUWBYSUVSUOXFUVPYRV
+      GVHVKVLUUHUUOUVODUUDUTZUUTUUPXSUWCUHBYNXGYNWEZXPUVODXRUUDUWDXQUUCUSXGYNFV
+      GVHUWDXNUUAXOUUIUQUWDXJYQXMYTUPUWDXIYPNUMUWDXFXHYOXGYNKVGVIVJUWDXLYSUOUWD
+      XFXKYRXGYNMVGVIVHVKXGYNXDVGWMVMUUHXTUUOUUHXEXTUUQWNWBUURWOWKUVNYFFGYBBYNI
+      VCEQYFWPUVAUVCUUOUVDWBUVAYIUUOUVBWBUVNUVEFBWQUVAUVEUUOUVFWBBWHFWRWSUVAUUT
+      UUOUVKWBUVAUUOWFWTWOXAWNVFYGUUMPUUJUIYDUUJWEYEUULCYFYDUUJYCUQVQVRXBVTXC
+      $.
+  $}
+
+  ${
     $d A y $.  $d C x $.  $d C y $.  $d F y $.  $d x y $.
     cncfmptss.h1 $e |- F/_ x F $.
     cncfmptss.h2 $e |- ( ph -> F e. ( A -cn-> B ) ) $.
@@ -68204,6 +71798,133 @@ $)
       cnballrab wa simpr subid1d fveq2d rabbidva eqtrd rpxrd cnballopn eqeltrrd
       a1i breq1d ) AECFGHIJKZBLZFJZCMNZBOPZQRJAUMUNEGKZFJZCMNZBOPUQAEBCEOSATUKZ
       DUAAUTUPBOAUNOSZUBZUSUOCMVCURUNFVCUNAVBUCUDUEULUFUGAECVAACDUHUIUJ $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z S $.
+    $d z R $.
+    cnclosedsubdisk.1 $e |- ( ph -> S e. ( Clsd ` ( TopOpen ` CCfld ) ) ) $.
+    cnclosedsubdisk.2 $e |- ( ph -> R e. RR+ ) $.
+    $( Relative open and closed disks about zero in a closed subspace of
+      the complex plane.  The closed disk is compact.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    cnclosedsubdisk $p |- ( ph -> ( { z e. S | ( abs ` z ) < R } e. ( (
+      TopOpen ` CCfld ) |`t S ) /\ ( ( ( TopOpen ` CCfld ) |`t S ) |`t { z
+      e. S | ( abs ` z ) <_ R } ) e. Comp ) ) $=
+      ( cfv wbr crab crest co wcel ccmp cc cin inrab2 wss wceq syl a1i cabs clt
+      ccnfld ctopn cle cuni ccld eqid cldss ctopon cnfldtopon toponuni sseqtrrd
+      sseqin2 sylib biidd rabeqbidv ctop topontop cnball0rabopn elrestr syl3anc
+      cv eqtrid eqeltrrd incom eqtrd oveq2d ssrab2 sseqtrd rpred cncdiskcmp jca
+      cmpcldin ) ABVCUAGZCUBHZBDIZUCUDGZDJKZLVSVOCUEHZBDIZJKZMLAVPBNIZDOZVQVSAW
+      DVPBNDOZIVQVPBNDPAVPVPBWEDADNQWEDRADVRUFZNADVRUGGZLZDWFQEDVRWFWFUHUISAVRN
+      UJGLZNWFRWIAVRVRUHUKTZNVRULSZUMDNUNUOZAVPUPUQVDAVRURLZWHWCVRLWDVSLAWIWMWJ
+      NVRUSSZEABCFUTWCDVRURWGVAVBVEAVSDVTBNIZOZJKWBMAWPWAVSJAWPWODOZWAWPWQRADWO
+      VFTAWQVTBWEIWAVTBNDPAVTVTBWEDWLAVTUPUQVDVGVHAWODVRWNAWONWFWONQAVTBNVITWKV
+      JABCACFVKVLEVNVEVM $.
+  $}
+
+  ${
+    $d u x ph $.
+    $d u x S $.
+    $d u x E $.
+    cnanncmp.1 $e |- E = { u e. ( S \ { 0 } ) | ( ( 1 / 2 ) <_ ( abs ` u )
+      /\ ( abs ` u ) <_ 2 ) } $.
+    cnanncmp.2 $e |- ( ph -> S e. ( Clsd ` ( TopOpen ` CCfld ) ) ) $.
+    $( The closed annulus of radii one half and two in a closed subset of
+      the complex plane is compact in the punctured subspace.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    cnanncmp $p |- ( ph -> ( ( ( TopOpen ` CCfld ) |`t ( S \ { 0 } ) ) |`t
+      E ) e. Comp ) $=
+      ( cfv cc0 crest co wcel wss cc a1i syl c2 cle wbr wa adantr vx.wal ccnfld
+      ctopn csn cdif ccmp ctop cvv wceq ctopon eqid cnfldtopon topontop c1 cdiv
+      cv cabs ssrab3 ccld difexg restabs syl3anc difss sstrd clt crab cin simpr
+      fveq2 breq2d breq1d anbi12d elrab2 sylib simpld eldifad wn simprd crp 2rp
+      cr rpreccl rpred cldss toponuni sseqtrrd sseldd abscld lenltd mpbid elrab
+      cuni mtand eldifd jca sylibr elind ex ssrdv wne elin2d 0re rpgt0d eldifbd
+      elin1d nltled ltletrd wb absgt0 mpbird eldifsn eqssd oveq2d syl2anc inss1
+      resttopon difeq1d cnclosedsubdisk opncld eqeltrd ssrab2 cmpcldin eqeltrrd
+      sseqtrd ) AUBUCGZCHUDZUEZIJDIJZYEDIJZUFAYEUGKZDYGLZYGUHKZYHYIUIAYEMUJGKZY
+      JYMAYEYEUKULNZMYEUMOZYKAUNPUOJZBUPZUQGZQRZYRPQRZSZBYGDEURNZACYEUSGZKZYLFC
+      YFUUCUTODYGYEUGUHVAVBAYECIJZDIJZYIUFAYJDCLUUDUUFYIUIYOADYGCUUBYGCLACYFVCN
+      VDFDCYEUGUUCVAVBAUUFUUECYRYPVERZBCVFZUEZYTBCVFZVGZIJZUFADUUKUUEIADUUKAUAD
+      UUKAUAUPZDKZUUMUUKKZAUUNSZUUIUUJUUMUUPUUMCUUHUUPUUMCYFUUPUUMYGKZYPUUMUQGZ
+      QRZUURPQRZSZUUPUUNUUQUVASZAUUNVHUUAUVABUUMYGDYQUUMUIZYSUUSYTUUTUVCYRUURYP
+      QYQUUMUQVIZVJUVCYRUURPQUVDVKZVLEVMZVNZVOVPZUUPUUMUUHKZUURYPVERZUUPUUSUVJV
+      QUUPUUSUUTUUPUUQUVAUVGVRZVOUUPYPUURAYPWAKZUUNAYPAPVSKZYPVSKUVMAVTNZPWBOZW
+      CZTUUPUUMUUPCMUUMACMLZUUNACYEWLZMAUUDCUVRLFCYEUVRUVRUKWDOAYMMUVRUIYNMYEWE
+      OWFZTUVHWGWHWIWJUUPUVISZUUMCKZUVJUVTUVIUWAUVJSZUUPUVIVHUUGUVJBUUMCUVCYRUU
+      RYPVEUVDVKWKZVNVRWMWNUUPUWAUUTSZUUMUUJKZUUPUWAUUTUVHUUPUUSUUTUVKVRWOYTUUT
+      BUUMCUVEWKZWPWQWRWSAUAUUKDAUUOUUNAUUOSZUVBUUNUWGUUQUVAUWGUWAUUMHWTZSUUQUW
+      GUWAUWHUWGUWAUUTUWGUWEUWDUWGUUIUUJUUMAUUOVHZXAUWFVNZVOZUWGUWHHUURVERZUWGH
+      YPUURAHWAKZUUOUWMAXBNTAUVLUUOUVPTZUWGUUMUWGCMUUMAUVQUUOUVSTUWKWGZWHZAHYPV
+      ERUUOAYPUVOXCTUWGYPUURUWNUWPUWGUVJUVIUWGUUMCUUHUWGUUIUUJUUMUWIXEXDUWGUVJS
+      ZUWBUVIUWQUWAUVJUWGUWAUVJUWKTUWGUVJVHWOUWCWPWMXFZXGUWGUUMMKUWHUWLXHUWOUUM
+      XIOXJWOUUMCHXKWPUWGUUSUUTUWRUWGUWAUUTUWJVRWOWOUVFWPWRWSXLXMAUUEUUIIJUUKIJ
+      ZUULUFAUUEUGKZUUKUUILZUUIUUEUSGZKUWSUULUIAUUECUJGKZUWTAYMUVQUXCYNUVSCYEMX
+      PXNZCUUEUMOZUXAAUUIUUJXONAUUIUUEWLZUUHUEZUXBACUXFUUHAUXCCUXFUIUXDCUUEWEOZ
+      XQAUWTUUHUUEKZUXGUXBKUXEAUXIUUEYRYPQRBCVFIJUFKABYPCFUVOXRVOUUHUUEUXFUXFUK
+      XSXNXTZUUKUUIUUEUGUXBVAVBAUUJUUIUUEUXEAUUJCUXFUUJCLAYTBCYANUXHYDAYRPVERBC
+      VFUUEKUUEUUJIJUFKABPCFUVNXRVRUXJYBYCXTYCXT $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y F $.
+    $d x y G $.
+    $d x y X $.
+    $d x y R $.
+    cnpreabseq.1 $e |- ( ph -> F : X --> X ) $.
+    cnpreabseq.2 $e |- ( ph -> G : X --> X ) $.
+    cnpreabseq.3 $e |- ( ( ph /\ x e. X ) -> ( abs ` ( F ` x ) ) = ( abs `
+      ( G ` x ) ) ) $.
+    $( Two maps with equal pointwise absolute values have the same
+      preimage of a closed disk about zero in their common space.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    cnpreabseq $p |- ( ph -> ( `' F " { y e. X | ( abs ` y ) <_ R } ) = (
+      `' G " { y e. X | ( abs ` y ) <_ R } ) ) $=
+      ( ccnv cabs cfv cle wbr wcel wa wb breq1d bitr4d cv crab wfn elpreima syl
+      cima ffnd wceq fveq2 elrab a1i ffvelcdmda biantrurd bitrd pm5.32da eqrdv
+      ) ABEKCUAZLMZDNOZCGUBZUFZFKUTUFZABUAZVAPZVCGPZVCFMZUTPZQZVCVBPZAVDVEVCEMZ
+      UTPZQZVHAEGUCVDVLRAGGEHUGGVCUTEUDUEAVEVKVGAVEQZVKVFLMZDNOZVGVMVKVJLMZDNOZ
+      VOVMVKVJGPZVQQZVQVKVSRVMUSVQCVJGUQVJUHURVPDNUQVJLUISUJUKVMVRVQAGGVCEHULUM
+      TVMVPVNDNJSUNVMVGVFGPZVOQZVOVGWARVMUSVOCVFGUQVFUHURVNDNUQVFLUISUJUKVMVTVO
+      AGGVCFIULUMTTUOUNAFGUCVIVHRAGGFIUGGVCUTFUDUETUP $.
+  $}
+
+  ${
+    $d z u p c ph $.
+    $d z u p c F $.
+    $d z u p c J $.
+    $d z u p c X $.
+    $d z u p c Y $.
+    cnlocabsbd.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    cnlocabsbd.2 $e |- ( ph -> F e. ( J Cn ( TopOpen ` CCfld ) ) ) $.
+    cnlocabsbd.3 $e |- ( ph -> Y e. X ) $.
+    $( A continuous complex function is bounded in absolute value on some
+      open neighborhood of each point of its domain.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cnlocabsbd $p |- ( ph -> E. u e. J ( Y e. u /\ E. c e. RR+ A. p e. u (
+      abs ` ( F ` p ) ) < c ) ) $=
+      ( vz cabs cfv clt wbr cc wcel wa syl ccnv cv c1 caddc crab cima wral wrex
+      co crp ccnfld ctopn ccn cr cc0 cle ctopon wf eqid cnfldtopon cnf2 syl3anc
+      a1i ffvelcdmd abscl absge0 ge0p1rp syl2anc cnball0rabopn ltp1 jca wb wceq
+      cnima fveq2 breq1d elrab mpbird wfn elpreima simpr adantr mpbid ralrimiva
+      ffn simprd breq2 ralbidv rspcev id eleq2d raleqdv rexbidv anbi12d ) ACUAL
+      UBZMNZFCNZMNZUCUDUIZOPZLQUEZUFZDRZFXBRZGUBZCNZMNZHUBZOPZGXBUGZHUJUHZSZFBU
+      BZRZXIGXMUGZHUJUHZSZBDUHACDUKULNZUMUIRZXAXRRXCJALWSAWRUNRZUOWRUPPZWSUJRZA
+      WQQRZXTAEQFCADEUQNRXRQUQNRZXSEQCURZIYDAXRXRUSUTVCJCDXREQVAVBZKVDZWQVETZAY
+      CYAYGWQVFTWRVGVHZVIXACDXRVNVHAXDXKAXDFERZWQXARZSZAYJYKKAYKYCWRWSOPZSZAYCY
+      MYGAXTYMYHWRVJTVKYKYNVLAWTYMLWQQWOWQVMWPWRWSOWOWQMVOVPVQVCVRVKACEVSZXDYLV
+      LAYEYOYFEQCWETZEFXACVTTVRAYBXGWSOPZGXBUGZXKYIAYQGXBAXEXBRZSZXFQRZYQYTXFXA
+      RZUUAYQSZYTXEERZUUBYTYSUUDUUBSZAYSWAAYSUUEVLZYSAYOUUFYPEXEXACVTTWBWCWFUUB
+      UUCVLYTWTYQLXFQWOXFVMWPXGWSOWOXFMVOVPVQVCWCWFWDXJYRHWSUJXHWSVMXIYQGXBXHWS
+      XGOWGWHWIVHVKXQXLBXBDXMXBVMZXNXDXPXKUUGXMXBFUUGWJZWKUUGXOXJHUJUUGXIGXMXBU
+      UHWLWMWNWIVH $.
   $}
 
   ${
@@ -96770,6 +100491,222 @@ $)
   $}
 
   ${
+    rcfieldsub.1 $e |- ( ph -> G = if ( ps , RRfld , CCfld ) ) $.
+    rcfieldsub.2 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    rcfieldsub.3 $e |- ( ph -> Y e. ( Base ` G ) ) $.
+    $( Subtraction in either the real or complex field agrees with complex
+      subtraction.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    rcfieldsub $p |- ( ph -> ( ( X e. CC /\ Y e. CC ) /\ ( X - Y ) e. (
+      Base ` G ) /\ ( X ( -g ` G ) Y ) = ( X - Y ) ) ) $=
+      ( cc wcel cmin cbs cfv csg wceq cr adantr crefld ccnfld eqtrd wa co simpr
+      w3a cif iftrued fveq2d rebase a1i eqcomd eleqtrd recn syl resubcl syl2anc
+      jca eleqtrrd oveqd csubrg cdr resubdrg simpld subrgsubg cnfldsub df-refld
+      csubg eqid subgsub syl3anc 3jca wn iffalsed cnfldbas subcld pm2.61dan ) A
+      BDIJZEIJZUAZDEKUBZCLMZJZDECNMZUBZVSOZUDABUAZVRWAWDWEVPVQWEDPJZVPWEDVTPADV
+      TJZBGQWEVTRLMZPWECRLWECBRSUEZRACWIOZBFQWEBRSABUCUFTZUGWEPWHAPWHOZBWLAUHUI
+      QUJTZUKZDULUMWEEPJZVQWEEVTPAEVTJZBHQWMUKZEULUMUPWEVSPVTWEWFWOVSPJWNWQDEUN
+      UOWMUQWEWCDERNMZUBZVSWEWBWRDEWECRNWKUGURWEVSWSWEPSVFMJZWFWOVSWSOAWTBAPSUS
+      MJZWTAXARUTJZXAXBUAAVAUIVBPSVCUMQWNWQPSRKWRDEVDVEWRVGVHVIUJTVJABVKZUAZVRW
+      AWDXDVPVQXDDVTIAWGXCGQXDVTSLMZIXDCSLXDCWISAWJXCFQXDBRSAXCUCVLTZUGXDIXEAIX
+      EOZXCXGAVMUIQUJTZUKZXDEVTIAWPXCHQXHUKZUPXDVSIVTXDDEXIXJVNXHUQXDWCDESNMZUB
+      ZVSXDWBXKDEXDCSNXFUGURAXLVSOXCAXKKDEAKXKKXKOAVDUIUJURQTVJVO $.
+  $}
+
+  ${
+    $d x d ph $.
+    $d x d G $.
+    $d x d F $.
+    $d x d N $.
+    $d x d ps $.
+    cnrcmax1pow.1 $e |- ( ph -> G = if ( ps , RRfld , CCfld ) ) $.
+    cnrcmax1pow.2 $e |- ( ph -> N e. NN0 ) $.
+    cnrcmax1pow.3 $e |- ( ph -> F = ( x e. ( Base ` G ) |-> ( if ( ( abs `
+      x ) <_ 1 , 1 , ( abs ` x ) ) ^ N ) ) ) $.
+    $( Positive continuous weight on the real or complex field obtained by
+      taking a power of the maximum of one and the absolute value.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    cnrcmax1pow $p |- ( ph -> ( F e. ( ( TopOpen ` G ) Cn ( TopOpen `
+      CCfld ) ) /\ F : ( Base ` G ) --> RR+ /\ ( Base ` G ) C_ CC ) ) $=
+      ( cfv ccnfld ccn wcel crp cc cr c1 adantr crefld a1i vd ctopn co wf wa cv
+      cbs wss cabs cle wbr cif cexp cmpt wceq simpr iftrued eqtrd fveq2d rebase
+      eqcomd mpteq1d cioo tgioo4 ctopon eqid cnfldtopon recn ssriv cnabsmax1pow
+      crn ctg simpld cnmpt1res retopn eleqtrd eleqtrrd eqeltrd eqsstrd iffalsed
+      oveq1d jca cnfldbas ssid pm2.61dan cc0 clt 1re simprd sselda abscld ifcld
+      wn 0re 0lt1 max2 syl2anc ltletrd elrp sylibr cn0 nn0z syl rpexpcld fmpttd
+      cz feq1d mpbird 3jca ) ADEUBJZKUBJZLUCZMZEUGJZNDUDZXNOUHZAXMXPABXMXPUEABU
+      EZXMXPXQDCPCUFZUIJZQUJUKZQXSULZFUMUCZUNZXLXQDCXNYBUNZYCADYDUOZBIRXQCXNPYB
+      XQXNSUGJZPXQESUGXQEBSKULZSAEYGUOZBGRXQBSKABUPUQURZUSXQPYFAPYFUOZBYJAUTTRV
+      AURZVBURXQYCSUBJZXKLUCZXLAYCYMMBAYCVCVKVLJZXKLUCYMACYBXKYNXKOPVDXKOVEJMAX
+      KXKVFVGTPOUHZAUAPOUAUFVHVITZACOYBUNZXKXKLUCZMZONYQUDACFHVJVMZVNAYNYLXKLYN
+      YLUOAVOTWAVPRXQXJYLXKLXQESUBYIUSWAVQVRXQXNPOYKAYOBYPRVSWBABWMZUEZXMXPUUBD
+      YQXLUUBDYDYQAYEUUAIRUUBCXNOYBUUBXNKUGJZOUUBEKUGUUBEYGKAYHUUAGRUUBBSKAUUAU
+      PVTURZUSUUBOUUCAOUUCUOZUUAUUEAWCTRVAURZVBURUUBYQYRXLAYSUUAYTRUUBXJXKXKLUU
+      BEKUBUUDUSWAVQVRUUBXNOOUUFAOOUHZUUAUUGAOWDTRVSWBWEZVMAXOXNNYDUDACXNYBNAXR
+      XNMZUEZYAFUUJYAPMZWFYAWGUKZUEYANMUUJUUKUULUUJXTQXSPQPMZUUJWHTZUUJXRAXNOXR
+      AXMXPUUHWIZWJWKZWLZUUJWFQYAWFPMUUJWNTUUNUUQWFQWGUKUUJWOTUUJXSPMUUMQYAUJUK
+      UUPUUNXSQWPWQWRWBYAWSWTUUJFXAMZFXFMAUURUUIHRFXBXCXDXEAXNNDYDIXGXHUUOXI $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x G $.
+    $d x F $.
+    $d x N $.
+    $d x ps $.
+    $d x X $.
+    $d x Y $.
+    rcmax1powle.1 $e |- ( ph -> G = if ( ps , RRfld , CCfld ) ) $.
+    rcmax1powle.2 $e |- ( ph -> N e. NN0 ) $.
+    rcmax1powle.3 $e |- ( ph -> F = ( x e. ( Base ` G ) |-> ( if ( ( abs `
+      x ) <_ 1 , 1 , ( abs ` x ) ) ^ N ) ) ) $.
+    rcmax1powle.4 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    rcmax1powle.5 $e |- ( ph -> Y e. ( Base ` G ) ) $.
+    $( Estimate the weight of a difference in either archimedean field.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    rcmax1powle $p |- ( ph -> ( F ` ( X ( -g ` G ) Y ) ) <_ ( ( ( 2 ^ N )
+      x. ( F ` Y ) ) x. ( F ` X ) ) ) $=
+      ( cfv co c1 cle wbr wcel cr csg cmin cabs cif cexp c2 cmul cc wa cbs wceq
+      rcfieldsub simp3d fveq2d cv crp fveq2 breq1d oveq1d adantl simp2d cc0 clt
+      ifbieq2d 1re a1i simp1d simpld simprd subcld abscld 0re 0lt1 max2 syl2anc
+      ifcld ltletrd jca elrp sylibr cz nn0z rpexpcld fvmptd eqtrd absmax1subpow
+      cn0 syl oveq2d oveq12d breqtrrd eqbrtrd ) AGHEUANOZDNZGHUBOZUCNZPQRZPWPUD
+      ZFUEOZUFFUEOZHDNZUGOZGDNZUGOZQAWNWODNWSAWMWODAGUHSZHUHSZUIZWOEUJNZSZWMWOU
+      KZABEGHILMULZUMUNACWOCUOZUCNZPQRZPXMUDZFUEOZWSXHDUPKXLWOUKZXPWSUKAXQXOWRF
+      UEXQXNWQXMWPPXQXMWPPQXLWOUCUQZURXRVDUSUTAXGXIXJXKVAAWRFAWRTSZVBWRVCRZUIWR
+      UPSAXSXTAWQPWPTPTSZAVEVFZAWOAGHAXEXFAXGXIXJXKVGZVHZAXEXFYCVIZVJVKZVPZAVBP
+      WRVBTSAVLVFZYBYGVBPVCRAVMVFZAWPTSYAPWRQRYFYBWPPVNVOVQVRWRVSVTAFWGSFWASJFW
+      BWHZWCWDWEAWSWTHUCNZPQRZPYKUDZFUEOZUGOZGUCNZPQRZPYPUDZFUEOZUGOXDQAGHFYDYE
+      JWFAXBYOXCYSUGAXAYNWTUGACHXPYNXHDUPKXLHUKZXPYNUKAYTXOYMFUEYTXNYLXMYKPYTXM
+      YKPQXLHUCUQZURUUAVDUSUTMAYMFAYMTSZVBYMVCRZUIYMUPSAUUBUUCAYLPYKTYBAHYEVKZV
+      PZAVBPYMYHYBUUEYIAYKTSYAPYMQRUUDYBYKPVNVOVQVRYMVSVTYJWCWDWIACGXPYSXHDUPKX
+      LGUKZXPYSUKAUUFXOYRFUEUUFXNYQXMYPPUUFXMYPPQXLGUCUQZURUUGVDUSUTLAYRFAYRTSZ
+      VBYRVCRZUIYRUPSAUUHUUIAYQPYPTYBAGYDVKZVPZAVBPYRYHYBUUKYIAYPTSYAPYRQRUUJYB
+      YPPVNVOVQVRYRVSVTYJWCWDWJWKWL $.
+  $}
+
+  ${
+    $d x r z ph $.
+    $d x r z F $.
+    $d x r z G $.
+    $d x r z D $.
+    $d x r z N $.
+    $d x r z ps $.
+    rcmax1powinv.1 $e |- ( ph -> G = if ( ps , RRfld , CCfld ) ) $.
+    rcmax1powinv.2 $e |- ( ph -> N e. NN0 ) $.
+    rcmax1powinv.3 $e |- ( ph -> F = ( x e. ( Base ` G ) |-> ( if ( ( abs
+      ` x ) <_ 1 , 1 , ( abs ` x ) ) ^ N ) ) ) $.
+    rcmax1powinv.4 $e |- ( ph -> D = ( r e. ( Base ` G ) |-> ( 1 / ( ( if
+      ( ( abs ` r ) <_ 1 , 1 , ( abs ` r ) ) ^ N ) ^ 3 ) ) ) ) $.
+    $( The reciprocal cube of the weight is positive on the real or
+      complex field.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    rcmax1powinv $p |- ( ph -> ( D : ( Base ` G ) --> RR+ /\ A. z e. (
+      Base ` G ) ( D ` z ) = ( 1 / ( ( F ` z ) ^ 3 ) ) ) ) $=
+      ( cfv crp c1 c3 cexp co wcel cbs cdiv wceq wral cabs cle wbr cif cmpt wfn
+      wf cv wa cvv ovex a1i adantr ralrimiva eqid fnmpt syl fveq1d fveq2 breq1d
+      ifbieq2d oveq1d oveq2d adantl simpr cr cc0 clt 1re ccnfld ccn cnrcmax1pow
+      cc ctopn wss simp3d sselda abscld ifcld 0re 0lt1 max2 syl2anc ltletrd jca
+      elrp sylibr cn0 cz nn0z rpexpcld 3nn0 rpreccl fvmptd eqeltrrd ffnfv feq1d
+      eqeltrd mpbird eqcomd eqtrd ) AGUANZOEUKZDULZENZPXHFNZQRSZUBSZUCZDXFUDAXG
+      XFOIXFPIULZUENZPUFUGZPXOUHZHRSZQRSZUBSZUIZUKZAYAXFUJZXHYANZOTZDXFUDZUMYBA
+      YCYFAXTUNTZIXFUDYCAYGIXFAYGXNXFTYGAPXSUBUOUPUQURIXFXTYAUNYAUSUTVAAYEDXFAX
+      HXFTZUMZXIYDOYIXHEYAAEYAUCYHMUQZVBYIXIPXHUENZPUFUGZPYKUHZHRSZQRSZUBSZOYII
+      XHXTYPXFEOYJXNXHUCZXTYPUCYIYQXSYOPUBYQXRYNQRYQXQYMHRYQXPYLXOYKPYQXOYKPUFX
+      NXHUEVCZVDYRVEVFVFVGVHAYHVIZYIYOOTYPOTYIYNQYIYMHYIYMVJTZVKYMVLUGZUMYMOTYI
+      YTUUAYIYLPYKVJPVJTZYIVMUPZYIXHAXFVQXHAFGVRNVNVRNVOSTXFOFUKXFVQVSABCFGHJKL
+      VPVTWAWBZWCZYIVKPYMVKVJTYIWDUPUUCUUEVKPVLUGYIWEUPYIYKVJTUUBPYMUFUGUUDUUCY
+      KPWFWGWHWIYMWJWKYIHWLTZHWMTAUUFYHKUQHWNVAWOZYIQWLTZQWMTAUUHYHUUHAWPUPUQQW
+      NVAWOYOWQVAZWRZUUIXBWSURWIDXFOYAWTWKAXFOEYAMXAXCAXMDXFYIXIYPXLUUJYIXLYPYI
+      XKYOPUBYIXJYNQRYICXHCULZUENZPUFUGZPUULUHZHRSZYNXFFOAFCXFUUOUIUCYHLUQUUKXH
+      UCZUUOYNUCYIUUPUUNYMHRUUPUUMYLUULYKPUUPUULYKPUFUUKXHUEVCZVDUUQVEVFVHYSUUG
+      WRVFVGXDXEURWI $.
+  $}
+
+  ${
+    absmax1powbd.1 $e |- ( ph -> X e. CC ) $.
+    absmax1powbd.2 $e |- ( ph -> Y e. CC ) $.
+    absmax1powbd.3 $e |- ( ph -> M e. NN0 ) $.
+    absmax1powbd.4 $e |- ( ph -> N e. NN0 ) $.
+    absmax1powbd.5 $e |- ( ph -> A e. RR+ ) $.
+    absmax1powbd.6 $e |- ( ph -> B e. RR+ ) $.
+    absmax1powbd.7 $e |- ( ph -> F = ( if ( ( abs ` X ) <_ 1 , 1 , ( abs `
+      X ) ) ^ M ) ) $.
+    absmax1powbd.8 $e |- ( ph -> ( ( ( abs ` X ) ^ 0 ) x. ( abs ` Y ) ) <_
+      A ) $.
+    absmax1powbd.9 $e |- ( ph -> ( ( ( abs ` X ) ^ ( M x. N ) ) x. ( abs `
+      Y ) ) <_ B ) $.
+    $( Combine the bounds of orders zero and M times N to bound the Nth
+      power of the local weight times the absolute value.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    absmax1powbd $p |- ( ph -> ( ( F ^ N ) x. ( abs ` Y ) ) <_ if ( A <_ B
+      , B , A ) ) $=
+      ( c1 cexp wcel cabs cfv cle wbr co cmul cif cc0 wceq adantr simpr iftrued
+      wa oveq1d eqtrd cz cn0 nn0z syl 1exp abscld recn exp0 eqcomd 0nn0 reexpcl
+      cc a1i syl2anc remulcld crp rpre ifcld max1 letrd eqbrtrd iffalsed expmul
+      cr wn syl3anc nn0mulcl max2 pm2.61dan ) AGUAUBZRUCUDZDFSUEZHUAUBZUFUEZBCU
+      CUDZCBUGZUCUDAWFUMZWIWEUHSUEZWHUFUEZWKUCWLWGWMWHUFWLWGRWMWLWGRFSUEZRWLWGR
+      ESUEZFSUEZWOWLDWPFSWLDWFRWEUGZESUEZWPADWSUIZWFOUJWLWRRESWLWFRWEAWFUKULUNU
+      OUNAWQWOUIWFAWPRFSAEUPTZWPRUIAEUQTZXAKEURUSEUTUSUNUJUOAWORUIZWFAFUPTZXCAF
+      UQTZXDLFURUSFUTUSUJUOWLWMRAWMRUIZWFAWEVGTZXFAWEVSTZXGAGIVAZWEVBUSZWEVCUSU
+      JVDUOUNAWNWKUCUDWFAWNBWKAWMWHAXHUHUQTZWMVSTXIXKAVEVHWEUHVFVIAHJVAZVJABVKT
+      BVSTZMBVLUSZAWKVKTWKVSTAWJCBVKNMVMWKVLUSZPAXMCVSTZBWKUCUDXNACVKTXPNCVLUSZ
+      BCVNVIVOUJVPAWFVTZUMZWIWEEFUFUEZSUEZWHUFUEZWKUCXSWGYAWHUFXSWGWEESUEZFSUEZ
+      YAXSDYCFSXSDWSYCAWTXROUJXSWRWEESXSWFRWEAXRUKVQUNUOUNXSYAYDAYAYDUIZXRAXGXB
+      XEYEXJKLWEEFVRWAUJVDUOUNAYBWKUCUDXRAYBCWKAYAWHAXHXTUQTZYAVSTXIAXBXEYFKLEF
+      WBVIWEXTVFVIXLVJXQXOQAXMXPCWKUCUDXNXQBCWCVIVOUJVPWD $.
+  $}
+
+  ${
+    $d x j a b r v ph $.
+    $d x j a b r v F $.
+    $d x j a b r v G $.
+    $d x j a b r v N $.
+    $d x j a b r v M $.
+    $d x j a b r v U $.
+    $d x j a b r v ps $.
+    rcmax1rapid.1 $e |- ( ph -> G = if ( ps , RRfld , CCfld ) ) $.
+    rcmax1rapid.2 $e |- ( ph -> M e. NN0 ) $.
+    rcmax1rapid.3 $e |- ( ph -> F = ( x e. ( Base ` G ) |-> ( if ( ( abs `
+      x ) <_ 1 , 1 , ( abs ` x ) ) ^ M ) ) ) $.
+    rcmax1rapid.4 $e |- ( ph -> N e. NN0 ) $.
+    rcmax1rapid.5 $e |- ( ph -> U : ( Base ` G ) --> CC ) $.
+    rcmax1rapid.6 $e |- ( ( ph /\ j e. NN0 ) -> E. a e. RR+ A. v e. ( Base
+      ` G ) ( ( ( abs ` v ) ^ j ) x. ( abs ` ( U ` v ) ) ) <_ a ) $.
+    $( Rapid decay on the real or complex field gives a uniform bound
+      after multiplication by any nonnegative integral power of the local
+      weight.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    rcmax1rapid $p |- ( ph -> E. r e. RR+ A. v e. ( Base ` G ) ( ( ( F ` v
+      ) ^ N ) x. ( abs ` ( U ` v ) ) ) <_ r ) $=
+      ( cle crp vb cv cabs cfv cc0 cexp cmul wbr cbs wral wrex cn0 oveq2 oveq1d
+      co wceq breq1d ralbidv rexbidv ralrimiva wcel 0nn0 a1i rspcdva wa syl2anc
+      nn0mulcl breq2 cbvrexvw sylib adantr cif simpr simpld ifcld nfra1 nfan cc
+      nfv ctopn ccnfld ccn wss cnrcmax1pow simp3d sselda adantlr ffvelcdmda cvv
+      wf c1 cmpt fveq2 ifbieq2d adantl ovex fvmptd simprd r19.21bi absmax1powbd
+      ralrimia rspcev rexlimddv ) ADUBZUCUDZUEUFUOZXDEUDZUCUDZUGUOZLUBZSUHZDHUI
+      UDZUJZXDGUDZJUFUOXHUGUOZKUBZSUHZDXLUJZKTUKZLTAXEFUBZUFUOZXHUGUOZXJSUHZDXL
+      UJZLTUKZXMLTUKFULUEXTUEUPZYDXMLTYFYCXKDXLYFYBXIXJSYFYAXFXHUGXTUEXEUFUMUNU
+      QURUSAYEFULRUTZUEULVAAVBVCVDAXJTVAZXMVEZVEZXEIJUGUOZUFUOZXHUGUOZUAUBZSUHZ
+      DXLUJZXSUATAYPUATUKZYIAYMXJSUHZDXLUJZLTUKZYQAYEYTFULYKXTYKUPZYDYSLTUUAYCY
+      RDXLUUAYBYMXJSUUAYAYLXHUGXTYKXEUFUMUNUQURUSYGAIULVAZJULVAZYKULVANPIJVGVFV
+      DYSYPLTUAXJYNUPYRYODXLXJYNYMSVHURVIVJVKYJYNTVAZYPVEZVEZXJYNSUHZYNXJVLZTVA
+      XOUUHSUHZDXLUJZXSUUFUUGYNXJTUUFUUDYPYJUUEVMZVNZUUFYHXMYJYIUUEAYIVMVKZVNZV
+      OUUFUUIDXLYJUUEDAYIDADVSYHXMDYHDVSXKDXLVPVQVQUUDYPDUUDDVSYODXLVPVQVQUUFXD
+      XLVAZVEXJYNXNIJXDXGYJUUOXDVRVAZUUEAUUOUUPYIAXLVRXDAGHVTUDWAVTUDWBUOVAXLTG
+      WJXLVRWCABCGHIMNOWDWEWFWGWGYJUUOXGVRVAZUUEAUUOUUQYIAXLVRXDEQWHWGWGUUFUUBU
+      UOYJUUBUUEAUUBYINVKVKVKUUFUUCUUOYJUUCUUEAUUCYIPVKVKVKUUFYHUUOUUNVKUUFUUDU
+      UOUULVKYJUUOXNXEWKSUHZWKXEVLZIUFUOZUPZUUEAUUOUVAYIAUUOVEZCXDCUBZUCUDZWKSU
+      HZWKUVDVLZIUFUOZUUTXLGWIAGCXLUVGWLUPUUOOVKUVCXDUPZUVGUUTUPUVBUVHUVFUUSIUF
+      UVHUVEUURUVDXEWKUVHUVDXEWKSUVCXDUCWMZUQUVIWNUNWOAUUOVMAUUTWIVAZUUOUVJAUUS
+      IUFWPVCVKWQWGWGUUFXKDXLUUFYHXMUUMWRWSUUFYODXLUUFUUDYPUUKWRWSWTXAXRUUJKUUH
+      TXPUUHUPXQUUIDXLXPUUHXOSVHURXBVFXCXC $.
+  $}
+
+  ${
     $( The nonzero real numbers form a topological group under ordinary
       multiplication with the subspace topology.  Prepared with AI
       assistance from OpenAI Codex.  (Contributed by Owen Orger,
@@ -96790,6 +100727,48 @@ $)
   $}
 
   ${
+    rcmuldata.1 $e |- ( ph -> R = if ( ps , RRfld , CCfld ) ) $.
+    rcmuldata.2 $e |- ( ph -> G = if ( ps , ( ( mulGrp ` RRfld ) |`s (
+      Unit ` RRfld ) ) , ( ( mulGrp ` CCfld ) |`s ( Unit ` CCfld ) ) ) ) $.
+    $( The real and complex fields and their multiplicative groups have
+      the subspace topologies from the complex plane and ordinary
+      multiplication.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    rcmuldata $p |- ( ph -> ( ( ( Base ` R ) e. ( Clsd ` ( TopOpen ` CCfld
+      ) ) /\ RR+ C_ ( Base ` R ) /\ ( TopOpen ` R ) = ( ( TopOpen ` CCfld
+      ) |`t ( Base ` R ) ) ) /\ ( ( Base ` G ) = ( ( Base ` R ) \ { 0 } )
+      /\ x. = ( +g ` G ) /\ ( TopOpen ` G ) = ( ( TopOpen ` CCfld ) |`t (
+      Base ` G ) ) ) ) ) $=
+      ( cbs cfv ccnfld ctopn crest co wceq cr crefld adantr eqtrd a1i eqcomd cc
+      ccld wcel crp wss w3a cc0 csn cdif cmul cplusg wa cif simpr fveq2d rebase
+      iftrued eqid recld2 eqeltrd rpssre sseqtrrd cioo crn retopn tgioo4 oveq2d
+      ctg 3jca cmgp cui cress ctgp reunittgp simprd simp1d simp2d simp3d oveq1d
+      difeq1d ctop cvv ctopon cnfldtopon topontop syl difss restabs syl3anc jca
+      reex wn iffalsed cnfldbas cuni toponuni topcld rpsscn cnunittgp pm2.61dan
+      toponrestid ) ABCGHZIJHZUAHZUBZUCXAUDZCJHZXBXAKLZMZUEZDGHZXAUFUGZUHZMZUID
+      UJHZMZDJHZXBXJKLZMZUEZUKABUKZXIXSXTXDXEXHXTXANXCXTXAOGHZNXTCOGXTCBOIULZOA
+      CYBMZBEPXTBOIABUMZUPQZUNXTNYAANYAMZBYFAUORPSQZANXCUBZBYHAXBXBUQZURRPUSXTU
+      CNXAAUCNUDZBYJAUTRPYGVAXTXFXBNKLZXGXTXFVBVCVGHZYKXTXFOJHZYLXTCOJYEUNXTYLY
+      MAYLYMMZBYNAVDRPSQAYLYKMZBYOAVERZPQXTXGYKXTXANXBKYGVFSQVHXTXMXOXRXTXJNXKU
+      HZXLXTXJOVIHOVJHVKLZGHZYQXTDYRGXTDBYRIVIHIVJHVKLZULZYRADUUAMZBFPXTBYRYTYD
+      UPQZUNXTYQYSXTYQYSMZUIYRUJHZMZYLYQKLZYRJHZMZXTYRVLUBZUUDUUFUUIUEZAUUJUUKU
+      KZBUULAVMRPVNZVOSQZXTXLYQXTXANXKYGVSSQXTUIUUEXNXTUUDUUFUUIUUMVPXTXNUUEXTD
+      YRUJUUCUNSQXTXPXBYQKLZXQXTXPYKYQKLZUUOXTXPUUGUUPXTXPUUHUUGXTDYRJUUCUNXTUU
+      GUUHXTUUDUUFUUIUUMVQSQAUUGUUPMBAYLYKYQKYPVRPQAUUPUUOMZBAXBVTUBZYQNUDZNWAU
+      BZUUQAXBTWBHUBZUURUVAAXBYIWCZRZTXBWDWEZUUSANXKWFRUUTAWJRYQNXBVTWAWGWHPQXT
+      XQUUOXTXJYQXBKUUNVFSQVHWIABWKZUKZXIXSUVFXDXEXHUVFXATXCUVFXAIGHZTUVFCIGUVF
+      CYBIAYCUVEEPUVFBOIAUVEUMZWLQZUNUVFTUVGATUVGMZUVEUVJAWMRPSQZATXCUBUVEATXBW
+      NZXCAUVATUVLMUVCTXBWOWEAUURUVLXCUBUVDXBUVLUVLUQWPWEUSPUSUVFUCTXAAUCTUDZUV
+      EUVMAWQRPUVKVAUVFXFXBTKLZXGUVFXFXBUVNUVFCIJUVIUNAXBUVNMZUVEUVOAXBTUVBWTRP
+      QUVFXGUVNUVFXATXBKUVKVFSQVHUVFXMXOXRUVFXJTXKUHZXLUVFXJYTGHZUVPUVFDYTGUVFD
+      UUAYTAUUBUVEFPUVFBYRYTUVHWLQZUNUVFUVPUVQUVFUVPUVQMZUIYTUJHZMZXBUVPKLZYTJH
+      ZMZUVFYTVLUBZUVSUWAUWDUEZAUWEUWFUKZUVEUWGAWRRPVNZVOSQZUVFXLUVPUVFXATXKUVK
+      VSSQUVFUIUVTXNUVFUVSUWAUWDUWHVPUVFXNUVTUVFDYTUJUVRUNSQUVFXPUWBXQUVFXPUWCU
+      WBUVFDYTJUVRUNUVFUWBUWCUVFUVSUWAUWDUWHVQSQUVFXQUWBUVFXJUVPXBKUWIVFSQVHWIW
+      S $.
+  $}
+
+  ${
     $d x ph $.
     $d x A $.
     remulnzhomeo.1 $e |- ( ph -> A e. ( RR \ { 0 } ) ) $.
@@ -96804,6 +100783,33 @@ $)
       ctopn simp1i simp2i simp3i tgplacthmeo syl2anc ) AEFGEHGIJZKLZCSMNOZLBVBC
       BTPJUAZUBUCUDGVBUEJZVDUFJLVAAVAVBUTUGGQZPUTUHGQZVDUTUNGQZUIZRUJUKDBCPVCUT
       VDVBVCULVEVFVGVAVHRUMZUOVEVFVGVIUPVEVFVGVIUQURUS $.
+  $}
+
+  ${
+    $d x a b ph $.
+    $d x a b A $.
+    remulbij.1 $e |- ( ph -> A e. RR ) $.
+    remulbij.2 $e |- ( ph -> A =/= 0 ) $.
+    $( Dilation of the real line by a nonzero real number is a bijection
+      with inverse dilation by its reciprocal.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    remulbij $p |- ( ph -> ( ( x e. RR |-> ( A x. x ) ) : RR -1-1-onto->
+      RR /\ `' ( x e. RR |-> ( A x. x ) ) = ( x e. RR |-> ( ( 1 / A ) x. x
+      ) ) ) ) $=
+      ( va vb cr cmul co c1 wceq wcel adantr remulcld oveq2 fvmptd3 eqtrd recnd
+      cfv cv cmpt wf1o ccnv cdiv wa simpr fmpttd rereccld fveq2d mulassd eqcomd
+      eqid recid2d oveq1d mullidd ralrimiva recidd 2fvidf1od 2fvidinvd jca ) AH
+      HBHCBUAZIJZUBZUCVDUDBHKCUEJZVBIJZUBZLAHHVDVGFGABHVCHAVBHMZUFZCVBACHMZVHDN
+      AVHUGZOUHZABHVFHVIVEVBAVEHMZVHACDEUIZNVKOUHZAFUAZVDTZVGTZVPLFHAVPHMZUFZVR
+      KVPIJZVPVTVRVECIJZVPIJZWAVTVRVECVPIJZIJZWCVTVRWDVGTWEVTVQWDVGVTBVPVCWDHVD
+      HVDUMZVBVPCIPAVSUGZVTCVPAVJVSDNZWGOZQUJVTBWDVFWEHVGHVGUMZVBWDVEIPWIVTVEWD
+      AVMVSVNNZWIOQRVTWCWEVTVECVPVTVEWKSVTCWHSVTVPWGSZUKULRVTWBKVPIAWBKLVSACACD
+      SZEUNNUORVTVPWLUPRUQZAGUAZVGTZVDTZWOLGHAWOHMZUFZWQKWOIJZWOWSWQCVEIJZWOIJZ
+      WTWSWQCVEWOIJZIJZXBWSWQXCVDTXDWSWPXCVDWSBWOVFXCHVGHWJVBWOVEIPAWRUGZWSVEWO
+      AVMWRVNNZXEOZQUJWSBXCVCXDHVDHWFVBXCCIPXGWSCXCAVJWRDNZXGOQRWSXBXDWSCVEWOWS
+      CXHSWSVEXFSWSWOXESZUKULRWSXAKWOIAXAKLWRACWMEURNUORWSWOXIUPRUQZUSAHHVDVGFG
+      VLVOWNXJUTVA $.
   $}
 
   ${

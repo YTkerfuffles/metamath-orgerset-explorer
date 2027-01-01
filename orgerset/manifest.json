@@ -1,15 +1,15 @@
 {
-  "sha256": "88dabacb3fa1b253b3376650bb6c32e752117fd43bff114ed0c80ef124e1b352",
+  "sha256": "5540f5f07c1fee0896bfcadf191f89dee1e3e052ebdef9d1e58512d3a47bff0e",
   "parts": [
     {
       "file": "01-classical-first-order-logic-with-equality.mm",
       "title": "CLASSICAL FIRST-ORDER LOGIC WITH EQUALITY",
-      "sha256": "a1f087d30c9c657854e991b8977a7fa212175ccd0891e8d383434ca9a1ea61f1"
+      "sha256": "df195482ece0ce839dfbd823974daca36b189927ae8f4da977be429a79884bea"
     },
     {
       "file": "02-zf-zermelo-fraenkel-set-theory.mm",
       "title": "ZF (ZERMELO-FRAENKEL) SET THEORY",
-      "sha256": "3b723e549e11fbfd26d636a7aac009cb43f733c9c02eb6696f8e82d5a415089f"
+      "sha256": "04fa82359429f7a137afd7a25666ad777f70e6d4de37fb890d5298059dc7faf2"
     },
     {
       "file": "03-tg-tarski-grothendieck-set-theory.mm",
@@ -19,7 +19,7 @@
     {
       "file": "04-real-and-complex-numbers.mm",
       "title": "REAL AND COMPLEX NUMBERS",
-      "sha256": "1b11b320cc87aae61fc534e4e6ed0a54cab35469ddb4de32878add8b90962ca4"
+      "sha256": "5f5031c7149000c08f49d073b535b4719108edd62f3b989172fdd0465b6b81c0"
     },
     {
       "file": "05-elementary-number-theory.mm",
@@ -44,7 +44,7 @@
     {
       "file": "09-basic-algebraic-structures.mm",
       "title": "BASIC ALGEBRAIC STRUCTURES",
-      "sha256": "9562119a9e360f9048b66d95d5a527bfbfbb7594e0c148e68b2e8ba9e32c337c"
+      "sha256": "a7e8d0950c8e532eb25f917ee0ff97ee1622306cbd6b788864cac02bc4258c4a"
     },
     {
       "file": "10-basic-linear-algebra.mm",
@@ -54,17 +54,17 @@
     {
       "file": "11-basic-topology.mm",
       "title": "BASIC TOPOLOGY",
-      "sha256": "7da209f2776e9c4bcdd50a5fdf04105eb0fc1c94a20c81d6cd0125576691be23"
+      "sha256": "b456f6a2d4aef0372c4b018dd3a7735639fdeb67281fb77fa6cc16fc74d3f98f"
     },
     {
       "file": "12-real-analysis.mm",
       "title": "REAL ANALYSIS",
-      "sha256": "df9c2d6c1a1d35e6e851a634db9238618d4912bb86dc68da9c7e405c26c50ce7"
+      "sha256": "d02048e83e9125048331a994b9004c2b452418a141a5f744ac26034d0b2282d0"
     },
     {
       "file": "13-basic-real-and-complex-functions.mm",
       "title": "BASIC REAL AND COMPLEX FUNCTIONS",
-      "sha256": "8d66fc89b6b7aa2aab9aa12a133a3852ea895416cab46c3daf2839e8e7e0b563"
+      "sha256": "efcc447313701bf43ae8ee0d679370c6f80bfe903b603b22050e3f84cfb232b2"
     },
     {
       "file": "14-complex-analysis.mm",
@@ -74,7 +74,7 @@
     {
       "file": "15-measure-theory-and-integration.mm",
       "title": "MEASURE THEORY AND INTEGRATION",
-      "sha256": "e8a9319ab00814827888cb7511efb2f36a82d63573b90caea2e7b9d854be85c5"
+      "sha256": "f26df4968fe31ded01e5748c0d6b703f22dd57ad06861aed8b9e4a080b82686c"
     },
     {
       "file": "16-probability.mm",
@@ -119,12 +119,12 @@
     {
       "file": "24-galois-theory.mm",
       "title": "GALOIS THEORY",
-      "sha256": "fc55d4aecc75ac36c7a020980cf436a427efc875df885a687fd9e3bbec2b1769"
+      "sha256": "6a47ad45cfe5462c5f8f95b1db736f325bb66dffc581727c7f1ff5ec8ca409a3"
     },
     {
       "file": "25-towards-the-extended-riemann-hypothesis.mm",
       "title": "TOWARDS THE EXTENDED RIEMANN HYPOTHESIS",
-      "sha256": "e8438db0a365a00930fd31d8ee6397c69a43800cc440db9428de3f8d2530f2c3"
+      "sha256": "0975d351d69e82a748bcf04729d14c6fab4a9c014d6d57afc601422a519d27ad"
     },
     {
       "file": "26-miscellanea.mm",

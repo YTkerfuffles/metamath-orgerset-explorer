@@ -258,6 +258,9 @@ $)
   vorga $f setvar orga $.
   $v orgC1 $.  corgC1 $f class orgC1 $.
   $v orgC2 $.  corgC2 $f class orgC2 $.
+  $v orgC3 $.  corgC3 $f class orgC3 $.
+  $v orgC4 $.  corgC4 $f class orgC4 $.
+  $v orgC5 $.  corgC5 $f class orgC5 $.
   $v orgC6 $.  corgC6 $f class orgC6 $.
   $v orgC7 $.  corgC7 $f class orgC7 $.
   $v orgC8 $.  corgC8 $f class orgC8 $.
@@ -271,6 +274,39 @@ $)
   $v orgC16 $.  corgC16 $f class orgC16 $.
   $v orgC17 $.  corgC17 $f class orgC17 $.
   $v orgC18 $.  corgC18 $f class orgC18 $.
+  $v orgC19 $.  corgC19 $f class orgC19 $.
+  $v orgC20 $.  corgC20 $f class orgC20 $.
+  $v orgC21 $.  corgC21 $f class orgC21 $.
+  $v orgC22 $.  corgC22 $f class orgC22 $.
+  $v orgC23 $.  corgC23 $f class orgC23 $.
+  $v orgC24 $.  corgC24 $f class orgC24 $.
+  $v orgC25 $.  corgC25 $f class orgC25 $.
+  $v orgC26 $.  corgC26 $f class orgC26 $.
+  $v orgC27 $.  corgC27 $f class orgC27 $.
+  $v orgC28 $.  corgC28 $f class orgC28 $.
+  $v orgC29 $.  corgC29 $f class orgC29 $.
+  $v orgC30 $.  corgC30 $f class orgC30 $.
+  $v orgC31 $.  corgC31 $f class orgC31 $.
+  $v orgC32 $.  corgC32 $f class orgC32 $.
+  $v orgC33 $.  corgC33 $f class orgC33 $.
+  $v orgC34 $.  corgC34 $f class orgC34 $.
+  $v orgC35 $.  corgC35 $f class orgC35 $.
+  $v orgC36 $.  corgC36 $f class orgC36 $.
+  $v orgC37 $.  corgC37 $f class orgC37 $.
+  $v orgC38 $.  corgC38 $f class orgC38 $.
+  $v orgC39 $.  corgC39 $f class orgC39 $.
+  $v orgC40 $.  corgC40 $f class orgC40 $.
+  $v orgC41 $.  corgC41 $f class orgC41 $.
+  $v orgC42 $.  corgC42 $f class orgC42 $.
+  $v orgC43 $.  corgC43 $f class orgC43 $.
+  $v orgC44 $.  corgC44 $f class orgC44 $.
+  $v orgC45 $.  corgC45 $f class orgC45 $.
+  $v orgC46 $.  corgC46 $f class orgC46 $.
+  $v orgC47 $.  corgC47 $f class orgC47 $.
+  $v orgC48 $.  corgC48 $f class orgC48 $.
+  $v orgC49 $.  corgC49 $f class orgC49 $.
+  $v orgC50 $.  corgC50 $f class orgC50 $.
+  $v orgC51 $.  corgC51 $f class orgC51 $.
   vorgp1 $f setvar orgp1 $.
   vorgp2 $f setvar orgp2 $.
   vorgp3 $f setvar orgp3 $.
@@ -6426,6 +6462,21 @@ htmldef "orgC2" as
 althtmldef "orgC2" as
   '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o2</SUB></I></SPAN>';
 latexdef "orgC2" as "C_{o2}";
+htmldef "orgC3" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o3</SUB></I></SPAN>';
+althtmldef "orgC3" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o3</SUB></I></SPAN>';
+latexdef "orgC3" as "C_{o3}";
+htmldef "orgC4" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o4</SUB></I></SPAN>';
+althtmldef "orgC4" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o4</SUB></I></SPAN>';
+latexdef "orgC4" as "C_{o4}";
+htmldef "orgC5" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o5</SUB></I></SPAN>';
+althtmldef "orgC5" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o5</SUB></I></SPAN>';
+latexdef "orgC5" as "C_{o5}";
 htmldef "orgC6" as
   '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o6</SUB></I></SPAN>';
 althtmldef "orgC6" as
@@ -6491,6 +6542,171 @@ htmldef "orgC18" as
 althtmldef "orgC18" as
   '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o18</SUB></I></SPAN>';
 latexdef "orgC18" as "C_{o18}";
+htmldef "orgC19" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o19</SUB></I></SPAN>';
+althtmldef "orgC19" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o19</SUB></I></SPAN>';
+latexdef "orgC19" as "C_{o19}";
+htmldef "orgC20" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o20</SUB></I></SPAN>';
+althtmldef "orgC20" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o20</SUB></I></SPAN>';
+latexdef "orgC20" as "C_{o20}";
+htmldef "orgC21" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o21</SUB></I></SPAN>';
+althtmldef "orgC21" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o21</SUB></I></SPAN>';
+latexdef "orgC21" as "C_{o21}";
+htmldef "orgC22" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o22</SUB></I></SPAN>';
+althtmldef "orgC22" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o22</SUB></I></SPAN>';
+latexdef "orgC22" as "C_{o22}";
+htmldef "orgC23" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o23</SUB></I></SPAN>';
+althtmldef "orgC23" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o23</SUB></I></SPAN>';
+latexdef "orgC23" as "C_{o23}";
+htmldef "orgC24" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o24</SUB></I></SPAN>';
+althtmldef "orgC24" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o24</SUB></I></SPAN>';
+latexdef "orgC24" as "C_{o24}";
+htmldef "orgC25" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o25</SUB></I></SPAN>';
+althtmldef "orgC25" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o25</SUB></I></SPAN>';
+latexdef "orgC25" as "C_{o25}";
+htmldef "orgC26" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o26</SUB></I></SPAN>';
+althtmldef "orgC26" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o26</SUB></I></SPAN>';
+latexdef "orgC26" as "C_{o26}";
+htmldef "orgC27" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o27</SUB></I></SPAN>';
+althtmldef "orgC27" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o27</SUB></I></SPAN>';
+latexdef "orgC27" as "C_{o27}";
+htmldef "orgC28" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o28</SUB></I></SPAN>';
+althtmldef "orgC28" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o28</SUB></I></SPAN>';
+latexdef "orgC28" as "C_{o28}";
+htmldef "orgC29" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o29</SUB></I></SPAN>';
+althtmldef "orgC29" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o29</SUB></I></SPAN>';
+latexdef "orgC29" as "C_{o29}";
+htmldef "orgC30" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o30</SUB></I></SPAN>';
+althtmldef "orgC30" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o30</SUB></I></SPAN>';
+latexdef "orgC30" as "C_{o30}";
+htmldef "orgC31" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o31</SUB></I></SPAN>';
+althtmldef "orgC31" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o31</SUB></I></SPAN>';
+latexdef "orgC31" as "C_{o31}";
+htmldef "orgC32" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o32</SUB></I></SPAN>';
+althtmldef "orgC32" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o32</SUB></I></SPAN>';
+latexdef "orgC32" as "C_{o32}";
+htmldef "orgC33" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o33</SUB></I></SPAN>';
+althtmldef "orgC33" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o33</SUB></I></SPAN>';
+latexdef "orgC33" as "C_{o33}";
+htmldef "orgC34" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o34</SUB></I></SPAN>';
+althtmldef "orgC34" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o34</SUB></I></SPAN>';
+latexdef "orgC34" as "C_{o34}";
+htmldef "orgC35" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o35</SUB></I></SPAN>';
+althtmldef "orgC35" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o35</SUB></I></SPAN>';
+latexdef "orgC35" as "C_{o35}";
+htmldef "orgC36" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o36</SUB></I></SPAN>';
+althtmldef "orgC36" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o36</SUB></I></SPAN>';
+latexdef "orgC36" as "C_{o36}";
+htmldef "orgC37" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o37</SUB></I></SPAN>';
+althtmldef "orgC37" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o37</SUB></I></SPAN>';
+latexdef "orgC37" as "C_{o37}";
+htmldef "orgC38" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o38</SUB></I></SPAN>';
+althtmldef "orgC38" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o38</SUB></I></SPAN>';
+latexdef "orgC38" as "C_{o38}";
+htmldef "orgC39" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o39</SUB></I></SPAN>';
+althtmldef "orgC39" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o39</SUB></I></SPAN>';
+latexdef "orgC39" as "C_{o39}";
+htmldef "orgC40" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o40</SUB></I></SPAN>';
+althtmldef "orgC40" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o40</SUB></I></SPAN>';
+latexdef "orgC40" as "C_{o40}";
+htmldef "orgC41" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o41</SUB></I></SPAN>';
+althtmldef "orgC41" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o41</SUB></I></SPAN>';
+latexdef "orgC41" as "C_{o41}";
+htmldef "orgC42" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o42</SUB></I></SPAN>';
+althtmldef "orgC42" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o42</SUB></I></SPAN>';
+latexdef "orgC42" as "C_{o42}";
+htmldef "orgC43" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o43</SUB></I></SPAN>';
+althtmldef "orgC43" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o43</SUB></I></SPAN>';
+latexdef "orgC43" as "C_{o43}";
+htmldef "orgC44" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o44</SUB></I></SPAN>';
+althtmldef "orgC44" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o44</SUB></I></SPAN>';
+latexdef "orgC44" as "C_{o44}";
+htmldef "orgC45" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o45</SUB></I></SPAN>';
+althtmldef "orgC45" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o45</SUB></I></SPAN>';
+latexdef "orgC45" as "C_{o45}";
+htmldef "orgC46" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o46</SUB></I></SPAN>';
+althtmldef "orgC46" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o46</SUB></I></SPAN>';
+latexdef "orgC46" as "C_{o46}";
+htmldef "orgC47" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o47</SUB></I></SPAN>';
+althtmldef "orgC47" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o47</SUB></I></SPAN>';
+latexdef "orgC47" as "C_{o47}";
+htmldef "orgC48" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o48</SUB></I></SPAN>';
+althtmldef "orgC48" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o48</SUB></I></SPAN>';
+latexdef "orgC48" as "C_{o48}";
+htmldef "orgC49" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o49</SUB></I></SPAN>';
+althtmldef "orgC49" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o49</SUB></I></SPAN>';
+latexdef "orgC49" as "C_{o49}";
+htmldef "orgC50" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o50</SUB></I></SPAN>';
+althtmldef "orgC50" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o50</SUB></I></SPAN>';
+latexdef "orgC50" as "C_{o50}";
+htmldef "orgC51" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o51</SUB></I></SPAN>';
+althtmldef "orgC51" as
+  '<SPAN CLASS=class STYLE="color:#C3C"><I>C<SUB>o51</SUB></I></SPAN>';
+latexdef "orgC51" as "C_{o51}";
 htmldef "orgp1" as
   '<SPAN CLASS=setvar STYLE="color:red"><I>x<SUB>o3</SUB></I></SPAN>';
 althtmldef "orgp1" as

@@ -52331,6 +52331,29 @@ $( TODO - is there possibly a more direct proof which does not break into
   $}
 
   ${
+    $d x y z ph $.
+    $d x y z J $.
+    $d x y z X $.
+    $d y z A $.
+    efturncnmpt.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    efturncnmpt.2 $e |- ( ph -> ( x e. X |-> A ) e. ( J Cn ( TopOpen `
+      CCfld ) ) ) $.
+    $( The exponential of two pi times the imaginary unit times a
+      continuous complex-valued function is continuous.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    efturncnmpt $p |- ( ph -> ( x e. X |-> ( exp ` ( ( _i x. ( 2 x. _pi )
+      ) x. A ) ) ) e. ( J Cn ( TopOpen ` CCfld ) ) ) $=
+      ( vy.tru vz ci cmul co ce cfv cv cc wcel a1i wceq ccn c2 cpi ccnfld ctopn
+      ctopon eqid cnfldtopon cneg csqrt sqrtm1 neg1cn sqrtcl syl eqeltrd mulcld
+      2picn cnmptc cmpo ctx mpomulcn oveq12 cnmpt12 ccncf efcn cncfcn1 cnmpt11f
+      c1 eleqtrd ) ABJUAUBKLZKLZCKLZMDUCUDNZVLEFABVJCHIHOZIOZKLZVKDVLVLVLEPPFAB
+      VJDVLEPFVLPUENQAVLVLUFZUGRZAJVIAJVGUHZUINZPJVSSAUJRAVRPQZVSPQVTAUKRVRULUM
+      UNVIPQAUPRUOUQGVQVQHPPIVOURVLVLUSLVLTLQAHIVLVPUTRVMVJVNCKVAVBAMPPVCLZVLVL
+      TLZMWAQAVDRWAWBSAVLVPVERVHVF $.
+  $}
+
+  ${
     $( Bound for the absolute value of the sine of a real number.
        (Contributed by Glauco Siliprandi, 11-Dec-2019.) $)
     abssinbd $p |- ( A e. RR -> ( abs ` ( sin ` A ) ) <_ 1 ) $=
@@ -55369,6 +55392,69 @@ $( TODO: emil = ( x e. CC* , y e. CC* |-> ( exp* ` x ) - ( log* ` y ) )
       JVLVNJIZKLZVQAVIVRKAVGBCAFVFFPOAFMUBZUELZPUFVTPOWAPOUGVTUHUIUJQVFPOAUKQRZ
       DEULUMAVLPOZVNPOZVSVQNAVGBWBDRZAVGCWBERZVLVNUNUOUPUQAVMVOAWCVMPOWEVLSTAWD
       VOPOWFVNSTAWDVOURUSWFVNUTTVAVBAVHABCDEVCVDVE $.
+  $}
+
+  ${
+    $( The complex exponential of half a turn is minus one.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    efturnhalf $p |- ( exp ` ( ( _i x. ( 2 x. _pi ) ) x. ( 1 / 2 ) ) ) =
+      -u 1 $=
+      ( ci c2 cpi cmul co c1 cdiv ce cfv cneg wceq wtru cc wcel a1i syl syl3anc
+      mulass eqtrd oveq2d csqrt sqrtm1 neg1cn sqrtcl eqeltrd picn mulcl syl2anc
+      2cn halfcn mul12d 2thalfe1 mulrid fveq2d efipi mptru ) ABCDEZDEFBGEZDEZHI
+      ZFJZKLUTACDEZHIZVALUSVBHLUSAUQURDEZDEZVBLAMNUQMNZURMNZUSVEKLAVAUAIZMAVHKL
+      UBOLVAMNZVHMNVILUCOVAUDPUELBMNZCMNZVFVJLUIOZVKLUFOZBCUGUHVGLUJOZAUQURRQLV
+      DCADLVDCFDEZCLVDCBURDEZDEZVOLVDBCURDEDEZVQLVJVKVGVDVRKVLVMVNBCURRQLBCURVL
+      VMVNUKSLVPFCDVPFKLULOTSLVKVOCKVMCUMPSTSUNVCVAKLUOOSUP $.
+  $}
+
+  ${
+    efturnstep.1 $e |- ( ph -> D e. RR+ ) $.
+    efturnstep.2 $e |- ( ph -> 1 <_ D ) $.
+    $( Divide one half by a real factor at least one to obtain a positive
+      step no greater than one.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    efturnstep $p |- ( ph -> ( ( ( 1 / 2 ) / D ) e. RR+ /\ ( ( 1 / 2 ) / D
+      ) <_ 1 /\ ( D x. ( ( 1 / 2 ) / D ) ) = ( 1 / 2 ) ) ) $=
+      ( c1 c2 cdiv co crp wcel cle wbr cmul 1rp a1i rphalfcld rpdivcld rpred cr
+      wceq halfre 1re rpge0d lemulge12d cc halfcn recnd rpne0d divcan2d breqtrd
+      clt halflt1 ltled letrd 3jca ) AEFGHZBGHZIJUQEKLBUQMHZUPTAUPBAEEIJANOPCQZ
+      AUQUPEAUQUSRZUPSJAUAOZESJAUBOZAUQURUPKAUQBUTABCRZAUQUSUCDUDAUPBUPUEJAUFOA
+      BVCUGABCUHUIZUJAUPEVAVBUPEUKLAULOUMUNVDUO $.
+  $}
+
+  ${
+    efturnopp.1 $e |- ( ph -> D e. RR+ ) $.
+    efturnopp.2 $e |- ( ph -> 1 <_ D ) $.
+    efturnopp.3 $e |- ( ph -> X e. CC ) $.
+    efturnopp.4 $e |- ( ph -> -. ( abs ` X ) <_ 1 ) $.
+    $( Outside the closed unit disk a small nonzero step makes the
+      conjugated exponential of the scaled real part of the product equal
+      to minus one.  The step is one half divided first by the scale and
+      then by the argument.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    efturnopp $p |- ( ph -> ( ( ( ( ( 1 / 2 ) / D ) / X ) e. CC /\ ( ( ( 1
+      / 2 ) / D ) / X ) =/= 0 /\ ( abs ` ( ( ( 1 / 2 ) / D ) / X ) ) <_ 1
+      ) /\ ( ( abs ` ( ( ( 1 / 2 ) / D ) / X ) ) e. RR+ /\ ( ( abs ` X )
+      x. ( abs ` ( ( ( 1 / 2 ) / D ) / X ) ) ) <_ 1 /\ ( * ` ( exp ` ( (
+      _i x. ( 2 x. _pi ) ) x. ( D x. ( Re ` ( ( ( ( 1 / 2 ) / D ) / X ) x.
+      X ) ) ) ) ) ) = -u 1 ) ) ) $=
+      ( c1 co wcel cc0 cabs cfv cle wbr cmul ccj wceq cr eqtrd cdiv wne w3a crp
+      c2 cc ci cpi cre cneg efturnstep simp1d rpred recnd clt 0re a1i 1re abscl
+      ce syl 0le1 wn ltnle syl2anc mpbird lelttrd absgt0 divcld rpne0d remulcld
+      wb divne0d absge0d ltled lemulge12d absmuld eqcomd divcan2d fveq2d rpge0d
+      absidd simp2d eqbrtrd letrd 3jca absrpcld divcan1d rere oveq2d efturnhalf
+      simp3d neg1rr cjre jca ) AHUEUAIZBUAIZCUAIZUFJZWRKUBZWRLMZHNOZUCXAUDJZCLM
+      ZXAPIZHNOZUGUEUHPIPIZBWRCPIZUIMZPIZPIZUTMZQMZHUJZRZUCAWSWTXBAWQCAWQAWQAWQ
+      UDJZWQHNOZBWQPIZWPRZABDEUKZULZUMZUNZFACKUBZKXDUOOZAKHXDKSJAUPUQHSJZAURUQZ
+      ACUFJZXDSJZFCUSVAZKHNOAVBUQAHXDUOOZXDHNOVCZGAYFYIYKYLVLYGYJHXDVDVEVFZVGAY
+      HYDYEVLFCVHVAVFZVIZAWQCYCFAWQYAVJYNVMZAXAXEHAWSXASJYOWRUSVAZAXDXAYJYQVKYG
+      AXAXDYQYJAWRYOVNAHXDYGYJYMVOVPAXEWQHNAXEWQLMZWQAXECWRPIZLMZYRAYTXEACWRFYO
+      VQVRAYSWQLAWQCYCFYNVSVTTAWQYBAWQYAWAWBTAXPXQXSXTWCWDZWEWFAXCXFXOAWRYOYPWG
+      UUAAXMXNQMZXNAXMXGWPPIZUTMZQMUUBAXLUUDQAXKUUCUTAXJWPXGPAXJXRWPAXIWQBPAXIW
+      QUIMZWQAXHWQUIAWQCYCFYNWHVTAWQSJUUEWQRYBWQWIVATWJAXPXQXSXTWLTWJVTVTAUUDXN
+      QUUDXNRAWKUQVTTAXNSJZUUBXNRUUFAWMUQXNWNVATWFWO $.
   $}
 
   ${
@@ -59542,6 +59628,70 @@ $)
   $}
 
   ${
+    $d q d e k ph $.
+    $d q d e k A $.
+    $d q d e k S $.
+    $d q d e B $.
+    fprodcxp.1 $e |- ( ph -> A e. Fin ) $.
+    fprodcxp.2 $e |- ( ph -> S e. CC ) $.
+    fprodcxp.3 $e |- ( ( ph /\ k e. A ) -> B e. RR+ ) $.
+    $( A complex power distributes over a finite product of positive real
+      numbers.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    fprodcxp $p |- ( ph -> prod_ k e. A ( B ^c S ) = ( prod_ k e. A B ^c S
+      ) ) $=
+      ( ccxp co cprod wceq c0 prodeq1 oveq1d c1 eqtrd wcel wa adantr vq csn cun
+      vd ve cv eqeq12d prod0 a1i eqcomd wss cdif csb cmul nfv nfcsb1v nfcv nfov
+      1cxpd cfn simpr simpld syl2anc wn simprd eldif sylib crp sseldd wi ex mpd
+      ssfi rpcnd cc cxpcld csbeq1a wral ralrimiva nfel1 eleq1d syl fprodsplitsn
+      rspc fprodrpcl rpred rpge0d mulcxpd findcard2d ) AUAUFZCDIJZEKZWJCEKZDIJZ
+      LMWKEKZMCEKZDIJZLUDUFZWKEKZWRCEKZDIJZLZWRUEUFZUBUCZWKEKZXDCEKZDIJZLZBWKEK
+      ZBCEKZDIJZLUABUDUEWJMLZWLWOWNWQWJMWKENXLWMWPDIWJMCENOUGWJWRLZWLWSWNXAWJWR
+      WKENXMWMWTDIWJWRCENOUGWJXDLZWLXEWNXGWJXDWKENXNWMXFDIWJXDCENOUGWJBLZWLXIWN
+      XKWJBWKENXOWMXJDIWJBCENOUGAWOPDIJZWQAWOPXPWOPLAWKEUHUIAXPPADGUSUJQAWQXPAW
+      PPDIWPPLACEUHUIOUJQAWRBUKZXCBWRULRZSZSZXBXHXTXBSZXEWTEXCCUMZUNJZDIJZXGYAX
+      EXAYBDIJZUNJZYDYAXEWSYEUNJZYFXTXEYGLXBXTWRXCWKYEEBXTEUOZEYBDIEXCCUPZEIUQE
+      DUQURXTBUTRZXQWRUTRAYJXSFTXTXQXRAXSVAZVBZBWRVMVCZXTXCBRZXCWRRVDZXTXRYNYOS
+      XTXQXRYKVEXCBWRVFVGZVBZXTYNYOYPVEZXTEUFZWRRZSZCDUUACUUAYSBRZCVHRZUUAWRBYS
+      XTXQYTYLTXTYTVAVIXTUUBUUCVJZYTAUUDXSAUUBUUCHVKTTVLZVNZXTDVORZYTAUUGXSGTZT
+      VPYSXCLZCYBDIEXCCVQZOXTYBDXTYBXTUUCEBVRZYBVHRZAUUKXSAUUCEBHVSTXTYNUUKUULV
+      JYQUUCUULEXCBEYBVHYIVTUUICYBVHUUJWAWDWBVLZVNZUUHVPWCTYAWSXAYEUNXTXBVAOQYA
+      YDYFXTYDYFLXBXTWTYBDXTWTXTWRCEYMUUEWEZWFXTWTUUOWGXTYBUUMWFXTYBUUMWGUUHWHT
+      UJQYAXGYDXTXGYDLXBXTXFYCDIXTWRXCCYBEBYHYIYMYQYRUUFUUJUUNWCOTUJQVKFWI $.
+  $}
+
+  ${
+    $d j ph $.
+    $d j A $.
+    $d j S $.
+    $d k ph $.
+    $d k B $.
+    $d k S $.
+    fprodtwistpair.1 $e |- ( ph -> A e. Fin ) $.
+    fprodtwistpair.2 $e |- ( ph -> B e. Fin ) $.
+    fprodtwistpair.3 $e |- ( ph -> S e. CC ) $.
+    fprodtwistpair.4 $e |- ( ( ph /\ j e. A ) -> C e. CC ) $.
+    fprodtwistpair.5 $e |- ( ( ph /\ j e. A ) -> D e. RR+ ) $.
+    fprodtwistpair.6 $e |- ( ( ph /\ k e. B ) -> E e. CC ) $.
+    fprodtwistpair.7 $e |- ( ( ph /\ k e. B ) -> F e. RR+ ) $.
+    $( Distribute the complex power of a product of positive factors over
+      two finite products, combining it with the corresponding complex
+      factors.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    fprodtwistpair $p |- ( ph -> ( ( prod_ j e. A C x. prod_ k e. B E ) x.
+      ( ( prod_ j e. A D x. prod_ k e. B F ) ^c S ) ) = ( prod_ j e. A ( C
+      x. ( D ^c S ) ) x. prod_ k e. B ( E x. ( F ^c S ) ) ) ) $=
+      ( cprod cmul co ccxp fprodrpcl rpred rpge0d mulcxpd oveq2d fprodcl cxpcld
+      rpcnd mul4d eqtrd cv wcel wa cc adantr fprodmul fprodcxp oveq12d eqcomd )
+      ABDGRZCIHRZSTZBEGRZCJHRZSTFUATZSTZVAVDFUATZSTZVBVEFUATZSTZSTZBDEFUATZSTGR
+      ZCIJFUATZSTHRZSTZAVGVCVHVJSTZSTVLAVFVRVCSAVDVEFAVDABEGKOUBZUCAVDVSUDAVEAC
+      JHLQUBZUCAVEVTUDMUEUFAVAVBVHVJABDGKNUGACIHLPUGAVDFAVDVSUIMUHAVEFAVEVTUIMU
+      HUJUKAVQVLAVNVIVPVKSAVNVABVMGRZSTVIABDVMGKNAGULBUMZUNZEFWCEOUIAFUOUMZWBMU
+      PUHUQAWAVHVASABEFGKMOURUFUKAVPVBCVOHRZSTVKACIVOHLPAHULCUMZUNZJFWGJQUIAWDW
+      FMUPUHUQAWEVJVBSACJFHLMQURUFUKUSUTUK $.
+  $}
+
+  ${
     recxpf1lem.h1 $e |- ( ph -> A e. RR ) $.
     recxpf1lem.h2 $e |- ( ph -> 0 <_ A ) $.
     recxpf1lem.h3 $e |- ( ph -> B e. RR ) $.
@@ -59616,6 +59766,41 @@ $)
        by Mario Carneiro, 30-May-2016.) $)
     rpcxpcld $p |- ( ph -> ( A ^c B ) e. RR+ ) $=
     ( crp wcel cr ccxp co rpcxpcl syl2anc ) ABFGCHGBCIJFGDEBCKL $.
+  $}
+
+  ${
+    abscxptwistcut.1 $e |- ( ph -> A e. RR+ ) $.
+    abscxptwistcut.2 $e |- ( ph -> Q e. RR+ ) $.
+    abscxptwistcut.3 $e |- ( ph -> Z e. CC ) $.
+    abscxptwistcut.4 $e |- ( ph -> W e. CC ) $.
+    abscxptwistcut.5 $e |- ( ph -> ( abs ` W ) = 1 ) $.
+    abscxptwistcut.6 $e |- ( ph -> F e. CC ) $.
+    abscxptwistcut.7 $e |- ( ph -> C e. RR+ ) $.
+    abscxptwistcut.8 $e |- ( ph -> ( abs ` F ) <_ C ) $.
+    abscxptwistcut.9 $e |- ( ( ph /\ -. ( A x. Q ) <_ 1 ) -> F = 0 ) $.
+    $( A bounded factor supported where the scaled argument is at most one
+      gives a majorant by a scaled cutoff power after twisting by a phase.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    abscxptwistcut $p |- ( ph -> ( abs ` ( F x. ( W x. ( Q ^c Z ) ) ) ) <_
+      ( ( C / ( A ^c ( Re ` Z ) ) ) x. ( abs ` if ( ( A x. Q ) <_ 1 , ( (
+      A x. Q ) ^c Z ) , 0 ) ) ) ) $=
+      ( cmul co cabs cc0 c1 cle wbr ccxp cfv cre cdiv cif cxpcld mulcld absmuld
+      rpcnd abscxptwist oveq2d eqtrd abscld rpred recld rpcxpcld rpge0d eqbrtrd
+      wa lemul1ad adantr simpr iftrued fveq2d wceq crp wcel cc rpmulcld syl2anc
+      abscxp mulcxpd rpdivcld mulassd eqcomd rpne0d divcan1d oveq1d breqtrrd wn
+      recnd mul02d abs0 a1i cr 0re leidd iffalsed mul01d pm2.61dan ) ABDQRZUAUB
+      UCZEFDGUDRZQRZQRZSUEZCBGUFUEZUDRZUGRZWOWNGUDRZTUHZSUEZQRZUBUCAWOVBZWSCDWT
+      UDRZQRZXFUBAWSXIUBUCWOAWSESUEZXHQRZXIUBAWSXJWQSUEZQRXKAEWQMAFWPKADGADIULJ
+      UIUJZUKAXLXHXJQADFGIJKLUMUNUOAXJCXHAEMUPACNUQAXHADWTIAGJURZUSZUQAXHXOUTOV
+      CVAVDXGXFXBXCSUEZQRZXIXGXEXPXBQXGXDXCSXGWOXCTAWOVEVFVGUNAXQXIVHWOAXQXBXAQ
+      RZXHQRZXIAXQXBXAXHQRZQRZXSAXPXTXBQAXPWNWTUDRZXTAWNVIVJGVKVJXPYBVHABDHIVLJ
+      WNGVNVMABDWTABHUQABHUTADIUQADIUTAWTXNWDVOUOUNAXSYAAXBXAXHAXBACXANABWTHXNU
+      SZVPULZAXAYCULZAXHXOULVQVRUOAXRCXHQACXAACNULYEAXAYCVSVTWAUOVDUOWBAWOWCZVB
+      ZWSTXFUBYGWSTTUBYGWSTSUEZTYGWRTSYGWRTWQQRZTYGETWQQPWAAYITVHYFAWQXMWEVDUOV
+      GAYHTVHZYFYJAWFWGZVDUOATTUBUCYFATTWHVJAWIWGWJVDVAYGXFXBTQRZTYGXFXBYHQRZYL
+      YGXEYHXBQYGXDTSYGWOXCTAYFVEWKVGUNAYMYLVHYFAYHTXBQYKUNVDUOAYLTVHYFAXBYDWLV
+      DUOWBWM $.
   $}
   ${
     cxpnegle.1 $e |- ( ph -> P e. RR+ ) $.
@@ -59720,6 +59905,116 @@ $)
     cxpmuld $p |- ( ph -> ( A ^c ( B x. C ) ) = ( ( A ^c B ) ^c C ) ) $=
     ( crp wcel cr cc cmul co ccxp wceq cxpmul syl3anc ) ABHICJIDKIBCDLMNMBC
     NMDNMOEFGBCDPQ $.
+  $}
+
+  ${
+    mellinpowbd.1 $e |- ( ph -> X e. RR+ ) $.
+    mellinpowbd.2 $e |- ( ph -> S e. RR+ ) $.
+    mellinpowbd.3 $e |- ( ph -> A e. RR ) $.
+    mellinpowbd.4 $e |- ( ph -> 0 <_ A ) $.
+    mellinpowbd.5 $e |- ( ph -> K e. RR+ ) $.
+    mellinpowbd.6 $e |- ( ph -> N e. NN0 ) $.
+    mellinpowbd.7 $e |- ( ph -> ( S + S ) <_ N ) $.
+    mellinpowbd.8 $e |- ( ph -> A <_ K ) $.
+    mellinpowbd.9 $e |- ( ph -> ( ( X ^ N ) x. A ) <_ K ) $.
+    $( Two power bounds for a Mellin integrand.  Bounds of orders zero and
+      N for the test control the integrand multiplied by either the
+      positive or the negative power of the radius when N is at least
+      twice the exponent.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    mellinpowbd $p |- ( ph -> ( ( ( A x. ( X ^c S ) ) x. ( X ^c S ) ) <_ K
+      /\ ( ( A x. ( X ^c S ) ) x. ( ( 1 / X ) ^c S ) ) <_ K ) ) $=
+      ( co cmul cle c1 adantr ccxp wbr caddc recnd rpred rpcxpcld rpcnd mulassd
+      cdiv rpne0d cxpaddd oveq2d eqcomd eqtrd rpaddcld mulcomd wa wcel remulcld
+      clt nn0red cc0 1re a1i simpr ltled cxplead lemul1ad nn0zd cxpexpzd oveq1d
+      cr cexp eqbrtrd letrd wn nltled wb rpge0d 0le1 cxple2d mpbid wceq breqtrd
+      1cxpd mullidd pm2.61dan cxprecd crp rpreccl syl mul32d recid2d mulridd
+      jca ) ABFCUAPZQPZWPQPZDRUBWQSFUIPCUAPZQPZDRUBAWRFCCUCPZUAPZBQPZDRAWRBXBQP
+      ZXCAWRBWPWPQPZQPZXDABWPWPABIUDZAWPAFCGACHUEUFZUGZXIUHAXDXFAXBXEBQAFCCAFGU
+      GZAFGUJZACHUGZXLUKULUMUNABXBXGAXBAFXAGAXAACCHHUOZUEZUFZUGUPUNASFUTUBZXCDR
+      UBAXPUQZXCFEUAPZBQPZDXQXBBAXBVLURZXPAXBXOUEZTZABVLURZXPITZUSXQXRBAXRVLURX
+      PAXRAFEGAELVAZUFUETZYDUSADVLURZXPADKUEZTXQXBXRBYBYFYDAVBBRUBZXPJTXQFXAEAF
+      VLURZXPAFGUEZTZXQSFASVLURZXPYMAVCVDZTYLAXPVEVFAXAVLURXPXNTAEVLURXPYETAXAE
+      RUBXPMTVGVHAXSDRUBXPAXSFEVMPZBQPDRAXRYOBQAFEXJXKAELVIVJVKOVNTVOAXPVPZUQZX
+      CSBQPZDYQXBBAXTYPYATZAYCYPITZUSYQSBAYMYPYNTZYTUSAYGYPYHTYQXBSBYSUUAYTAYIY
+      PJTYQXBSXAUAPZSRYQFSRUBZXBUUBRUBZYQFSAYJYPYKTUUAAYPVEVQAUUCUUDVRYPAFSXAYK
+      AFGVSYNVBSRUBAVTVDXMWATWBAUUBSWCYPAXAAXAXMUGWETWDVHAYRDRUBYPAYRBDRABXGWFN
+      VNTVOWGVNAWTBDRAWTBSQPZBAWTBSWPUIPZWPQPZQPZUUEAWTBUUFQPWPQPZUUHAWTWQUUFQP
+      UUIAWSUUFWQQAFCGXLWHULABWPUUFXGXIAUUFAWPWIURUUFWIURXHWPWJWKUGZWLUNABUUFWP
+      XGUUJXIUHUNAUUGSBQAWPXIAWPXHUJWMULUNABXGWNUNNVNWO $.
+  $}
+
+  ${
+    cxpmodrc.1 $e |- ( ph -> X e. RR+ ) $.
+    cxpmodrc.2 $e |- ( ph -> Z e. CC ) $.
+    $( A complex power of the archimedean module is a power of the radius
+      with the exponent doubled in the complex case.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    cxpmodrc $p |- ( ph -> ( if ( ps , X , ( X ^ 2 ) ) ^c Z ) = ( X ^c if
+      ( ps , Z , ( 2 x. Z ) ) ) ) $=
+      ( c2 co cif ccxp wceq wa simpr iftrued oveq1d oveq2d eqcomd iffalsed wcel
+      eqtrd cexp wn rpcnd rpne0d cz 2z a1i cxpexpzd adantr cr cxpmuld pm2.61dan
+      cmul 2re ) ABBCCGUAHZIZDJHZCBDGDUMHZIZJHZKABLZUQCDJHZUTVAUPCDJVABCUOABMZN
+      OVAUTVBVAUSDCJVABDURVCNPQTABUBZLZUQCURJHZUTVEUQCGJHZDJHZVFVEUQUODJHZVHVEU
+      PUODJVEBCUOAVDMZROAVIVHKVDAUOVGDJAVGUOACGACEUCACEUDGUESAUFUGUHQOUITVEVFVH
+      AVFVHKVDACGDEGUJSAUNUGFUKUIQTVEUTVFVEUSURCJVEBDURVJRPQTUL $.
+  $}
+
+  ${
+    cxpmodrcre.1 $e |- ( ph -> Z e. CC ) $.
+    cxpmodrcre.2 $e |- ( ph -> 0 < ( Re ` Z ) ) $.
+    $( Doubling a complex exponent at complex places preserves positivity
+      of its real part.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    cxpmodrcre $p |- ( ph -> ( if ( ps , Z , ( 2 x. Z ) ) e. CC /\ 0 < (
+      Re ` if ( ps , Z , ( 2 x. Z ) ) ) ) ) $=
+      ( c2 cmul co cc wcel cc0 cre cfv clt wbr a1i wa adantr simpr fveq2d ifcld
+      cif 2cn mulcld iftrued breqtrrd wn crp cr 2re remul2d recld elrpd eqeltrd
+      2rp rpmulcld rpgt0d iffalsed pm2.61dan jca ) ABCFCGHZUBZIJKVBLMZNOZABCVAI
+      DAFCFIJAUCPDUDUAABVDABQZKCLMZVCNAKVFNOBERVEVBCLVEBCVAABSUETUFABUGZQZKVALM
+      ZVCNAKVINOVGAVIAVIFVFGHUHAFCFUIJAUJPDUKAFVFFUHJAUOPAVFACDULEUMUPUNUQRVHVB
+      VALVHBCVAAVGSURTUFUSUT $.
+  $}
+
+  ${
+    mellindyadrate.1 $e |- ( ph -> S e. RR+ ) $.
+    $( A positive exponent gives a convergent geometric ratio on dyadic
+      shells.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    mellindyadrate $p |- ( ph -> ( ( 1 / ( 2 ^c S ) ) e. RR+ /\ ( 1 / ( 2
+      ^c S ) ) < 1 ) ) $=
+      ( c1 c2 ccxp co cdiv crp clt wbr 2rp a1i rpred rpcxpcld rpreccl syl mpbid
+      wcel cr rpcnd 1cxpd 1lt2 1re cc0 cle 0le1 rpge0d cxplt2d eqbrtrrd recgt1d
+      2re jca ) ADEBFGZHGZISZUODJKZAUNISUPAEBEISALMZABCNOZUNPQADUNJKUQADBFGZDUN
+      JABABCUAUBADEJKZUTUNJKVAAUCMADEBDTSAUDMUEDUFKAUGMETSAULMAEURUHCUIRUJAUNUS
+      UKRUM $.
+  $}
+
+  ${
+    mellindyadbd.1 $e |- ( ph -> X e. RR+ ) $.
+    mellindyadbd.2 $e |- ( ph -> S e. RR+ ) $.
+    mellindyadbd.3 $e |- ( ph -> A e. RR ) $.
+    mellindyadbd.4 $e |- ( ph -> 0 <_ A ) $.
+    mellindyadbd.5 $e |- ( ph -> K e. RR+ ) $.
+    mellindyadbd.6 $e |- ( ph -> N e. NN0 ) $.
+    mellindyadbd.7 $e |- ( ph -> ( 2 ^ N ) <_ X ) $.
+    mellindyadbd.8 $e |- ( ph -> ( A x. ( X ^c S ) ) <_ K ) $.
+    $( A power bound at radius X gives a geometric bound on each dyadic
+      shell.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 1-Jan-2027.) $)
+    mellindyadbd $p |- ( ph -> A <_ ( K x. ( ( 1 / ( 2 ^c S ) ) ^ N ) ) ) $=
+      ( c2 co ccxp cdiv cmul rpred cexp cle wbr crp wcel 2rp a1i nn0zd rpexpcld
+      c1 rpcxpcld remulcld rpge0d cxple2d mpbid lemul2ad letrd lemuldivd rpne0d
+      rpcnd divrecd cxpexpzd eqcomd oveq1d nn0red cxpmuld nn0cnd mulcomd oveq2d
+      eqtrd cxpmul2d exprecd breqtrd ) ABDOEUAPZCQPZRPZDUJOCQPZRPEUAPZSPZUBABVO
+      SPZDUBUCBVPUBUCAVTBFCQPZSPDABVOIAVOAVNCAOEOUDUEAUFUGZAELUHZUIZACHTZUKZTZU
+      LABWAIAWAAFCGWEUKTZULADKTZAVOWABWGWHIJAVNFUBUCVOWAUBUCMAVNFCAVNWDTAVNWDUM
+      AFGTAFGUMHUNUOUPNUQABDVOIWIWFURUOAVPDUJVORPZSPVSADVOADKUTAVOWFUTAVOWFUSVA
+      AWJVRDSAWJUJVQEUAPZRPZVRAVOWKUJRAVOOCESPZQPZWKAVOOECSPZQPZWNAVOOEQPZCQPZW
+      PAVNWQCQAWQVNAOEAOWBUTZAOWBUSWCVBVCVDAWPWRAOECWBAELVEACHUTZVFVCVJAWOWMOQA
+      ECAELVGWTVHVIVJAOCEWSWTLVKVJVIAVRWLAVQEAVQAOCWBWEUKZUTAVQXAUSWCVLVCVJVIVJ
+      VM $.
   $}
 
   ${
@@ -62648,6 +62943,93 @@ https://en.wikipedia.org/wiki/Complex_logarithm#Logarithms_to_other_bases
       OSUPVQUSSZVRUTRAWCWEAWBFVRMGZCNAWAVRFMAVRVAKZWAVRVBAWNXDXBVRVCRVRVDRTAXCC
       NOZWEAFVRCWTDVRVIVEZVFVGAXEWEXFVHVJWMWFBVSJWGVSVBZWJWCWLWEXGWIWBCNXGWHWAF
       MXGWGVSILXGVKZVLTVMXGWKWDCPXGWGVSFMXHTVNVOVPS $.
+  $}
+
+  ${
+    $d k ph $.
+    $d k A $.
+    $d k X $.
+    $d k K $.
+    $d k S $.
+    mellindyadcover.1 $e |- ( ph -> X e. RR+ ) $.
+    mellindyadcover.2 $e |- ( ph -> S e. RR+ ) $.
+    mellindyadcover.3 $e |- ( ph -> A e. RR ) $.
+    mellindyadcover.4 $e |- ( ph -> 0 <_ A ) $.
+    mellindyadcover.5 $e |- ( ph -> K e. RR+ ) $.
+    mellindyadcover.6 $e |- ( ph -> ( A x. ( X ^c S ) ) <_ K ) $.
+    mellindyadcover.7 $e |- ( ph -> ( A x. ( ( 1 / X ) ^c S ) ) <_ K ) $.
+    $( Two power bounds give a geometric estimate on a dyadic shell
+      containing the radius or its reciprocal.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    mellindyadcover $p |- ( ph -> E. k e. NN ( ( ( ( 2 ^ ( k - 1 ) ) <_ X
+      /\ X < ( 2 ^ k ) ) \/ ( ( 2 ^ ( k - 1 ) ) <_ ( 1 / X ) /\ ( 1 / X )
+      < ( 2 ^ k ) ) ) /\ A <_ ( K x. ( ( 1 / ( 2 ^c S ) ) ^ ( k - 1 ) ) )
+      ) ) $=
+      ( c1 cle wbr co wa wcel adantr c2 cv cmin cexp clt cdiv wo ccxp cmul wrex
+      cn crp simpr dyadcover orcd cr cc0 cn0 nnm1nn0 syl simpld mellindyadbd ex
+      jca reximdva mpd wn rpreccl 1re rpred wceq rpcnd mullidd wb ltnle syl2anc
+      a1i mpbird eqbrtrd ltmuldivd mpbid ltled olcd pm2.61dan ) ANFOPZUADUBZNUC
+      QZUDQZFOPZFUAWFUDQZUEPZRZWHNFUFQZOPZWMWJUEPZRZUGZBENUACUHQUFQWGUDQUIQOPZR
+      ZDUKUJZAWERZWLDUKUJWTXADFAFULSZWEGTZAWEUMUNXAWLWSDUKXAWFUKSZRZWLWSXEWLRZW
+      QWRXFWLWPXEWLUMZUOXFBCEWGFXEXBWLXAXBXDXCTTXECULSZWLXAXHXDAXHWEHTTTXEBUPSZ
+      WLXAXIXDAXIWEITTTXEUQBOPZWLXAXJXDAXJWEJTTTXEEULSZWLXAXKXDAXKWEKTTTXEWGURS
+      ZWLXEXDXLXAXDUMWFUSZUTTXFWIWKXGVAXEBFCUHQUIQEOPZWLXAXNXDAXNWELTTTVBVDVCVE
+      VFAWEVGZRZWPDUKUJWTXPDWMAWMULSZXOAXBXQGFVHUTZTZXPNWMANUPSZXOXTAVIVQZTAWMU
+      PSXOAWMXRVJTXPNFUIQZNUEPZNWMUEPZXPYBFNUEAYBFVKXOAFAFGVLVMTXPFNUEPZXOAXOUM
+      AYEXOVNZXOAFUPSXTYFAFGVJYAFNVOVPTVRVSAYCYDVNXOANNFYAYAGVTTWAWBUNXPWPWSDUK
+      XPXDRZWPWSYGWPRZWQWRYHWPWLYGWPUMZWCYHBCEWGWMYGXQWPXPXQXDXSTTYGXHWPXPXHXDA
+      XHXOHTTTYGXIWPXPXIXDAXIXOITTTYGXJWPXPXJXDAXJXOJTTTYGXKWPXPXKXDAXKXOKTTTYG
+      XLWPYGXDXLXPXDUMXMUTTYHWNWOYIVAYGBWMCUHQUIQEOPZWPXPYJXDAYJXOMTTTVBVDVCVEV
+      FWD $.
+  $}
+
+  ${
+    dyadannout.1 $e |- ( ph -> X e. RR+ ) $.
+    dyadannout.2 $e |- ( ph -> N e. NN ) $.
+    dyadannout.3 $e |- ( ph -> ( 2 ^ ( N - 1 ) ) <_ X ) $.
+    dyadannout.4 $e |- ( ph -> X < ( 2 ^ N ) ) $.
+    $( Division by the outer dyadic radius carries a point of a dyadic
+      shell into the closed interval from one half to two.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    dyadannout $p |- ( ph -> ( ( 1 / 2 ) <_ ( ( 1 / ( 2 ^ N ) ) x. X ) /\
+      ( ( 1 / ( 2 ^ N ) ) x. X ) <_ 2 ) ) $=
+      ( c1 c2 cdiv co cexp cmul cle wbr wcel a1i eqtrd rpcnd rpred caddc npcand
+      cmin nncnd eqcomd oveq2d cc 2cn cn cn0 nnm1nn0 syl expp1d crp 2rp rpreccl
+      1cnd nn0zd mulassd mul32d rpne0d recid2d oveq1d mullidd eqbrtrd lemuldivd
+      rpexpcld nnzd mpbid divrec2d breqtrd rpdivcld 1re ltled mulridd ledivmuld
+      cr breqtrrd mpbird 1le2 letrd eqbrtrrd jca ) AHIJKZHIBLKZJKCMKZNOWFINOAWD
+      CWEJKZWFNAWDWEMKZCNOWDWGNOAWHIBHUCKZLKZCNAWHHWJMKZWJAWHWDIMKZWJMKZWKAWHWD
+      WJMKIMKZWMAWHWDWJIMKZMKZWNAWEWOWDMAWEIWIHUAKZLKWOABWQILAWQBABHABEUDAUQUBU
+      EUFAIWIIUGPAUHQABUIPWIUJPEBUKULZUMRUFAWNWPAWDWJIAWDAIUNPZWDUNPWSAUOQZIUPU
+      LZSZAWJAIWIWTAWIWRURVGSZAIWTSZUSUERAWDWJIXBXCXDUTRAWLHWJMAIXDAIWTVAVBVCRA
+      WJXCVDRFVEAWDCWEAWDXATACDTZAIBWTABEVHVGZVFVIACWEACDSAWEXFSZAWEXFVAVJZVKAW
+      GWFINXHAWGHIAWGACWEDXFVLTHVQPAVMQZAIWTTAWGHNOCWEHMKZNOACWEXJNACWEXEAWEXFT
+      GVNAWEXGVOVRACHWEXEXIXFVPVSHINOAVTQWAWBWC $.
+  $}
+
+  ${
+    dyadannin.1 $e |- ( ph -> X e. RR+ ) $.
+    dyadannin.2 $e |- ( ph -> N e. NN ) $.
+    dyadannin.3 $e |- ( ph -> ( 2 ^ ( N - 1 ) ) <_ ( 1 / X ) ) $.
+    dyadannin.4 $e |- ( ph -> ( 1 / X ) < ( 2 ^ N ) ) $.
+    $( Multiplication by the outer dyadic radius carries a point whose
+      reciprocal belongs to a dyadic shell into the closed interval from
+      one half to two.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    dyadannin $p |- ( ph -> ( ( 1 / 2 ) <_ ( ( 2 ^ N ) x. X ) /\ ( ( 2 ^ N
+      ) x. X ) <_ 2 ) ) $=
+      ( c1 c2 co cexp cmul cle wbr crp wcel a1i syl rpred rpcnd cdiv rpreccl cr
+      2rp 1re nnzd rpexpcld rpmulcld halflt1 ltled ledivmul2d mpbid letrd caddc
+      clt cmin nncnd 1cnd npcand eqcomd oveq2d cc 2cn cn0 nnm1nn0 expp1d oveq1d
+      cn eqtrd nn0zd mul32d rpge0d lemuldivd mpbird mullidd breqtrd eqbrtrd jca
+      lemul1ad ) AHIUAJZIBKJZCLJZMNWBIMNAVTHWBAVTAIOPZVTOPWCAUDQZIUBRSZHUCPAUEQ
+      ZAWBAWACAIBWDABEUFUGZDUHSAVTHWEWFVTHUONAUIQUJAHCUAJZWAMNHWBMNAWHWAAWHACOP
+      WHOPDCUBRSAWAWGSZGUJAHWACWFWIDUKULUMAWBIBHUPJZKJZCLJZILJZIMAWBWKILJZCLJWM
+      AWAWNCLAWAIWJHUNJZKJWNABWOIKAWOBABHABEUQAURUSUTVAAIWJIVBPAVCQABVHPWJVDPEB
+      VERZVFVIVGAWKICAWKAIWJWDAWJWPVJUGZTAIWDTZACDTVKVIAWMHILJIMAWLHIAWLAWKCWQD
+      UHSWFAIWDSAIWDVLAWLHMNWKWHMNFAWKHCAWKWQSWFDVMVNVSAIWRVOVPVQVR $.
   $}
 
   ${
@@ -99667,6 +100049,25 @@ $)
   $}
 
   ${
+    efturnphase.1 $e |- ( ph -> Y e. RR ) $.
+    efturnphase.2 $e |- ( ph -> Z e. RR ) $.
+    $( Conjugating the exponential of a full turn in a real product gives
+      the phase with negative frequency.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    efturnphase $p |- ( ph -> ( * ` ( exp ` ( ( _i x. ( 2 x. _pi ) ) x. (
+      Y x. Z ) ) ) ) = ( exp ` ( _i x. ( ( 2 x. ( _pi x. -u Y ) ) x. Z ) )
+      ) ) $=
+      ( ci c2 cpi cmul co ce cfv cneg wcel a1i cc wceq syl2anc mulassd eqtrd cr
+      ccj 2pire remulcld efiwavecj csqrt sqrtm1 neg1cn sqrtcl syl eqeltrd 2picn
+      negcld recnd mulcl eqcomd mulneg1 mulneg2 2cn picn oveq1d oveq2d fveq2d
+      c1 ) AFGHIJZIJBCIJZIJKLUBLFVEMZIJVFIJZKLFGHBMZIJIJZCIJZIJZKLAVEVFVEUANAUC
+      OABCDEUDUEAVHVLKAVHFVGVFIJZIJVLAFVGVFAFVDMZUFLZPFVOQAUGOAVNPNZVOPNVPAUHOV
+      NUIUJUKAVEVEPNZAULOZUMZABPNZCPNVFPNABDUNZACEUNZBCUORSAVMVKFIAVMVGBIJZCIJZ
+      VKAWDVMAVGBCVSWAWBSUPAWCVJCIAWCVEVIIJZVJAWCVEBIJMZWEAVQVTWCWFQVRWAVEBUQRA
+      WEWFAVQVTWEWFQVRWAVEBURRUPTAGHVIGPNAUSOHPNAUTOABWAUMSTVATVBTVCT $.
+  $}
+
+  ${
     efiwavemul.1 $e |- ( ph -> T e. RR ) $.
     efiwavemul.2 $e |- ( ph -> R e. RR ) $.
     efiwavemul.3 $e |- ( ph -> X e. RR ) $.
@@ -114188,6 +114589,761 @@ $)
       cnring cnfldbas cnfld0 cndrng drngui cnfld1 unitgrpid ax-mp ghmid syl )
       ABCEOFHIPQZRJZSJKCLFZBFGMDCULBUMGUMNETKGULLFMUAEUKGULHEIUBUCUDUEULNUFU
       GUHUIUJ $.
+  $}
+
+  ${
+    $d t y ph $.
+    $d t y G $.
+    $d t y F $.
+    $d t y X $.
+    ghmcncmple.1 $e |- ( ph -> G e. TopGrp ) $.
+    ghmcncmple.2 $e |- ( ph -> ( TopOpen ` G ) e. Comp ) $.
+    ghmcncmple.3 $e |- ( ph -> F e. ( ( TopOpen ` G ) Cn ( TopOpen ` CCfld
+      ) ) ) $.
+    ghmcncmple.4 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    ghmcncmple.5 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    $( The modulus of a continuous homomorphism from a compact group to
+      the nonzero complex numbers is at most one.  Translate a point where
+      the modulus attains its maximum.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ghmcncmple $p |- ( ph -> ( abs ` ( F ` X ) ) <_ 1 ) $=
+      ( vt cabs cfv cr cle wbr wcel eqid cc co adantr vy.tru ccom crn csup wceq
+      cv clt cbs wrex c1 ctopn cuni wral cioo cnabscomp c0 ctopon ctgp tgptopon
+      ctg syl toponuni cgrp wne tgpgrp grpbn0 eqnetrrd cncmpmax simp1d wfn absf
+      wb wf a1i ccnfld ccn cnfldtopon cnf2 syl3anc fcod ffnd fvelrnb mpbid cmul
+      cplusg cmgp cc0 csn cdif cress cghm simpr ghmcnmul fveq2d ghmcnval simpld
+      wa absmuld eqtrd fveq2 breq1d cpnf cico cncmpabsmax simprd grpcld rspcdva
+      eqbrtrrd abscld recnd mullidd fvco3d eqcomd breqtrrd 1re absrpcld lemul1d
+      mpbird ex rexlimdva mpd ) AUAUFZKBUBZLZYCUCZMUGUDZUEZUACUHLZUIZDBLZKLZUJN
+      OZAYFYEPZYIAYMYFMPJUFZYCLYFNOJCUKLZULZUMAJYPYCYOUNUCUTLZYPQYQQFABYOGUOAYH
+      YPUPAYOYHUQLPZYHYPUEACURPZYRECYOYHYOQYHQZUSVAZYHYOVBVAACVCPZYHUPVDAYSUUBE
+      CVEVAZYHCYTVFVAZVGVHVIAYCYHVJYMYIVLAYHMYCAYHRMKBRMKVMAVKVNAYRVOUKLZRUQLPZ
+      BYOUUEVPSPYHRBVMZUUAUUFAUUEUUEQVQVNGBYOUUEYHRVRVSZVTWAUAYHYFYCWBVAWCAYGYL
+      UAYHAYBYHPZWQZYGYLUUJYGWQZYLYKYBBLZKLZWDSZUJUUMWDSZNOZUUKUUNYFUUONUUJUUNY
+      FNOYGUUJDYBCWELZSZBLZKLZUUNYFNUUJUUTYJUULWDSZKLUUNUUJUUSUVAKUUJBCDYBABCVO
+      WFLRWGWHWIWJSWKSPUUIHTZADYHPUUIITZAUUIWLZWMWNUUJYJUULAYJRPZUUIAUVEYJWGVDA
+      BCDHIWOWPTZUUJUULRPZUULWGVDZUUJBCYBUVBUVDWOZWPZWRWSUUJYNBLZKLZYFNOZUUTYFN
+      OJYHUURYNUURUEZUVLUUTYFNUVNUVKUUSKYNUURBWTWNXAAUVMJYHUMZUUIAYFWGXBXCSPUVO
+      AJYHBYOFUUAGUUDXDXETUUJYHUUQCDYBYTUUQQAUUBUUIUUCTUVCUVDXFXGXHTUUKUUOYDYFU
+      UKUUOUUMYDUUJUUOUUMUEYGUUJUUMUUJUUMUUJUULUVJXIXJXKTUUKYDUUMUUJYDUUMUEYGUU
+      JYHRYBKBAUUGUUIUUHTUVDXLTXMWSUUJYGWLWSXNUUJYLUUPVLYGUUJYKUJUUMUUJYJUVFXIA
+      UJMPZUUIUVPAXOVNTUUJUULUVJUUJUVGUVHUVIXEXPXQTXRXSXTYA $.
+  $}
+
+  ${
+    ghmcncmpabs.1 $e |- ( ph -> G e. TopGrp ) $.
+    ghmcncmpabs.2 $e |- ( ph -> ( TopOpen ` G ) e. Comp ) $.
+    ghmcncmpabs.3 $e |- ( ph -> F e. ( ( TopOpen ` G ) Cn ( TopOpen `
+      CCfld ) ) ) $.
+    ghmcncmpabs.4 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    ghmcncmpabs.5 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    $( A continuous homomorphism from a compact group to the nonzero
+      complex numbers has modulus one.  Apply ~ ghmcncmple also to the
+      inverse element.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ghmcncmpabs $p |- ( ph -> ( abs ` ( F ` X ) ) = 1 ) $=
+      ( cfv cabs c1 wceq cle wbr cmul co wcel eqid eqtrd ghmcncmple cminusg cc0
+      wne cbs ctgp cgrp tgpgrp syl grpinvcld ghmcnval simpld absmuld eqcomd c0g
+      wa cc cplusg ghmcnmul grplinvd fveq2d ghmcnid abs1 a1i abscld 1re absge0d
+      cr lemul1ad eqbrtrrd recnd mullidd breqtrd jca letri3d mpbird ) ADBJZKJZL
+      MVRLNOZLVRNOZUPAVSVTABCDEFGHIUAALLVRPQZVRNADCUBJZJZBJZKJZVRPQZLWANAWFLKJZ
+      LAWFWDVQPQZKJZWGAWIWFAWDVQAWDUQRWDUCUDABCWCHACUEJZCWBDWJSZWBSZACUFRCUGREC
+      UHUIZIUJZUKULZAVQUQRVQUCUDABCDHIUKULZUMUNAWHLKAWHCUOJZBJZLAWHWCDCURJZQZBJ
+      ZWRAXAWHABCWCDHWNIUSUNAWTWQBAWJWSCWBDWQWKWSSWQSWLWMIUTVATABCHVBTVATWGLMAV
+      CVDTAWELVRAWDWOVELVHRAVFVDZAVQWPVEZAVQWPVGABCWCEFGHWNUAVIVJAVRAVRXCVKVLVM
+      VNAVRLXCXBVOVP $.
+  $}
+
+  ${
+    ghmcnfiabs.1 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    ghmcnfiabs.2 $e |- ( ph -> ran F e. Fin ) $.
+    ghmcnfiabs.3 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    $( Every value of a complex multiplicative character with finite image
+      has modulus one.  Apply the order bound to the inclusion of its
+      image subgroup.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    ghmcnfiabs $p |- ( ph -> ( abs ` ( F ` X ) ) = 1 ) $=
+      ( cfv cabs cc co cbs cexp c1 wceq wcel eqid syl cid eqtrd ccnfld cmgp cc0
+      csn cdif cress crn chash wne ghmcnval simpld csubg cgrp ghmrn subggrp cfn
+      cghm subgbas eqeltrrd hashfingrpnn nnnn0d absexpd eqcomd cres wfn wf ghmf
+      ffn fnfvelrn syl2anc fvresd fvi oveq1d subginclghm ghmcnpow fveq2d abscld
+      eleqtrd abs1 a1i absge0d expeq1d mpbid ) ADBHZIHZUAUBHJUCUDUEUFKZBUGZUFKZ
+      LHZUHHZMKZNOWENOAWKNIHZNAWKWDWJMKZIHZWLAWNWKAWDWJAWDJPWDUCUIABCDEGUJUKZAW
+      JAWIWHWIQAWGWFULHPZWHUMPABCWFUQKPZWPECWFBUNRZWGWFWHWHQZUORZAWGWIUPAWPWGWI
+      OWRWGWFWHWSURRZFUSZUTZVAVBVCAWMNIAWMWDSWGVDZHZWJMKZNAXFWMAXEWDWJMAXEWDSHZ
+      WDAWDWGSABCLHZVEZDXHPWDWGPZAXHWFLHZBVFZXIAWQXLECWFBXHXKXHQXKQVGRXHXKBVHRG
+      XHDBVIVJZVKAXJXGWDOXMWDWGVLRTVMVCAXDWHWDWTXBAWFWGWRVNAWDWGWIXMXAVRVOTVPTW
+      LNOAVSVTTAWEWJAWDWOVQXCAWDWOWAWBWC $.
+  $}
+
+  ${
+    ghmcnfitwistabs.1 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld )
+      |`s ( CC \ { 0 } ) ) ) ) $.
+    ghmcnfitwistabs.2 $e |- ( ph -> ran F e. Fin ) $.
+    ghmcnfitwistabs.3 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    ghmcnfitwistabs.4 $e |- ( ph -> A e. RR+ ) $.
+    ghmcnfitwistabs.5 $e |- ( ph -> Z e. CC ) $.
+    $( The modulus of a finite-order character times a positive real
+      number to a complex power depends only on the real part of the
+      exponent.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    ghmcnfitwistabs $p |- ( ph -> ( abs ` ( ( F ` X ) x. ( A ^c Z ) ) ) =
+      ( A ^c ( Re ` Z ) ) ) $=
+      ( cfv cc wcel cc0 wne ghmcnval simpld ghmcnfiabs abscxptwist ) ABECLZFJKA
+      UAMNUAOPACDEGIQRACDEGHIST $.
+  $}
+
+  ${
+    ghmcninv.1 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s ( CC
+      \ { 0 } ) ) ) ) $.
+    ghmcninv.2 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    $( A complex character takes an inverse to the reciprocal value.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    ghmcninv $p |- ( ph -> ( F ` ( ( invg ` G ) ` X ) ) = ( 1 / ( F ` X )
+      ) ) $=
+      ( cfv co cdiv c1 wcel cc0 wne eqid syl2anc ghmcnval simpld eqcomd eqtrd
+      cc cminusg cmul cgrp cbs ccnfld cmgp csn cdif cress cghm ghmgrp1 grpinvcl
+      syl simprd divcan3d cplusg ghmcnmul wceq grprinv fveq2d ghmcnid oveq1d
+      c0g ) ADCUAGZGZBGZDBGZVFUBHZVGIHZJVGIHAVIVFAVFVGAVFTKVFLMABCVEEACUCKZDCUD
+      GZKZVEVKKABCUEUFGTLUGUHUIHZUJHKVJECVMBUKUMZFVKCVDDVKNZVDNZULOZPQAVGTKZVGL
+      MZABCDEFPZQAVRVSVTUNUORAVHJVGIAVHCVCGZBGZJAVHDVECUPGZHZBGZWBAWEVHABCDVEEF
+      VQUQRAWDWABAVJVLWDWAURVNFVKWCCVDDWAVOWCNWANVPUSOUTSABCEVASVBS $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z G $.
+    $d z X $.
+    $d z F $.
+    $d z N $.
+    ghmcnnpow.1 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    ghmcnnpow.2 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    ghmcnnpow.3 $e |- ( ph -> N e. NN0 ) $.
+    $( A complex character converts a nonnegative integer multiple to a
+      power.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 1-Jan-2027.) $)
+    ghmcnnpow $p |- ( ph -> ( F ` ( N ( .g ` G ) X ) ) = ( ( F ` X ) ^ N )
+      ) $=
+      ( vz cmg cfv co ccnfld cmgp cbs wcel eqid syl3anc syl eqtrd cc0 csn cress
+      cc cdif cv cmpt ccom cexp cghm cz wceq nn0zd ghmmulg wf ghmf fvco3d oveq2
+      ffvelcdmd cgrp ghmgrp2 mulgcl fvmptd3 eqcomd ghmcnpowval ) ADECJKZLBKZEIM
+      NKUDUAUBUEUCLZOKZDIUFZVHJKZLZUGZBUHKZEBKZDUILAVGDVOVKLZVNABCVHUJLPZDUKPZE
+      COKZPVGVPULFADHUMZGVSVFVKBCVHDEVSQZVFQVKQZUNRAVNVPAVNVOVMKVPAVSVIEVMBAVQV
+      SVIBUOFCVHBVSVIWAVIQZUPSZGUQAIVOVLVPVIVMVIVMQVJVODVKURAVSVIEBWDGUSZAVHUTP
+      ZVRVOVIPVPVIPAVQWFFCVHBVASVTWEVIVKVHDVOWCWBVBRVCTVDTAIBCDEFHGVET $.
+  $}
+
+  ${
+    ghmcnzpow.1 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    ghmcnzpow.2 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    ghmcnzpow.3 $e |- ( ph -> N e. ZZ ) $.
+    $( A complex character converts an integer multiple to the
+      corresponding integer power.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    ghmcnzpow $p |- ( ph -> ( F ` ( N ( .g ` G ) X ) ) = ( ( F ` X ) ^ N )
+      ) $=
+      ( wcel cfv co wceq cc cc0 adantr c1 cdiv eqid eqcomd eqtrd cn0 cmg ccnfld
+      cexp wa cmgp csn cdif cress cghm cbs simpr ghmcnnpow wn cneg cgrp ghmgrp1
+      wne cz syl mulgcl syl3anc ghmcnval simpld recrecd cminusg znnn0nn syl2anc
+      simprd cn nnnn0d mulgneg fveq2d ghmcninv oveq2d zcnd expneg2 pm2.61dan )
+      ADUAIZDECUBJZKZBJZEBJZDUDKZLAVSUEBCDEABCUCUFJMNUGUHUIKZUJKIZVSFOAECUKJZIZ
+      VSGOAVSULUMAVSUNZUEZWBPWCDUOZUDKZQKZWDWJWBPPWBQKZQKZWMWJWOWBWJWBWJWBMIZWB
+      NURZWJBCWAAWFWIFOZWJCUPIZDUSIZWHWAWGIWJWFWSWRCWEBUQUTZAWTWIHOZAWHWIGOZWGV
+      TCDEWGRZVTRZVAVBZVCZVDWJWPWQXGVIVESWJWMWOWJWLWNPQWJWLWACVFJZJZBJZWNWJWLWK
+      EVTKZBJZXJWJXLWLWJBCWKEWRXCWJWKWJWTWIWKVJIXBAWIULDVGVHVKZUMSWJXKXIBWJWSWT
+      WHXKXILXAXBXCWGVTCXHDEXDXEXHRVLVBVMTWJBCWAWRXFVNTVOSTWJWDWMWJWCMIZDMIWKUA
+      IWDWMLWJXNWCNURWJBCEWRXCVCVDWJDXBVPXMWCDVQVBSTVR $.
+  $}
+
+  ${
+    ghmcnfiord.1 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    ghmcnfiord.2 $e |- ( ph -> ran F e. Fin ) $.
+    ghmcnfiord.3 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    $( Every value of a complex character with finite image raised to the
+      cardinality of the image is one.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    ghmcnfiord $p |- ( ph -> ( ( # ` ran F ) e. NN /\ ( ( F ` X ) ^ ( # `
+      ran F ) ) = 1 ) ) $=
+      ( chash cfv cn wcel cexp co c1 wceq cbs syl eqid cid eqtrd ccnfld cmgp cc
+      crn cc0 csn cdif cress csubg cghm ghmrn subgbas cgrp subggrp cfn eqeltrrd
+      fveq2d hashfingrpnn eqeltrd oveq2d cres wfn ghmf ffn fnfvelrn syl2anc fvi
+      wf fvresd oveq1d eqcomd subginclghm eleqtrd ghmcnpow jca ) ABUDZHIZJKDBIZ
+      VQLMZNOAVQUAUBIUCUEUFUGUHMZVPUHMZPIZHIZJAVPWBHAVPVTUIIKZVPWBOABCVTUJMKZWD
+      ECVTBUKQZVPVTWAWARZULQZUQZAWBWAWBRAWDWAUMKWFVPVTWAWGUNQZAVPWBUOWHFUPZURUS
+      AVSVRWCLMZNAVQWCVRLWIUTAWLVRSVPVAZIZWCLMZNAWOWLAWNVRWCLAWNVRSIZVRAVRVPSAB
+      CPIZVBZDWQKVRVPKZAWQVTPIZBVHZWRAWEXAECVTBWQWTWQRWTRVCQWQWTBVDQGWQDBVEVFZV
+      IAWSWPVROXBVRVPVGQTVJVKAWMWAVRWJWKAVTVPWFVLAVRVPWBXBWHVMVNTTVO $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y G $.
+    ghmcnincl.1 $e |- ( ph -> G e. Grp ) $.
+    ghmcnincl.2 $e |- ( ph -> ( Base ` G ) C_ ( CC \ { 0 } ) ) $.
+    ghmcnincl.3 $e |- ( ph -> x. = ( +g ` G ) ) $.
+    $( The inclusion of a multiplicative group of nonzero complex numbers
+      is a group homomorphism.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    ghmcnincl $p |- ( ph -> ( _I |` ( Base ` G ) ) e. ( G GrpHom ( (
+      mulGrp ` CCfld ) |`s ( CC \ { 0 } ) ) ) ) $=
+      ( vx.wal vy.tru cplusg cfv cmul ccnfld co cid eqid wcel wceq fvresd eqtrd
+      syl fvi cmgp cc cc0 csn cdif cress cbs cres cnfldbas cnfld0 cndrng drngui
+      unitgrpbas csubmnd cnring unitsubm ax-mp cnfldmul mgpplusg ressplusg cabl
+      crg cgrp cnmgpabl ablgrp wf1o wf f1oi f1of fssd cv wa adantr simpr simpld
+      a1i simprd grpcld eqcomd oveqd oveq12d isghmd ) AFGBHIZJBKUAIZUBUCUDUEZUF
+      LZMBUGIZUHZWGWEWGNZKWEWFUBKUCUIUJUKULZWFNZUMWCNZWEWDUNIZOZJWFHIPKVBOWNUOK
+      WEWDWJWDNZUPUQWEJWDWFWMWKKJWDWOURUSUTUQCAWFVAOZWFVCOWPAWFWKVDVPWFVESAWGWG
+      WEWHAWGWGWHVFZWGWGWHVGWQAWGVHVPWGWGWHVISDVJAFVKZWGOZGVKZWGOZVLZVLZWRWTWCL
+      ZWHIZWRWTJLZWRWHIZWTWHIZJLZXCXEXDXFXCXEXDMIZXDXCXDWGMXCWGWCBWRWTWIWLABVCO
+      XBCVMXCWSXAAXBVNZVOZXCWSXAXKVQZVRZQXCXDWGOXJXDPXNXDWGTSRXCWCJWRWTXCJWCAJW
+      CPXBEVMVSVTRXCXIXFXCXGWRXHWTJXCXGWRMIZWRXCWRWGMXLQXCWSXOWRPXLWRWGTSRXCXHW
+      TMIZWTXCWTWGMXMQXCXAXPWTPXMWTWGTSRWAVSRWB $.
+  $}
+
+  ${
+    ghmcnfiroot.1 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    ghmcnfiroot.2 $e |- ( ph -> ran F e. Fin ) $.
+    ghmcnfiroot.3 $e |- ( ph -> ( Base ` G ) C_ ( CC \ { 0 } ) ) $.
+    ghmcnfiroot.4 $e |- ( ph -> x. = ( +g ` G ) ) $.
+    ghmcnfiroot.5 $e |- ( ph -> Y e. ( Base ` G ) ) $.
+    $( A complex character of finite image on a multiplicative group is
+      trivial on powers with exponent the cardinality of the image.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    ghmcnfiroot $p |- ( ph -> ( ( # ` ran F ) e. NN /\ ( F ` ( Y ^ ( # `
+      ran F ) ) ) = 1 ) ) $=
+      ( cfv wcel cexp co c1 wceq cid syl eqid fvresd eqtrd crn chash ghmcnfiord
+      cn simpld cmg cbs cres cgrp cz ccnfld cmgp cc cc0 cdif cress cghm ghmgrp1
+      csn nnnn0d nn0zd mulgcl syl3anc fvi eqcomd ghmcnincl oveq1d fveq2d simprd
+      ghmcnnpow jca ) ABUAUBJZUDKZDVLLMZBJZNOAVMDBJVLLMZNOZABCDEFIUCZUEZAVOVPNA
+      VOVLDCUFJZMZBJVPAVNWABAWAVNAWADPCUGJZUHZJZVLLMZVNAWAWAWCJZWEAWFWAAWFWAPJZ
+      WAAWAWBPACUIKZVLUJKDWBKZWAWBKZABCUKULJUMUNUSUOUPMZUQMKWHECWKBURQZAVLAVLVS
+      UTZVAIWBVTCVLDWBRVTRVBVCZSAWJWGWAOWNWAWBVDQTVEAWCCVLDACWLGHVFIWMVJTAWDDVL
+      LAWDDPJZDADWBPISAWIWODOIDWBVDQTVGTVEVHABCVLDEIWMVJTAVMVQVRVITVK $.
+  $}
+
+  ${
+    ghmcnfipos.1 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    ghmcnfipos.2 $e |- ( ph -> ran F e. Fin ) $.
+    ghmcnfipos.3 $e |- ( ph -> ( Base ` G ) C_ ( CC \ { 0 } ) ) $.
+    ghmcnfipos.4 $e |- ( ph -> x. = ( +g ` G ) ) $.
+    ghmcnfipos.5 $e |- ( ph -> RR+ C_ ( Base ` G ) ) $.
+    ghmcnfipos.6 $e |- ( ph -> X e. RR+ ) $.
+    $( A complex character with finite image is trivial on the positive
+      reals in a multiplicative group containing them.  Take a root of
+      order the size of the image.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    ghmcnfipos $p |- ( ph -> ( F ` X ) = 1 ) $=
+      ( cfv co ce c1 wcel wceq crp cr syl eqtrd clog chash cdiv cexp cmul cc cz
+      crn relogcl cbs sseldd ghmcnfiord simpld nnred nnne0d redivcld recnd nnzd
+      efexp syl2anc eqcomd nncnd divcan2d fveq2d reeflog reefcl cc0 efgt0 elrpd
+      cn clt wbr ghmcnfiroot simprd ) ADBKZDUAKZBUHUBKZUCLZMKZVQUDLZBKZNADVTBAV
+      TDAVTVPMKZDAVTVQVRUELZMKZWBAWDVTAVRUFOVQUGOWDVTPAVRAVPVQADQOZVPROJDUISZAV
+      QAVQVJOZVOVQUDLNPABCDEFAQCUJKZDIJUKULUMZUNAVQWIUOZUPZUQAVQWIURVRVQUSUTVAA
+      WCVPMAVPVQAVPWFUQAVQWIVBWJVCVDTAWEWBDPJDVESTVAVDAWGWANPABCVSEFGHAQWHVSIAV
+      SAVRROZVSROWKVRVFSAWLVGVSVKVLWKVRVHSVIUKVMVNT $.
+  $}
+
+  ${
+    ghmcnficomplex.1 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld )
+      |`s ( CC \ { 0 } ) ) ) ) $.
+    ghmcnficomplex.2 $e |- ( ph -> ran F e. Fin ) $.
+    ghmcnficomplex.3 $e |- ( ph -> ( Base ` G ) C_ ( CC \ { 0 } ) ) $.
+    ghmcnficomplex.4 $e |- ( ph -> x. = ( +g ` G ) ) $.
+    ghmcnficomplex.5 $e |- ( ph -> ( CC \ { 0 } ) C_ ( Base ` G ) ) $.
+    ghmcnficomplex.6 $e |- ( ph -> X e. ( CC \ { 0 } ) ) $.
+    $( A complex character with finite image is trivial on the
+      multiplicative group of nonzero complex numbers.  Take a root of
+      order the size of the image.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    ghmcnficomplex $p |- ( ph -> ( F ` X ) = 1 ) $=
+      ( cfv co ce c1 cc wcel wceq cc0 syl2anc eqtrd clog crn chash cdiv cexp cz
+      cmul wne csn cdif eldifsn sylib simpld simprd logcl cbs sseldd ghmcnfiord
+      wa nncnd nnne0d divcld nnzd efexp eqcomd divcan2d fveq2d eflog efcl efne0
+      cn syl jca sylibr ghmcnfiroot ) ADBKZDUAKZBUBUCKZUDLZMKZVRUELZBKZNADWABAW
+      ADAWAVQMKZDAWAVRVSUGLZMKZWCAWEWAAVSOPZVRUFPWEWAQAVQVRADOPZDRUHZVQOPAWGWHA
+      DORUIUJZPWGWHUSJDORUKULZUMZAWGWHWJUNZDUOSZAVRAVRVKPZVPVRUELNQABCDEFAWICUP
+      KZDIJUQURUMZUTZAVRWPVAZVBZAVRWPVCVSVRVDSVEAWDVQMAVQVRWMWQWRVFVGTAWGWHWCDQ
+      WKWLDVHSTVEVGAWNWBNQABCVTEFGHAWIWOVTIAVTOPZVTRUHZUSVTWIPAWTXAAWFWTWSVSVIV
+      LAWFXAWSVSVJVLVMVTORUKVNUQVOUNT $.
+  $}
+
+  ${
+    ghmcnfireal.1 $e |- ( ph -> F e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    ghmcnfireal.2 $e |- ( ph -> ran F e. Fin ) $.
+    ghmcnfireal.3 $e |- ( ph -> ( RR \ { 0 } ) = ( Base ` G ) ) $.
+    ghmcnfireal.4 $e |- ( ph -> x. = ( +g ` G ) ) $.
+    ghmcnfireal.5 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    $( A finite-image complex character on the nonzero real numbers is
+      determined by its value at minus one.  This value is one or minus
+      one.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 1-Jan-2027.) $)
+    ghmcnfireal $p |- ( ph -> ( ( ( F ` -u 1 ) = 1 \/ ( F ` -u 1 ) = -u 1
+      ) /\ ( F ` X ) = if ( 0 < X , 1 , ( F ` -u 1 ) ) ) ) $=
+      ( c1 cfv wceq cc0 co cmul wcel cr a1i eqtrd adantr vi cneg wo clt wbr cif
+      c2 cexp cplusg cc wne csn cdif cbs wa 1re renegcld neg1ne0 eldifsn sylibr
+      eleqtrd ghmcnval simpld sqvald ghmcnmul eqcomd oveqd neg1mulneg1e1 fveq2d
+      jca wss cv recn ssriv ssdifd eqsstrd crp id rpre rpne0 sseqtrd 0lt1 elrpd
+      syl ghmcnfipos sq1 wb 1cnd sqeqor syl2anc mpbid eleqtrrd sylib simprd 0re
+      lttri2d recnd negcld mulm1d negnegd ccnfld cmgp cress cghm simpr lt0neg1d
+      sseldd crn cfn oveq2d mulridd wn lttrid ioran iffalsed iftrued jaod mpd
+      ex ) AJUBZBKZJLYAXTLUCZDBKZMDUDUEZJYAUFZLZAYAUGUHNZJUGUHNZLZYBAYGJYHAYGJB
+      KZJAYGXTXTCUIKZNZBKZYJAYGYAYAONZYMAYAAYAUJPZYAMUKABCXTEAXTQMULZUMZCUNKZAX
+      TQPZXTMUKZUOXTYQPAYSYTAJJQPAUPRZUQYTAURRVJXTQMUSUTGVAZVBVCZVDAYMYNABCXTXT
+      EUUBUUBVEVFSAYLJBAYLXTXTONZJAYKOXTXTAOYKHVFZVGUUDJLAVHRSVISABCJEFAYRYQUJY
+      PUMZAYQYRGVFAQUJYPQUJVKAUAQUJUAVLZVMVNRVOVPZHAVQYQYRVQYQVKAUAVQYQUUGVQPZU
+      UGQPZUUGMUKZUOUUGYQPUUIUUJUUKUUIUUIUUJUUIVRZUUGVSWDUUIUUIUUKUULUUGVTWDVJU
+      UGQMUSUTVNRGWAZAJUUAMJUDUEAWBRWCWESAYHJYHJLAWFRVFSAYOJUJPYIYBWGUUCAWHYAJW
+      IWJWKADMUDUEZYDUCZYFADMUKZUUOADQPZUUPADYQPUUQUUPUOADYRYQIGWLDQMUSWMZWNADM
+      AUUQUUPUURVCZMQPAWORZWPWKAUUNYFYDAUUNYFAUUNUOZYCYAYEUVAYCYAJONZYAUVAYCYAD
+      UBZBKZONZUVBUVAYCXTUVCYKNZBKUVEUVADUVFBUVAUVFDAUVFDLUUNAUVFUVCUBZDAUVFXTU
+      VCONUVGAYKOXTUVCUUEVGAUVCADADUUSWQZWRWSSADUVHWTSTVFVIUVABCXTUVCABCXAXBKUU
+      FXCNXDNPZUUNETZAXTYRPUUNUUBTUVAVQYRUVCAVQYRVKZUUNUUMTZUVAUVCAUVCQPUUNADUU
+      SUQTUVAUUNMUVCUDUEZAUUNXEZAUUNUVMWGUUNADUUSXFTWKWCZXGVESUVAUVDJYAOUVABCUV
+      CUVJABXHXIPZUUNFTAYRUUFVKZUUNUUHTAOYKLZUUNHTUVLUVOWEXJSUVAYAAYOUUNUUCTXKS
+      UVAYEYAUVAYDJYAUVADMLZXLZYDXLZUVAUVSYDUCXLZUVTUWAUOUVAUUNUWBUVNAUUNUWBWGU
+      UNADMUUSUUTXMTWKUVSYDXNWMWNXOVFSXSAYDYFAYDUOZYCJYEUWCBCDAUVIYDETAUVPYDFTA
+      UVQYDUUHTAUVRYDHTAUVKYDUUMTUWCDAUUQYDUUSTAYDXEZWCWEUWCYEJUWCYDJYAUWDXPVFS
+      XSXQXRVJ $.
+  $}
+
+  ${
+    $d t ph $.
+    $d t A $.
+    $d t C $.
+    $d t F $.
+    $d t G $.
+    $d t V $.
+    $d t X $.
+    ghmcnlog.1 $e |- ( ph -> F e. ( G GrpHom ZZring ) ) $.
+    ghmcnlog.2 $e |- ( ph -> A e. ( Base ` G ) ) $.
+    ghmcnlog.3 $e |- ( ph -> ( F ` A ) = -u 1 ) $.
+    ghmcnlog.4 $e |- ( ph -> V = ( `' F " { ( 0g ` ZZring ) } ) ) $.
+    ghmcnlog.5 $e |- ( ph -> C e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s ( CC
+      \ { 0 } ) ) ) ) $.
+    ghmcnlog.6 $e |- ( ( ph /\ t e. V ) -> ( C ` t ) = 1 ) $.
+    ghmcnlog.7 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    $( A complex character trivial on the kernel of an integer-valued
+      homomorphism is determined by its value on a lift of minus one.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    ghmcnlog $p |- ( ph -> ( C ` X ) = ( ( C ` A ) ^ -u ( F ` X ) ) ) $=
+      ( cfv co wcel cz syl cneg cmg cv cplusg wceq wrex cexp cbs cmpt cima ccnv
+      csn wa czring cghm wf eqid zringbas ghmf ffvelcdmd snidg negnegd eleqtrrd
+      zcnd sneqd jca wfn ffnd elpreima mpbird znegcld ghmzfibpow csubg wss cnsg
+      c0g ghmker nsgsubg eqeltrd subgss elimampt mpbid simpr fveq2d cmul ccnfld
+      wb c1 cmgp cc cc0 cdif adantr cgrp ghmgrp1 mulgcl syl3anc sseldd ghmcnmul
+      cress oveq2d eqtrd wne ghmcnval simpld mulridd ghmcnzpow ex rexlimdva mpd
+      ) AHHEPZUAZBFUBPZQZCUCZFUDPQZUEZCGUFZHDPZBDPXLUGQZUEZAHCFUHPZXPUIZGUJZRXR
+      AHEUKZXLUAZULZUJZYDAHYHRZHYBRZXKYGRZUMZAYJYKOAXKXKULZYGAXKSRXKYMRAYBSHEAE
+      FUNUOQRZYBSEUPIFUNEYBSYBUQZURUSTZOUTZXKSVATAYFXKAXKAXKYQVDVBVEVCVFAEYBVGY
+      IYLWGAYBSEYPVHYBHYGEVITVJABCEFXLGIJKAXKYQVKZLVLVCACYBXPHGYCYBYCUQOAGFVMPZ
+      RGYBVNZAGYEUNVPPZULUJZYSLAUUBFVOPRZUUBYSRAYNUUCIFUNEUUAUUAUQVQTUUBFVRTVSY
+      BGFYOVTTZWAWBAXQYACGAXOGRZUMZXQYAUUFXQUMZXSXPDPZXTUUGHXPDUUFXQWCWDUUFUUHX
+      TUEXQUUFUUHXNDPZXTUUFUUHUUIWHWEQZUUIUUFUUHUUIXODPZWEQUUJUUFDFXNXOADFWFWIP
+      WJWKULWLWTQUOQRUUEMWMZAXNYBRZUUEAFWNRZXLSRBYBRUUMAYNUUNIFUNEWOTYRJYBXMFXL
+      BYOXMUQWPWQWMZUUFGYBXOAYTUUEUUDWMAUUEWCWRWSUUFUUKWHUUIWENXAXBUUFUUIUUFUUI
+      WJRUUIWKXCUUFDFXNUULUUOXDXEXFXBAUUIXTUEUUEADFXLBMJYRXGWMXBWMXBXHXIXJ $.
+  $}
+
+  ${
+    $d t ph $.
+    $d t R $.
+    $d t S $.
+    $d t T $.
+    $d t A $.
+    $d t B $.
+    $d t F $.
+    xpscharres.1 $e |- T = ( R Xs. S ) $.
+    xpscharres.2 $e |- ( ph -> R e. TopGrp ) $.
+    xpscharres.3 $e |- ( ph -> S e. TopGrp ) $.
+    xpscharres.4 $e |- A = ( t e. ( Base ` R ) |-> <. t , ( 0g ` S ) >. ) $.
+    xpscharres.5 $e |- B = ( t e. ( Base ` S ) |-> <. ( 0g ` R ) , t >. ) $.
+    xpscharres.6 $e |- ( ph -> F e. ( T GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    xpscharres.7 $e |- ( ph -> F e. ( ( TopOpen ` T ) Cn ( TopOpen ` CCfld
+      ) ) ) $.
+    xpscharres.8 $e |- ( ph -> ran F e. Fin ) $.
+    $( Restriction of a continuous complex character with finite image to
+      either factor preserves all three properties.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    xpscharres $p |- ( ph -> ( ( ( F o. A ) e. ( R GrpHom ( ( mulGrp `
+      CCfld ) |`s ( CC \ { 0 } ) ) ) /\ ( F o. A ) e. ( ( TopOpen ` R ) Cn
+      ( TopOpen ` CCfld ) ) /\ ran ( F o. A ) e. Fin ) /\ ( ( F o. B ) e.
+      ( S GrpHom ( ( mulGrp ` CCfld ) |`s ( CC \ { 0 } ) ) ) /\ ( F o. B )
+      e. ( ( TopOpen ` S ) Cn ( TopOpen ` CCfld ) ) /\ ran ( F o. B ) e.
+      Fin ) ) ) $=
+      ( cfv co wcel syl2anc ccom ccnfld cmgp cc cc0 csn cdif cress cghm ccn crn
+      ctopn cfn w3a xpsinj1 simpld simprd cnco wss rncoss a1i ssfi 3jca xpsinj2
+      ghmco jca ) AHBUAZEUBUCQUDUEUFUGUHRZUIRSZVGEULQZUBULQZUJRSZVGUKZUMSZUNHCU
+      AZFVHUIRSZVOFULQZVKUJRSZVOUKZUMSZUNAVIVLVNAHGVHUIRSZBEGUIRSZVINAWBBVJGULQ
+      ZUJRSZADEFGBIJKLUOZUPEGVHHBVETAWDHWCVKUJRSZVLAWBWDWEUQOBHVJWCVKURTAHUKZUM
+      SZVMWGUSZVNPWIAHBUTVAWGVMVBTVCAVPVRVTAWACFGUIRSZVPNAWJCVQWCUJRSZADEFGCIJK
+      MVDZUPFGVHHCVETAWKWFVRAWJWKWLUQOCHVQWCVKURTAWHVSWGUSZVTPWMAHCUTVAWGVSVBTV
+      CVF $.
+  $}
+
+  ${
+    $d t ph $.
+    $d t R $.
+    $d t S $.
+    $d t T $.
+    $d t A $.
+    $d t B $.
+    $d t F $.
+    $d t X $.
+    $d t Y $.
+    xpscharpair.1 $e |- T = ( R Xs. S ) $.
+    xpscharpair.2 $e |- ( ph -> R e. TopGrp ) $.
+    xpscharpair.3 $e |- ( ph -> S e. TopGrp ) $.
+    xpscharpair.4 $e |- A = ( t e. ( Base ` R ) |-> <. t , ( 0g ` S ) >. ) $.
+    xpscharpair.5 $e |- B = ( t e. ( Base ` S ) |-> <. ( 0g ` R ) , t >. ) $.
+    xpscharpair.6 $e |- ( ph -> F e. ( T GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    xpscharpair.7 $e |- ( ph -> X e. ( Base ` R ) ) $.
+    xpscharpair.8 $e |- ( ph -> Y e. ( Base ` S ) ) $.
+    $( A complex character on a product evaluates on an ordered pair as
+      the product of its two restrictions.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    xpscharpair $p |- ( ph -> ( F ` <. X , Y >. ) = ( ( ( F o. A ) ` X )
+      x. ( ( F o. B ) ` Y ) ) ) $=
+      ( cfv co cop c0g cmul ccom cplusg ctgp cbs eqid wcel cgrp tgpgrp grpidcld
+      syl grpridd eqeltrd grplidd xpsadd opeq12d eqtrd fveq2d eqcomd cxp xpsbas
+      opelxpd eleqtrd ghmcnmul cghm wf ctopn xpsinj1 simpld ghmf fvco3d cv wceq
+      ccn id eqidd fvmptd3 xpsinj2 oveq12d ) AIJUAZHSZIFUBSZUAZHSZEUBSZJUAZHSZU
+      CTZIHBUDSZJHCUDSZUCTZAWCWEWHGUESZTZHSZWJAWPWCAWOWBHAWOIWGEUESZTZWDJFUESZT
+      ZUAWBAIWDWGJEFWNGWQWSUFUFEUGSZFUGSZKXAUHZXBUHZLMQAXBFWDXDWDUHZAFUFUIFUJUI
+      MFUKUMZULZAXAEWGXCWGUHZAEUFUIEUJUILEUKUMZULZRAWRIXAAXAWQEIWGXCWQUHZXHXIQU
+      NZQUOAWTJXBAXBWSFJWDXDWSUHZXEXFRUPZRUOXKXMWNUHUQAWRIWTJXLXNURUSUTVAAHGWEW
+      HPAWEXAXBVBZGUGSZAIWDXAXBQXGVDAEFGUFUFXAXBKXCXDLMVCZVEZAWHXOXPAWGJXAXBXJR
+      VDXQVEZVFUSAWMWJAWKWFWLWIUCAWKIBSZHSWFAXAXPIHBABEGVGTUIZXAXPBVHAYABEVISGV
+      ISZVPTUIADEFGBKLMNVJVKEGBXAXPXCXPUHZVLUMQVMAXTWEHADIDVNZWDUAWEXABXPNYDIVO
+      ZYDIWDWDYEVQYEWDVRURQXRVSUTUSAWLJCSZHSWIAXBXPJHCACFGVGTUIZXBXPCVHAYGCFVIS
+      YBVPTUIADEFGCKLMOVTVKFGCXBXPXDYCVLUMRVMAYFWHHADJWGYDUAWHXBCXPOYDJVOZWGWGY
+      DJYHWGVRYHVQURRXSVSUTUSWAVAUS $.
+  $}
+
+  ${
+    $d l d e q ph $.
+    $d l d e q Y $.
+    $d l d e q $.
+    $d l d e q B $.
+    $d l d e q I $.
+    $d l d e q W $.
+    $d l d e q X $.
+    $d l d e q $.
+    $d l d e q R $.
+    $d l d e q S $.
+    $d l d e q $.
+    $d l d e q H $.
+    $d l d e q $.
+    $d l d e q $.
+    $d l d e q V $.
+    $d l d e q F $.
+    prdstruncprod.1 $e |- H = ( S Xs_ R ) $.
+    prdstruncprod.2 $e |- ( ph -> I e. W ) $.
+    prdstruncprod.3 $e |- ( ph -> S e. V ) $.
+    prdstruncprod.4 $e |- ( ph -> R : I --> Grp ) $.
+    prdstruncprod.5 $e |- X = ( Base ` H ) $.
+    prdstruncprod.6 $e |- ( ph -> Y e. X ) $.
+    prdstruncprod.7 $e |- ( ph -> B C_ I ) $.
+    prdstruncprod.8 $e |- ( ph -> B e. Fin ) $.
+    prdstruncprod.9 $e |- ( ph -> F e. ( H GrpHom ( ( mulGrp ` CCfld ) |`s
+      ( CC \ { 0 } ) ) ) ) $.
+    $( Factor a complex character of a direct product on a finite
+      truncation into its values on the one-coordinate truncations.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    prdstruncprod $p |- ( ph -> ( F ` ( ( Y |` B ) u. ( ( 0g ` H ) |` ( I
+      \ B ) ) ) ) = prod_ l e. B ( F ` ( ( Y |` { l } ) u. ( ( 0g ` H ) |`
+      ( I \ { l } ) ) ) ) ) $=
+      ( vq vd ve cv cres c0g cfv cdif cun cprod wceq c0 reseq2d difeq2d uneq12d
+      csn id fveq2d prodeq1 eqeq12d res0 a1i dif0 wfn cgrp ffn syl cbs prdsgrpd
+      c1 wf eqid grpidcld eleqtrrd prdsbasfn fnresdm eqtrd ghmcnid prod0 eqcomd
+      0un wss wcel wa co cplusg adantr simpr simpld sstrd wn simprd eldif sylib
+      cmul sseldd prdstruncstep ccnfld cmgp cc cc0 cress cghm prdstrunccl snssd
+      eleqtrd ghmcnmul nfv nfcv cfn ssfi syl2anc wne ghmcnval sneq fprodsplitsn
+      oveq1d ex findcard2d ) AKUBUEZUFZFUGUHZGYAUIZUFZUJZEUHZYAKLUEZUQZUFZYCGYI
+      UIZUFZUJZEUHZLUKZULKUMUFZYCGUMUIZUFZUJZEUHZUMYNLUKZULKUCUEZUFZYCGUUBUIZUF
+      ZUJZEUHZUUBYNLUKZULZKUUBUDUEZUQZUJZUFZYCGUULUIZUFZUJZEUHZUULYNLUKZULZKBUF
+      ZYCGBUIZUFZUJZEUHZBYNLUKZULUBBUCUDYAUMULZYGYTYOUUAUVFYFYSEUVFYBYPYEYRUVFY
+      AUMKUVFURZUNUVFYDYQYCUVFYAUMGUVGUOUNUPUSYAUMYNLUTVAYAUUBULZYGUUGYOUUHUVHY
+      FUUFEUVHYBUUCYEUUEUVHYAUUBKUVHURZUNUVHYDUUDYCUVHYAUUBGUVIUOUNUPUSYAUUBYNL
+      UTVAYAUULULZYGUUQYOUURUVJYFUUPEUVJYBUUMYEUUOUVJYAUULKUVJURZUNUVJYDUUNYCUV
+      JYAUULGUVKUOUNUPUSYAUULYNLUTVAYABULZYGUVDYOUVEUVLYFUVCEUVLYBUUTYEUVBUVLYA
+      BKUVLURZUNUVLYDUVAYCUVLYABGUVMUOUNUPUSYABYNLUTVAAYTVKUUAAYTYCEUHVKAYSYCEA
+      YSUMYCUJZYCAYPUMYRYCYPUMULAKVBVCAYRYCGUFZYCAYQGYCYQGULAGVDVCUNAYCGVEUVOYC
+      ULAJCDYCGHIFMQONAGVFCVLZCGVEPGVFCVGVHAYCFVIUHZJAUVQFYCUVQVMYCVMACDGHIFMNO
+      PVJVNJUVQULZAQVCZVOVPGYCVQVHVRUPUVNYCULAYCWBVCVRUSAEFUAVSVRAUUAVKUUAVKULA
+      YNLVTVCWAVRAUUBBWCZUUJBUUBUIWDZWEZWEZUUIUUSUWCUUIWEZUUQUUHKUUKUFZYCGUUKUI
+      ZUFZUJZEUHZWPWFZUURUWDUUQUUGUWIWPWFZUWJUWCUUQUWKULUUIUWCUUQUUFUWHFWGUHWFZ
+      EUHZUWKUWCUWMUUQUWCUWLUUPEUWCUUBCDFGUUJHIJKMAGIWDZUWBNWHZADHWDZUWBOWHZAUV
+      PUWBPWHZQAKJWDZUWBRWHZUWCUUBBGUWCUVTUWAAUWBWIZWJZABGWCUWBSWHZWKZUWCBGUUJU
+      XCUWCUUJBWDZUUJUUBWDWLZUWCUWAUXEUXFWEUWCUVTUWAUXAWMUUJBUUBWNWOZWJZWQZUWCU
+      XEUXFUXGWMZWRUSWAUWCEFUUFUWHAEFWSWTUHXAXBUQUIXCWFXDWFWDZUWBUAWHZUWCUUFJUV
+      QUWCUUBCDFGHIJKMUWOUWQUWRQUWTUXDXEAUVRUWBUVSWHZXGUWCUWHJUVQUWCUUKCDFGHIJK
+      MUWOUWQUWRQUWTUWCUUJGUXIXFXEUXMXGZXHVRWHUWDUUGUUHUWIWPUWCUUIWIXRVRUWDUURU
+      WJUWCUURUWJULUUIUWCUUBUUJYNUWILBUWCLXILUWIXJUWCBXKWDZUVTUUBXKWDAUXOUWBTWH
+      UXBBUUBXLXMUXHUXJUWCYHUUBWDZWEZYNXAWDYNXBXNUXQEFYMUWCUXKUXPUXLWHUXQYMJUVQ
+      UXQYICDFGHIJKMUWCUWNUXPUWOWHUWCUWPUXPUWQWHUWCUVPUXPUWRWHQUWCUWSUXPUWTWHUX
+      QYHGUXQUUBGYHUWCUUBGWCUXPUXDWHUWCUXPWIWQXFXEUWCUVRUXPUXMWHXGXOWJYHUUJULZY
+      MUWHEUXRYJUWEYLUWGUXRYIUUKKYHUUJXPZUNUXRYKUWFYCUXRYIUUKGUXSUOUNUPUSUWCUWI
+      XAWDUWIXBXNUWCEFUWHUXLUXNXOWJXQWHWAVRXSTXT $.
+  $}
+
+  ${
+    $d p h ph $.
+    $d p h Y $.
+    $d p h I $.
+    $d p h X $.
+    $d p h R $.
+    $d p h S $.
+    $d p h H $.
+    $d p h V $.
+    $d p h W $.
+    $d p h F $.
+    prdscharprod.1 $e |- H = ( S Xs_ R ) $.
+    prdscharprod.2 $e |- ( ph -> I e. W ) $.
+    prdscharprod.3 $e |- ( ph -> S e. V ) $.
+    prdscharprod.4 $e |- ( ph -> R : I --> Grp ) $.
+    prdscharprod.5 $e |- X = ( Base ` H ) $.
+    prdscharprod.6 $e |- ( ph -> Y e. X ) $.
+    prdscharprod.7 $e |- ( ph -> I e. Fin ) $.
+    prdscharprod.8 $e |- ( ph -> F e. ( H GrpHom ( ( mulGrp ` CCfld ) |`s
+      ( CC \ { 0 } ) ) ) ) $.
+    $( Factor a complex character on a finite direct product of groups
+      into the product of its local components.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    prdscharprod $p |- ( ph -> ( F ` Y ) = prod_ p e. I ( F ` ( h e. I |->
+      if ( h = p , ( Y ` p ) , ( 0g ` ( R ` h ) ) ) ) ) ) $=
+      ( cfv cv csn cres c0g cdif cun cprod wceq cif cmpt c0 wfn cgrp wf ffn syl
+      prdsbasfn fnresdm difid a1i reseq2d res0 eqtrd uneq12d fveq2d eqcomd ssid
+      un0 wss prdstruncprod wcel wa adantr simpr prdstruncsn prodeq2dv ) AKEUAZ
+      GKLUBZUCZUDFUEUAZGVTUFUDUGZEUAZLUHZGDGDUBZVSUIVSKUAWEBUAUEUAUJUKZEUAZLUHA
+      VRKGUDZWAGGUFZUDZUGZEUAZWDAWLVRAWKKEAWKKULUGZKAWHKWJULAKGUMWHKUIAJBCKGHIF
+      MQONAGUNBUOZBGUMPGUNBUPUQRURGKUSUQAWJWAULUDZULAWIULWAWIULUIAGUTVAVBWOULUI
+      AWAVCVAVDVEWMKUIAKVIVAVDVFVGAGBCEFGHIJKLMNOPQRGGVJAGVHVASTVKVDAGWCWGLAVSG
+      VLZVMZWBWFEWQBCDFGVSHIJKMAGIVLWPNVNACHVLWPOVNAWNWPPVNQAKJVLWPRVNAWPVOVPVF
+      VQVD $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x G $.
+    $d x H $.
+    $d x Y $.
+    $d x F $.
+    $d x B $.
+    ghmcnquot.1 $e |- H = ( G /s ( G ~QG Y ) ) $.
+    ghmcnquot.2 $e |- F = ( x e. ( Base ` G ) |-> [ x ] ( G ~QG Y ) ) $.
+    ghmcnquot.3 $e |- ( ph -> G e. TopGrp ) $.
+    ghmcnquot.4 $e |- ( ph -> Y e. ( NrmSGrp ` G ) ) $.
+    ghmcnquot.5 $e |- ( ph -> B e. ( G GrpHom ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ) ) $.
+    ghmcnquot.6 $e |- ( ph -> B e. ( ( TopOpen ` G ) Cn ( TopOpen ` CCfld
+      ) ) ) $.
+    ghmcnquot.7 $e |- ( ph -> Y C_ ( `' B " { 1 } ) ) $.
+    $( A continuous complex character trivial on a normal subgroup
+      descends to a continuous character on the quotient.  Composition
+      with the quotient map recovers the original character.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    ghmcnquot $p |- ( ph -> ( ( B o. `' F ) e. ( H GrpHom ( ( mulGrp `
+      CCfld ) |`s ( CC \ { 0 } ) ) ) /\ ( B o. `' F ) e. ( ( TopOpen ` H )
+      Cn ( TopOpen ` CCfld ) ) /\ ( ( B o. `' F ) o. F ) = B ) ) $=
+      ( cfv cc co wcel ccn wceq ccnv ccom ccnfld cmgp cc0 cdif cress cghm ctopn
+      csn cbs wfo w3a cqtop c0g cima wa qustgpmap simpld simp1d crn simp2d forn
+      syl c1 simprd eqsstrrd eqid cnmgpid a1i imaeq2d sseqtrrd ghmfiber eqeltrd
+      sneqd ctopon wf wb ctgp tgptopon cnfldtopon cnfldbas cnfld0 cndrng drngui
+      jca wss unitgrpbas ghmf difss syl2anc qtopcn mpbird oveq1d eleqtrrd 3jca
+      fss ) ACDUAZUBZFUCUDOPUEUJZUFZUGQZUHQRZWSFUIOZUCUIOZSQZRWSDUBZCTZAXCXHAFC
+      EXBDADEFUHQRZEUKOZFUKOZDULZDEUIOZXDSQRZAXIXLXNUMZXDXMDUNQZTZGWRFUOOUJUPZT
+      ZUQZABDEFGHIJKURZUSZUTAXLDVAXKTAXIXLXNYBVBZXJXKDVCVDLAXRCUAZVEUJZUPZYDXBU
+      OOZUJZUPAXRGYFAXQXSAXOXTYAVFZVFNVGAYHYEYDAYGVEYGVETAXBXBVHZVIVJVOVKVLVMZU
+      SZAWSXPXESQZXFAWSYMRZXGXMXESQZRZAXGCYOAXCXHYKVFZMVNAXMXJVPORZXEPVPORZUQXL
+      XKPWSVQZUQYNYPVRAYRYSAEVSRYRJEXMXJXMVHXJVHVTVDYSAXEXEVHWAVJWFAXLYTYCAXKXA
+      WSVQZXAPWGZYTAXCUUAYLFXBWSXKXAXKVHUCXAXBPUCUEWBWCWDWEYJWHWIVDUUBAPWTWJVJX
+      KXAPWSWQWKWFDWSXMXEXJXKPWLWKWMAXDXPXESAXQXSYIUSWNWOYQWP $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x A $.
+    $d x B $.
+    $d x C $.
+    $d x Q $.
+    $d x V $.
+    $d x X $.
+    ghmcnpullmul.1 $e |- ( ph -> A e. ( Q GrpHom ( ( mulGrp ` CCfld ) |`s
+      ( CC \ { 0 } ) ) ) ) $.
+    ghmcnpullmul.2 $e |- ( ph -> B e. ( Q GrpHom ( ( mulGrp ` CCfld ) |`s
+      ( CC \ { 0 } ) ) ) ) $.
+    ghmcnpullmul.3 $e |- ( ph -> C e. ( Q GrpHom ( ( mulGrp ` CCfld ) |`s
+      ( CC \ { 0 } ) ) ) ) $.
+    ghmcnpullmul.4 $e |- ( ph -> V : X -onto-> ( Base ` Q ) ) $.
+    ghmcnpullmul.5 $e |- ( ( ph /\ x e. X ) -> ( C ` ( V ` x ) ) = ( ( A `
+      ( V ` x ) ) x. ( B ` ( V ` x ) ) ) ) $.
+    $( A product identity for complex characters may be checked after
+      pulling back along a surjection.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ghmcnpullmul $p |- ( ph -> C = ( A ( +g ` ( ( ( mulGrp ` CCfld ) |`s (
+      CC \ { 0 } ) ) ^s ( Base ` Q ) ) ) B ) ) $=
+      ( cfv co wcel wf eqid cvv adantr cbs wfo wfn ccnfld cmgp cc cc0 csn cress
+      cdif cpws cplusg w3a ccom wceq cghm ghmf syl ffnd cgrp cabl cnmgpabl fvex
+      a1i ablgrp pwsgrp syl2anc pwselbasr syl3anc pwselbas 3jca cv cmpt fof fco
+      grpcl dffn5 sylib wa cmul simpr fvco3d eqtrd cnex ax-mp cnfldmul mgpplusg
+      difexg ressplusg oveqd ffvelcdmd pwsaddcoord eqcomd mpteq2dva cocanfo ) A
+      HFUANZGUBZEWPUCZCDUDUENZUFUGUHZUJZUIOZWPUKOZULNZOZWPUCZUMEGUNZXEGUNZUOEXE
+      UOAWQWRXFLAWPXBUANZEAEFXBUPOZPWPXIEQZKFXBEWPXIWPRZXIRZUQURZUSAWPXIXEAXIXB
+      WPXCUANZUTXEXCSXCRZXMXORZAXBVAPZXBUTPZXRAXBXBRZVBVDXBVEURZWPSPZAFUAVCVDZA
+      XCUTPZCXOPZDXOPZXEXOPAXSYBYDYAYCXBWPSXCXPVFVGAXIXBWPXOUTCXCSXPXMXQYAYCACX
+      JPWPXICQIFXBCWPXIXLXMUQURVHZAXIXBWPXOUTDXCSXPXMXQYAYCADXJPWPXIDQJFXBDWPXI
+      XLXMUQURVHZXOXDXCCDXQXDRVPVIVJZUSVKAXGBHBVLZXHNZVMZXHAXGBHYJXGNZVMZYLAXGH
+      UCXGYNUOAHXIXGAXKHWPGQZHXIXGQXNAWQYOLHWPGVNURZHWPXIEGVOVGUSBHXGVQVRABHYMY
+      KAYJHPZVSZYMYJGNZXENZYKYRYMYSCNZYSDNZXBULNZOZYTYRYMUUAUUBVTOZUUDYRYMYSENU
+      UEYRHWPYJEGAYOYQYPTZAYQWAZWBMWCYRVTUUCUUAUUBAVTUUCUOZYQUUHAXASPZUUHUFSPUU
+      IWDUFWTSWHWEXAVTWSXBSXTUDVTWSWSRWFWGWIWEVDTWJWCYRYTUUDYRXBWPYSSCDAXSYQYAT
+      AYBYQYCTAYEYQYGTAYFYQYHTYRHWPYJGUUFUUGWKWLWMWCYRYKYTYRHWPYJXEGUUFUUGWBWMW
+      CWNWCAXHYLAXHHUCXHYLUOAHXIXHAWPXIXEQYOHXIXHQYIYPHWPXIXEGVOVGUSBHXHVQVRWMW
+      CHWPGEXEWOVG $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x T $.
+    $d x I $.
+    cnpwsubgone.1 $e |- ( ph -> T e. _V ) $.
+    cnpwsubgone.2 $e |- ( ph -> I e. ( SubGrp ` ( ( ( mulGrp ` CCfld ) |`s
+      ( CC \ { 0 } ) ) ^s T ) ) ) $.
+    $( A subgroup of the direct power of the nonzero complex numbers
+      contains the constant function with value one.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    cnpwsubgone $p |- ( ph -> ( x e. T |-> 1 ) e. I ) $=
+      ( c1 csn cxp cmpt wceq fconstmpt a1i cfv co c0g wcel cvv eqid syl cmgp cc
+      ccnfld cc0 cdif cpws cmnd cgrp cabl cnmgpabl ablgrp grpmnd cnmgpid eqcomi
+      cress pws0g syl2anc csubg subg0cl eqeltrd eqeltrrd ) ACGHIZBCGJZDVBVCKABC
+      GLMAVBUCUANUBUDHUEUOOZCUFOZPNZDAVDUGQZCRQVBVFKAVDUHQZVGAVDUIQZVHVIAVDVDSZ
+      UJMVDUKTVDULTEVDCRVEGVESVDPNGVDVJUMUNUPUQADVEURNQVFDQFDVEVFVFSUSTUTVA $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x T $.
+    $d x I $.
+    $d x F $.
+    $d x H $.
+    cnpwsubgmul.1 $e |- ( ph -> T e. _V ) $.
+    cnpwsubgmul.2 $e |- ( ph -> I e. ( SubGrp ` ( ( ( mulGrp ` CCfld ) |`s
+      ( CC \ { 0 } ) ) ^s T ) ) ) $.
+    cnpwsubgmul.3 $e |- ( ph -> F e. I ) $.
+    cnpwsubgmul.4 $e |- ( ph -> H e. I ) $.
+    $( A subgroup of the direct power of the nonzero complex numbers is
+      closed under pointwise multiplication.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnpwsubgmul $p |- ( ph -> ( x e. T |-> ( ( F ` x ) x. ( H ` x ) ) ) e.
+      I ) $=
+      ( ccnfld cfv cc co cmul cvv eqid wcel a1i adantr cmgp cc0 cdif cress cpws
+      csn cplusg cv cmpt wf wss cbs cgrp cnfldbas cnfld0 cndrng unitgrpbas cabl
+      drngui cnmgpabl ablgrp syl csubg subgss subgcl syl3anc pwselbas difss fss
+      sseldd syl2anc feqmptd simpr pwsaddcoord wceq csubmnd crg cnring unitsubm
+      ax-mp cnfldmul mgpplusg ressplusg eqcomd oveqd eqtrd mpteq2dva eqeltrrd
+      wa ) ADEKUALZMUBUFZUCZUDNZCUENZUGLZNZBCBUHZDLZWQELZONZUIZFAWPBCWQWPLZUIXA
+      ABCMWPACWLWPUJWLMUKZCMWPUJAWLWMCWNULLZUMWPWNPWNQKWLWMMKUBUNUOUPUSZWMQZUQX
+      DQZAWMURRZWMUMRZXHAWMXFUTSWMVAVBZGAFXDWPAFWNVCLRZFXDUKHXDFWNXGVDVBZAXKDFR
+      EFRWPFRHIJWOFWNDEWOQVEVFZVJVGXCAMWKVHSCWLMWPVIVKVLABCXBWTAWQCRZWIZXBWRWSW
+      MUGLZNWTXOWMCWQPDEAXIXNXJTACPRXNGTADXDRXNAFXDDXLIVJTAEXDRXNAFXDEXLJVJTAXN
+      VMVNXOXPOWRWSAXPOVOXNAOXPOXPVOZAWLWJVPLZRZXQKVQRXSVRKWLWJXEWJQZVSVTWLOWJW
+      MXRXFKOWJXTWAWBWCVTSWDTWEWFWGWFXMWH $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y F $.
+    $d x y T $.
+    $d x y I $.
+    cnpwsubgcj.1 $e |- ( ph -> T e. _V ) $.
+    cnpwsubgcj.2 $e |- ( ph -> I e. ( SubGrp ` ( ( ( mulGrp ` CCfld ) |`s
+      ( CC \ { 0 } ) ) ^s T ) ) ) $.
+    cnpwsubgcj.3 $e |- ( ph -> F e. I ) $.
+    cnpwsubgcj.4 $e |- ( ( ph /\ x e. T ) -> ( abs ` ( F ` x ) ) = 1 ) $.
+    $( For a function of modulus one in a subgroup of a direct power of
+      the nonzero complex numbers, conjugation gives the group inverse and
+      hence another member of the subgroup.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cnpwsubgcj $p |- ( ph -> ( * o. F ) e. I ) $=
+      ( cfv cc cc0 co eqid wcel a1i wceq c1 adantr eqtrd vy.tru ccnfld cmgp csn
+      cdif cress cpws cminusg ccj ccom wf wss cbs cgrp cvv cnfld0 cndrng drngui
+      cnfldbas unitgrpbas cnmgpabl ablgrp csubg subgss subginvcl syl2anc sseldd
+      cabl syl pwselbas difss fss ffnd cjf fcod cv cmul cmpt cplusg pwsaddcoord
+      wa simpr csubmnd cnring unitsubm ax-mp cnfldmul mgpplusg ressplusg eqcomd
+      crg oveqd cxp pwsgrp grprinv grpmnd cnmgpid eqcomi pws0g fconstmpt fveq1d
+      c0g cmnd cr eqidd 1re fvmptd3 cexp cabs ffvelcdmda absvalsqd oveq1d cjcld
+      c2 sq1 wne 0ne1 necomd eqnetrd wb abs00 biimprd necon3d mpd mulcand mpbid
+      fvco3d eqfnfvd eqeltrrd ) ADUBUCJZKLUDZUEZUFMZCUGMZUHJZJZUIDUJZEABCYPYQAC
+      KYPACYLYPUKYLKULZCKYPUKAYLYMCYNUMJZUNYPYNUOYNNZUBYLYMKUBLUSUPUQURZYMNZUTZ
+      YSNZAYMVHOZYMUNOZUUEAYMUUBVAPYMVBVIZFAEYSYPAEYNVCJOZEYSULGYSEYNUUDVDVIZAU
+      UHDEOYPEOGHEYNYODYONZVEVFZVGZVJYRAKYKVKPZCYLKYPVLVFZVMACKYQACKKUIDKKUIUKA
+      VNPACYLDUKYRCKDUKZAYLYMCYSUNDYNUOYTUUCUUDUUGFAEYSDUUIHVGZVJUUMCYLKDVLVFZV
+      OVMABVPZCOZWAZUURYPJZUURDJZUIJZUURYQJZUUTUVBUVAVQMZUVBUVCVQMZQUVAUVCQUUTU
+      VERUVFUUTUVEUURUACRVRZJZRUUTUVEUURDYPYNVSJZMZJZUVHUUTUVKUVEUUTUVKUVBUVAYM
+      VSJZMUVEUUTYMCUURUODYPAUUFUUSUUGSACUOOZUUSFSADYSOZUUSUUPSAYPYSOUUSUULSAUU
+      SWBZVTUUTUVLVQUVBUVAAUVLVQQUUSAVQUVLVQUVLQZAYLYJWCJZOZUVPUBWKOUVRWDUBYLYJ
+      UUAYJNZWEWFYLVQYJYMUVQUUBUBVQYJUVSWGWHWIWFPWJSWLTWJUUTUURUVJUVGAUVJUVGQUU
+      SAUVJCRUDWMZUVGAUVJYNXBJZUVTAYNUNOZUVNUVJUWAQAUUFUVMUWBUUGFYMCUOYNYTWNVFU
+      UPYSUVIYNYODUWAUUDUVINUWANUUJWOVFAUVTUWAAYMXCOZUVMUVTUWAQAUUFUWCUUGYMWPVI
+      FYMCUOYNRYTYMXBJRYMUUBWQWRWSVFWJTUVTUVGQAUACRWTPTSXATUUTUAUURRRCUVGXDUVGN
+      UAVPUURQRXEUVOARXDOZUUSUWDAXFPSXGTUUTUVFRUUTUVFRXNXHMZRUUTUVFUVBXIJZXNXHM
+      ZUWEUUTUWGUVFUUTUVBACKUURDUUQXJZXKWJUUTUWFRXNXHIXLTAUWERQZUUSUWIAXOPSTWJT
+      UUTUVAUVCUVBACKUURYPUUNXJUUTUVBUWHXMUWHUUTUWFLXPUVBLXPUUTUWFRLIARLXPUUSAL
+      RLRXPAXQPXRSXSUUTUVBLUWFLUUTUWFLQZUVBLQZUUTUVBKOUWJUWKXTUWHUVBYAVIYBYCYDY
+      EYFUUTUVDUVCUUTCKUURUIDAUUOUUSUUQSUVOYGWJTYHUUKYI $.
+  $}
+
+  ${
+    $d j z ph $.
+    $d j z G $.
+    $d j z I $.
+    $d j z X $.
+    $d j z Y $.
+    ghmcnsep.1 $e |- ( ph -> G e. Grp ) $.
+    ghmcnsep.2 $e |- ( ph -> I C_ ( G GrpHom ( ( mulGrp ` CCfld ) |`s ( CC
+      \ { 0 } ) ) ) ) $.
+    ghmcnsep.3 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    ghmcnsep.4 $e |- ( ph -> Y e. ( Base ` G ) ) $.
+    ghmcnsep.5 $e |- ( ph -> X =/= Y ) $.
+    ghmcnsep.6 $e |- ( ( ph /\ z e. ( Base ` G ) ) -> ( z =/= ( 0g ` G )
+      -> E. j e. I ( j ` z ) =/= 1 ) ) $.
+    $( A family of complex characters separating nonidentity elements from
+      the identity separates every pair of distinct points.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    ghmcnsep $p |- ( ph -> E. j e. I ( j ` X ) =/= ( j ` Y ) ) $=
+      ( cfv co c1 wne wceq wcel eqid csg cv wrex c0g cgrp cbs grpsubeq0 syl3anc
+      wb biimpd necon3d mpd wi neeq1 neeq1d rexbidv imbi12d ralrimiva grpsubcld
+      fveq2 rspcdva wa csn ccnv cima ccnfld cmgp cc0 cdif cress cghm wss adantr
+      simpr sseldd cnmgpid eqcomi ghmeqker wfn ghmf syl ffnd elpreima syld syl6
+      cc wf elsni reximdva ) AFGDUANZOZCUBZNZPQZCEUCZFWLNZGWLNZQZCEUCAWKDUDNZQZ
+      WOAFGQWTLAWKWSFGAWKWSRZFGRZADUESFDUFNZSZGXCSZXAXBUIHJKXCDWJFGWSXCTZWSTWJT
+      ZUGUHUJUKULABUBZWSQZXHWLNZPQZCEUCZUMZWTWOUMBXCWKXHWKRZXIWTXLWOXHWKWSUNXNX
+      KWNCEXNXJWMPXHWKWLUTUOUPUQAXMBXCMURAXCDWJFGXFXGHJKUSVAULAWNWRCEAWLESZVBZW
+      PWQWMPXPWPWQRZWMPVCZSZWMPRXPXQWKXCSZXSVBZXSXPXQWKWLVDXRVEZSZYAXPXQYCXPWLD
+      VFVGNWFVHVCVIVJOZVKOZSZXDXEXQYCUIXPEYEWLAEYEVLXOIVMAXOVNVOZAXDXOJVMAXEXOK
+      VMXCDYDFWLYBWJGPXFYDUDNPYDYDTVPVQYBTXGVRUHUJXPYCYAXPWLXCVSYCYAUIXPXCYDUFN
+      ZWLXPYFXCYHWLWGYGDYDWLXCYHXFYHTVTWAWBXCWKXRWLWCWAUJWDXTXSVNWEWMPWHWEUKWIU
+      L $.
   $}
 
   ${

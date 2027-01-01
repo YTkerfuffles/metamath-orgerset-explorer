@@ -38946,6 +38946,23 @@ $( Multiplication of extended real numbers. $)
   $}
 
   ${
+    xmul4d.1 $e |- ( ph -> A e. RR* ) $.
+    xmul4d.2 $e |- ( ph -> B e. RR* ) $.
+    xmul4d.3 $e |- ( ph -> C e. RR* ) $.
+    xmul4d.4 $e |- ( ph -> D e. RR* ) $.
+    $( Interchange the middle factors in a product of four extended reals.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    xmul4d $p |- ( ph -> ( ( A *e B ) *e ( C *e D ) ) = ( ( A *e C ) *e (
+      B *e D ) ) ) $=
+      ( cxmu co cxr wcel wceq xmulcl syl2anc xmulass syl3anc eqcomd eqtrd
+      xmulcom oveq1d oveq2d ) ABCJKDEJKZJKZBDCEJKZJKZJKZBDJKUFJKZAUEBCUDJKZJKZU
+      HABLMZCLMZUDLMZUEUKNFGADLMZELMZUNHIDEOPBCUDQRAUJUGBJAUJDCJKZEJKZUGAUJCDJK
+      ZEJKZURAUTUJAUMUOUPUTUJNGHICDEQRSAUSUQEJAUMUOUSUQNGHCDUAPUBTAUOUMUPURUGNH
+      GIDCEQRTUCTAUIUHAULUOUFLMZUIUHNFHAUMUPVAGICEOPBDUFQRST $.
+  $}
+
+  ${
     $( Extended real version of ~ lemul1a .  (Contributed by Mario
        Carneiro, 20-Aug-2015.) $)
     xlemul1a $p |- ( ( ( A e. RR* /\ B e. RR* /\ ( C e. RR* /\ 0 <_ C ) ) /\ A
@@ -41377,6 +41394,24 @@ $)
        (Contributed by Glauco Siliprandi, 2-Jan-2022.) $)
     max2d $p |- ( ph -> B <_ if ( A <_ B , B , A ) ) $=
     ( cr wcel cle wbr cif max2 syl2anc ) ABFGCFGCBCHICBJHIDEBCKL $.
+  $}
+
+  ${
+    max1prod.1 $e |- ( ph -> A e. RR ) $.
+    max1prod.2 $e |- ( ph -> B e. RR ) $.
+    $( Replacing each of two real numbers below one by one makes their
+      product an upper bound for one and both numbers.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    max1prod $p |- ( ph -> ( 1 <_ ( if ( A <_ 1 , 1 , A ) x. if ( B <_ 1 ,
+      1 , B ) ) /\ A <_ ( if ( A <_ 1 , 1 , A ) x. if ( B <_ 1 , 1 , B ) )
+      /\ B <_ ( if ( A <_ 1 , 1 , A ) x. if ( B <_ 1 , 1 , B ) ) ) ) $=
+      ( c1 cle wbr cif cmul co cr wcel a1i ifcld syl2anc max2 cc0 letrd max1
+      1re remulcl 0re 0le1 lemulge11d lemulge12d 3jca ) AFBFGHZFBIZCFGHZFCIZJKZ
+      GHBULGHCULGHAFUIULFLMZAUANZAUHFBLUNDOZAUILMUKLMULLMUOAUJFCLUNEOZUIUKUBPZA
+      BLMZUMFUIGHDUNBFQPZAUIUKUOUPARFUIRLMAUCNZUNUORFGHAUDNZUSSACLMZUMFUKGHEUNC
+      FQPZUEZSABUIULDUOUQAURUMBUIGHDUNBFTPVDSACUKULEUPUQAVBUMCUKGHEUNCFTPAUKUIU
+      PUOARFUKUTUNUPVAVCSUSUFSUG $.
   $}
 
   ${
@@ -67810,6 +67845,32 @@ $)
     XBWDAKDZWJXBAUQZAWIURUSUTZXEXFWICDZQAIJZXCWDXFWJXGRWJXIWDWIVAVBWDXJWJAV
     ERAWIVCPVDSWOVFVGWNFWOTJZXAWGMZWNAWIWDWJXFWHXGOWTWDWJFATJWHAVHOVIWNXKXA
     VJXLWNFWOWNVPWJWDXBWHXHSVKXAWGVLVMVQVNVOVRVSVTWAWB $.
+  $}
+
+  ${
+    nnexpinvcube.1 $e |- ( ph -> A e. NN ) $.
+    nnexpinvcube.2 $e |- ( ph -> N e. NN0 ) $.
+    nnexpinvcube.3 $e |- ( ph -> H e. CC ) $.
+    $( Weighting a geometric progression by the inverse cubes of its
+      powers gives a progression with reciprocal square ratio.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    nnexpinvcube $p |- ( ph -> ( ( 1 / ( ( A ^ N ) ^ 3 ) ) x. ( ( A ^ N )
+      x. H ) ) = ( H x. ( ( 1 / ( A ^ 2 ) ) ^ N ) ) ) $=
+      ( c1 cexp co c3 cdiv cmul c2 wcel cn syl cc eqtrd oveq2d crp nnexpcl 3nn0
+      cr cn0 syl2anc nnrp rpreccl rpre recnd nncn mulassd eqcomd mulcld mulcomd
+      a1i 1cnd cc0 wne nnne0 div23d caddc wceq 2p1e3 2nn0 1nn0 expadd divcan5rd
+      syl3anc exp1 expmul nn0cnd cz nn0z exprecd ) AHBDIJZKIJZLJZVPCMJMJZCVRVPM
+      JZMJZCHBNIJZLJDIJZMJAVSVTCMJZWAAWDVSAVRVPCAVRAVRUAOZVRUDOAVQUAOZWEAVQPOZW
+      FAVPPOZKUEOZWGABPOZDUEOZWHEFBDUBUFZWIAUCUPVPKUBUFZVQUGQVQUHQVRUIQUJZAWHVP
+      ROZWLVPUKQZGULUMAVTCAVRVPWNWPUNGUOSAVTWCCMAVTHWBDIJZLJZWCAVTHVPNIJZLJZWRA
+      VTHVPMJZWSVPMJZLJZWTAVTXAVQLJZXCAXDVTAHVPVQAUQZWPAWGVQROWMVQUKQAWGVQURUSW
+      MVQUTQVAUMAVQXBXALAVQWSVPHIJZMJZXBAVQVPNHVBJZIJZXGAXIVQAXHKVPIXHKVCAVDUPT
+      UMAWONUEOZHUEOZXIXGVCWPXJAVEUPZXKAVFUPVPNHVGVISAXFVPWSMAWOXFVPVCWPVPVJQTS
+      TSAHWSVPXEAWSPOZWSROAWHXJXMWLXLVPNUBUFZWSUKQWPAXMWSURUSXNWSUTQAWHVPURUSWL
+      VPUTQVHSAWSWQHLAWSBNDMJZIJZWQAWSBDNMJZIJZXPAXRWSABROZWKXJXRWSVCAWJXSEBUKQ
+      ZFXLBDNVKVIUMAXQXOBIADNADFVLANXLVLUOTSAXSXJWKXPWQVCXTXLFBNDVKVISTSAWCWRAW
+      BDAWBPOZWBROAWJXJYAEXLBNUBUFZWBUKQAYAWBURUSYBWBUTQAWKDVMOFDVNQVOUMSTS $.
   $}
 
   ${
@@ -95500,6 +95561,49 @@ $( Plus-or-minus symbol (for comments only) $)
   $}
 
   ${
+    $d x a f c ph $.
+    $d x a f c S $.
+    $d x a f c W $.
+    $d x a f c F $.
+    fnfamub.1 $e |- ( ph -> A. a e. S E. c e. RR+ A. f e. a A. x e. W (
+      abs ` ( f ` x ) ) <_ c ) $.
+    fnfamub.2 $e |- ( ph -> F e. U. S ) $.
+    $( A member of the union of uniformly bounded families is bounded.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    fnfamub $p |- ( ph -> E. c e. RR+ A. x e. W ( abs ` ( F ` x ) ) <_ c ) $=
+      ( cv wcel wrex cfv cabs cle wral crp wa adantr cuni eluni2 sylib r19.21bi
+      wceq id fveq1d fveq2d breq1d ralbidv simpr rspcdva ex reximdva rexlimdva2
+      wbr mpd ) AEGKZLZGDMZBKZENZONZHKZPUPZBFQZHRMZAEDUALUTJGEDUBUCAUSVGGDAURDL
+      SZUSSZVACKZNZONZVDPUPZBFQZCURQZHRMZVGVHVPUSAVPGDIUDTVIVOVFHRVIVDRLZSZVOVF
+      VRVOSVNVFCUREVJEUEZVMVEBFVSVLVCVDPVSVKVBOVSVAVJEVSUFUGUHUIUJVRVOUKVRUSVOV
+      IUSVQVHUSUKTTULUMUNUQUOUQ $.
+  $}
+
+  ${
+    $d x a f c ph $.
+    $d x a f c S $.
+    $d x a f c W $.
+    $d x a f c F $.
+    $d x a f c N $.
+    fnfamrapid.1 $e |- ( ph -> A. a e. S E. c e. RR+ A. f e. a A. x e. W (
+      ( ( abs ` x ) ^ N ) x. ( abs ` ( f ` x ) ) ) <_ c ) $.
+    fnfamrapid.2 $e |- ( ph -> F e. U. S ) $.
+    $( Pass a uniform weighted bound on each family to a member of their
+      union.  Prepared with AI assistance from OpenAI Codex.  (Contributed
+      by Owen Orger, 1-Jan-2027.) $)
+    fnfamrapid $p |- ( ph -> E. c e. RR+ A. x e. W ( ( ( abs ` x ) ^ N )
+      x. ( abs ` ( F ` x ) ) ) <_ c ) $=
+      ( cv wcel wrex cabs cfv co crp wa eqidd cexp cmul cle wbr wral cuni sylib
+      eluni2 r19.21bi adantr id fveq12d oveq12d breq12d raleqbidv simpr rspcdva
+      wceq ex reximdva mpd rexlimdva2 ) AEHLZMZHDNZBLZOPFUAQZVFEPZOPZUBQZILZUCU
+      DZBGUEZIRNZAEDUFMVEKHEDUHUGAVDVNHDAVCDMSZVDSZVGVFCLZPZOPZUBQZVKUCUDZBGUEZ
+      CVCUEZIRNZVNVOWDVDAWDHDJUIUJVPWCVMIRVPVKRMZSZWCVMWFWCSWBVMCVCEVQEURZWAVLB
+      GGWGGTWGVTVJVKVKUCWGVGVGVSVIUBWGVGTWGVRVHOOWGOTWGVFVFVQEWGUKWGVFTULULUMWG
+      VKTUNUOWFWCUPWFVDWCVPVDWEVOVDUPUJUJUQUSUTVAVBVA $.
+  $}
+
+  ${
     sqrtcld.h1 $e |- ( ph -> A e. CC ) $.
     $( Closure of the square root function over the complex numbers.
        (Contributed by Mario Carneiro, 29-May-2016.) $)
@@ -96459,6 +96563,60 @@ $( Plus-or-minus symbol (for comments only) $)
   $=
     ( cc wcel caddc co cabs cfv cle wbr abstri syl2anc ) ABFGCFGBCHIJKBJKCJ
     KHILMDEBCNO $.
+  $}
+
+  ${
+    absmax1add.1 $e |- ( ph -> A e. CC ) $.
+    absmax1add.2 $e |- ( ph -> B e. CC ) $.
+    $( The maximum of one and the absolute value of a sum is bounded by
+      twice the product of the corresponding maxima.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    absmax1add $p |- ( ph -> if ( ( abs ` ( A + B ) ) <_ 1 , 1 , ( abs ` (
+      A + B ) ) ) <_ ( 2 x. ( if ( ( abs ` A ) <_ 1 , 1 , ( abs ` A ) ) x.
+      if ( ( abs ` B ) <_ 1 , 1 , ( abs ` B ) ) ) ) ) $=
+      ( caddc co cabs cfv c1 cle wbr cif c2 cc wcel cr syl2anc syl a1i wa addcl
+      abscl readdcl 2re 1re ifcld remulcl abstri max1prod simp2d simp3d le2addd
+      cmul wceq recn 2times breqtrrd simp1d cc0 0re 0le1 1le2 lemulge12d jca wb
+      letrd maxle syl3anc mpbird ) ABCFGZHIZJKLJVLMNBHIZJKLZJVMMZCHIZJKLZJVPMZU
+      NGZUNGZKLZVLVTKLZJVTKLZUAZAWBWCAVLVMVPFGZVTAVKOPZVLQPZABOPZCOPZWFDEBCUBRV
+      KUCSZAVMQPZVPQPZWEQPAWHWKDBUCSZAWIWLECUCSZVMVPUDRANQPZVSQPZVTQPZWOAUETZAV
+      OQPVRQPWPAVNJVMQJQPZAUFTZWMUGAVQJVPQWTWNUGVOVRUHRZNVSUHRZAWHWIVLWEKLDEBCU
+      IRAWEVSVSFGZVTKAVMVPVSVSWMWNXAXAAJVSKLZVMVSKLZVPVSKLZAVMVPWMWNUJZUKAXDXEX
+      FXGULUMAVSOPZVTXCUOAWPXHXAVSUPSVSUQSURVGAJVSVTWTXAXBAXDXEXFXGUSZAVSNXAWRA
+      UTJVSUTQPAVATWTXAUTJKLAVBTXIVGJNKLAVCTVDVGVEAWGWSWQWAWDVFWJWTXBVLJVTVHVIV
+      J $.
+  $}
+
+  ${
+    absmax1subpow.1 $e |- ( ph -> A e. CC ) $.
+    absmax1subpow.2 $e |- ( ph -> B e. CC ) $.
+    absmax1subpow.3 $e |- ( ph -> N e. NN0 ) $.
+    $( Bound the N-th power of the maximum of one and the absolute value
+      of a difference using the corresponding factors at its two
+      arguments.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    absmax1subpow $p |- ( ph -> ( if ( ( abs ` ( A - B ) ) <_ 1 , 1 , (
+      abs ` ( A - B ) ) ) ^ N ) <_ ( ( ( 2 ^ N ) x. ( if ( ( abs ` B ) <_
+      1 , 1 , ( abs ` B ) ) ^ N ) ) x. ( if ( ( abs ` A ) <_ 1 , 1 , ( abs
+      ` A ) ) ^ N ) ) ) $=
+      ( co cabs cfv c1 cle wbr cexp c2 cmul wcel cr cc0 rpcnd cif crp wa subcld
+      cmin clt 1re a1i abscld ifcld 0re 0lt1 max2 syl2anc ltletrd jca elrp rpre
+      sylibr syl 2rp rpmulcld rpge0 cneg caddc cc negsub fveq2d breq1d ifbieq2d
+      negcld absmax1add eqbrtrrd absneg oveq2d breqtrd leexp1ad 2cn mulexpd cn0
+      wceq cz nn0z rpexpcld mulcomd eqtrd mulassd eqcomd ) ABCUEHZIJZKLMZKWJUAZ
+      DNHOBIJZKLMZKWMUAZCIJZKLMZKWPUAZPHZPHZDNHZODNHZWRDNHZPHWODNHZPHZLAWLWTDAW
+      LUBQZWLRQZAXGSWLUFMZUCXFAXGXHAWKKWJRKRQZAUGUHZAWIABCEFUDUIZUJZASKWLSRQAUK
+      UHZXJXLSKUFMAULUHZAWJRQXIKWLLMXKXJWJKUMUNUOUPWLUQUSZWLURUTAWTUBQWTRQAOWSO
+      UBQAVAUHZAWOWRAWORQZSWOUFMZUCWOUBQAXQXRAWNKWMRXJABEUIZUJZASKWOXMXJXTXNAWM
+      RQXIKWOLMXSXJWMKUMUNUOUPWOUQUSZAWRRQZSWRUFMZUCWRUBQAYBYCAWQKWPRXJACFUIZUJ
+      ZASKWRXMXJYEXNAWPRQXIKWRLMYDXJWPKUMUNUOUPWRUQUSZVBZVBWTURUTGAXFSWLLMXOWLV
+      CUTAWLOWOCVDZIJZKLMZKYIUAZPHZPHZWTLABYHVEHZIJZKLMZKYOUAWLYMLAYPWKYOWJKAYO
+      WJKLAYNWIIABVFQCVFQZYNWIWAEFBCVGUNVHZVIYRVJABYHEACFVKVLVMAYLWSOPAYKWRWOPA
+      YJWQYIWPKAYIWPKLAYQYIWPWAFCVNUTZVIYSVJVOVOVPVQAXAXBXCXDPHZPHZXEAXAXBWSDNH
+      ZPHUUAAOWSDOVFQAVRUHAWSYGTGVSAUUBYTXBPAUUBXDXCPHYTAWOWRDAWOYATAWRYFTGVSAX
+      DXCAXDAWODYAADVTQDWBQGDWCUTZWDTZAXCAWRDYFUUCWDTZWEWFVOWFAXEUUAAXBXCXDAXBA
+      ODXPUUCWDTUUEUUDWGWHWFVP $.
   $}
 
   ${
@@ -98766,6 +98924,67 @@ $( Explicit formula for the complex square root in terms of the
     rpabsid $p |- ( R e. RR+ -> ( abs ` R ) = R ) $=
     ( crp wcel cr cc0 cle wbr cabs cfv wceq rpre rpge0 absid syl2anc ) ABCA
     DCEAFGAHIAJAKALAMN $.
+  $}
+
+  ${
+    $d x ph $.
+    $d x F $.
+    $d x X $.
+    fnrpabs.1 $e |- ( ph -> F : X --> RR+ ) $.
+    $( Taking absolute values preserves a positive function.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    fnrpabs $p |- ( ph -> ( abs o. F ) = F ) $=
+      ( vx.wal cabs ccom cr cc wf absf a1i crp wss rpsscn fss syl2anc ffnd wcel
+      cfv fcod cv adantr simpr fvco3d wceq ffvelcdmda rpabsid syl eqtrd eqfnfvd
+      wa ) AECFBGZBACHUMACIHFBIHFJAKLACMBJMINZCIBJZDUNAOLCMIBPQZUARACMBDRAEUBZC
+      SZULZUQUMTUQBTZFTZUTUSCIUQFBAUOURUPUCAURUDUEUSUTMSVAUTUFACMUQBDUGUTUHUIUJ
+      UK $.
+  $}
+
+  ${
+    $d x k ph $.
+    $d x k F $.
+    $d x k X $.
+    fnge0abs.1 $e |- ( ph -> F : X --> ( 0 [,) +oo ) ) $.
+    $( Taking absolute values preserves a nonnegative real function.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    fnge0abs $p |- ( ph -> ( abs o. F ) = F ) $=
+      ( vx.wal vk cabs cr cc wf a1i wss cc0 cpnf wcel syl2anc fss cv wa cfv cxr
+      ccom absf cico co 0re pnfxr icossre simpr recnd ex ssrdv fcod ffnd adantr
+      fvco3d cle wbr ffvelcdmda elicopnf syl mpbid simpld simprd absidd eqfnfvd
+      wb eqtrd ) AECGBUBZBACHVIACIHGBIHGJAUCKACHBJZHILCIBJZACMNUDUEZBJVLHLZVJDA
+      MHOZNUAOZVMVNAUFKZVOAUGKMNUHPCVLHBQPAFHIAFRZHOZVQIOAVRSVQAVRUIUJUKULCHIBQ
+      PZUMUNACVLBDUNAERZCOZSZVTVITVTBTZGTWCWBCIVTGBAVKWAVSUOAWAUIUPWBWCWBWCHOZM
+      WCUQURZWBWCVLOZWDWESZACVLVTBDUSWBVNWFWGVGAVNWAVPUOMWCUTVAVBZVCWBWDWEWHVDV
+      EVHVF $.
+  $}
+
+  ${
+    rpinvcubebd.1 $e |- ( ph -> A e. RR+ ) $.
+    rpinvcubebd.2 $e |- ( ph -> N e. NN ) $.
+    rpinvcubebd.3 $e |- ( ph -> M e. NN0 ) $.
+    rpinvcubebd.4 $e |- ( ph -> M <_ 3 ) $.
+    rpinvcubebd.5 $e |- ( ph -> 1 <_ A ) $.
+    $( A reciprocal cube of a positive power of a real number at least one
+      absorbs every power of degree at most three.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    rpinvcubebd $p |- ( ph -> ( ( A ^ M ) x. ( abs ` ( 1 / ( ( A ^ N ) ^ 3
+      ) ) ) ) <_ 1 ) $=
+      ( cexp co c1 c3 cle crp wcel syl wbr cr rpre cdiv cabs cfv cmul cn0 cz cn
+      wceq nnnn0 nn0z rpexpcld 3nn0 a1i rpreccl rpabsid oveq2d w3a cuz 3z eluz2
+      3jca sylibr leexp2ad cc0 rpge0 cc rpcnd exp1 eqcomd 1z nnz nnge1 leexp1ad
+      eqbrtrd letrd wne rpne0 recrec syl2anc breqtrrd 1re lemuldivd mpbird ) AB
+      CJKZLBDJKZMJKZUAKZUBUCZUDKWDWGUDKZLNAWHWGWDUDAWGOPZWHWGUHAWFOPZWJAWEMABDE
+      ADUEPZDUFPZADUGPZWLFDUIQDUJQUKZAMUEPZMUFPZWPAULUMZMUJQZUKZWFUNQZWGUOQUPAW
+      ILNRWDLWGUAKZNRAWDWFXBNAWDBMJKZWFAWDOPWDSPABCEACUEPCUFPZGCUJQZUKWDTQZAXCO
+      PXCSPABMEWSUKXCTQAWKWFSPWTWFTQABCMABOPZBSPEBTQZIAXDWQCMNRZUQMCURUCPAXDWQX
+      IXEWQAUSUMHVACMUTVBVCABWEMXHAWEOPWESPWOWETQWRAXGVDBNREBVEQABBLJKZWENAXJBA
+      BVFPXJBUHABEVGBVHQVIABLDXHIALUFPZWMLDNRZUQDLURUCPAXKWMXLXKAVJUMAWNWMFDVKQ
+      AWNXLFDVLQVALDUTVBVCVNVMVOAWFVFPWFVDVPZXBWFUHAWFWTVGAWKXMWTWFVQQWFVRVSVTA
+      WDLWGXFLSPAWAUMXAWBWCVN $.
   $}
 
 
@@ -115780,6 +115999,28 @@ $( Indicate that "k" is not bound in "A" in the definition of csu. $)
   $}
 
   ${
+    $d r ph $.
+    $d r D $.
+    fsumfloorerr.1 $e |- ( ph -> D e. Fin ) $.
+    fsumfloorerr.2 $e |- ( ( ph /\ r e. D ) -> A e. CC ) $.
+    fsumfloorerr.3 $e |- ( ( ph /\ r e. D ) -> B e. RR ) $.
+    $( Rounding down real coefficients changes a finite linear combination
+      of complex numbers by at most the sum of their absolute values.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    fsumfloorerr $p |- ( ph -> ( abs ` ( sum_ r e. D ( A x. B ) - sum_ r
+      e. D ( ( |_ ` B ) x. A ) ) ) <_ sum_ r e. D ( abs ` A ) ) $=
+      ( cfv cmin co cmul csu cabs cle wcel recnd eqtrd mulcld c1 cfl cv wa zred
+      subdid mulcomd oveq2d sumeq2dv fsumsub fveq2d cr 1re a1i resubcld cc0 wbr
+      flcld fracge0 syl absidd fracle1 eqbrtrd fsumwabs abscld fsumrecl mulridd
+      breqtrd eqbrtrrd ) ADBCCUAIZJKZLKZEMZNIZDBCLKZEMDVIBLKZEMJKZNIDBNIZEMZOAV
+      LVPNAVLDVNVOJKZEMVPADVKVSEAEUBDPUCZVKVNBVILKZJKVSVTBCVIGVTCHQZVTVIVTVIVTC
+      HUQUDZQZUEVTWAVOVNJVTBVIGWDUFUGRUHADVNVOEFVTBCGWBSVTVIBWDGSUIRUJAVMVRTLKV
+      ROAEVJDBTFTUKPAULUMGVTVJVTCVIHWCUNZQVTVJNIVJTOVTVJWEVTCUKPZUOVJOUPHCURUSU
+      TVTWFVJTOUPHCVAUSVBVCAVRAVRADVQEFVTBGVDVEQVFVGVH $.
+  $}
+
+  ${
     $d ph i $.
     $d I i $.
     $d X i $.
@@ -126319,6 +126560,107 @@ $)
   $}
 
   ${
+    $d k ph $.
+    $d k I $.
+    $d j I $.
+    $d j k $.
+    $d k A $.
+    $d k C $.
+    $d k E $.
+    $d j B $.
+    $d j D $.
+    $d j F $.
+    fprodnononemul.1 $e |- ( j = k -> A = B ) $.
+    fprodnononemul.2 $e |- ( j = k -> C = D ) $.
+    fprodnononemul.3 $e |- ( j = k -> E = F ) $.
+    fprodnononemul.4 $e |- ( ( ph /\ k e. I ) -> B e. CC ) $.
+    fprodnononemul.5 $e |- ( ( ph /\ k e. I ) -> D e. CC ) $.
+    fprodnononemul.6 $e |- ( ( ph /\ k e. I ) -> F = ( B x. D ) ) $.
+    fprodnononemul.7 $e |- ( ph -> { j e. I | A =/= 1 } e. Fin ) $.
+    fprodnononemul.8 $e |- ( ph -> { j e. I | C =/= 1 } e. Fin ) $.
+    $( Multiply two families with finite multiplicative support.  Each
+      product is taken over the indices at which its own factor differs
+      from one.  The factors may vanish.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    fprodnononemul $p |- ( ph -> ( { j e. I | E =/= 1 } e. Fin /\ prod_ k
+      e. { j e. I | E =/= 1 } F = ( prod_ k e. { j e. I | A =/= 1 } B x.
+      prod_ k e. { j e. I | C =/= 1 } D ) ) ) $=
+      ( c1 wcel wne crab cfn cprod cmul co wceq cun wss ssrab2 a1i unfi syl2anc
+      unssd cv wa cc sselda syldan mulcld eqeltrd cdif simpr eldifad wn eldifbd
+      ssun1 adantr sseldd mtand neeq1d elrabd nne sylib ssun2 oveq12d eqtrd 1re
+      cr recnd mullidd fprodnonone simpld simprd prodeq2dv fprodmul eqcomd jca
+      ) AHSUAFJUBZUCTZWIIGUDZBSUAZFJUBZCGUDZDSUAZFJUBZEGUDZUEUFZUGAWJWKWMWPUHZI
+      GUDZUGZAWSHIFGJAWMWPJWMJUIAWLFJUJUKWPJUIAWOFJUJUKUNZAWMUCTZWPUCTZWSUCTQRW
+      MWPULUMZMAGUOZWSTZUPZICEUEUFZUQAXGXFJTZIXIUGZAWSJXFXBURZPUSZXHCEAXGXJCUQT
+      XLNUSZAXGXJEUQTXLOUSZUTVAAXFJWSVBTZUPZISSUEUFZSXQIXIXRAXPXJXKXQXFJWSAXPVC
+      ZVDZPUSXQCSESUEXQCSUAZVECSUGXQYAXFWMTZXQYBXGXQXFJWSXSVFZXQYBUPWMWSXFXQWMW
+      SUIZYBAYDXPYDAWMWPVGUKVHVHXQYBVCVIVJXQYAUPWLYAFXFJFUOXFUGZBCSKVKXQXJYAXTV
+      HXQYAVCVLVJCSVMVNZXQESUAZVEESUGXQYGXFWPTZXQYHXGYCXQYHUPWPWSXFXQWPWSUIZYHA
+      YIXPYIAWPWMVOUKVHVHXQYHVCVIVJXQYGUPWOYGFXFJYEDESLVKXQXJYGXTVHXQYGVCVLVJES
+      VMVNZVPVQAXRSUGXPASASSVSTAVRUKVTWAVHVQWBZWCAWKWSCGUDZWSEGUDZUEUFZWRAWKWSX
+      IGUDZYNAWKWTYOAWJXAYKWDAWSIXIGXMWEVQAWSCEGXEXNXOWFVQAWRYNAWNYLWQYMUEAXCWN
+      YLUGAWSBCFGJXBXEKXNYFWBWDAXDWQYMUGAWSDEFGJXBXELXOYJWBWDVPWGVQWH $.
+  $}
+
+  ${
+    $d k ph $.
+    $d k A $.
+    fprodxmul.1 $e |- ( ph -> A e. Fin ) $.
+    fprodxmul.2 $e |- ( ( ph /\ k e. A ) -> B e. RR+ ) $.
+    fprodxmul.3 $e |- ( ( ph /\ k e. A ) -> C e. RR+ ) $.
+    $( Factor a finite product of extended real products of positive real
+      numbers.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    fprodxmul $p |- ( ph -> prod_ k e. A ( B *e C ) = ( prod_ k e. A B *e
+      prod_ k e. A C ) ) $=
+      ( cxmu co cprod cmul wcel cr wceq rpred rexmul syl2anc rpcnd eqtrd eqcomd
+      cv wa prodeq2dv fprodmul fprodrpcl ) ABCDIJZEKZBCEKZBDEKZLJZUIUJIJZAUHBCD
+      LJZEKUKABUGUMEAEUBBMUCZCNMDNMUGUMOUNCGPUNDHPCDQRUDABCDEFUNCGSUNDHSUETAULU
+      KAUINMUJNMULUKOAUIABCEFGUFPAUJABDEFHUFPUIUJQRUAT $.
+  $}
+
+  ${
+    $d k i x ph $.
+    $d k i x A $.
+    $d k i x B $.
+    $d k i x Y $.
+    $d k i x I $.
+    $d k i x W $.
+    $d k i x X $.
+    $d k i x M $.
+    $d k i x N $.
+    $d k i x F $.
+    ixpmapscale.1 $e |- ( ph -> F : X --> X ) $.
+    ixpmapscale.2 $e |- ( ph -> X C_ X_ i e. I ( W ` i ) ) $.
+    ixpmapscale.3 $e |- ( ph -> X_ i e. I ( Y ` i ) C_ X ) $.
+    ixpmapscale.4 $e |- ( ( ( ph /\ x e. X ) /\ i e. I ) -> ( ( ( F ` x )
+      ` i ) e. ( A ` i ) <-> ( x ` i ) e. ( Y ` i ) ) ) $.
+    ixpmapscale.5 $e |- ( ph -> B e. Fin ) $.
+    ixpmapscale.6 $e |- ( ph -> ( N ` X_ i e. I ( A ` i ) ) = prod_ k e. B
+      ( ( M ` k ) ` ( A ` k ) ) ) $.
+    ixpmapscale.7 $e |- ( ph -> ( N ` X_ i e. I ( Y ` i ) ) = prod_ k e. B
+      ( ( M ` k ) ` ( Y ` k ) ) ) $.
+    ixpmapscale.8 $e |- ( ( ph /\ k e. B ) -> ( ( M ` k ) ` ( A ` k ) ) e.
+      RR+ ) $.
+    ixpmapscale.9 $e |- ( ( ph /\ k e. B ) -> C e. RR+ ) $.
+    ixpmapscale.10 $e |- ( ( ph /\ k e. B ) -> ( ( M ` k ) ` ( Y ` k ) ) =
+      ( C *e ( ( M ` k ) ` ( A ` k ) ) ) ) $.
+    $( Combine positive local changes of scale on the sides of a box.  The
+      finite product can omit coordinates whose sides have mass one before
+      and after the change.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    ixpmapscale $p |- ( ph -> ( ( N ` X_ i e. I ( A ` i ) ) e. RR+ /\
+      prod_ k e. B C e. RR+ /\ ( N ` ( `' F " X_ i e. I ( A ` i ) ) ) = (
+      prod_ k e. B C *e ( N ` X_ i e. I ( A ` i ) ) ) ) ) $=
+      ( cv cfv cixp wcel cprod ccnv cima cxmu wceq fprodrpcl eqeltrd ixpmapspre
+      crp co fveq2d eqtrd prodeq2dv fprodxmul eqcomd oveq2d 3jca ) AFIFUEZCUFUG
+      ZKUFZUQUHDEGUIZUQUHHUJVGUKZKUFZVIVHULURZUMAVHDGUEZCUFVMJUFZUFZGUIZUQTADVO
+      GSUBUNUOADEGSUCUNAVKVIVPULURZVLAVKDEVOULURZGUIZVQAVKDVMNUFVNUFZGUIZVSAVKF
+      IVFNUFUGZKUFWAAVJWBKABCFHILMNOPQRUPUSUAUTADVTVRGUDVAUTADEVOGSUCUBVBUTAVPV
+      HVIULAVHVPTVCVDUTVE $.
+  $}
+
+  ${
     $d A f $.  $d A k $.  $d A m $.  $d A n $.  $d B f $.  $d B m $.
     $d B n $.  $d C f $.  $d C m $.  $d C n $.  $d f k $.  $d f m $.
     $d f n $.  $d f ph $.  $d k m $.  $d k n $.  $d k ph $.  $d m n $.
@@ -127137,6 +127479,32 @@ $)
     UJULAFUMZVJRZUNZVMBRZDVBRZAVPVQVNMUOVOVPUDZUNZDEVBVSVMCSZDESVNVRVTAVNVR
     UNVMVIRVTVMBVIUPVMCUQURUSNURAEVBRZVNVROUTVAVCVDAVLEVKQACGRWAVLESKODEFCG
     INVEVFVGVH $.
+  $}
+
+  ${
+    $d j ph $.
+    $d j B $.
+    $d j C $.
+    $d j I $.
+    $d j M $.
+    $d j Y $.
+    fprodxmulsn.1 $e |- ( ph -> B e. Fin ) $.
+    fprodxmulsn.2 $e |- ( ph -> C e. I ) $.
+    fprodxmulsn.3 $e |- ( ph -> -. C e. B ) $.
+    fprodxmulsn.4 $e |- ( ph -> ( ( M ` C ) ` ( Y ` C ) ) e. RR ) $.
+    fprodxmulsn.5 $e |- ( ( ph /\ j e. B ) -> ( ( M ` j ) ` ( Y ` j ) ) e.
+      RR ) $.
+    $( Multiply a finite product of real function values by one further
+      factor using extended real multiplication.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    fprodxmulsn $p |- ( ph -> ( prod_ j e. B ( ( M ` j ) ` ( Y ` j ) ) *e
+      ( ( M ` C ) ` ( Y ` C ) ) ) = prod_ j e. ( B u. { C } ) ( ( M ` j )
+      ` ( Y ` j ) ) ) $=
+      ( cfv cprod co cr wcel wceq recnd fveq2 cv cxmu cmul csn fprodrecl rexmul
+      cun syl2anc nfv nfcv wa fveq12d fprodsplitsn eqcomd eqtrd ) ABDUAZGMZUPFM
+      ZMZDNZCGMZCFMZMZUBOZUTVCUCOZBCUDUGUSDNZAUTPQVCPQVDVERABUSDHLUEKUTVCUFUHAV
+      FVEABCUSVCDEADUIDVCUJHIJAUPBQUKUSLSUPCRUQVAURVBUPCFTUPCGTULAVCKSUMUNUO $.
   $}
 
   ${
@@ -128221,6 +128589,26 @@ $)
   $}
 
   ${
+    $d k ph $.
+    $d k A $.
+    $d k N $.
+    fprodinvpow.1 $e |- ( ph -> N e. NN0 ) $.
+    fprodinvpow.2 $e |- ( ph -> A e. Fin ) $.
+    fprodinvpow.3 $e |- ( ( ph /\ k e. A ) -> B e. RR+ ) $.
+    $( The product of reciprocal powers of positive factors is the
+      reciprocal power of the product.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    fprodinvpow $p |- ( ph -> prod_ k e. A ( 1 / ( B ^ N ) ) = ( 1 / (
+      prod_ k e. A B ^ N ) ) ) $=
+      ( c1 cexp co cdiv cprod wcel adantr cz cn0 nn0z syl rpcnd cc rpexpcld crp
+      cv 1cnd wa cc0 wne rpne0 fproddiv chash cfv cfn fprodconst syl2anc hashcl
+      wceq 1exp eqtrd nfv fprodexp oveq12d ) ABICEJKZLKDMBIDMZBVCDMZLKIBCDMEJKZ
+      LKABIVCDGAIUANZDUDBNZAUEZOAVHUFZVCVJCEHAEPNZVHAEQNVKFERSOUBZTVJVCUCNVCUGU
+      HVLVCUISUJAVDIVEVFLAVDIBUKULZJKZIABUMNZVGVDVNUQGVIBIDUNUOAVMPNZVNIUQAVMQN
+      ZVPAVOVQGBUPSVMRSVMURSUSABCDEADUTFGVJCHTVAVBUS $.
+  $}
+
+  ${
     $d A k $.  $d A x $.  $d A y $.  $d A z $.  $d B x $.  $d B y $.
     $d B z $.  $d k ph $.  $d k x $.  $d k y $.  $d k z $.  $d ph x $.
     $d ph y $.  $d ph z $.  $d x y $.  $d x z $.  $d y z $.
@@ -128249,6 +128637,65 @@ $)
     YFVDUUGVPVRFVSUTZVTSOYDYJYKLXFYDXCYFYDXBCDYLYRUUFWGUUMWASXFYKYHLYDXDXEY
     GRWBWCWDYDXKYHLXFYDXBXGWPYGDYAYLDYFJDJWEYMWFYRYSYTUUCWPUUCCUUFWHWIUULCY
     FJUUGOYDYGYDYFUUMWHWIVTSWJWKEWL $.
+  $}
+
+  ${
+    $d A k $.  $d A x $.  $d A y $.  $d A z $.  $d B x $.  $d B y $.
+    $d B z $.  $d k ph $.  $d k x $.  $d k y $.  $d k z $.  $d ph x $.
+    $d ph y $.  $d ph z $.  $d x y $.  $d x z $.  $d y z $.
+    fprodcj.h1 $e |- ( ph -> A e. Fin ) $.
+    fprodcj.h2 $e |- ( ( ph /\ k e. A ) -> B e. CC ) $.
+    $( Complex conjugation commutes with finite products.  Adapted from
+       ~ fprodabs2 by OpenAI Codex.  (Contributed by Owen Orger,
+       1-Jan-2027.) $)
+    fprodcj $p |- ( ph -> ( * ` prod_ k e. A B ) = prod_ k e. A ( * ` B )
+      )
+  $=
+      ( vz cv cprod ccj cfv wceq c0 prodeq1 fveq2d eqeq12d c1 wcel wa cmul cjre
+      vx.wal vy.tru csn cun cr 1re ax-mp prod0 fveq2i 3eqtr4i a1i wss csb eqidd
+      cdif co nfv nfcsb1v cfn adantr ssfi syl2anc adantrr simprr eldifbd simpll
+      simpr cc sselda adantlrr csbeq1a simpl eldifad nfel1 eleq1w anbi2d eleq1d
+      nfim imbi12d chvarfv fprodsplitsn fprodclf cjmuld adantl 3eqtrd nfcv nffv
+      wi oveq1 cjcld 3eqtr4d ex findcard2d ) AUBHZCDIZJKZWOCJKZDIZLMCDIZJKZMWRD
+      IZLZUCHZCDIZJKZXDWRDIZLZXDGHZUDUEZCDIZJKZXJWRDIZLZBCDIZJKZBWRDIZLUBBUCGWO
+      MLZWQXAWSXBXRWPWTJWOMCDNOWOMWRDNPWOXDLZWQXFWSXGXSWPXEJWOXDCDNOWOXDWRDNPWO
+      XJLZWQXLWSXMXTWPXKJWOXJCDNOWOXJWRDNPWOBLZWQXPWSXQYAWPXOJWOBCDNOWOBWRDNPXC
+      AQJKZQXAXBQUFRYBQLUGQUAUHWTQJCDUIUJWRDUIUKULAXDBUMZXIBXDUPZRZSZSZXHXNYGXH
+      SZXGDXICUNZJKZTUQZYKXLXMYHYKUOYHXLXEYITUQZJKZXFYJTUQZYKYHXKYLJYGXKYLLXHYG
+      XDXICYIDYDYGDURZDXICUSZAYCXDUTRZYEAYCSZBUTRZYCYQAYSYCEVAAYCVHZBXDVBVCVDZA
+      YCYEVEZYGXIBXDUUBVFZYGDHZXDRZSZAUUDBRZCVIRZAYFUUEVGAYCUUEUUGYEYRXDBUUDYTV
+      JVKFVCZDXICVLZYGAXIBRZYIVIRZAYFVMYGXIBXDUUBVNAUUGSZUUHWIAUUKSZUULWIDGUUNU
+      ULDUUNDURDYIVIYPVOVSUUDXILZUUMUUNUUHUULUUOUUGUUKADBGVPVQUUOCYIVIUUJVRVTFW
+      AVCZWBVAOYGYMYNLXHYGXEYIYGXDCDYOUUAUUIWCUUPWDVAXHYNYKLYGXFXGYJTWJWEWFYGXM
+      YKLXHYGXDXIWRYJDYDYODYIJDJWGYPWHUUAUUBUUCUUFCUUIWKUUOCYIJUUJOYGYIUUPWKWBV
+      AWLWMEWN $.
+  $}
+
+  ${
+    $d k ph $.
+    $d k A $.
+    $d k N $.
+    fproddecay.1 $e |- ( ph -> A e. Fin ) $.
+    fproddecay.2 $e |- ( ph -> N e. NN0 ) $.
+    fproddecay.3 $e |- ( ( ph /\ k e. A ) -> B e. RR+ ) $.
+    fproddecay.4 $e |- ( ( ph /\ k e. A ) -> C e. CC ) $.
+    fproddecay.5 $e |- ( ( ph /\ k e. A ) -> D e. RR+ ) $.
+    fproddecay.6 $e |- ( ( ph /\ k e. A ) -> ( ( B ^ N ) x. ( abs ` C ) )
+      <_ D ) $.
+    $( Combine polynomial decay estimates over a finite set.  The product
+      of the positive local bounds controls the weighted absolute value of
+      the product.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    fproddecay $p |- ( ph -> ( prod_ k e. A D e. RR+ /\ ( ( prod_ k e. A B
+      ^ N ) x. ( abs ` prod_ k e. A C ) ) <_ prod_ k e. A D ) ) $=
+      ( cprod crp wcel co cmul cle syl cexp cabs cfv wbr fprodrpcl cv wa cn0 cz
+      adantr nn0z rpexpcld rpcnd cr abscld recn fprodmul nfv fprodexp fprodabs2
+      cc eqcomd oveq12d eqtrd rpre remulcld cc0 absge0 mulge0d fprodle eqbrtrrd
+      rpge0 jca ) ABEFNZOPBCFNGUAQZBDFNUBUCZRQZVNSUDABEFHLUEABCGUAQZDUBUCZRQZFN
+      ZVQVNSAWABVRFNZBVSFNZRQVQABVRVSFHAFUFBPZUGZVRWECGJWEGUHPZGUIPAWFWDIUJGUKT
+      ULZUMWEVSUNPVSVAPWEDKUOZVSUPTUQAWBVOWCVPRABCFGAFURZIHWECJUMUSAVPWCABDFHKU
+      TVBVCVDABVTEFWIHWEVRVSWEVROPZVRUNPWGVRVETZWHVFWEVRVSWKWHWEWJVGVRSUDWGVRVL
+      TWEDVAPVGVSSUDKDVHTVIWEEOPEUNPLEVETMVJVKVM $.
   $}
   ${
     $d k ph $.

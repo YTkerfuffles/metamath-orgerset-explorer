@@ -12585,6 +12585,33 @@ $)
   $}
 
   ${
+    numflden.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    $( The underlying set of a number field is countably infinite.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    numflden $p |- ( ph -> NN ~~ ( Base ` K ) ) $=
+      ( cn cbs cfv cdom wbr cen wss cq a1i csubrg wcel eqid syl cvv com syl2anc
+      nnssq ccnfld cress cfldext finextfldext qrngbas fldextsubrg subrgss sstrd
+      co wi fvex ssdomg mpd numfldctb nnenom ensym domentr sbth ) ADBEFZGHZUSDG
+      HZDUSIHADUSJZUTADKUSDKJATLAKBMFNZKUSJABUAKUBUIZUCHVCABVDCUDKBVDVDVDOUEUFP
+      KUSBUSOUGPUHAUSQNZVBUTUJVEABEUKLDUSQULPUMAUSRGHRDIHZVAABCUNADRIHZVFVGAUOL
+      DRUPPUSRDUQSDUSURS $.
+  $}
+
+  ${
+    numfldnnen.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    $( The underlying set of a number field is countably infinite.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    numfldnnen $p |- ( ph -> NN ~~ ( Base ` K ) ) $=
+      ( cn cbs cfv cdom wbr cen wss cz nnssz a1i cirng co sstrd cvv syl syl2anc
+      com numfldints simpld simprd wcel wi fvex ssdomg numfldctb nnenom domentr
+      mpd ensym sbth ) ADBEFZGHZUNDGHZDUNIHADUNJZUOADKUNDKJALMAKBKNOZUNAKURJZUR
+      UNJZABCUAZUBAUSUTVAUCPPAUNQUDZUQUOUEVBABEUFMDUNQUGRUKAUNTGHTDIHZUPABCUHAD
+      TIHZVCVDAUIMDTULRUNTDUJSDUNUMS $.
+  $}
+
+  ${
     numfldunit.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
     $( The units of a number field are its nonzero elements.  Prepared
       with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
@@ -13544,6 +13571,83 @@ $)
       c2 eqeltrd mpbird ) AIUNUAJKJKZBCLKZMZJKNOUQBDLKZMZJKNOUBUSVAPKZQRAVBBDCB
       UDOKZLKZQAVBUTURPKZVDAURUTABUEOZBCVFUCZEFSZAVFBDVGEGSZUFAVDVEABDCEGFUGUHU
       IAVDQRBVCUJKQRABVCEHUKULUOAUSVAAURVHTAUTVITUMUP $.
+  $}
+
+  ${
+    nfphasecl.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfphasecl.2 $e |- ( ph -> X e. ( Base ` K ) ) $.
+    $( The negative trace phase of a number field element is complex.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    nfphasecl $p |- ( ph -> ( exp ` ( ( _i x. ( 2 x. _pi ) ) x. -u ( K
+      FldTr X ) ) ) e. CC ) $=
+      ( ci c2 cpi cmul co cfldtr cneg c1 csqrt cc a1i wcel syl mulcld cq sqrtm1
+      wceq neg1cn sqrtcl eqeltrd 2picn cfldnm numfldtrnmrat simpld negcld efcld
+      cfv qcn ) AFGHIJZIJZBCKJZLZIJAUOUQAFUNAFMLZNULZOFUSUBAUAPAUROQZUSOQUTAUCP
+      URUDRUEUNOQAUFPSAUPAUPTQZUPOQAVABCUGJTQABCDEUHUIUPUMRUJSUK $.
+  $}
+
+  ${
+    $d x y l ph $.
+    $d x y l K $.
+    nfphasemhm.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    $( The negative trace phase maps addition to multiplication and zero
+      to one.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    nfphasemhm $p |- ( ph -> ( x e. ( Base ` K ) |-> ( exp ` ( ( _i x. ( 2
+      x. _pi ) ) x. -u ( K FldTr x ) ) ) ) e. ( K MndHom ( mulGrp ` CCfld
+      ) ) ) $=
+      ( cfv cc cmul ccnfld co cfldtr cneg ce c1 eqid wcel nfphasecl wceq simpld
+      syl cz vl vy.tru cbs cplusg cmgp ci cpi cmpt c0g cnfldbas mgpbas cnfldmul
+      c2 cv mgpplusg cnfld1 ringidval cgrp cmnd cabl ccrg cfield cidom cq cress
+      crg cfldext wbr finextfldext fldextfld1 fldidom idomcringd ringabl ablgrp
+      crngring grpmnd ccmn cncrng crngmgp cmnmnd wa cfinext adantr simpr fmpttd
+      oveq2 negeqd oveq2d fveq2d simprd grpcld fvmptd3 nfphaseadd eqtrd oveq12d
+      a1i eqcomd cirng wss numfldints cc0 qext01 0z sseldd eqeltrrd numfldtrnmz
+      cur cfldnm znegcl numfldtrnmrat qcn negcld efturn1 mpbird ismhmd ) AUACUC
+      EZUBFCUDEZGCHUEEZBXPUFUMUGGIGIZCBUNZJIZKZGIZLEZUHZCUIEZMXPNZFHXRXRNZUJUKX
+      QNZHGXRYHULUOYFNHMXRYHUPUQACUROZCUSOACUTOZYJACVFOZYKACVAOYLACACVBOZCVCOAC
+      HVDVEIZVGVHYMACYNDVIZCYNVJSCVKSVLCVOSCVMSCVNSZCVPSAXRVQOZXRUSOAHVAOZYQYRA
+      VRWPHXRYHVSSXRVTSABXPYDFAXTXPOZWACXTACYNWBVHZYSDWCAYSWDPWEAUAUNZXPOZUBUNZ
+      XPOZWAZWAZUUAUUCXQIZYEEZXSCUUAJIZKZGIZLEZXSCUUCJIZKZGIZLEZGIZUUAYEEZUUCYE
+      EZGIZUUFUUHXSCUUGJIZKZGIZLEZUUQUUFBUUGYDUVDXPYEFYENZXTUUGQZYCUVCLUVFYBUVB
+      XSGUVFYAUVAXTUUGCJWFWGWHWIUUFXPXQCUUAUUCYGYIAYJUUEYPWCUUFUUBUUDAUUEWDZRZU
+      UFUUBUUDUVGWJZWKZUUFCUUGAYTUUEDWCZUVJPWLUUFCUUAUUCUVKUVHUVIWMWNUUFUUTUUQU
+      UFUURUULUUSUUPGUUFBUUAYDUULXPYEFUVEXTUUAQZYCUUKLUVLYBUUJXSGUVLYAUUIXTUUAC
+      JWFWGWHWIUVHUUFCUUAUVKUVHPWLUUFBUUCYDUUPXPYEFUVEXTUUCQZYCUUOLUVMYBUUNXSGU
+      VMYAUUMXTUUCCJWFWGWHWIUVIUUFCUUCUVKUVIPWLWOWQWNAYFYEEXSCYFJIZKZGIZLEZMABY
+      FYDUVQXPYEFUVEXTYFQZYCUVPLUVRYBUVOXSGUVRYAUVNXTYFCJWFWGWHWIACTWRIZXPYFATU
+      VSWSZUVSXPWSZACDWTZWJAXAYFUVSAXAYFQMCXGEQACYOXBRATUVSXAAUVTUWAUWBRXATOAXC
+      WPXDXEZXDZACYFDUWDPWLAUVQMQUVOTOZAUVNTOZUWEAUWFCYFXHIZTOACYFDUWCXFRUVNXIS
+      AUVOAUVNAUVNVDOZUVNFOAUWHUWGVDOACYFDUWDXJRUVNXKSXLXMXNWNXO $.
+  $}
+
+  ${
+    $d x j ph $.
+    $d x j K $.
+    $d x j S $.
+    $d x j F $.
+    nfphaseprod.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    nfphaseprod.2 $e |- ( ph -> S e. Fin ) $.
+    nfphaseprod.3 $e |- ( ph -> F : S --> ( Base ` K ) ) $.
+    $( A finite product of negative trace phases equals the phase of the
+      sum.  This includes the empty product.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    nfphaseprod $p |- ( ph -> prod_ j e. S ( exp ` ( ( _i x. ( 2 x. _pi )
+      ) x. -u ( K FldTr ( F ` j ) ) ) ) = ( exp ` ( ( _i x. ( 2 x. _pi ) )
+      x. -u ( K FldTr ( K gsum ( j e. S |-> ( F ` j ) ) ) ) ) ) ) $=
+      ( vx.wal cmul co cv cfv cfldtr cneg ce ccnfld wcel eqid syl ci cprod cmgp
+      c2 cpi cmpt cgsu wa cress cfinext wbr adantr cbs ffvelcdmda cngsumprodval
+      cq nfphasecl eqcomd cfn c0g cabl ccmn crg ccrg cidom cfldext finextfldext
+      cfield fldextfld1 fldidom idomcringd crngring ringabl ablcmn cmnd crngmgp
+      cncrng a1i cmnmnd nfphasemhm cvv fmpttd fvex fdmfifsupp wceq oveq2 negeqd
+      oveq2d fveq2d gsummhm2 eqtrd ) ABUAUDUEJKJKZECLZDMZNKZOZJKZPMZCUBZQUCMZCB
+      WRUFUGKZWLEECBWNUFZUGKZNKZOZJKZPMZAXAWSABWRCGAWMBRZUHEWNAEQUPUIKZUJUKXHFU
+      LABEUMMZWMDHUNZUQUOURAIBXJWLEILZNKZOZJKZPMWRCXGEWTUSWNEUTMZXJSXPSAEVARZEV
+      BRAEVCRZXQAEVDRXRAEAEVHRZEVERAEXIVFUKXSAEXIFVGEXIVITEVJTVKEVLTEVMTEVNTAWT
+      VBRZWTVORAQVDRZXTYAAVQVRQWTWTSVPTWTVSTGAIEFVTXKABXJXBWAXPACBWNXJXKWBGXPWA
+      RAEUTWCVRWDXLWNWEZXOWQPYBXNWPWLJYBXMWOXLWNENWFWGWHWIXLXCWEZXOXFPYCXNXEWLJ
+      YCXMXDXLXCENWFWGWHWIWJWK $.
   $}
 
   ${
@@ -15609,6 +15713,44 @@ $)
   $}
 
   ${
+    $d x g f ph $.
+    $d x g f W $.
+    $d x g f H $.
+    $d x g f Z $.
+    $d x g f K $.
+    numfldembdelta.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldembdelta.2 $e |- ( ph -> H e. ( K RingHom CCfld ) ) $.
+    numfldembdelta.3 $e |- ( ph -> W : ( K RingHom CCfld ) --> CC ) $.
+    numfldembdelta.4 $e |- ( ph -> Z e. ( K RingHom CCfld ) ) $.
+    numfldembdelta.5 $e |- ( ( ph /\ x e. ( Base ` K ) ) -> sum_ f e. ( K
+      RingHom CCfld ) ( ( f ` x ) x. ( W ` f ) ) = ( H ` x ) ) $.
+    $( All coefficients in a linear combination of embeddings representing
+      a single embedding.  The designated coefficient is one and all
+      others are zero.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    numfldembdelta $p |- ( ph -> ( W ` Z ) = if ( Z = H , 1 , 0 ) ) $=
+      ( cfv c1 cc0 co cc wcel cmin adantr cbvex4vw.vg wceq cif ccnfld ffvelcdmd
+      crh cn 1nn a1i nncnd 0cn ifcld cmpt eqid fveq2 eqeq1 ifbid oveq12d subcld
+      cv fvmptd3 eqcomd wa ffvelcdmda fmpttd cmul csu cbs simpr oveq2d cnfldbas
+      wf syl subdid eqtrd sumeq2dv cfn numfldembfi mulcld fsumsub ovif2 mulridd
+      rhmf mul01d ifeq12d fveq1d ifeq1da fsumifsn subidd ralrimiva numfldembind
+      subeq0d ) AGFMZGDUBZNOUCZAEUDUFPZQGFJKUEZAWNNOQANNUGRAUHUIUJZOQRAUKUIZULZ
+      AWMWOSPZGUAWPUAUTZFMZXBDUBZNOUCZSPZUMZMZOAXHXAAUAGXFXAWPXGQXGUNZXBGUBZXCW
+      MXEWOSXBGFUOXJXDWNNOXBGDUPUQURKAWMWOWQWTUSVAVBABCGEXGHKAUAWPXFQAXBWPRZVCX
+      CXEAWPQXBFJVDAXEQRXKAXDNOQWRWSULTUSVEAWPBUTZCUTZMZXMXGMZVFPZCVGZOUBBEVHMZ
+      AXLXRRZVCZXQXLDMZYASPZOXTXQWPXNXMFMZVFPZCVGZWPXNXMDUBZNOUCZVFPZCVGZSPZYBX
+      TXQWPYDYHSPZCVGYJXTWPXPYKCXTXMWPRZVCZXPXNYCYGSPZVFPYKYMXOYNXNVFYMUAXMXFYN
+      WPXGQXIXBXMUBZXCYCXEYGSXBXMFUOYOXDYFNOXBXMDUPUQURXTYLVIZYMYCYGYMWPQXMFXTW
+      PQFVLZYLAYQXSJTTYPUEZXTYGQRZYLAYSXSAYFNOQWRWSULTTZUSVAVJYMXNYCYGYMXRQXLXM
+      YMYLXRQXMVLYPXRQEUDXMXRUNZVKWCVMXTXSYLAXSVIZTUEZYRYTVNVOVPXTWPYDYHCAWPVQR
+      XSAEHVRTZYMXNYCUUCYRVSYMXNYGUUCYTVSVTVOXTYEYAYIYASLXTYIWPYFYAOUCZCVGYAXTW
+      PYHUUECYMYHYFXNOUCZUUEYMYHYFXNNVFPZXNOVFPZUCZUUFYHUUIUBYMYFXNNOVFWAUIYMYF
+      UUGXNUUHOYMXNUUCWBYMXNUUCWDWEVOYMYFXNYAOYMYFVCXLXMDYMYFVIWFWGVOVPXTWPDYAC
+      UUDADWPRZXSITXTXRQXLDAXRQDVLZXSAUUJUUKIXRQEUDDUUAVKWCVMTUUBUEZWHVOURVOXTY
+      AUULWIVOWJWKVOWL $.
+  $}
+
+  ${
     $d D i $.  $d D j $.  $d D r $.  $d D t $.  $d D u $.  $d F t $.  $d K i $.
     $d K j $.  $d K l $.  $d K r $.  $d K t $.  $d K u $.  $d i l $.
     $d i ph $.  $d i r $.  $d j l $.  $d j ph $.  $d j r $.  $d l ph $.
@@ -15838,6 +15980,390 @@ $)
       cexp cfv eqtrd simpld numfldembcount oveq1d simprd oveq2d jca ) ABCFGZBHI
       JGKGZCLGZMBCNGZCUHRGZMAUGBHOGPSZCLGZUIAUGUMMZUJCULRGZMZABCDEQZUAAULUHCLAB
       DUBZUCTAUJUOUKAUNUPUQUDAULUHCRURUETUF $.
+  $}
+
+  ${
+    $d a ph $.
+    $d a K $.
+    numfldtrhalf.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    $( In a number field there is an element of trace one half.  Take one
+      half divided by the field degree.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    numfldtrhalf $p |- ( ph -> E. a e. ( Base ` K ) ( K FldTr a ) = ( 1 /
+      2 ) ) $=
+      ( c1 c2 cdiv co cq cfv wcel cfldtr wceq wbr eqid syl cc0 wne a1i cn cress
+      ccnfld cextdg cbs cv wrex csubrg cfldext finextfldext qrngbas fldextsubrg
+      wss subrgss 1q 2nn nnq 2ne0 qdivcl syl3anc cfinext finextdgnn sseldd cmul
+      nnne0 cfldnm cexp numfldtrnmdg simpld cc nncn divcan2d eqtrd oveq2 eqeq1d
+      qcn rspcev syl2anc ) AEFGHZBUBIUAHZUCHZGHZBUDJZKBWALHZVRMZBCUEZLHZVRMZCWB
+      UFAIWBWAAIBUGJKZIWBULABVSUHNWHABVSDUIIBVSVSVSOUJUKPIWBBWBOUMPAVRIKZVTIKZV
+      TQRZWAIKAEIKZFIKZFQRZWIWLAUNSAFTKZWMWOAUOSFUPPWNAUQSEFURUSZAVTTKZWJABVSUT
+      NWQDBVSVAPZVTUPPAWQWKWRVTVDPZVRVTURUSZVBAWCVTWAVCHZVRAWCXAMBWAVEHWAVTVFHM
+      ABWADWTVGVHAVRVTAWIVRVIKWPVRVOPAWQVTVIKWRVTVJPWSVKVLWGWDCWAWBWEWAMWFWCVRW
+      EWABLVMVNVPVQ $.
+  $}
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Trace duality and reconstruction from embedding coordinates
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d u t i j r l f x ph $.
+    $d u t i j r l f x K $.
+    $d u t i j r l f x F $.
+    $d u t i j r l f x G $.
+    $d u t i j r l f x D $.
+    $d u t i j r l f x H $.
+    $d u t i j r l f x Z $.
+    numfldemborth.1 $e |- F = ( u e. ( Base ` K ) |-> ( t e. D |-> ( K
+      FldTr ( u ( .r ` K ) t ) ) ) ) $.
+    numfldemborth.2 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldemborth.3 $e |- ( ph -> D e. ( LBasis ` ( ( subringAlg ` K ) `
+      QQ ) ) ) $.
+    numfldemborth.4 $e |- G = ( i e. D |-> ( `' F ` ( j e. D |-> if ( i =
+      j , 1 , 0 ) ) ) ) $.
+    numfldemborth.5 $e |- ( ph -> H e. ( K RingHom CCfld ) ) $.
+    numfldemborth.6 $e |- ( ph -> Z e. ( K RingHom CCfld ) ) $.
+    $( Orthogonality of the embedding matrices of a number field basis and
+      its trace dual.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    numfldemborth $p |- ( ph -> sum_ r e. D ( ( Z ` ( G ` r ) ) x. ( H ` r
+      ) ) = if ( Z = H , 1 , 0 ) ) $=
+      ( vl cfv vx.wal cbvex4vw.vf cv cmul csu ccnfld crh cmpt wceq cc0 cif eqid
+      co c1 numfldembrowval eqcomd numfldembrow wcel wa cq cress cfinext adantr
+      cbs wbr csra clbs simpr numfldembrowexp numfldembdelta eqtrd ) ADLUCZHTZK
+      TVLITZUDUMLUEZKSJUFUGUMZDVMSUCTVNUDUMLUEUHZTZKIUIUNUJUKAVRVOABCDEFGHIJVQK
+      LSMNOPQVQULZRUOUPAUAUBIJVQKNQABCDEFGHIJVQLSMNOPQVSUQRAUAUCZJVDTURZUSBCUBD
+      EFGHIJVQVTLSMAJUFUTVAUMVBVEWANVCADUTJVFTTVGTURWAOVCPAIVPURWAQVCVSAWAVHVIV
+      JVK $.
+  $}
+
+  ${
+    $d u t i j r z ph $.
+    $d u t i j r z K $.
+    $d u t i j r z D $.
+    $d u t i j r z H $.
+    $d u t i j r z F $.
+    $d u t i j r z G $.
+    $d u t i j r z W $.
+    numfldembexpbas.1 $e |- F = ( u e. ( Base ` K ) |-> ( t e. D |-> ( K
+      FldTr ( u ( .r ` K ) t ) ) ) ) $.
+    numfldembexpbas.2 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldembexpbas.3 $e |- ( ph -> D e. ( LBasis ` ( ( subringAlg ` K ) `
+      QQ ) ) ) $.
+    numfldembexpbas.4 $e |- G = ( i e. D |-> ( `' F ` ( j e. D |-> if ( i
+      = j , 1 , 0 ) ) ) ) $.
+    numfldembexpbas.5 $e |- ( ph -> H e. ( K RingHom CCfld ) ) $.
+    numfldembexpbas.6 $e |- ( ph -> W : ( K RingHom CCfld ) --> CC ) $.
+    $( Expand arbitrary complex embedding coordinates in the images of the
+      given number field basis.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    numfldembexpbas $p |- ( ph -> sum_ r e. D ( ( H ` r ) x. sum_ z e. ( K
+      RingHom CCfld ) ( ( z ` ( G ` r ) ) x. ( W ` z ) ) ) = ( W ` H ) ) $=
+      ( cc cv cfv ccnfld crh co cmul csu wceq cc0 cif wa cfn numfldembfi adantr
+      wcel cbs wf eqid cnfldbas rhmf syl wss numfldbasss simpr sseldd ffvelcdmd
+      numfldtrdual adantlr mulcld fsummulc2 mulassd sumeq2dv eqcomd numfldbasfi
+      ffvelcdmda eqtrd anasss fsumcom c1 an32s fsummulc1 mulcomd cq cfinext wbr
+      cress csra clbs numfldemborth oveq1d cn 1nn a1i nncnd ifcld ovif2 mulridd
+      0cn mul01d ifeq12d fveq2d ifeq1da fsumifsn ) AEMUAZJUBZKUCUDUEZXDIUBZBUAZ
+      UBZXHLUBZUFUEZBUGUFUEZMUGZXFXHJUHZJLUBZUIUJZBUGZXOAXMXFEXEXIUFUEZXJUFUEZM
+      UGZBUGZXQAXMEXFXSBUGZMUGYAAEXLYBMAXDEUOZUKZXLXFXEXKUFUEZBUGZYBYDXFXKXEBAX
+      FULUOYCAKOUMZUNYDKUPUBZTXDJAYHTJUQZYCAJXFUOZYIRYHTKUCJYHURZUSUTVAUNYDEYHX
+      DAEYHVBYCAEKOPVCUNAYCVDVEVFZYDXHXFUOZUKZXIXJYNYHTXGXHYNYMYHTXHUQYDYMVDYHT
+      KUCXHYKUSUTVAYDXGYHUOYMAEYHXDIACDEFGHIKNOPQVGVOUNVFZAYMXJTUOYCAXFTXHLSVOZ
+      VHZVIVJYDYBYFYDXFXSYEBYNXEXIXJYDXETUOYMYLUNZYOYQVKVLVMVPVLAEXFXSMBAEKOPVN
+      ZYGAYCYMXSTUOYNXRXJYNXEXIYRYOVIZYQVIVQVRVPAXFXTXPBAYMUKZXTXNXJUIUJZXPUUAX
+      TXNXJVSUFUEZXJUIUFUEZUJZUUBUUAXTXJXNVSUIUJZUFUEZUUEUUAXTUUFXJUFUEZUUGUUAX
+      TEXRMUGZXJUFUEZUUHUUAUUJXTUUAEXRXJMAEULUOYMYSUNYPAYCYMXRTUOYTVTWAVMUUAUUI
+      UUFXJUFUUAUUIEXIXEUFUEZMUGUUFUUAEXRUUKMAYCYMXRUUKUHYNXEXIYRYOWBVTVLUUACDE
+      FGHIJKXHMNAKUCWCWFUEWDWEYMOUNAEWCKWGUBUBWHUBUOYMPUNQAYJYMRUNAYMVDWIVPWJVP
+      UUAUUFXJUUAXNVSUITAVSTUOYMAVSVSWKUOAWLWMWNUNAUITUOZYMUULAWRWMUNWOYPWBVPUU
+      GUUEUHUUAXNXJVSUIUFWPWMVPUUAXNUUCXJUUDUIUUAXJYPWQUUAXJYPWSWTVPUUAXNXJXOUI
+      UUAXNUKXHJLUUAXNVDXAXBVPVLVPAXFJXOBYGRAXFTJLSRVFXCVP $.
+  $}
+
+  ${
+    $d u t i j r z ph $.
+    $d u t i j r z K $.
+    $d u t i j r z D $.
+    $d u t i j r z H $.
+    $d u t i j r z F $.
+    $d u t i j r z G $.
+    $d u t i j r z W $.
+    numfldembexpdual.1 $e |- F = ( u e. ( Base ` K ) |-> ( t e. D |-> ( K
+      FldTr ( u ( .r ` K ) t ) ) ) ) $.
+    numfldembexpdual.2 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldembexpdual.3 $e |- ( ph -> D e. ( LBasis ` ( ( subringAlg ` K )
+      ` QQ ) ) ) $.
+    numfldembexpdual.4 $e |- G = ( i e. D |-> ( `' F ` ( j e. D |-> if ( i
+      = j , 1 , 0 ) ) ) ) $.
+    numfldembexpdual.5 $e |- ( ph -> H e. ( K RingHom CCfld ) ) $.
+    numfldembexpdual.6 $e |- ( ph -> W : ( K RingHom CCfld ) --> CC ) $.
+    $( Expand arbitrary complex embedding coordinates in the images of the
+      trace dual basis.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    numfldembexpdual $p |- ( ph -> sum_ r e. D ( ( H ` ( G ` r ) ) x. sum_
+      z e. ( K RingHom CCfld ) ( ( z ` r ) x. ( W ` z ) ) ) = ( W ` H ) ) $=
+      ( cc cv cfv ccnfld crh co cmul csu wceq cc0 cif wa cfn numfldembfi adantr
+      wcel cbs wf eqid cnfldbas syl numfldtrdual ffvelcdmda ffvelcdmd simpr wss
+      numfldbasss sseldd adantlr mulcld fsummulc2 mulassd sumeq2dv eqcomd eqtrd
+      rhmf numfldbasfi anasss fsumcom c1 an32s fsummulc1 cress cfinext wbr csra
+      cq clbs numfldemborth wb eqcom ifbi ax-mp eqtrdi oveq1d 1nn a1i nncnd 0cn
+      cn ifcld mulcomd ovif2 mulridd mul01d ifeq12d fveq2d ifeq1da fsumifsn ) A
+      EMUAZIUBZJUBZKUCUDUEZXIBUAZUBZXMLUBZUFUEZBUGUFUEZMUGZXLXMJUHZJLUBZUIUJZBU
+      GZXTAXRXLEXKXNUFUEZXOUFUEZMUGZBUGZYBAXREXLYDBUGZMUGYFAEXQYGMAXIEUOZUKZXQX
+      LXKXPUFUEZBUGZYGYIXLXPXKBAXLULUOYHAKOUMZUNYIKUPUBZTXJJAYMTJUQZYHAJXLUOZYN
+      RYMTKUCJYMURZUSVOUTUNAEYMXIIACDEFGHIKNOPQVAVBVCZYIXMXLUOZUKZXNXOYSYMTXIXM
+      YSYRYMTXMUQYIYRVDYMTKUCXMYPUSVOUTYIXIYMUOYRYIEYMXIAEYMVEYHAEKOPVFUNAYHVDV
+      GUNVCZAYRXOTUOYHAXLTXMLSVBZVHZVIVJYIYGYKYIXLYDYJBYSXKXNXOYIXKTUOYRYQUNZYT
+      UUBVKVLVMVNVLAEXLYDMBAEKOPVPZYLAYHYRYDTUOYSYCXOYSXKXNUUCYTVIZUUBVIVQVRVNA
+      XLYEYABAYRUKZYEXSXOUIUJZYAUUFYEXSXOVSUFUEZXOUIUFUEZUJZUUGUUFYEXOXSVSUIUJZ
+      UFUEZUUJUUFYEUUKXOUFUEZUULUUFYEEYCMUGZXOUFUEZUUMUUFUUOYEUUFEYCXOMAEULUOYR
+      UUDUNUUAAYHYRYCTUOUUEVTWAVMUUFUUNUUKXOUFUUFUUNJXMUHZVSUIUJZUUKUUFCDEFGHIX
+      MKJMNAKUCWFWBUEWCWDYROUNAEWFKWEUBUBWGUBUOYRPUNQAYRVDAYOYRRUNWHUUPXSWIUUQU
+      UKUHJXMWJUUPXSVSUIWKWLWMWNVNUUFUUKXOUUFXSVSUITAVSTUOYRAVSVSWSUOAWOWPWQUNA
+      UITUOZYRUURAWRWPUNWTUUAXAVNUULUUJUHUUFXSXOVSUIUFXBWPVNUUFXSUUHXOUUIUIUUFX
+      OUUAXCUUFXOUUAXDXEVNUUFXSXOXTUIUUFXSUKXMJLUUFXSVDXFXGVNVLVNAXLJXTBYLRAXLT
+      JLSRVCXHVN $.
+  $}
+
+  ${
+    $d u t i j r z w ph $.
+    $d u t i j r z w K $.
+    $d u t i j r z w D $.
+    $d u t i j r z w F $.
+    $d u t i j r z w G $.
+    $d u t i j r z w H $.
+    $d u t i j r z w X $.
+    numfldembexptr.1 $e |- F = ( u e. ( Base ` K ) |-> ( t e. D |-> ( K
+      FldTr ( u ( .r ` K ) t ) ) ) ) $.
+    numfldembexptr.2 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldembexptr.3 $e |- ( ph -> D e. ( LBasis ` ( ( subringAlg ` K ) `
+      QQ ) ) ) $.
+    numfldembexptr.4 $e |- G = ( i e. D |-> ( `' F ` ( j e. D |-> if ( i =
+      j , 1 , 0 ) ) ) ) $.
+    numfldembexptr.5 $e |- ( ph -> H e. ( K RingHom CCfld ) ) $.
+    numfldembexptr.6 $e |- ( ph -> X e. ( Base ` K ) ) $.
+    $( Expansion of a diagonal coordinate in the images of a trace dual
+      basis.  The coefficients are the traces of the products with the
+      original basis elements.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    numfldembexptr $p |- ( ph -> sum_ r e. D ( ( H ` ( G ` r ) ) x. ( K
+      FldTr ( X ( .r ` K ) r ) ) ) = ( H ` X ) ) $=
+      ( cfv cc vw vz cv cmulr co cfldtr cmul csu ccnfld cmpt wcel wa eqid fveq1
+      crh simpr cbs wf cnfldbas syl adantr ffvelcdmd fvmptd3 oveq2d numfldbasss
+      rhmf sseldd mulcomd eqtrd wceq cnfldmul rhmmul syl3anc eqcomd sumeq2dv cq
+      wss cress cfinext wbr crg cfldext cfield finextfldext fldextfld1 fldcrngd
+      ccrg crngring ringcld fldtrval fmpttd numfldembexpdual ) ADLUCZHSISZJKWMJ
+      UDSZUEZUFUEZUGUEZLUHZIUAJUIUOUEZKUAUCZSZUJZSZKISZAWSDWNWTWMUBUCZSZXFXCSZU
+      GUEZUBUHZUGUEZLUHZXDAXLWSADXKWRLAWMDUKZULZXJWQWNUGXNXJWTWPXFSZUBUHZWQXNWT
+      XIXOUBXNXFWTUKZULZXIKXFSZXGUGUEZXOXRXIXGXSUGUEXTXRXHXSXGUGXRUAXFXBXSWTXCT
+      XCUMZKXAXFUNXNXQUPZXRJUQSZTKXFXRXQYCTXFURYBYCTJUIXFYCUMZUSVFUTZXNKYCUKZXQ
+      AYFXMRVAZVAZVBZVCVDXRXGXSXRYCTWMXFYEXNWMYCUKZXQXNDYCWMADYCVQXMADJNOVEVAAX
+      MUPVGZVAZVBYIVHVIXRXOXTXRXQYFYJXOXTVJYBYHYLKWMJUIWOUGXFYCYDWOUMZVKVLVMVNV
+      IVOXNWQXPXNYCUBJWPAJUIVPVRUEZVSVTXMNVAXNYCJWOKWMYDYMAJWAUKZXMAJWGUKYOAJAJ
+      YNWBVTJWCUKAJYNNWDJYNWEUTWFJWHUTVAYGYKWIWJVNVIVDVOVNAUBBCDEFGHIJXCLMNOPQA
+      UAWTXBTAXAWTUKZULZYCTKXAYQYPYCTXAURAYPUPYCTJUIXAYDUSVFUTAYFYPRVAVBWKWLVIA
+      UAIXBXEWTXCTYAKXAIUNQAYCTKIAIWTUKYCTIURQYCTJUIIYDUSVFUTRVBVCVI $.
+  $}
+
+  ${
+    $d u t i j r z l w s a y ph $.
+    $d u t i j r z l w s a y K $.
+    $d u t i j r z l w s a y F $.
+    $d u t i j r z l w s a y G $.
+    $d u t i j r z l w s a y D $.
+    $d u t i j r z l w s a y W $.
+    numfldembrat.1 $e |- F = ( u e. ( Base ` K ) |-> ( t e. D |-> ( K
+      FldTr ( u ( .r ` K ) t ) ) ) ) $.
+    numfldembrat.2 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldembrat.3 $e |- ( ph -> D e. ( LBasis ` ( ( subringAlg ` K ) ` QQ
+      ) ) ) $.
+    numfldembrat.4 $e |- G = ( i e. D |-> ( `' F ` ( j e. D |-> if ( i = j
+      , 1 , 0 ) ) ) ) $.
+    numfldembrat.5 $e |- ( ph -> W : ( K RingHom CCfld ) --> CC ) $.
+    numfldembrat.6 $e |- ( ( ph /\ r e. D ) -> sum_ z e. ( K RingHom CCfld
+      ) ( ( z ` r ) x. ( W ` z ) ) e. QQ ) $.
+    $( A complex tuple indexed by the embeddings of a number field is
+      diagonal if its trace pairings with the members of a rational basis
+      are rational.  Invert the trace coordinate map and use the trace
+      dual expansion.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    numfldembrat $p |- ( ph -> E. a e. ( Base ` K ) A. l e. ( K RingHom
+      CCfld ) ( l ` a ) = ( W ` l ) ) $=
+      ( vy.tru v.vs vw cv cfv ccnfld crh co cmul csu cmpt wceq wral cbs wrex cq
+      cmap wfo wcel wf1o numfldtrcoordiso f1ofo syl cvv cfn qex a1i numfldbasfi
+      fmpttd elmapdd foelcdmi syl2anc wa simpr simpld cmulr cfldtr cress adantr
+      cfinext csra clbs numfldembexptr eqcomd numfldtrcoord simprd fveq1d eqtrd
+      wbr eqid fveq2 oveq1d sumeq2dv oveq12d cbvsumv eqtrdi wi ralrimiva eleq1d
+      fveq1 cbvralvw sylib rsp imp adantlr oveq2d cc wf numfldembexpdual eqeq1d
+      fvmptd3 jca ralbidv rspcev rexlimddv ) AUAUDZHUEZLEJUFUGUHZLUDZBUDZUEZXTK
+      UEZUIUHZBUJZUKZULZMUDZNUDZUEZYHKUEZULZNXRUMZMJUNUEZUOZUAYMAYMUPEUQUHZHURZ
+      YEYOUSYFUAYMUOAYMYOHUTYPACDEHJOPQVAYMYOHVBVCAUPEYEVDVEUPVDUSAVFVGAEJPQVHA
+      LEYDUPTVIVJUAYMYOHYEVKVLAXPYMUSZYFVMZVMZYQXPYHUEZYJULZNXRUMZVMYNYSYQUUBYS
+      YQYFAYRVNZVOZYSUUANXRYSYHXRUSZVMZYTEUBUDZIUEYHUEZXRUUGUCUDZUEZUUIKUEZUIUH
+      ZUCUJZUIUHZUBUJZYJUUFYTEUUHJXPUUGJVPUEUHVQUHZUIUHZUBUJZUUOUUFUURYTUUFCDEF
+      GHIYHJXPUBOYSJUFUPVRUHVTWIZUUEAUUSYRPVSVSZYSEUPJWAUEUEWBUEUSZUUEAUVAYRQVS
+      VSZRYSUUEVNZYSYQUUEUUDVSZWCWDUUFEUUQUUNUBUUFUUGEUSZVMZUUPUUMUUHUIUVFUUPUU
+      GYEUEZUUMUVFUUPUUGXQUEZUVGUVFUVHUUPUVFCDEHJXPUUGOUUFUUSUVEUUTVSUUFUVAUVEU
+      VBVSUUFYQUVEUVDVSUUFUVEVNZWEWDUVFUUGXQYEUUFYFUVEYSYFUUEYSYQYFUUCWFVSVSWGW
+      HUVFLUUGYDUUMEYEUPYEWJXSUUGULZYDXRUUGXTUEZYBUIUHZBUJUUMUVJXRYCUVLBUVJYCUV
+      LULXTXRUSUVJYAUVKYBUIXSUUGXTWKWLVSWMXRUVLUULBUCXTUUIULUVKUUJYBUUKUIUUGXTU
+      UIWTXTUUIKWKWNWOWPZUVIYSUVEUUMUPUSZUUEAUVEUVNYRAUVEUVNAUVNUBEUMZUVEUVNWQA
+      YDUPUSZLEUMUVOAUVPLETWRUVPUVNLEUBUVJYDUUMUPUVMWSXAXBUVNUBEXCVCXDXEXEXKWHX
+      FWMWHUUFUCCDEFGHIYHJKUBOUUTUVBRUVCYSXRXGKXHZUUEAUVQYRSVSVSXIWHWRXLYLUUBMX
+      PYMYGXPULZYKUUANXRUVRYIYTYJYGXPYHWKXJXMXNVCXO $.
+  $}
+
+  ${
+    $d r z d u t v b m n i j a l ph $.
+    $d r z d u t v b m n i j a l K $.
+    $d r z d u t v b m n i j a l W $.
+    numfldembinttr.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldembinttr.2 $e |- ( ph -> W : ( K RingHom CCfld ) --> CC ) $.
+    numfldembinttr.3 $e |- ( ( ph /\ r e. ( K IntgRing ZZ ) ) -> sum_ z e.
+      ( K RingHom CCfld ) ( ( z ` r ) x. ( W ` z ) ) e. ZZ ) $.
+    $( A tuple of embedding coordinates with integral trace pairing
+      against every algebraic integer is diagonal.  Choose a rational
+      basis of algebraic integers.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    numfldembinttr $p |- ( ph -> E. a e. ( Base ` K ) A. l e. ( K RingHom
+      CCfld ) ( l ` a ) = ( W ` l ) ) $=
+      ( vb vn cv co cfv wceq wcel cfldtr cmpt c1 vd vu vt vi vj vv vm cirng wss
+      cz ccnfld crh wral cbs wrex cq csra clbs numfldintqb cmulr cc0 ccnv oveq1
+      wa oveq2d mpteq2dv oveq2 cbvmptv eqtrdi cress cfinext adantr simpr simpld
+      cif wbr eqeq1 ifbid eqeq2 fveq2d cc wf csu simprd sseldd wi ex mpd zq syl
+      cmul numfldembrat rexlimddv ) AUAMZCUJUHNZUIZFMGMZOWQDOPGCUKULNZUMFCUNOZU
+      OUAUPCUQOOUROZACUAHUSAWNWTQZWPVDZVDZBUBUCWNUDUEUFWSKWNCUFMZKMZCUTOZNZRNZS
+      ZSZUGWNLWNUGMZLMZPZTVAVOZSZXJVBZOZSCDEFGUFWSXIUBUCWNCUBMZUCMZXFNZRNZSZXDX
+      RPZXIKWNCXRXEXFNZRNZSYBYCKWNXHYEYCXGYDCRXDXRXEXFVCVEVFKWNYEUCYAXEXSPYDXTC
+      RXEXSXRXFVGVEVHVIVHACUKUPVJNVKVPXBHVLXCXAWPAXBVMZVNUGWNXQUDUEWNUDMZUEMZPZ
+      TVAVOZSZXPOXKYGPZXOYKXPYLXOLWNYGXLPZTVAVOZSYKYLLWNXNYNYLXMYMTVAXKYGXLVQVR
+      VFLWNYNUEYJXLYHPYMYITVAXLYHYGVSVRVHVIVTVHAWRWADWBXBIVLXCEMZWNQZVDZWRYOBMZ
+      OYRDOWKNBWCZUJQZYSUPQYQYOWOQZYTYQWNWOYOXCWPYPXCXAWPYFWDVLXCYPVMWEXCUUAYTW
+      FZYPAUUBXBAUUAYTJWGVLVLWHYSWIWJWLWM $.
+  $}
+
+  ${
+    $d r z a l ph $.
+    $d r z a l K $.
+    $d r z a l W $.
+    numfldembphase.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldembphase.2 $e |- ( ph -> W : ( K RingHom CCfld ) --> CC ) $.
+    numfldembphase.3 $e |- ( ( ph /\ r e. ( K IntgRing ZZ ) ) -> ( exp ` (
+      ( _i x. ( 2 x. _pi ) ) x. sum_ z e. ( K RingHom CCfld ) ( ( z ` r )
+      x. ( W ` z ) ) ) ) = 1 ) $.
+    $( If every algebraic integer gives phase one in the trace pairing
+      with an embedding tuple, the tuple comes from a number field
+      element.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    numfldembphase $p |- ( ph -> E. a e. ( Base ` K ) A. l e. ( K RingHom
+      CCfld ) ( l ` a ) = ( W ` l ) ) $=
+      ( cv cz co wcel wa cmul ccnfld cfv adantr cc cirng ci c2 cpi crh csu wceq
+      ce c1 cfn numfldembfi cbs wf eqid cnfldbas rhmf syl wss numfldints simprd
+      simpr sseldd ffvelcdmd mulcld fsumcl efturn1 mpbid numfldembinttr ) ABCDE
+      FGHIAEKZCLUAMZNZOZUBUCUDPMPMCQUEMZVIBKZRZVNDRZPMZBUFZPMUHRUIUGVRLNJVLVRVL
+      VMVQBAVMUJNVKACHUKSVLVNVMNZOZVOVPVTCULRZTVIVNVTVSWATVNUMVLVSVAZWATCQVNWAU
+      NUOUPUQVLVIWANVSVLVJWAVIAVJWAURZVKALVJURWCACHUSUTSAVKVAVBSVCVTVMTVNDVLVMT
+      DUMZVSAWDVKISSWBVCVDVEVFVGVH $.
+  $}
+
+  ${
+    $d f ph $.
+    $d f K $.
+    $d f D $.
+    $d f Z $.
+    numfldpairdiag.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldpairdiag.2 $e |- ( ph -> D e. ( Base ` K ) ) $.
+    numfldpairdiag.3 $e |- ( ph -> Z e. ( Base ` K ) ) $.
+    $( The sum of the products of corresponding embedding coordinates is
+      the field trace of the product.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    numfldpairdiag $p |- ( ph -> sum_ f e. ( K RingHom CCfld ) ( ( f ` Z )
+      x. ( f ` D ) ) = ( K FldTr ( D ( .r ` K ) Z ) ) ) $=
+      ( ccnfld co cfv cmul csu wcel cc eqid syl adantr ffvelcdmd eqcomd crh cbs
+      cv cmulr cfldtr wa wf simpr cnfldbas rhmf mulcomd cnfldmul rhmmul syl3anc
+      wceq eqtrd sumeq2dv ccrg crg cq cress cfldext wbr finextfldext fldextfld1
+      cfield fldcrngd crngring ringcld fldtrval ) ADIUAJZEBUCZKZCVLKZLJZBMVKCED
+      UDKZJZVLKZBMZDVQUEJZAVKVOVRBAVLVKNZUFZVOVNVMLJZVRWBVMVNWBDUBKZOEVLWBWAWDO
+      VLUGAWAUHZWDODIVLWDPZUIUJQZAEWDNZWAHRZSWBWDOCVLWGACWDNZWAGRZSUKWBVRWCWBWA
+      WJWHVRWCUOWEWKWICEDIVPLVLWDWFVPPZULUMUNTUPUQAVTVSAWDBDVQFAWDDVPCEWFWLADUR
+      NDUSNADADIUTVAJZVBVCDVFNADWMFVDDWMVEQVGDVHQGHVIVJTUP $.
+  $}
+
+  ${
+    $d f h j ph $.
+    $d f h j K $.
+    $d f h j D $.
+    $d f h j Z $.
+    $d f h j W $.
+    numfldpairsub.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldpairsub.2 $e |- ( ph -> D e. ( Base ` K ) ) $.
+    numfldpairsub.3 $e |- ( ph -> Z e. ( Base ` K ) ) $.
+    numfldpairsub.4 $e |- ( ph -> W : ( K RingHom CCfld ) --> CC ) $.
+    $( Subtracting a diagonal tuple in the embedding pairing subtracts the
+      field trace of the corresponding product.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    numfldpairsub $p |- ( ph -> sum_ f e. ( K RingHom CCfld ) ( ( f ` Z )
+      x. ( ( h e. ( K RingHom CCfld ) |-> ( ( W ` h ) - ( h ` D ) ) ) ` f
+      ) ) = ( sum_ f e. ( K RingHom CCfld ) ( ( f ` Z ) x. ( W ` f ) ) - (
+      K FldTr ( D ( .r ` K ) Z ) ) ) ) $=
+      ( vj co cv cfv cmin cmul csu wcel cc ccnfld crh cmpt cmulr cfldtr wa wceq
+      fveq2 fveq1 oveq12d cbvmptv simpr adantr ffvelcdmd cbs eqid cnfldbas rhmf
+      wf subcld fvmptd3 oveq2d subdid eqtrd sumeq2dv numfldembfi mulcld fsumsub
+      syl numfldpairdiag ) AEUAUBMZGBNZOZVLDVKDNZFOZCVNOZPMZUCZOZQMZBRZVKVMVLFO
+      ZQMZBRZVKVMCVLOZQMZBRZPMZWDECGEUDOMUEMZPMAWAVKWCWFPMZBRWHAVKVTWJBAVLVKSZU
+      FZVTVMWBWEPMZQMWJWLVSWMVMQWLLVLLNZFOZCWNOZPMZWMVKVRTDVKVQLWQVNWNUGVOWOVPW
+      PPVNWNFUHCVNWNUIUJUKWNVLUGWOWBWPWEPWNVLFUHCWNVLUIUJAWKULZWLWBWEWLVKTVLFAV
+      KTFUSWKKUMWRUNZWLEUOOZTCVLWLWKWTTVLUSWRWTTEUAVLWTUPUQURVIZACWTSWKIUMUNZUT
+      VAVBWLVMWBWEWLWTTGVLXAAGWTSWKJUMUNZWSXBVCVDVEAVKWCWFBAEHVFWLVMWBXCWSVGWLV
+      MWEXCXBVGVHVDAWGWIWDPABCEGHIJVJVBVD $.
+  $}
+
+  ${
+    $d f r h l a n b j ph $.
+    $d f r h l a n b j K $.
+    $d f r h l a n b j D $.
+    $d f r h l a n b j W $.
+    numfldpairint.1 $e |- ( ph -> K /FinExt ( CCfld |`s QQ ) ) $.
+    numfldpairint.2 $e |- ( ph -> W : ( K RingHom CCfld ) --> CC ) $.
+    numfldpairint.3 $e |- ( ph -> D e. ( Base ` K ) ) $.
+    numfldpairint.4 $e |- ( ( ph /\ r e. ( K IntgRing ZZ ) ) -> ( sum_ f
+      e. ( K RingHom CCfld ) ( ( f ` r ) x. ( W ` f ) ) - ( K FldTr ( D (
+      .r ` K ) r ) ) ) e. ZZ ) $.
+    $( If the embedding pairing differs from a diagonal pairing by an
+      integer on all algebraic integers, the tuple itself is diagonal.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    numfldpairint $p |- ( ph -> E. b e. ( Base ` K ) A. n e. ( K RingHom
+      CCfld ) ( n ` b ) = ( W ` n ) ) $=
+      ( cv cfv co wceq cc wcel syl adantr va vl vh vj ccnfld crh cmin cmpt wral
+      wrex wa ffvelcdmda wf simpr eqid cnfldbas rhmf ffvelcdmd subcld fmpttd cz
+      cbs cirng cmul csu cmulr cfldtr cq cress cfinext numfldints simprd sseldd
+      wbr wss numfldpairsub eqeltrd numfldembinttr cplusg crg cgrp ccrg cfldext
+      cfield fldextfld1 fldcrngd crngring ringgrp simpld grpcld cnfldadd rhmadd
+      finextfldext caddc syl3anc fveq1 fveq2 eqeq12d cbvralvw sylib rsp oveq12d
+      wi imp cbvmptv fvmptd3 eqtrd eqcomd subaddd mpbid ralrimiva eqeq1d rspcev
+      jca ralbidv rexlimddv ) AUAMZUBMZNZXRUCEUEUFOZUCMZFNZCYANZUGOZUHZNZPZUBXT
+      UIZHMZDMZNZYJFNZPZDXTUIZHEVBNZUJZUAYOABEYEGUAUBIAUCXTYDQAYAXTRZUKZYBYCAXT
+      QYAFJULYRYOQCYAYRYQYOQYAUMAYQUNYOQEUEYAYOUOZUPUQSACYORZYQKTURUSUTAGMZEVAV
+      COZRZUKZXTUUABMZNZUUEYENVDOBVEXTUUFUUEFNVDOBVEECUUAEVFNOVGOUGOVAUUDBCUCEF
+      UUAAEUEVHVIOZVJVNZUUCITAYTUUCKTUUDUUBYOUUAAUUBYOVOZUUCAVAUUBVOUUIAEIVKVLT
+      AUUCUNVMAXTQFUMZUUCJTVPLVQVRAXQYORZYHUKZUKZCXQEVSNZOZYORZUUOYJNZYLPZDXTUI
+      ZUKYPUUMUUPUUSUUMYOUUNECXQYSUUNUOZUUMEVTRZEWARUUMEWBRUVAUUMEUUMEUUGWCVNEW
+      DRUUMEUUGAUUHUULITWMEUUGWESWFEWGSEWHSAYTUULKTZUUMUUKYHAUULUNZWIZWJUUMUURD
+      XTUUMYJXTRZUKZUUQCYJNZXQYJNZWNOZYLUVFUVEYTUUKUUQUVIPUUMUVEUNZUUMYTUVEUVBT
+      ZUUMUUKUVEUVDTZCXQUUNWNEUEYJYOYSUUTWKWLWOUVFYLUVGUGOZUVHPUVIYLPUVFUVHUVMU
+      VFUVHYJYENZUVMUUMUVEUVHUVNPZUUMUVODXTUIZUVEUVOXCUUMYHUVPUUMUUKYHUVCVLYGUV
+      OUBXTDXRYJPXSUVHYFUVNXQXRYJWPXRYJYEWQWRWSWTUVODXTXASXDUVFUDYJUDMZFNZCUVQN
+      ZUGOZUVMXTYEQUCXTYDUDUVTYAUVQPYBUVRYCUVSUGYAUVQFWQCYAUVQWPXBXEUVQYJPUVRYL
+      UVSUVGUGUVQYJFWQCUVQYJWPXBUVJUVFYLUVGUVFXTQYJFUUMUUJUVEAUUJUULJTTUVJURZUV
+      FYOQCYJUVFUVEYOQYJUMUVJYOQEUEYJYSUPUQSZUVKURZUSXFXGXHUVFYLUVGUVHUWAUWCUVF
+      YOQXQYJUWBUVLURXIXJXGXKXNYNUUSHUUOYOYIUUOPZYMUURDXTUWDYKUUQYLYIUUOYJWQXLX
+      OXMSXP $.
   $}
 
 

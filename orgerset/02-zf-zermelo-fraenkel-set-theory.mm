@@ -64781,6 +64781,25 @@ $( Isomorphism $)
   $}
 
   ${
+    fnpatchval.1 $e |- ( ph -> Y Fn I ) $.
+    fnpatchval.2 $e |- ( ph -> Z Fn I ) $.
+    fnpatchval.3 $e |- ( ph -> B C_ I ) $.
+    fnpatchval.4 $e |- ( ph -> K e. I ) $.
+    $( Evaluation of the function equal to one function on a subset and
+      another function on its complement.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    fnpatchval $p |- ( ph -> ( ( ( Y |` B ) u. ( Z |` ( I \ B ) ) ) ` K )
+      = if ( K e. B , ( Y ` K ) , ( Z ` K ) ) ) $=
+      ( wcel cres cfv wceq wa wfn wss fnssres adantr eqtrd cdif cun cif syl2anc
+      difss a1i cin c0 disjdif simpr fvun1d fvresd iftrued eqcomd eldifd fvun2d
+      wn iffalsed pm2.61dan ) ADBKZDEBLZFCBUAZLZUBMZUTDEMZDFMZUCZNAUTOZVDVEVGVH
+      VDDVAMVEVHBVBVAVCDAVABPZUTAECPBCQVIGICBERUDZSAVCVBPZUTAFCPVBCQZVKHVLACBUE
+      UFCVBFRUDZSABVBUGUHNZUTVNABCUIUFZSAUTUJZUKVHDBEVPULTVHVGVEVHUTVEVFVPUMUNT
+      AUTUQZOZVDVFVGVRVDDVCMVFVRBVBVAVCDAVIVQVJSAVKVQVMSAVNVQVOSVRDCBADCKVQJSAV
+      QUJZUOZUPVRDVBFVTULTVRVGVFVRUTVEVFVSURUNTUS $.
+  $}
+
+  ${
     $d A x $.  $d A y $.  $d A z $.  $d F x $.  $d F y $.  $d F z $.
     $d x y $.  $d x z $.  $d y z $.
     $( Alternate definition of function value ~ df-fv that doesn't require
@@ -87035,6 +87054,32 @@ $( Token for elementwise operations. $)
        (Contributed by Thierry Arnoux, 14-Feb-2025.) $)
     imaexd $p |- ( ph -> ( A " B ) e. _V ) $=
     ( wcel cima cvv imaexg syl ) ABDFBCGHFEBCDIJ $.
+  $}
+
+  ${
+    $d a o ph $.
+    $d a o T $.
+    $d a o S $.
+    $d a o I $.
+    $d a o A $.
+    $d a o F $.
+    fnfamfv.1 $e |- I = ( o e. S |-> ( T " o ) ) $.
+    fnfamfv.2 $e |- ( ph -> A e. _V ) $.
+    fnfamfv.3 $e |- ( ph -> T Fn A ) $.
+    fnfamfv.4 $e |- ( ph -> S C_ ~P A ) $.
+    fnfamfv.5 $e |- ( ph -> F e. U. S ) $.
+    $( A function maps a member of a union into the union of the
+      corresponding image sets.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    fnfamfv $p |- ( ph -> ( T ` F ) e. U. ( I " S ) ) $=
+      ( va cv wcel cima wrex cuni adantr cvv cfv eluni2 sylib wfn wss cpw simpr
+      wa sseldd elpwid fnfvima syl3anc reximdva mpd fnexd imaexd ssidd elimampt
+      ex vex a1i wceq wb eqidd id eleq12d adantl rexxfr2d mpbird sylibr ) AFDUA
+      ZMNZOZMGCPZQZVKVNROAVOVKDENZPZOZECQZAFVPOZECQZVSAFCROWALEFCUBUCAVTVRECAVP
+      COZUHZVTVRWCVTUHDBUDZVPBUEZVTVRWCWDVTAWDWBJSSWCWEVTWCVPBWCCBUFZVPACWFUEWB
+      KSAWBUGUIUJSWCVTUGBVPDFUKULUSUMUNAVMVRMVQVNECTAVQTOWBADVPTABDTJIUOUPSAECV
+      QVLCGTHVLTOAMUTVAACUQURVLVQVBZVMVRVCAWGVKVKVLVQWGVKVDWGVEVFVGVHVIMVKVNUBV
+      J $.
   $}
 
   ${
@@ -124417,6 +124462,31 @@ $)
   $}
 
   ${
+    $d x j ph $.
+    $d x j D $.
+    $d x j X $.
+    $d x j B $.
+    $d x j C $.
+    $d x j I $.
+    $d x j Y $.
+    ixpsplitima.1 $e |- D = ( x e. X |-> <. ( x |` B ) , ( x ` C ) >. ) $.
+    ixpsplitima.2 $e |- ( ph -> C e. I ) $.
+    ixpsplitima.3 $e |- ( ph -> -. C e. B ) $.
+    ixpsplitima.4 $e |- ( ph -> X_ j e. ( B u. { C } ) ( Y ` j ) C_ X ) $.
+    $( The image of a rectangle under the coordinate splitting map is a
+      binary rectangle.  The domain may be any set containing the original
+      rectangle.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ixpsplitima $p |- ( ph -> ( D " X_ j e. ( B u. { C } ) ( Y ` j ) ) = (
+      X_ j e. B ( Y ` j ) X. ( Y ` C ) ) ) $=
+      ( cv cfv cixp cres wceq syl eqtrd csn cun cima cop crn cxp df-ima reseq1d
+      cmpt a1i wss resmpt rneqd wfo wf1o ixpsplitf1o f1ofo forn ) AEFCDUAUBFNIO
+      ZPZUCZBUTBNZCQDVBOUDZUIZUEZFCUSPDIOUFZAVAEUTQZUEZVEVAVHRAEUTUGUJAVGVDAVGB
+      HVCUIZUTQZVDAEVIUTEVIRAJUJUHAUTHUKVJVDRMBHUTVCULSTUMTAUTVFVDUNZVEVFRAUTVF
+      VDUOVKABCDFGIKLUPUTVFVDUQSUTVFVDURST $.
+  $}
+
+  ${
     $d I x $.  $d I y $.  $d J y $.  $d K y $.  $d x y $.
     $( Condition for an explicit member of an indexed product.
        (Contributed by Stefan O'Rear, 4-Jan-2015.) $)
@@ -124813,6 +124883,36 @@ $)
       JSSVMVKVNVOVPAWJWNVQWOWJNAWJXJWNAEDWIWHAEVTAXNQZWGWIWHVQYHWGQZWICWHYIWGXS
       YHWGRZXTTYICHIOZWHYHCYKVQZWGAYLXNKSSYIWGWHYKNYJWFHIUKTVRVSYHYAQZWIWHYMYAY
       CYHYARYDTWAVGWBXLVRBWNWJWCUTVP $.
+  $}
+
+  ${
+    $d x i ph $.
+    $d x i F $.
+    $d x i X $.
+    $d x i W $.
+    $d x i A $.
+    $d x i Y $.
+    $d x i I $.
+    ixpmapspre.1 $e |- ( ph -> F : X --> X ) $.
+    ixpmapspre.2 $e |- ( ph -> X C_ X_ i e. I ( W ` i ) ) $.
+    ixpmapspre.3 $e |- ( ph -> X_ i e. I ( Y ` i ) C_ X ) $.
+    ixpmapspre.4 $e |- ( ( ( ph /\ x e. X ) /\ i e. I ) -> ( ( ( F ` x ) `
+      i ) e. ( A ` i ) <-> ( x ` i ) e. ( Y ` i ) ) ) $.
+    $( Compute the inverse image of a box by checking each coordinate.
+      The domain may be a subset of the full product if it contains the
+      resulting box.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    ixpmapspre $p |- ( ph -> ( `' F " X_ i e. I ( A ` i ) ) = X_ i e. I (
+      Y ` i ) ) $=
+      ( cfv cixp wcel wa wral elixp bitr4d ccnv cima wfn ffnd elpreima syl fvex
+      cv a1i wss adantr ffvelcdmda sseldd sylib simpld biantrurd ralbidva bitrd
+      wb vex simpr pm5.32da sseld pm4.71rd eqrdv ) ABEUADFDUHZCNZOZUBZDFVFINZOZ
+      ABUHZVIPZVLHPZVLVKPZQZVOAVMVNVLENZVHPZQZVPAEHUCVMVSUSAHHEJUDHVLVHEUEUFAVN
+      VRVOAVNQZVRVFVLNZVJPZDFRZVOVTVRVFVQNZVGPZDFRZWCVTVRVQFUCZWFQZWFVRWHUSVTDF
+      VGVQVLEUGZSUIVTWGWFVTWGWDVFGNZPDFRZVTVQDFWJOZPWGWKQVTHWLVQAHWLUJVNKUKZAHH
+      VLEJULUMDFWJVQWISUNUOUPTVTWEWBDFMUQURVTVOVLFUCZWCQZWCVOWOUSVTDFVJVLBUTZSU
+      IVTWNWCVTWNWAWJPDFRZVTVLWLPWNWQQVTHWLVLWMAVNVAUMDFWJVLWPSUNUOUPTTVBURAVOV
+      NAVKHVLLVCVDTVE $.
   $}
 
   ${

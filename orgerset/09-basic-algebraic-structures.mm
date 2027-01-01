@@ -10969,6 +10969,50 @@ $)
   $}
 
   ${
+    $d j ph $.
+    $d j I $.
+    $d j V $.
+    $d j W $.
+    $d j S $.
+    $d j R $.
+    $d j P $.
+    $d j Q $.
+    $d j X $.
+    $d j Y $.
+    $d j B $.
+    prdsresadd.1 $e |- P = ( S Xs_ R ) $.
+    prdsresadd.2 $e |- Q = ( S Xs_ ( R |` B ) ) $.
+    prdsresadd.3 $e |- ( ph -> I e. V ) $.
+    prdsresadd.4 $e |- ( ph -> S e. W ) $.
+    prdsresadd.5 $e |- ( ph -> R Fn I ) $.
+    prdsresadd.6 $e |- ( ph -> B C_ I ) $.
+    prdsresadd.7 $e |- ( ph -> P e. Grp ) $.
+    prdsresadd.8 $e |- ( ph -> Q e. Grp ) $.
+    prdsresadd.9 $e |- ( ph -> X e. ( Base ` P ) ) $.
+    prdsresadd.10 $e |- ( ph -> Y e. ( Base ` P ) ) $.
+    prdsresadd.11 $e |- ( ph -> ( X |` B ) e. ( Base ` Q ) ) $.
+    prdsresadd.12 $e |- ( ph -> ( Y |` B ) e. ( Base ` Q ) ) $.
+    $( Restriction to a subfamily commutes with addition in a product of
+      groups.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    prdsresadd $p |- ( ph -> ( ( X ( +g ` P ) Y ) |` B ) = ( ( X |` B ) (
+      +g ` Q ) ( Y |` B ) ) ) $=
+      ( vj cplusg cfv co cres wceq cv wral wcel simpr fvres syl cbs eqid adantr
+      wa wfn wss sseldd prdsplusgfval eqtrd cvv syl2anc fnssres fveq2d oveq123d
+      ssexg eqcomd ralrimiva wb cgrp grpcl syl3anc prdsbasfn eqfnfv mpbird ) AJ
+      KCUEUFZUGZBUHZJBUHZKBUHZDUEUFZUGZUIZUDUJZWBUFZWHWFUFZUIZUDBUKZAWKUDBAWHBU
+      LZUSZWIWHJUFZWHKUFZWHEUFZUEUFZUGZWJWNWIWHWAUFZWSWNWMWIWTUIAWMUMZWHBWAUNUO
+      WNCUPUFZVTEFJKGWHIHCLXBUQZAFIULWMOURZAGHULZWMNURAEGUTZWMPURAJXBULZWMTURAK
+      XBULZWMUAURVTUQZWNBGWHABGVAZWMQURXAVBVCVDWNWJWSWNWJWHWCUFZWHWDUFZWHEBUHZU
+      FZUEUFZUGWSWNDUPUFZWEXMFWCWDBWHIVEDMXPUQZXDABVEULZWMAXJXEXRQNBGHVJVFZURAX
+      MBUTZWMAXFXJXTPQGBEVGVFZURAWCXPULZWMUBURAWDXPULZWMUCURWEUQZXAVCWNXKWOXLWP
+      XOWRWNXNWQUEWNWMXNWQUIXAWHBEUNUOVHWNWMXKWOUIXAWHBJUNUOWNWMXLWPUIXAWHBKUNU
+      OVIVDVKVDVLAWBBUTZWFBUTWGWLVMAWAGUTXJYEAXBEFWAGIHCLXCONPACVNULXGXHWAXBULR
+      TUAXBVTCJKXCXIVOVPVQQGBWAVGVFAXPXMFWFBIVEDMXQOXSYAADVNULYBYCWFXPULSUBUCXP
+      WEDWCWDXQYDVOVPVQUDBWBWFVRVFVS $.
+  $}
+
+  ${
     $d B x $.  $d I x $.  $d R x $.  $d S x $.  $d X x $.  $d Y a $.
     $d Y x $.  $d a ph $.  $d a x $.  $d ph x $.
     prdsinvgd.h1 $e |- Y = ( S Xs_ R ) $.
@@ -11317,6 +11361,43 @@ $)
     UTUIZUKVMWQUKVPWQUKVQVTVAAWEWIWPQRFGHNVBVCAVLLMVIZWQABCLMSTVDAFGHUJUJLM
     NOPQRVEZVFAVMWRWQADELMUAUBVDWSVFAVPWRWQAVNVOLMWHWLVDWSVFWQVRHKVLVMVPWQV
     HWOUEVGVJVK $.
+  $}
+
+  ${
+    xpsaddpair.1 $e |- T = ( R Xs. S ) $.
+    xpsaddpair.2 $e |- ( ph -> R e. Grp ) $.
+    xpsaddpair.3 $e |- ( ph -> S e. Grp ) $.
+    xpsaddpair.4 $e |- ( ph -> X e. ( ( Base ` R ) X. ( Base ` S ) ) ) $.
+    xpsaddpair.5 $e |- ( ph -> Y e. ( ( Base ` R ) X. ( Base ` S ) ) ) $.
+    $( Addition in a binary product of groups in terms of the projections.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    xpsaddpair $p |- ( ph -> ( X ( +g ` T ) Y ) = <. ( ( 1st ` X ) ( +g `
+      R ) ( 1st ` Y ) ) , ( ( 2nd ` X ) ( +g ` S ) ( 2nd ` Y ) ) >. ) $=
+      ( cplusg cfv co c1st cop wcel syl cgrp eqid c2nd cbs wceq 1st2nd2 oveq12d
+      cxp xp1st xp2nd grpcl syl3anc xpsadd eqtrd ) AEFDLMZNEOMZEUAMZPZFOMZFUAMZ
+      PZUMNUNUQBLMZNZUOURCLMZNZPAEUPFUSUMAEBUBMZCUBMZUFZQZEUPUCJEVDVEUDRAFVFQZF
+      USUCKFVDVEUDRUEAUNUOUQURBCUMDUTVBSSVDVEGVDTZVETZHIAVGUNVDQZJEVDVEUGRZAVGU
+      OVEQZJEVDVEUHRZAVHUQVDQZKFVDVEUGRZAVHURVEQZKFVDVEUHRZABSQVKVOVAVDQHVLVPVD
+      UTBUNUQVIUTTZUIUJACSQVMVQVCVEQIVNVRVEVBCUOURVJVBTZUIUJVSVTUMTUKUL $.
+  $}
+
+  ${
+    xpssubpair.1 $e |- T = ( R Xs. S ) $.
+    xpssubpair.2 $e |- ( ph -> R e. Grp ) $.
+    xpssubpair.3 $e |- ( ph -> S e. Grp ) $.
+    xpssubpair.4 $e |- ( ph -> X e. ( ( Base ` R ) X. ( Base ` S ) ) ) $.
+    xpssubpair.5 $e |- ( ph -> Y e. ( ( Base ` R ) X. ( Base ` S ) ) ) $.
+    $( Subtraction in a binary product of groups in terms of the
+      projections.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    xpssubpair $p |- ( ph -> ( X ( -g ` T ) Y ) = <. ( ( 1st ` X ) ( -g `
+      R ) ( 1st ` Y ) ) , ( ( 2nd ` X ) ( -g ` S ) ( 2nd ` Y ) ) >. ) $=
+      ( csg cfv co c1st c2nd cop wcel syl eqid cbs cxp wceq 1st2nd2 xp1st xp2nd
+      oveq12d xpsgrpsub eqtrd ) AEFDLMZNEOMZEPMZQZFOMZFPMZQZUJNUKUNBLMZNULUOCLM
+      ZNQAEUMFUPUJAEBUAMZCUAMZUBZRZEUMUCJEUSUTUDSAFVARZFUPUCKFUSUTUDSUGAUKULUNU
+      OBCDUQURUJUSUTGUSTUTTHIAVBUKUSRJEUSUTUESAVBULUTRJEUSUTUFSAVCUNUSRKFUSUTUE
+      SAVCUOUTRKFUSUTUFSUQTURTUJTUHUI $.
   $}
 
   ${
@@ -13062,6 +13143,49 @@ $)
     AJKZLGZGZUIMGZDCGAUFUINHUGDULHUKULHABUIUIOZPUHDAULUFUGSUFAULQUGABUIUMRT
     ZUAULUIUJDULOUJOZUBUCABUICUJDUMEUOUDUNUE $.
   $}
+
+  ${
+    $d i j ph $.
+    $d i j F $.
+    $d i j Z $.
+    $d i j G $.
+    $d i j V $.
+    $d i j N $.
+    $d i j U $.
+    $d i j X $.
+    $d i j Y $.
+    grpsupptr.1 $e |- ( ph -> G e. Grp ) $.
+    grpsupptr.2 $e |- ( ph -> N e. ( SubGrp ` G ) ) $.
+    grpsupptr.3 $e |- ( ph -> F Fn ( Base ` G ) ) $.
+    grpsupptr.4 $e |- ( ph -> Z e. V ) $.
+    grpsupptr.5 $e |- ( ph -> N C_ U ) $.
+    grpsupptr.6 $e |- ( ph -> A. i e. ( F supp Z ) A. j e. U ( F ` ( i (
+      +g ` G ) j ) ) = ( F ` i ) ) $.
+    grpsupptr.7 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    grpsupptr.8 $e |- ( ph -> Y e. N ) $.
+    $( If right translation by each element of a subgroup preserves the
+      values of a function on its support, then it preserves the function
+      everywhere.  Apply the hypothesis to the inverse translation if the
+      translated point is in the support.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    grpsupptr $p |- ( ph -> ( F ` ( X ( +g ` G ) Y ) ) = ( F ` X ) ) $=
+      ( wceq cfv cplusg co wa simpr adantr eqcomd eqtrd wn cminusg csupp fveq2d
+      cv oveq1 fveq2 eqeq12d oveq2 eqeq1d wral wcel cbs wne eqid wss subgss syl
+      csubg sseldd grpcld neqned jca wb wfn cvv fvex elsuppfn syl3anc subginvcl
+      a1i mpbird syl2anc rspc2dv csg grpsubval cgrp grppncan adantlr pm2.61dan
+      ) AIEUAZKTZIJFUBUAZUCZEUAZWITZAWJUDZWMKTZWNWOWPUDZWMKWIWOWPUEWQWIKWOWJWPA
+      WJUEUFUGUHAWPUIZWNWJAWRUDZWMWLJFUJUAZUAZWKUCZEUAZWIWSXCWMWSCUMZDUMZWKUCZE
+      UAZXDEUAZTZXCWMTWLXEWKUCZEUAZWMTCWLXADEKUKUCZBXDWLTZXGXKXHWMXMXFXJEXDWLXE
+      WKUNULXDWLEUOUPXEXATZXKXCWMXNXJXBEXEXAWLWKUQULURAXIDBUSCXLUSZWRQUFWSWLXLU
+      TZWLFVAUAZUTZWMKVBZUDZWSXRXSAXRWRAXQWKFIJXQVCZWKVCZLRAGXQJAGFVGUAUTZGXQVD
+      MXQGFYAVEVFSVHZVIZUFWSWMKAWRUEVJVKAXPXTVLZWRAEXQVMZXQVNUTZKHUTZYFNYHAFVAV
+      OVSZOWLEVNHXQKVPVQUFVTAXABUTWRAGBXAPAYCJGUTXAGUTMSGFWTJWTVCZVRWAVHUFWBUGA
+      XCWITWRAXBIEAXBWLJFWCUAZUCZIAYMXBAXRJXQUTZYMXBTYEYDXQWKFWTYLWLJYAYBYKYLVC
+      ZWDWAUGAFWEUTIXQUTZYNYMITLRYDXQWKFYLIJYAYBYOWFVQUHULUFUHWGWHAWJUIZUDZXIWN
+      IXEWKUCZEUAZWITCIJDXLBXDITZXGYTXHWIUUAXFYSEXDIXEWKUNULXDIEUOUPXEJTZYTWMWI
+      UUBYSWLEXEJIWKUQULURAXOYQQUFYRIXLUTZYPWIKVBZUDZYRYPUUDAYPYQRUFYRWIKAYQUEV
+      JVKAUUCUUEVLZYQAYGYHYIUUFNYJOIEVNHXQKVPVQUFVTAJBUTYQAGBJPSVHUFWBWH $.
+  $}
   ${
     subginvperm.1 $e |- ( ph -> L e. ( SubGrp ` G ) ) $.
     $( The inverse map of a subgroup permutes its underlying set.
@@ -13072,6 +13196,26 @@ $)
       csubg wb subgbas f1oeq23 syl2anc mpbird ) ACCBCEFZGHZIZUDJHZUGUEIZAUGUDUE
       UGKUEKACBRHLZUDMLDCBUDUDKZNOPACUGQZUKUFUHSAUIUKDCBUDUJTOZULCUGCUGUEUAUBUC
       $.
+  $}
+
+  ${
+    $d y z ph $.
+    $d y z G $.
+    $d y z L $.
+    $d y z X $.
+    subgraddf1o.1 $e |- ( ph -> L e. ( SubGrp ` G ) ) $.
+    subgraddf1o.2 $e |- ( ph -> X e. L ) $.
+    $( Right translation by an element of a subgroup permutes the
+      subgroup.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    subgraddf1o $p |- ( ph -> ( y e. L |-> ( y ( +g ` G ) X ) ) : L
+      -1-1-onto-> L ) $=
+      ( vz cv cplusg cfv co cmpt wf1o cress cbs wcel eqid syl wceq cgrp subggrp
+      csubg subgbas eleqtrd oveq1 cbvmptv grpraddf1o syl2anc ressplusg mpteq2dv
+      mpteq1d oveqd eqtrd f1oeq123d mpbird ) ADDBDBIZECJKZLZMZNCDOLZPKZVBBVBUQE
+      VAJKZLZMZNZAVAUAQZEVBQVFADCUCKZQZVGFDCVAVARZUBSAEDVBGAVIDVBTFDCVAVJUDSZUE
+      HVBVCVEVAEVBRVCRBVBVDHHIZEVCLUQVLEVCUFUGUHUIADVBDVBUTVEAUTBVBUSMVEABDVBUS
+      VKULABVBUSVDAURVCUQEAVIURVCTFDURCVAVHVJURRUJSUMUKUNVKVKUOUP $.
   $}
 
   ${
@@ -13101,6 +13245,38 @@ $)
       GWBVQNZWRWFLFVTVQDALFDURZWEAWDXAJLFDUSUTZRWQVAWFWRWTWFFEVBNQZWBFQWRWTPAXC
       WEIRALFVTDXBVCZFEVPWHVQWBVPSWHSZVQSVDUHVETUMTWFEVFNZEWHWBXFSZXEAEVGQWEHRW
       FFXFWBAFXFVHZWEAXCXHIXFFEXGVIUTRXDVJVKTZXDVLVMXITVNVO $.
+  $}
+
+  ${
+    $d i t ph $.
+    $d i t E $.
+    $d i t V $.
+    $d i t G $.
+    $d i t L $.
+    $d i t K $.
+    subginvpart.1 $e |- ( ph -> G e. Grp ) $.
+    subginvpart.2 $e |- ( ph -> L e. ( SubGrp ` G ) ) $.
+    subginvpart.3 $e |- ( ph -> E : K -1-1-onto-> L ) $.
+    subginvpart.4 $e |- ( ph -> K C_ NN ) $.
+    subginvpart.5 $e |- V = ( i e. NN |-> if ( i e. K , ( ( invg ` G ) ` (
+      ( ( invg ` ( G |`s L ) ) o. E ) ` i ) ) , ( 0g ` G ) ) ) $.
+    $( Reindex a subgroup indexed by a subset of the positive integers by
+      the inverses of a given enumeration.  Inverting each resulting term
+      recovers the original sequence.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    subginvpart $p |- ( ph -> ( ( ( invg ` ( G |`s L ) ) o. E ) : K
+      -1-1-onto-> L /\ A. t e. K ( V ` t ) = ( E ` t ) ) ) $=
+      ( cfv wf1o wceq wcel adantr eqid eqtrd cress co cminusg subginvperm f1oco
+      ccom cv wral syl2anc wa c0g cif cn eleq1 fveq2 fveq2d ifbieq1d wss sseldd
+      simpr iftrued wf f1of syl fvco3d csubg ffvelcdmda subginv eqcomd cbs cgrp
+      subgss grpinvinvd eqeltrd fvmptd3 ralrimiva jca ) AFGEGUAUBZUCNZDUFZOZBUG
+      ZHNZWBDNZPZBFUHAGGVSOFGDOZWAAEGJUDKFGGVSDUEUIAWEBFAWBFQZUJZWCWGWBVTNZEUCN
+      ZNZEUKNZULZWDWHCWBCUGZFQZWNVTNZWJNZWLULWMUMHGMWNWBPZWOWGWQWKWLWNWBFUNWRWP
+      WIWJWNWBVTUOUPUQWHFUMWBAFUMURWGLRAWGUTZUSWHWMWDGWHWMWDWJNZWJNZWDWHWMWKXAW
+      HWGWKWLWSVAWHWIWTWJWHWIWDVSNZWTWHFGWBVSDAFGDVBZWGAWFXCKFGDVCVDZRWSVEWHWTX
+      BWHGEVFNQZWDGQWTXBPAXEWGJRAFGWBDXDVGZGEVRWJVSWDVRSWJSZVSSVHUIVITUPTWHEVJN
+      ZEWJWDXHSZXGAEVKQWGIRWHGXHWDAGXHURZWGAXEXJJXHGEXIVLVDRXFUSVMTZXFVNVOXKTVP
+      VQ $.
   $}
 
 
@@ -15984,6 +16160,30 @@ $)
   ${
     $d x y ph $.
     $d x y G $.
+    $d x y S $.
+    $d x y T $.
+    $d x y F $.
+    ghmsrc.1 $e |- ( ph -> F e. ( S GrpHom T ) ) $.
+    ghmsrc.2 $e |- ( ph -> G e. Grp ) $.
+    ghmsrc.3 $e |- ( ph -> ( Base ` G ) = ( Base ` S ) ) $.
+    ghmsrc.4 $e |- ( ph -> ( +g ` G ) = ( +g ` S ) ) $.
+    $( A group homomorphism remains one when the source group is replaced
+      by another structure with the same base set and group operation.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    ghmsrc $p |- ( ph -> F e. ( G GrpHom T ) ) $=
+      ( vx.wal vy.tru cplusg cfv cbs eqid co wcel syl wceq adantr ghmgrp2 feq2d
+      cghm cgrp wf mpbird cv wa oveqd fveq2d simpr simpld eleqtrd simprd ghmlin
+      ghmf syl3anc eqtrd isghmd ) AJKELMZCLMZECDENMZCNMZVBOVCOZUTOVAOZGADBCUCPQ
+      ZCUDQFBCDUARAVBVCDUEBNMZVCDUEZAVFVHFBCDVGVCVGOZVDUPRAVBVGVCDHUBUFAJUGZVBQ
+      ZKUGZVBQZUHZUHZVJVLUTPZDMVJVLBLMZPZDMZVJDMVLDMVAPZVOVPVRDVOUTVQVJVLAUTVQS
+      VNITUIUJVOVFVJVGQVLVGQVSVTSAVFVNFTVOVJVBVGVOVKVMAVNUKZULAVBVGSVNHTZUMVOVL
+      VBVGVOVKVMWAUNWBUMVQVABCVJDVLVGVIVQOVEUOUQURUS $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y G $.
     $d x y I $.
     subginclghm.1 $e |- ( ph -> I e. ( SubGrp ` G ) ) $.
     $( The inclusion of a subgroup in the ambient group is a group
@@ -16166,6 +16366,203 @@ $)
   $}
 
   ${
+    $d j ph $.
+    $d j Y $.
+    $d j B $.
+    $d j I $.
+    $d j X $.
+    $d j R $.
+    $d j S $.
+    $d j H $.
+    $d j V $.
+    $d j W $.
+    prdstrunccl.1 $e |- H = ( S Xs_ R ) $.
+    prdstrunccl.2 $e |- ( ph -> I e. W ) $.
+    prdstrunccl.3 $e |- ( ph -> S e. V ) $.
+    prdstrunccl.4 $e |- ( ph -> R : I --> Grp ) $.
+    prdstrunccl.5 $e |- X = ( Base ` H ) $.
+    prdstrunccl.6 $e |- ( ph -> Y e. X ) $.
+    prdstrunccl.7 $e |- ( ph -> B C_ I ) $.
+    $( Closure under truncation in a direct product of groups.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    prdstrunccl $p |- ( ph -> ( ( Y |` B ) u. ( ( 0g ` H ) |` ( I \ B ) )
+      ) e. X ) $=
+      ( vj cfv wcel cres c0g cdif cun cv cbs cixp wss cgrp wfn ffn syl prdsbas2
+      eleqtrd resixp syl2anc difss a1i eqid prdsgrpd grpidcld eleqtrrd undifixp
+      wf wceq syl3anc ) AJBUAZEUBSZFBUCZUAZUDZRFRUECSUFSZUGZIAVGRBVLUGTZVJRVIVL
+      UGTZBFUHZVKVMTAVPJVMTVNQAJIVMPARICDFGHEKOMLAFUICVDCFUJNFUICUKULUMZUNRFBVL
+      JUOUPAVIFUHZVHVMTVOVRAFBUQURAVHIVMAVHEUFSZIAVSEVHVSUSVHUSACDFGHEKLMNUTVAI
+      VSVEAOURVBVQUNRFVIVLVHUOUPQRFBVLVGVJVCVFVQVB $.
+  $}
+
+  ${
+    prdstruncval.1 $e |- H = ( S Xs_ R ) $.
+    prdstruncval.2 $e |- ( ph -> I e. W ) $.
+    prdstruncval.3 $e |- ( ph -> S e. V ) $.
+    prdstruncval.4 $e |- ( ph -> R : I --> Grp ) $.
+    prdstruncval.5 $e |- X = ( Base ` H ) $.
+    prdstruncval.6 $e |- ( ph -> Y e. X ) $.
+    prdstruncval.7 $e |- ( ph -> B C_ I ) $.
+    prdstruncval.8 $e |- ( ph -> K e. I ) $.
+    $( Coordinate of a truncation in a direct product of groups.  Prepared
+      with AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      1-Jan-2027.) $)
+    prdstruncval $p |- ( ph -> ( ( ( Y |` B ) u. ( ( 0g ` H ) |` ( I \ B )
+      ) ) ` K ) = if ( K e. B , ( Y ` K ) , ( 0g ` ( R ` K ) ) ) ) $=
+      ( cfv vc cres c0g cdif cun wcel cif wf wfn ffn syl prdsbasfn cbs prdsgrpd
+      cgrp eqid grpidcld wceq a1i eleqtrrd fnpatchval biidd eqidd ccom cmnd wss
+      cv grpmnd ssriv fssd prds0g eqcomd fveq1d fvco3d eqtrd ifbieq12d ) AGKBUB
+      EUCTZFBUDUBUETGBUFZGKTZGVQTZUGVRVSGCTUCTZUGABFGKVQAJCDKFHIELPNMAFUOCUHCFU
+      IOFUOCUJUKZQULAJCDVQFHIELPNMWBAVQEUMTZJAWCEVQWCUPVQUPACDFHIELMNOUNUQJWCUR
+      APUSUTULRSVAAVRVRVSVTVSWAAVRVBAVSVCAVTGUCCVDZTWAAGVQWDAWDVQACDFHIELMNAFUO
+      VECOUOVEVFAUAUOVEUAVGVHVIUSVJVKVLVMAFUOGUCCOSVNVOVPVO $.
+  $}
+
+  ${
+    $d l ph $.
+    $d l Y $.
+    $d l B $.
+    $d l I $.
+    $d l X $.
+    $d l R $.
+    $d l S $.
+    $d l H $.
+    $d l V $.
+    $d l W $.
+    $d l K $.
+    prdstruncstep.1 $e |- H = ( S Xs_ R ) $.
+    prdstruncstep.2 $e |- ( ph -> I e. W ) $.
+    prdstruncstep.3 $e |- ( ph -> S e. V ) $.
+    prdstruncstep.4 $e |- ( ph -> R : I --> Grp ) $.
+    prdstruncstep.5 $e |- X = ( Base ` H ) $.
+    prdstruncstep.6 $e |- ( ph -> Y e. X ) $.
+    prdstruncstep.7 $e |- ( ph -> B C_ I ) $.
+    prdstruncstep.8 $e |- ( ph -> K e. I ) $.
+    prdstruncstep.9 $e |- ( ph -> -. K e. B ) $.
+    $( Adjoining a new coordinate to a truncation in a direct product of
+      groups.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    prdstruncstep $p |- ( ph -> ( ( ( Y |` B ) u. ( ( 0g ` H ) |` ( I \ B
+      ) ) ) ( +g ` H ) ( ( Y |` { K } ) u. ( ( 0g ` H ) |` ( I \ { K } ) )
+      ) ) = ( ( Y |` ( B u. { K } ) ) u. ( ( 0g ` H ) |` ( I \ ( B u. { K
+      } ) ) ) ) ) $=
+      ( vl cres c0g cfv cdif cun csn cplusg co cgrp wf wfn ffn syl cbs prdsgrpd
+      eqid prdstrunccl wceq a1i eleqtrd snssd grpcld eleqtrrd prdsbasfn cv wcel
+      unssd wa adantr simpr prdsplusgfval cif wss prdstruncval wn eleq1d mtbird
+      elsnd iffalsed iftrued oveq12d ffvelcdmd prdsbasprj grplidd eqcomd oveq2d
+      eqtrd elun2 grpridd wo wb elun biorfd 3bitr4d ifbieq12d pm2.61dan eqfnfvd
+      orcom eqidd ) AUAFKBUBEUCUDZFBUEUBUFZKGUGZUBXAFXCUEUBUFZEUHUDZUIZKBXCUFZU
+      BXAFXGUEUBUFZAJCDXFFHIELPNMAFUJCUKZCFULZOFUJCUMZUNZAXFEUOUDZJAXMXEEXBXDXM
+      UQXEUQZACDFHIELMNOUPAXBJXMABCDEFHIJKLMNOPQRURZJXMUSAPUTZVAAXDJXMAXCCDEFHI
+      JKLMNOPQAGFSVBZURZXPVAVCXPVDVEAJCDXHFHIELPNMXLAXGCDEFHIJKLMNOPQABXCFRXQVH
+      ZURVEAUAVFZFVGZVIZXTXCVGZXTXFUDZXTXHUDZUSYBYCVIZYDXTKUDZYEYFYDXTCUDZUCUDZ
+      YGYHUHUDZUIZYGYFYDXTXBUDZXTXDUDZYJUIZYKYBYDYNUSZYCYBJXECDXBXDFXTHIELPADHV
+      GYANVJZAFIVGYAMVJZYBXIXJAXIYAOVJZXKUNZAXBJVGYAXOVJZAXDJVGYAXRVJXNAYAVKZVL
+      ZVJYFYLYIYMYGYJYFYLXTBVGZYGYIVMZYIYBYLUUDUSZYCYBBCDEFXTHIJKLYQYPYRPAKJVGY
+      AQVJZABFVNYARVJUUAVOZVJYFUUCYGYIYFUUCGBVGZYBUUHVPZYCAUUIYATVJVJYFXTGBYFXT
+      GYBYCVKZVSVQVRVTWHYFYMYCYGYIVMZYGYBYMUUKUSZYCYBXCCDEFXTHIJKLYQYPYRPUUFAXC
+      FVNYAXQVJUUAVOZVJYFYCYGYIUUJWAWHWBWHYFYHUOUDZYJYHYGYIUUNUQZYJUQZYIUQZYBYH
+      UJVGZYCYBFUJXTCYRUUAWCZVJYBYGUUNVGYCYBJCDKFXTHIELPYPYQYSUUFUUAWDVJWEWHYFY
+      EYGYFYEXTXGVGZYGYIVMZYGYBYEUVAUSZYCYBXGCDEFXTHIJKLYQYPYRPUUFAXGFVNYAXSVJU
+      UAVOZVJYFUUTYGYIYFYCUUTUUJXTXCBWIUNWAWHWFWHYBYCVPZVIZYDYLYEUVEYDYLYIYJUIZ
+      YLUVEYDYNUVFYBYOUVDUUBVJUVEYMYIYLYJUVEYMUUKYIYBUULUVDUUMVJUVEYCYGYIYBUVDV
+      KZVTWHWGWHUVEUUNYJYHYLYIUUOUUPUUQYBUURUVDUUSVJYBYLUUNVGUVDYBJCDXBFXTHIELP
+      YPYQYSYTUUAWDVJWJWHUVEYEYLUVEYEUUDYLUVEYEUVAUUDYBUVBUVDUVCVJUVEUUTUUCYGYI
+      YGYIUVEUUCYCWKZYCUUCWKZUUTUUCUVHUVIWLUVEUUCYCWSUTUUTUVHWLUVEXTBXCWMUTUVEY
+      CUUCUVGWNWOYBYGYGUSZUVDAUVJYAAYGWTVJVJYBYIYIUSZUVDAUVKYAAYIWTVJVJWPWHUVEY
+      LUUDYBUUEUVDUUGVJWFWHWFWHWQWR $.
+  $}
+
+  ${
+    $d l h ph $.
+    $d l h Y $.
+    $d l h $.
+    $d l h I $.
+    $d l h W $.
+    $d l h X $.
+    $d l h $.
+    $d l h R $.
+    $d l h S $.
+    $d l h $.
+    $d l h H $.
+    $d l h $.
+    $d l h $.
+    $d l h V $.
+    $d l h K $.
+    prdstruncsn.1 $e |- H = ( S Xs_ R ) $.
+    prdstruncsn.2 $e |- ( ph -> I e. W ) $.
+    prdstruncsn.3 $e |- ( ph -> S e. V ) $.
+    prdstruncsn.4 $e |- ( ph -> R : I --> Grp ) $.
+    prdstruncsn.5 $e |- X = ( Base ` H ) $.
+    prdstruncsn.6 $e |- ( ph -> Y e. X ) $.
+    prdstruncsn.7 $e |- ( ph -> K e. I ) $.
+    $( Truncation to a singleton is the image of the coordinate under the
+      canonical inclusion.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    prdstruncsn $p |- ( ph -> ( ( Y |` { K } ) u. ( ( 0g ` H ) |` ( I \ {
+      K } ) ) ) = ( h e. I |-> if ( h = K , ( Y ` K ) , ( 0g ` ( R ` h ) )
+      ) ) ) $=
+      ( cfv adantr vl csn cres c0g cdif cun cv wceq cif cmpt cgrp wfn ffn snssd
+      wf syl prdstrunccl prdsbasfn cbs eqid wcel prdsbasprj prdsonecoord simpld
+      wral wa wss simpr prdstruncval elsng eqidd ifbieq12d eqtrd adantl ifeq1da
+      wb fveq2 simprd r19.21bi eqcomd eqfnfvd ) AUAFKGUBZUCEUDSFWBUEUCUFZDFDUGZ
+      GUHGKSZWDBSUDSUIUJZAJBCWCFHIELPNMAFUKBUOZBFULOFUKBUMUPZAWBBCEFHIJKLMNOPQA
+      GFRUNZUQURAEUSSZBCWFFHIELWJUTNMWHAWFWJVAZUAUGZWFSZWLGUHZWEWLBSUDSZUIZUHZU
+      AFVEZAFEBCHDUAGIWELMNORAJBCKFGHIELPNMWHQRVBVCZVDURAWLFVAZVFZWLWCSZWPWMXAX
+      BWNWLKSZWOUIZWPXAXBWLWBVAZXCWOUIXDXAWBBCEFWLHIJKLAFIVAWTMTACHVAWTNTAWGWTO
+      TPAKJVAWTQTAWBFVGWTWITAWTVHZVIXAXEWNXCWOXCWOXAWTXEWNVPXFWLGFVJUPAXCXCUHWT
+      AXCVKTAWOWOUHWTAWOVKTVLVMXAWNXCWEWOWNXCWEUHXAWLGKVQVNVOVMXAWMWPAWQUAFAWKW
+      RWSVRVSVTVMWA $.
+  $}
+
+  ${
+    $d i h ph $.
+    $d i h A $.
+    $d i h K $.
+    $d i h R $.
+    $d i h P $.
+    $d i h I $.
+    $d i h S $.
+    $d i h U $.
+    $d i h V $.
+    $d i h Y $.
+    $d i h Z $.
+    prdsoneunit.1 $e |- P = ( S Xs_ R ) $.
+    prdsoneunit.2 $e |- ( ph -> I e. V ) $.
+    prdsoneunit.3 $e |- ( ph -> S e. U ) $.
+    prdsoneunit.4 $e |- ( ph -> R : I --> Grp ) $.
+    prdsoneunit.5 $e |- ( ph -> K e. I ) $.
+    prdsoneunit.6 $e |- ( ( ph /\ i e. I ) -> ( A ` i ) e. ( SubGrp ` ( R
+      ` i ) ) ) $.
+    prdsoneunit.7 $e |- ( ph -> Y e. ( A ` K ) ) $.
+    prdsoneunit.8 $e |- ( ph -> -. K e. Z ) $.
+    $( An element of a designated subgroup placed in one coordinate
+      belongs to the product of the designated subgroups and agrees with
+      the identity on any set of indices omitting that coordinate.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    prdsoneunit $p |- ( ph -> ( ( h e. I |-> if ( h = K , Y , ( 0g ` ( R `
+      h ) ) ) ) e. X_ i e. I ( A ` i ) /\ A. i e. I ( i e. Z -> ( ( h e. I
+      |-> if ( h = K , Y , ( 0g ` ( R ` h ) ) ) ) ` i ) = ( 0g ` ( R ` i )
+      ) ) ) ) $=
+      ( cv wceq cfv c0g cif cmpt cixp wcel wral cvv wfn w3a mptexg syl cbs eqid
+      wi cgrp wf ffn csubg fveq2 fveq2d eleq12d ralrimiva rspcdva subgss sseldd
+      wss prdsonecoord simpld prdsbasfn wa simprd r19.21bi simpr iftrued adantr
+      adantl eleqtrrd eqeltrd iffalsed subg0cl pm2.61dan 3jca elixp2 a1i mpbird
+      wn wb nelneq syl2anc eqtrd ex jca ) AGIGUBZJUCLWQDUDUEUDUFZUGZHIHUBZBUDZU
+      HUIZWTMUIZWTWSUDZWTDUDZUEUDZUCZURZHIUJAXBWSUKUIZWSIULZXDXAUIZHIUJZUMZAXIX
+      JXLAIKUIXIOGIWRKUNUOACUPUDZDEWSIFKCNXNUQPOAIUSDUTDIULQIUSDVAUOAWSXNUIZXDW
+      TJUCZLXFUFZUCZHIUJZAICDEFGHJKLNOPQRAJBUDZJDUDZUPUDZLAXTYAVBUDZUIZXTYBVJAX
+      AXEVBUDZUIZYDHIJXPXAXTYEYCWTJBVCZXPXEYAVBWTJDVCVDVEAYFHISVFRVGYBXTYAYBUQV
+      HUOTVIVKZVLVMAXKHIAWTIUIZVNZXDXQXAAXRHIAXOXSYHVOVPZYJXPXQXAUIYJXPVNZXQLXA
+      YLXPLXFYJXPVQVRYLLXTXAYJLXTUIZXPAYMYITVSVSXPXAXTUCYJYGVTWAWBYJXPWJZVNZXQX
+      FXAYOXPLXFYJYNVQWCYJXFXAUIZYNYJYFYPSXAXEXFXFUQWDUOVSWBWEWBVFWFXBXMWKAHIXA
+      WSWGWHWIAXHHIYJXCXGYJXCVNZXDXQXFYJXRXCYKVSYQXPLXFYQXCJMUIWJZYNYJXCVQYJYRX
+      CAYRYIUAVSVSWTJMWLWMWCWNWOVFWP $.
+  $}
+
+  ${
     $d i h ph $.
     $d i h B $.
     $d i h V $.
@@ -16206,6 +16603,57 @@ $)
       VCWILXIVNUSVGVHXDYGWNUBZWTXDXFUQUKWNXFULTZUKZYHXDBUQWHDAXQXCPUNYCVOAYJHBA
       KVRUKZKBUOZYJHBUTZAKHBYIVPZUKYKYLYMVSAKXNYNSAHXNDEBFJCMXOONXRVQVTHBYIKWAW
       BWCVFYIXGXFWNXIYIUMXGUMXIUMWDWEUNVHVMWFWG $.
+  $}
+
+  ${
+    $d t h i x y l ph $.
+    $d t h i x y l K $.
+    $d t h i x y l I $.
+    $d t h i x y l R $.
+    $d t h i x y l P $.
+    $d t h i x y l S $.
+    $d t h i x y l U $.
+    $d t h i x y l V $.
+    $d t h i x y l F $.
+    prdsoneghm.1 $e |- P = ( S Xs_ R ) $.
+    prdsoneghm.2 $e |- ( ph -> I e. V ) $.
+    prdsoneghm.3 $e |- ( ph -> S e. U ) $.
+    prdsoneghm.4 $e |- ( ph -> R : I --> Grp ) $.
+    prdsoneghm.5 $e |- ( ph -> K e. I ) $.
+    prdsoneghm.6 $e |- F = ( t e. ( Base ` ( R ` K ) ) |-> ( h e. I |-> if
+      ( h = K , t , ( 0g ` ( R ` h ) ) ) ) ) $.
+    $( The inclusion of one factor in a direct product of groups is a
+      homomorphism.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 1-Jan-2027.) $)
+    prdsoneghm $p |- ( ph -> F e. ( ( R ` K ) GrpHom P ) ) $=
+      ( cfv wceq adantr vx.wal vy.tru vi vl cplusg eqid cgrp ffvelcdmd prdsgrpd
+      cbs cv c0g cif cmpt wcel wa wral wf simpr prdsonecoord simpld fmptd eqidd
+      co biidd ifbieq12d mpteq12dv simprd grpcld fvmptd3 ffnd prdsbasfn eqeq12d
+      id wfn fveq12d cbvmptv a1i oveq1d fveq1d eqcomd wi wn prdsoneval r19.21bi
+      imp iftrued eqtrd oveq2d iffalsed pm2.61dan eqfnfvd oveq12d isghmd ) AUAU
+      BJDRZUERZCUERZWOCHWOUJRZCUJRZWRUFZWSUFZWPUFZWQUFZAIUGJDOPUHZADEIFKCLMNOUI
+      ZABWRGIGUKZJSZBUKZXFDRZULRZUMZUNZWSHAXHWRUOZUPZXLWSUOUCUKZXLRXOJSZXHXODRU
+      LRZUMSUCIUQXNICDEFGUCJKXHLAIKUOZXMMTAEFUOZXMNTAIUGDURZXMOTAJIUOZXMPTAXMUS
+      UTVAQVBAUAUKZWRUOZUBUKZWRUOZUPZUPZYBYDWPVDZHRZGIXGYBXJUMZUNZGIXGYDXJUMZUN
+      ZWQVDZYBHRZYDHRZWQVDZYGYIGIXGYHXJUMZUNZYNYGBYHXLYSWRHWSQXHYHSZGIXKIYRYTIV
+      CYTXGXGXHXJYHXJYTXGVEYTVNYTXJVCVFVGYGWRWPWOYBYDWTXBAWOUGUOYFXDTYGYCYEAYFU
+      SZVAZYGYCYEUUAVHZVIZYGYSWSUOZXOYSRZXPYHXQUMZSZUCIUQZYGICDEFGUCJKYHLAXRYFM
+      TZAXSYFNTZAXTYFOTZAYAYFPTZUUDUTZVAZVJYGYNYSYGUCIYNYSYGWSDEYNIFKCLXAUUKUUJ
+      ADIVOYFAIUGDOVKTZYGWSWQCYKYMXAXCACUGUOYFXETYGYKWSUOXOYKRXPYBXQUMSUCIUQYGI
+      CDEFGUCJKYBLUUJUUKUULUUMUUBUTVAZYGYMWSUOZXOYMRZXPYDXQUMZSZUCIUQZYGICDEFGU
+      CJKYDLUUJUUKUULUUMUUCUTZVAZVIVLYGWSDEYSIFKCLXAUUKUUJUUPUUOVLYGXOIUOZUPZXO
+      YNRZXOUDIUDUKZJSZYBUVHDRZULRZUMZUNZYMWQVDZRZUUFUVFUVOUVGUVFXOUVNYNYGUVNYN
+      SUVEYGUVMYKYMWQUVMYKSYGUDIUVLGYJUVHXFSZUVIXGYBUVKYBXJUVPUVHXFJJUVPVNZUVPJ
+      VCVMUVPYBVCUVPUVJXIULULUVPULVCUVPUVHXFDDUVPDVCUVQVPVPVFVQVRVSTVTWAUVFXPUV
+      OUUFSUVFXPUPZUVOYHUUFUVRUVOYBUUSWPVDZYHUVFXPUVOUVSSZUVFXPUVTWBZXPWCZUVOUU
+      SSZWBZYGUWAUWDUPUCIYGICDEFUDUCJKYMYBLUUJUUKUULUUMUUBUVDWDWEZVAWFUVRUUSYDY
+      BWPUVRUUSUUTYDUVFUVAXPYGUVAUCIYGUURUVBUVCVHWEZTUVRXPYDXQUVFXPUSZWGWHWIWHU
+      VRUUFYHUVRUUFUUGYHUVFUUHXPYGUUHUCIYGUUEUUIUUNVHWEZTUVRXPYHXQUWGWGWHWAWHUV
+      FUWBUPZUVOXQUUFUWIUVOUUSXQUVFUWBUWCUVFUWAUWDUWEVHWFUWIUUSUUTXQUVFUVAUWBUW
+      FTUWIXPYDXQUVFUWBUSZWJWHWHUWIUUFXQUWIUUFUUGXQUVFUUHUWBUWHTUWIXPYHXQUWJWJW
+      HWAWHWKWHWLWAWHYGYQYNYGYOYKYPYMWQYGBYBXLYKWRHWSQXHYBSZGIXKIYJUWKIVCUWKXGX
+      GXHXJYBXJUWKXGVEUWKVNUWKXJVCVFVGUUBUUQVJYGBYDXLYMWRHWSQXHYDSZGIXKIYLUWLIV
+      CUWLXGXGXHXJYDXJUWLXGVEUWLVNUWLXJVCVFVGUUCUVDVJWMWAWHWN $.
   $}
 
   ${
@@ -16846,6 +17294,64 @@ $)
   $=
     ( cghm wcel csn cnsg cfv ccnv cima cgrp ghmgrp2 0nsg ghmnsgpreima mpdan
     co syl ) CABFRGZDHZBIJGZCKUALAIJGTBMGUBABCNBDEOSABCUAPQ $.
+  $}
+
+  ${
+    $d x z n t ph $.
+    $d x z n t G $.
+    $d x z n t H $.
+    $d x z n t J $.
+    $d x z n t V $.
+    $d x z n t L $.
+    $d x z n t B $.
+    $d x z n t U $.
+    ghmkercover.1 $e |- ( ph -> J e. ( G GrpHom H ) ) $.
+    ghmkercover.2 $e |- ( ph -> L = ( `' J " { ( 0g ` H ) } ) ) $.
+    ghmkercover.3 $e |- ( ph -> V : NN -onto-> L ) $.
+    ghmkercover.4 $e |- ( ( ph /\ x e. ( Base ` G ) ) -> E. z e. L ( z (
+      +g ` G ) x ) e. U ) $.
+    $( Cover an inverse image by translates of its intersection with a set
+      meeting every coset of the kernel.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ghmkercover $p |- ( ph -> ( `' J " B ) C_ U_ n e. NN ( `' ( t e. (
+      Base ` G ) |-> ( ( V ` n ) ( +g ` G ) t ) ) " ( ( `' J " B ) i^i U )
+      ) ) $=
+      ( cfv wcel cn adantr cv cbs cplusg co cmpt ccnv cima cin wrex wral wss wa
+      ciun crn simpr wfn wb cghm wf eqid ghmf syl ffnd elpreima mpbid simpld wi
+      ex mpd wceq wfo forn rexeqdv mpbird fof id oveq1d eleq1d cgrp ghmgrp1 c0g
+      rexrn ffvelcdmda eleqtrd an32s grpcld elsnd ghmzeroaddl eqeltrd elpreimad
+      csn simprd elind grplactpreel reximdva ralrimiva ssiun3 sylib ) ABUAZEHUB
+      QZGUAZLQZEUAHUCQZUDUEUFJUFZCUGZFUHZUGZRZGSUIZBXEUJXEGSXGUMUKAXIBXEAWSXERZ
+      ULZXBWSXCUDZFRZGSUIZXIXKDUAZWSXCUDZFRZDLUNZUIZXNXKXSXQDKUIZXKWSWTRZXTXKYA
+      WSJQZCRZXKXJYAYCULZAXJUOXKJWTUPZXJYDUQAYEXJAWTIUBQZJAJHIURUDRZWTYFJUSMHIJ
+      WTYFWTUTZYFUTVAVBVCZTZWTWSCJVDVBVEZVFZAYAXTVGXJAYAXTPVHTVIXKXQDXRKAXRKVJZ
+      XJASKLVKZYMOSKLVLVBTVMVNXKLSUPZXSXNUQAYOXJASKLAYNSKLUSOSKLVOVBZVCTXQXMDSG
+      LXOXBVJZXPXLFYQXOXBWSXCYQVPVQVRWBVBVEXKXMXHGSXKXASRZULZXMXHYSXMULZXHXLXFR
+      ZYTXEFXLYSXLXERXMYSWTXLCJXKYEYRYJTYSWTXCHXBWSYHXCUTXKHVSRZYRAUUBXJAYGUUBM
+      HIJVTVBTTZAYRXJXBWTRZAYRULZUUDXJUUEUUDXBJQZIWAQZWKZRZUUEXBXDUUHUGZRZUUDUU
+      IULZUUEXBKUUJASKXALYPWCAKUUJVJYRNTWDUUEYEUUKUULUQAYEYRYITWTXBUUHJVDVBVEZV
+      FTWEZXKYAYRYLTZWFYSXLJQYBCYSJHIXBWSXKYGYRAYGXJMTTUUNUUOAYRXJUUFUUGVJZUUEU
+      UPXJUUEUUFUUGUUEUUDUUIUUMWLWGTWEWHXKYCYRXKYAYCYKWLTWIWJTYSXMUOWMYSXHUUAUQ
+      XMYSXBEXFHWSUUCUUNUUOWNTVNVHWOVIWPGSXGBXEWQWR $.
+  $}
+
+  ${
+    ghmkerpre.1 $e |- ( ph -> J e. ( G GrpHom H ) ) $.
+    ghmkerpre.2 $e |- ( ph -> A e. ( `' J " { ( 0g ` H ) } ) ) $.
+    ghmkerpre.3 $e |- ( ph -> X e. ( Base ` G ) ) $.
+    $( The inverse image of a set under a homomorphism is invariant under
+      translation by an element of the kernel.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    ghmkerpre $p |- ( ph -> ( ( A ( +g ` G ) X ) e. ( `' J " B ) <-> X e.
+      ( `' J " B ) ) ) $=
+      ( cfv co cima wcel wa wb eqid syl elpreima bitr4d cplusg ccnv cbs cghm wf
+      wfn ghmf ffnd cgrp ghmgrp1 c0g mpbid simpld grpcld biantrurd simprd elsnd
+      csn ghmzeroaddl eleq1d bitrd ) ABGDUAKZLZFUBZCMZNZGFKZCNZGVENZAVFVCFKZCNZ
+      VHAVFVCDUCKZNZVKOZVKAFVLUFZVFVNPAVLEUCKZFAFDEUDLNZVLVPFUEHDEFVLVPVLQZVPQU
+      GRUHZVLVCCFSRAVMVKAVLVBDBGVRVBQAVQDUINHDEFUJRABVLNZBFKZEUKKZURZNZABVDWCMN
+      ZVTWDOZIAVOWEWFPVSVLBWCFSRULZUMZJUNUOTAVJVGCAFDEBGHWHJAWAWBAVTWDWGUPUQUSU
+      TVAAVIGVLNZVHOZVHAVOVIWJPVSVLGCFSRAWIVHJUOTT $.
   $}
 
   ${
@@ -18232,6 +18738,31 @@ $)
   $}
 
   ${
+    $d x y ph $.
+    $d x y G $.
+    $d x y Q $.
+    $d x y F $.
+    gimtransport.1 $e |- ( ph -> G e. Grp ) $.
+    gimtransport.2 $e |- ( ph -> ( Base ` Q ) = ( Base ` G ) ) $.
+    gimtransport.3 $e |- ( ph -> ( +g ` Q ) = ( +g ` G ) ) $.
+    gimtransport.4 $e |- ( ph -> F e. ( Q GrpIso Q ) ) $.
+    $( A group automorphism remains an automorphism when the ambient
+      structure is replaced by a group with the same base and operation.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    gimtransport $p |- ( ph -> F e. ( G GrpIso G ) ) $=
+      ( vx.wal vy.tru cghm co wcel cbs cfv wa eqid syl wceq adantr wf1o cgim wf
+      cplusg gimf1o eqidd f1oeq123d mpbid f1of oveqd fveq2d eqcomd gimghm simpr
+      cv simpld eleqtrrd simprd ghmlin syl3anc eqtrd isghmd jca isgim sylibr )
+      ACDDKLMZDNOZVGCUAZPCDDUBLMAVFVHAIJDUDOZVIDDCVGVGVGQZVJVIQZVKEEAVHVGVGCUCA
+      BNOZVLCUAZVHACBBUBLMZVMHVLVLBBCVLQZVOUERAVLVGVLVGCCACUFFFUGUHZVGVGCUIRAIU
+      OZVGMZJUOZVGMZPZPZVQVSVILZCOZVQCOZVSCOZBUDOZLZWEWFVILWBWDVQVSWGLZCOZWHWBW
+      JWDWBWIWCCWBWGVIVQVSAWGVISWAGTZUJUKULWBCBBKLMZVQVLMVSVLMWJWHSAWLWAAVNWLHB
+      BCUMRTWBVQVGVLWBVRVTAWAUNZUPAVLVGSWAFTZUQWBVSVGVLWBVRVTWMURWNUQWGWGBBVQCV
+      SVLVOWGQZWOUSUTVAWBWGVIWEWFWKUJVAVBVPVCVGVGDDCVJVJVDVE $.
+  $}
+
+  ${
     $( A group isomorphism is a homomorphism whose converse is also a
        homomorphism.  Characterization of isomorphisms similar to
        ~ ishmeo .  (Contributed by Mario Carneiro, 6-May-2015.) $)
@@ -18526,6 +19057,24 @@ $)
     SZVQVRCTNZLZUJVTVQVRBLZWBVQVRDTNZLVSWCWBOVIAWABCVQVREWAUKFULUMVIVSHIBWD
     VIAAUNZABVEZBQJZBWDOABCEFUOWFWEQJVNWGAAVOVOUPVOWEABQQUQURABDQGUSUTVAVBV
     CVDAVFAACDVJEVPVGVH $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y G $.
+    $d x y H $.
+    grpgimident.1 $e |- ( ph -> G e. Grp ) $.
+    grpgimident.2 $e |- ( ph -> ( Base ` G ) = ( Base ` H ) ) $.
+    grpgimident.3 $e |- ( ph -> ( +g ` G ) = ( +g ` H ) ) $.
+    $( The identity is a group isomorphism between two structures with the
+      same underlying group.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    grpgimident $p |- ( ph -> ( _I |` ( Base ` G ) ) e. ( G GrpIso H ) ) $=
+      ( vx.wal vy.tru cbs cfv cghm co wcel wf1o wa eqid eqidd cv cplusg oveqdr
+      cid cres cgim cgrp idghm syl ghmpropd eleqtrd f1oi a1i f1oeq3dd jca isgim
+      sylibr ) AUABIJZUBZBCKLZMZUOCIJZUPNZOUPBCUCLMAURUTAUPBBKLZUQABUDMUPVAMDUO
+      BUOPZUEUFAGUOHUOBBBCAUOQZVCVCEAGRUOMHRUOMOZGHBSJZVEAVEQTAVDGHVECSJFTUGUHA
+      UOUSUOUPUOUOUPNAUOUIUJEUKULUOUSBCUPVBUSPUMUN $.
   $}
 
   ${
@@ -18975,6 +19524,24 @@ $)
       CJAVCVKVAAVBVJAVHDUDGOZVBVJPABCDQKOZVQECDBUERZVHDVIVBVISZVBSUFRUGUHUIUITT
       ABCVIAVRBCVIQKOZEAVQVHVHUJZVRWAUKVSWBAVHUNULCDVIBVHVTUMUOUPAVQVHVPPVSVHDV
       IVTUQRZURAVPVHNAVHVPWCUSTUT $.
+  $}
+
+  ${
+    ghmhashres.1 $e |- ( ph -> F e. ( G GrpHom H ) ) $.
+    ghmhashres.2 $e |- ( ph -> B e. ( SubGrp ` G ) ) $.
+    ghmhashres.3 $e |- ( ph -> N = ( `' F " { ( 0g ` H ) } ) ) $.
+    ghmhashres.4 $e |- ( ph -> N C_ B ) $.
+    $( The size of the image of a subgroup containing the kernel is the
+      index of the kernel in the subgroup.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ghmhashres $p |- ( ph -> ( # ` ( Base ` ( ( G |`s B ) /s ( ( G |`s B )
+      ~QG N ) ) ) ) = ( # ` ( F " B ) ) ) $=
+      ( co cqg cqus cfv chash cima wceq eqcomd eqtrd wcel cbs cres ccnv c0g csn
+      cress cin cnvresima a1i ineq1d wss dfss2 sylib qushasheqd cghm csubg eqid
+      crn resghm syl2anc ghmhashrn df-ima fveq2d ) ADBUFKZVDFLKMKUANONZVDVDCBUB
+      ZUCEUDNUEZPZLKMKUANONZCBPZONZAVIVEAVHFVDAVHFBUGZFAVHCUCVGPZBUGZVLVHVNQABV
+      GCUHUIAVMFBAFVMIRUJSAFBUKVLFQJFBULUMSUNRAVIVFURZONVKAVFVDEACDEUOKTBDUPNTV
+      FVDEUOKTGHDEVDCBVDUQUSUTVAAVOVJOAVJVOVJVOQACBVBUIRVCSS $.
   $}
 
   ${
@@ -37461,6 +38028,35 @@ $)
   $}
 
   ${
+    $d s x z ph $.
+    $d s x z K $.
+    $d s x z G $.
+    $d s x z F $.
+    $d s x z U $.
+    ghmcoverinv.1 $e |- ( ph -> F e. ( K GrpHom G ) ) $.
+    ghmcoverinv.2 $e |- ( ph -> G e. Abel ) $.
+    ghmcoverinv.3 $e |- ( ( ph /\ x e. ( Base ` G ) ) -> E. s e. ( Base `
+      K ) ( x ( -g ` G ) ( F ` s ) ) e. U ) $.
+    $( Turn a covering by subtraction of homomorphic images into a
+      covering by left translation by elements of the image subgroup.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 31-Dec-2026.) $)
+    ghmcoverinv $p |- ( ( ph /\ x e. ( Base ` G ) ) -> E. z e. ran F ( z (
+      +g ` G ) x ) e. U ) $=
+      ( cv cfv wcel wa co adantr eqid syl2anc wceq cbs csg cplusg cminusg csubg
+      wrex crn cghm ghmrn syl wfn ghmf ffnd simpr subginvcl ffvelcdmd grpsubval
+      wf fnfvelrn cabl cgrp ablgrp grpinvcl ablcom syl3anc eqtrd eqeltrrd oveq1
+      eleq1d rspcev ex rexlimdva mpd ) ABLZGUAMZNZOZVNDLZFMZGUBMZPZENZDHUAMZUFC
+      LZVNGUCMZPZENZCFUGZUFZKVQWBWIDWCVQVRWCNZOZWBWIWKWBOZVSGUDMZMZWHNZWNVNWEPZ
+      ENZWIWKWOWBWKWHGUEMNZVSWHNZWOVQWRWJAWRVPAFHGUHPNZWRIHGFUIUJQQWKFWCUKZWJWS
+      VQXAWJAXAVPAWCVOFAWTWCVOFURZIHGFWCVOWCRVORZULUJZUMQQVQWJUNZWCVRFUSSWHGWMV
+      SWMRZUOSQWLWAWPEWKWAWPTWBWKWAVNWNWEPZWPWKVPVSVONZWAXGTVQVPWJAVPUNQZWKWCVO
+      VRFVQXBWJAXBVPXDQQXEUPZVOWEGWMVTVNVSXCWERZXFVTRUQSWKGUTNZVPWNVONZXGWPTVQX
+      LWJAXLVPJQQXIWKGVANZXHXMVQXNWJAXNVPAXLXNJGVBUJQQXJVOGWMVSXCXFVCSVOWEGVNWN
+      XCXKVDVEVFQWKWBUNVGWGWQCWNWHWDWNTWFWPEWDWNVNWEVHVIVJSVKVLVM $.
+  $}
+
+  ${
     odadd1.h1 $e |- O = ( od ` G ) $.
     odadd1.h2 $e |- X = ( Base ` G ) $.
     odadd1.h3 $e |- .+ = ( +g ` G ) $.
@@ -37886,6 +38482,30 @@ $)
     ( cabl wcel wa csca cfv csn cxp cprds co eqid pwsval cvv simpr fvexd wf
     fconst6g adantr prdsabld eqeltrd ) AFGZBCGZHZDAIJZBAKLZMNZFAUHBFCDEUHOP
     UGUIUHBQCUJUJOUEUFRUGAISUEBFUITUFBAFUAUBUCUD $.
+  $}
+
+  ${
+    $d x y ph $.
+    $d x y R $.
+    $d x y S $.
+    $d x y T $.
+    xpsabld.1 $e |- T = ( R Xs. S ) $.
+    xpsabld.2 $e |- ( ph -> R e. Abel ) $.
+    xpsabld.3 $e |- ( ph -> S e. Abel ) $.
+    $( A binary product of abelian groups is abelian.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    xpsabld $p |- ( ph -> T e. Abel ) $=
+      ( vx.wal vy.tru cbs cfv cplusg cabl eqid cgrp wcel ablgrp syl cv co eqidd
+      cxp xpsbas xpsgrp syl2anc w3a c1st c2nd simp1 simp2 simp3 xpsaddpair wceq
+      cop xp1st ablcom syl3anc xp2nd opeq12d eqtrd eqcomd isabld ) AHBJKZCJKZUB
+      ZIDLKZDABCDMMVCVDEVCNZVDNZFGUCAVFUAABOPZCOPZDOPABMPZVIFBQZRACMPZVJGCQZRBC
+      DEUDUEAHSZVEPZISZVEPZUFZVOVQVFTZVQUGKZVOUGKZBLKZTZVQUHKZVOUHKZCLKZTZUNZVQ
+      VOVFTZVSVTWBWAWCTZWFWEWGTZUNWIVSBCDVOVQEVSVKVIVSAVKAVPVRUIZFRZVLRZVSVMVJV
+      SAVMWMGRZVNRZAVPVRUJZAVPVRUKZULVSWKWDWLWHVSVKWBVCPZWAVCPZWKWDUMWNVSVPWTWR
+      VOVCVDUORVSVRXAWSVQVCVDUORVCWCBWBWAVGWCNUPUQVSVMWFVDPZWEVDPZWLWHUMWPVSVPX
+      BWRVOVCVDURRVSVRXCWSVQVCVDURRVDWGCWFWEVHWGNUPUQUSUTVSWJWIVSBCDVQVOEWOWQWS
+      WRULVAUTVB $.
   $}
 
   ${
@@ -54292,6 +54912,28 @@ $)
        SN, 29-Jul-2024.) $)
     ringcld $p |- ( ph -> ( X .x. Y ) e. B ) $=
     ( crg wcel co ringcl syl3anc ) ACLMEBMFBMEFDNBMIJKBCDEFGHOP $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z A $.
+    $d z Q $.
+    $d z X $.
+    $d z Y $.
+    ringmulpreval.1 $e |- ( ph -> Q e. Ring ) $.
+    ringmulpreval.2 $e |- ( ph -> Y e. ( Base ` Q ) ) $.
+    ringmulpreval.3 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    $( Membership in the preimage of a set under right multiplication.
+      Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
+      Orger, 1-Jan-2027.) $)
+    ringmulpreval $p |- ( ph -> ( ( X ( .r ` Q ) Y ) e. A <-> X e. ( `' (
+      z e. ( Base ` Q ) |-> ( z ( .r ` Q ) Y ) ) " A ) ) ) $=
+      ( cbs cfv cv cmulr co cmpt wcel wa eqid adantr ringcld ccnv cima wb simpr
+      wfn crg fmptd elpreima biantrurd bitr4d oveq1 fvmptd3 eleq1d bitrd bicomd
+      ffnd syl ) AECDJKZCLZFDMKZNZOZUABUBPZEFUTNZBPZAVCEVBKZBPZVEAVCEURPZVGQZVG
+      AVBURUEVCVIUCAURURVBACURVAURVBAUSURPZQURDUTUSFURRZUTRZADUFPVJGSAVJUDAFURP
+      VJHSTVBRZUGUPUREBVBUHUQAVHVGIUIUJAVFVDBACEVAVDURVBURVMUSEFUTUKIAURDUTEFVK
+      VLGIHTULUMUNUO $.
   $}
 
   ${
@@ -92399,6 +93041,33 @@ $)
   $}
 
   ${
+    $d x y ph $.
+    $d x y G $.
+    $d x y H $.
+    $d x y B $.
+    $d x y N $.
+    ablidxprop.1 $e |- ( ph -> G e. Abel ) $.
+    ablidxprop.2 $e |- ( ph -> ( Base ` G ) = ( Base ` H ) ) $.
+    ablidxprop.3 $e |- ( ph -> ( +g ` G ) = ( +g ` H ) ) $.
+    ablidxprop.4 $e |- ( ph -> B e. ( SubGrp ` G ) ) $.
+    ablidxprop.5 $e |- ( ph -> N e. ( SubGrp ` G ) ) $.
+    ablidxprop.6 $e |- ( ph -> N C_ B ) $.
+    $( The index of a subgroup in an Abelian subgroup depends only on the
+      underlying additive group.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    ablidxprop $p |- ( ph -> ( # ` ( Base ` ( ( G |`s B ) /s ( ( G |`s B )
+      ~QG N ) ) ) ) = ( # ` ( Base ` ( ( H |`s B ) /s ( ( H |`s B ) ~QG N
+      ) ) ) ) ) $=
+      ( vx.wal vy.tru cfv cabl wcel cgrp ablgrp syl wceq cres grpgimident csubg
+      cid cbs eqidd cv wa cplusg oveqdr ablpropd mpbid subgpropd eleqtrd ablnsg
+      cnsg eleqtrrd wss cima eqid subgss resiima gimidxsub ) ABBUDCUENZUAZDCEEA
+      CDACOPZCQPFCRSZGHUBIABCUCNZDUCNZIACDVGADOPZDQPAVFVJFALVDMCDAVDUFGALUGVDPM
+      UGVDPUHLMCUINDUINHUJUKULZDRSGHUMZUNAEVIDUPNZAEVHVIJVLUNAVJVMVITVKDUOSUQKK
+      ABVDURZVEBUSBTABVHPVNIVDBCVDUTZVASVDBVBSAEVDURZVEEUSETAEVHPVPJVDECVOVASVD
+      EVBSVC $.
+  $}
+
+  ${
     gimidxrange.1 $e |- ( ph -> G e. Abel ) $.
     gimidxrange.2 $e |- ( ph -> C e. ( SubGrp ` G ) ) $.
     gimidxrange.3 $e |- ( ph -> F e. ( H GrpIso ( G |`s C ) ) ) $.
@@ -99802,6 +100471,51 @@ $)
     VFVGJVIWMWJPWSWTNBCWCWAFGKWPIVJVKVGVLAVSPBCDEGKHAVSSAGEOZVSAWJWQEUTZXIL
     AWQWREAWMXEWQWRUTWNXFBCWQFIKVMVCJVNWJXIXJGEBVOVFVCTAWMVSWNTAXCVSXHTVPVQ
     $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z Q $.
+    $d z X $.
+    fldrmulgim.1 $e |- ( ph -> Q e. Field ) $.
+    fldrmulgim.2 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    fldrmulgim.3 $e |- ( ph -> X =/= ( 0g ` Q ) ) $.
+    $( Right multiplication by a nonzero field element is an automorphism
+      of the additive group.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    fldrmulgim $p |- ( ph -> ( z e. ( Base ` Q ) |-> ( z ( .r ` Q ) X ) )
+      e. ( Q GrpIso Q ) ) $=
+      ( cbs cfv cv cmulr co cmpt wcel wf1o wa syl jca eqid mpbird cidom fldidom
+      cghm cgim idomringd ringrmulghm crn wf1 idomrmulf1 f1f1orn csn ringrmulrn
+      cfield crsp cui c0g wne cdr wb flddrngd drngunit fldcrngd unitpidl1 eqtrd
+      wceq f1oeq3dd isgim sylibr ) ABCHIZBJDCKILMZCCUCLNZVIVIVJOZPVJCCUDLNAVKVL
+      ABCDACACUMNCUANECUBQZUEZFUFAVJUGZVIVIVJAVIVIVJUHVIVOVJOABCDVMFGUIVIVIVJUJ
+      QAVODUKCUNIZIZVIABCDVNFULAVQVIVEDCUOIZNZAVSDVINZDCUPIZUQZPZAVTWBFGRACURNV
+      SWCUSACEUTVICVRDWAVISZVRSZWASVAQTAVICVRVQVPDWEVPSVQSWDFACEVBVCTVDVFRVIVIC
+      CVJWDWDVGVH $.
+  $}
+
+  ${
+    $d z ph $.
+    $d z S $.
+    $d z Q $.
+    $d z B $.
+    $d z X $.
+    subrgrmulima.1 $e |- S = ( Q |`s B ) $.
+    subrgrmulima.2 $e |- ( ph -> B e. ( SubRing ` Q ) ) $.
+    subrgrmulima.3 $e |- ( ph -> X e. B ) $.
+    $( The image of a subring under right multiplication by one of its
+      elements is the principal left ideal generated by that element in
+      the subring.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    subrgrmulima $p |- ( ph -> ( ( z e. ( Base ` Q ) |-> ( z ( .r ` Q ) X
+      ) ) " B ) = ( ( RSpan ` S ) ` { X } ) ) $=
+      ( cbs cfv cmulr co cmpt crn wceq wcel eqid syl eqtrd cima csn crsp df-ima
+      cv cres a1i csubrg subrgss resmpt subrgbas ressmulr oveqd mpteq12dv rneqd
+      wss crg subrgring eleqtrd ringrmulrn ) ACDJKZCUEZFDLKZMZNZBUAZCEJKZVBFELK
+      ZMZNZOZFUBEUCKKAVFVEBUFZOZVKVFVMPAVEBUDUGAVLVJAVLCBVDNZVJABVAUPZVLVNPABDU
+      HKZQZVOHBVADVARUISCVABVDUJSACBVDVGVIAVQBVGPHBDEGUKSZAVCVHVBFAVQVCVHPHBDEV
+      CVPGVCRULSUMUNTUOTACEFAVQEUQQHBDEGURSAFBVGIVRUSUTT $.
   $}
 
   ${
@@ -120779,6 +121493,30 @@ $)
   $}
 
   ${
+    rcfldfacts.1 $e |- ( ph -> G = if ( ps , RRfld , CCfld ) ) $.
+    $( The underlying set, operations and identities of a choice between
+      the real and complex fields.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 1-Jan-2027.) $)
+    rcfldfacts $p |- ( ph -> ( ( G e. Field /\ ( Base ` G ) = if ( ps , RR
+      , CC ) /\ ( .r ` G ) = x. ) /\ ( ( 0g ` G ) = 0 /\ ( 1r ` G ) = 1 /\
+      ( +g ` G ) = + ) ) ) $=
+      ( cfield cfv cr cc wceq cmul cc0 c1 caddc crefld ccnfld adantr a1i fveq2d
+      eqtrd eqcomd wcel cbs cif cmulr w3a c0g cur cplusg wa simpr iftrued refld
+      eqeltrd rebase remulr 3jca re0g replusg jca wn iffalsed cnfldfld cnfldbas
+      re1r cnfldmul cnfld0 cnfld1 cnfldadd pm2.61dan ) ABCEUAZCUBFZBGHUCZIZCUDF
+      ZJIZUEZCUFFZKIZCUGFZLIZCUHFZMIZUEZUIABUIZVPWCWDVJVMVOWDCNEWDCBNOUCZNACWEI
+      ZBDPWDBNOABUJZUKSZANEUAZBWIAULQPUMWDVKGVLWDVKNUBFZGWDCNUBWHRWDGWJAGWJIZBW
+      KAUNQPTSWDVLGWDBGHWGUKTSWDVNNUDFZJWDCNUDWHRWDJWLAJWLIZBWMAUOQPTSUPWDVRVTW
+      BWDVQNUFFZKWDCNUFWHRWDKWNAKWNIZBWOAUQQPTSWDVSNUGFZLWDCNUGWHRWDLWPALWPIZBW
+      QAVDQPTSWDWANUHFZMWDCNUHWHRWDMWRAMWRIZBWSAURQPTSUPUSABUTZUIZVPWCXAVJVMVOX
+      ACOEXACWEOAWFWTDPXABNOAWTUJZVASZAOEUAZWTXDAVBQPUMXAVKHVLXAVKOUBFZHXACOUBX
+      CRXAHXEAHXEIZWTXFAVCQPTSXAVLHXABGHXBVATSXAVNOUDFZJXACOUDXCRXAJXGAJXGIZWTX
+      HAVEQPTSUPXAVRVTWBXAVQOUFFZKXACOUFXCRXAKXIAKXIIZWTXJAVFQPTSXAVSOUGFZLXACO
+      UGXCRXALXKALXKIZWTXLAVGQPTSXAWAOUHFZMXACOUHXCRXAMXMAMXMIZWTXNAVHQPTSUPUSV
+      I $.
+  $}
+
+  ${
     $( The real numbers form a division subring of the complex field.
       Prepared with AI assistance from OpenAI Codex.  (Contributed by Owen
       Orger, 27-Dec-2026.) $)
@@ -121156,6 +121894,40 @@ $)
       cfv fveq2 cbvprodi eqtrdi wceq eqid a1i fvmpt2d prodeq2dv eqtrd ) AHITDBC
       JZKLZBDMZUJTZDNZBCDNAUKBGMZUJTZGNUNABGUJEADBCOFPQBUPUMGDDBCUORGUMSUOULUJU
       AUBUCABUMCDADBCUJOUJUJUDAUJUEUFFUGUHUI $.
+  $}
+
+  ${
+    $d x y $.
+    $( The complex exponential is a monoid homomorphism from addition to
+      multiplication.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    efmhm $p |- exp e. ( CCfld MndHom ( mulGrp ` CCfld ) ) $=
+      ( vx.wal vy.tru ce ccnfld cfv co wcel wtru cc caddc cmul c1 cnfldbas ccmn
+      cc0 cmnd a1i syl cmnmnd cv cmgp cmhm eqid mgpbas cnfldadd cnfldmul cnfld0
+      mgpplusg cnfld1 ringidval cabl crg cncrng crngring ringabl ablcmn crngmgp
+      ccrg wf eff wa wceq efadd adantl ef0 ismhmd mptru ) CDDUAEZUBFGHAIBIJKDVH
+      COLMIDVHVHUCZMUDUEDKVHVIUFUHUGDLVHVIUIUJHDNGZDPGHDUKGZVJHDULGZVKHDURGZVLV
+      MHUMQZDUNRDUORDUPRDSRHVHNGZVHPGHVMVOVNDVHVIUQRVHSRIICUSHUTQATZIGBTZIGVAVP
+      VQJFCEVPCEVQCEKFVBHVPVQVCVDOCELVBHVEQVFVG $.
+  $}
+
+  ${
+    $d k ph $.
+    $d k A $.
+    fprodefsumfi.1 $e |- ( ph -> A e. Fin ) $.
+    fprodefsumfi.2 $e |- ( ( ph /\ k e. A ) -> B e. CC ) $.
+    $( A product of exponentials over any finite index set is the
+      exponential of the sum.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    fprodefsumfi $p |- ( ph -> prod_ k e. A ( exp ` B ) = ( exp ` sum_ k
+      e. A B ) ) $=
+      ( ce cfv cprod ccnfld cmpt cgsu co wcel cc cc0 ccmn a1i syl eqtrd cmgp cv
+      csu efcld cngsumprodval eqcomd cfn cnfldbas cnfld0 cabl crg ccrg crngring
+      wa cncrng ringabl ablcmn cmnd eqid crngmgp cmnmnd cmhm efmhm fmpttd elexd
+      cvv 0cn fdmfifsupp gsummptmhm gsumfsum fveq2d ) ABCGHZDIZJDBCKZLMZGHZBCDU
+      CZGHAVMJUAHZDBVLKLMZVPAVSVMABVLDEADUBBNUNCFUDUEUFADBOCJVRGUGPUHUIAJUJNZJQ
+      NAJUKNZVTAJULNZWAWBAUORZJUMSJUPSJUQSAVRQNZVRURNAWBWDWCJVRVRUSUTSVRVASEGJV
+      RVBMNAVCRFABOVNVFPADBCOFVDEAPOPONAVGRVEVHVITAVOVQGABCDEFVJVKT $.
   $}
 
   ${

@@ -41,6 +41,22 @@ $)
   $}
 
   ${
+    $d C x y $.  $d ph x y $.  $d x y $.
+    remulcargcncf.1 $e |- ( ph -> C e. RR ) $.
+    $( Multiplying a real input by a fixed real constant defines a
+      continuous map from the real line to itself.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      5-Dec-2026.) $)
+    remulcargcncf $p |- ( ph -> ( x e. RR |-> ( C x. x ) ) e. ( RR -cn->
+      RR ) ) $=
+      ( vy.tru cr cc cv cmul co cmpt eqid wcel wss w3a ccncf recn syl a1i ssid
+      ssriv cncfmptc cncfmptid syl2anc mulcncf adantr simpr remulcld cncfmptssg
+      3jca wa ) ABFGFFCBHZIJZBFUMKZUNLABCULFACGMZFGNZGGNZOBFCKFGPJZMAUOUPUQACFM
+      ZUODCQRUPAEFGEHQUASZUQAGTSZUJBCFGUBRAUPUQBFULKURMUTVABFGUCUDUEFFNAFTSUTAU
+      LFMZUKCULAUSVBDUFAVBUGUHUI $.
+  $}
+
+  ${
     $d A x $.
     $d B x $.
     $d D x $.
@@ -233,6 +249,36 @@ $)
       UOUPVAUQUIAWIVRNOVTAWIBVRAWHWCAVSUGWMUGVDPAVBVEVFAFIURZVGABJVHZAVRWFVHZLA
       BCWOACKVHZVIVJUPVKAVTVNZUFZWDVSDRSZWCTSZVRNWSWBWTWCTWSWAVSDRWSVTQVSAWRUHV
       LUIUIAXAVRNOWRAXACVRAWTWCAVSDWMHVFWNVGWQWPMABCWOWQVOVJUPVKVMVP $.
+  $}
+
+  ${
+    absdecaydom.1 $e |- ( ph -> X e. CC ) $.
+    absdecaydom.2 $e |- ( ph -> N e. NN0 ) $.
+    absdecaydom.3 $e |- ( ph -> Y e. CC ) $.
+    absdecaydom.4 $e |- ( ph -> A e. RR+ ) $.
+    absdecaydom.5 $e |- ( ph -> B e. RR+ ) $.
+    absdecaydom.6 $e |- ( ph -> ( ( ( abs ` X ) ^ 0 ) x. ( abs ` Y ) ) <_
+      A ) $.
+    absdecaydom.7 $e |- ( ph -> ( ( ( abs ` X ) ^ N ) x. ( abs ` Y ) ) <_
+      B ) $.
+    $( Combine bounds of orders zero and N into domination by a multiple
+      of the reciprocal of a power of the larger of one and the absolute
+      value of the argument.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    absdecaydom $p |- ( ph -> ( ( 1 / ( if ( ( abs ` X ) <_ 1 , 1 , ( abs
+      ` X ) ) ^ N ) ) e. RR+ /\ ( abs ` Y ) <_ ( if ( A <_ B , B , A ) x.
+      ( 1 / ( if ( ( abs ` X ) <_ 1 , 1 , ( abs ` X ) ) ^ N ) ) ) ) ) $=
+      ( c1 cle wbr co crp wcel adantr cabs cfv cif cexp cdiv cmul 1rp a1i simpr
+      wa iftrued eqeltrd wn iffalsed cr cc0 clt cc abscl syl 0re 1re 0le1 ltnle
+      wb syl2anc mpbird lelttrd jca sylibr pm2.61dan nn0zd rpexpcld absdecaymax
+      elrp rpdivcld simprd simpld rpred lemuldiv2d mpbid rpne0d divrecd breqtrd
+      recnd ) ANEUAUBZNOPZNWFUCZDUDQZUEQZRSFUAUBZBCOPCBUCZWJUFQZOPANWINRSZAUGUH
+      ZAWHDAWGWHRSAWGUJZWHNRWPWGNWFAWGUIUKAWNWGWOTULAWGUMZUJZWHWFRWRWGNWFAWQUIZ
+      UNWRWFUOSZUPWFUQPZUJWFRSWRWTXAAWTWQAEURSWTGEUSUTZTZWRUPNWFAUPUOSZWQXDAVAU
+      HTANUOSZWQXEAVBUHZTXCAUPNOPZWQXGAVCUHTWRNWFUQPZWQWSAXHWQVEZWQAXEWTXIXFXBN
+      WFVDVFTVGVHVIWFVOVJULVKADHVLVMZVPAWKWLWIUEQZWMOAWIWKUFQWLOPZWKXKOPAWLRSZX
+      LABCDEFGHIJKLMVNZVQAWKWLWIAFURSWKUOSIFUSUTAWLAXMXLXNVRVSZXJVTWAAWLWIAWLXO
+      WEAWIAWIXJVSWEAWIXJWBWCWDVI $.
   $}
 
   ${
@@ -787,6 +833,423 @@ $)
     YLXBOWSYJDVTZWAWDZVDWBWCWMWELXEXBWFWGWHZYFWIZXMXERXFYAUUCWJXMYLXFOPZMCQ
     XJXMUUDMCXMYKTYLXBXFOXMYKXDYRAXKXDYKWKUUAWLXMXFXBUGYKUUBUOWNWMXIUUDBCMY
     SWTYLXFOYTWAWOWPWQWR $.
+  $}
+
+  ${
+    $d t y ph $.
+    $d t y J $.
+    $d t y X $.
+    $d t y F $.
+    $d t y A $.
+    cncmpmaxpt.1 $e |- ( ph -> J e. ( TopOn ` X ) ) $.
+    cncmpmaxpt.2 $e |- ( ph -> F e. ( J Cn ( topGen ` ran (,) ) ) ) $.
+    cncmpmaxpt.3 $e |- ( ph -> A C_ X ) $.
+    cncmpmaxpt.4 $e |- ( ph -> ( J |`t A ) e. Comp ) $.
+    cncmpmaxpt.5 $e |- ( ph -> A =/= (/) ) $.
+    $( A continuous real function attains a maximum on a nonempty compact
+      subset of its domain.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    cncmpmaxpt $p |- ( ph -> E. y e. A A. t e. A ( F ` t ) <_ ( F ` y ) ) $=
+      ( cfv cr wceq cle wcel co eqid syl cres crn clt csup wrex wral crest cuni
+      cv wbr cioo ctg ccn wss ctopon toponuni sseqtrd cnrest resttopon eqnetrrd
+      syl2anc c0 cncmpmax simp1d wfn wb retopon cnf2 syl3anc ffnd fvelrnb mpbid
+      wf a1i simpr fvres simp3d raleqtrrdv r19.21bi adantlr adantr eqcomd eqtrd
+      wa breqtrrd eqbrtrrd ralrimiva ex reximdva mpd ) ACUIZEBUAZMZWLUBZNUCUDZO
+      ZCBUEZDUIZEMZWKEMZPUJZDBUFZCBUEAWOWNQZWQAXCWONQZWRWLMZWOPUJZDFBUGRZUHZUFZ
+      ADXHWLXGUKUBULMZXHSXJSKAEFXJUMRQBFUHZUNWLXGXJUMRQZIABGXKJAFGUOMQZGXKOHGFU
+      PTUQBEFXJXKXKSURVAZABXHVBAXGBUOMQZBXHOAXMBGUNXOHJBFGUSVAZBXGUPTZLUTVCZVDA
+      WLBVEXCWQVFABNWLAXOXJNUOMQZXLBNWLVMXPXSAVGVNXNWLXGXJBNVHVIVJCBWOWLVKTVLAW
+      PXBCBAWKBQZWDZWPXBYAWPWDZXADBYBWRBQZWDZXEWSWTPYDYCXEWSOYBYCVOWRBEVPTYDXEW
+      OWTPYAYCXFWPAYCXFXTAXFDBAXFDXHBAXCXDXIXRVQXQVRVSVTVTYBWTWOOYCYBWTWMWOYBWM
+      WTYBXTWMWTOYAXTWPAXTVOWAWKBEVPTWBYAWPVOWCWAWEWFWGWHWIWJ $.
+  $}
+
+  ${
+    $d t y ph $.
+    $d t y Q $.
+    $d t y A $.
+    $d t y X $.
+    $d t y W $.
+    abvcompactmul.1 $e |- ( ph -> Q e. DivRing ) $.
+    abvcompactmul.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvcompactmul.3 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvcompactmul.4 $e |- ( ph -> A C_ ( Base ` Q ) ) $.
+    abvcompactmul.5 $e |- ( ph -> ( 1r ` Q ) e. A ) $.
+    abvcompactmul.6 $e |- ( ph -> ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) |`t
+      A ) e. Comp ) $.
+    abvcompactmul.7 $e |- ( ( ph /\ y e. A ) -> ( X ( .r ` Q ) y ) e. A ) $.
+    $( A multiplier preserving a compact set containing the identity has
+      absolute value at most one.  Prepared with AI assistance from OpenAI
+      Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvcompactmul $p |- ( ph -> ( W ` X ) <_ 1 ) $=
+      ( cfv cle wbr c1 wcel eqid adantr vt cv wral wrex ccom cmopn cxmet ctopon
+      csg cbs cmet abvmet syl metxmet mopntopon abvrealcn cur c0 wne cncmpmaxpt
+      cabv ne0i wa cmul cmulr wceq wss simpr sseldd abvmul syl3anc fveq2 breq1d
+      co rspcdva cr cc abvcl syl2anc recn mullidd breqtrrd eqbrtrrd 1re a1i cc0
+      clt crp 0re 0lt1 cdr abv1 ltletrd elrp sylibr lemul1d mpbird ex rexlimdva
+      jca mpd ) AUAUBZENZCUBZENZOPZUABUCZCBUDFENZQOPZABCUAEEDUINZUEZUFNZDUJNZAX
+      KXMUGNRZXLXMUHNRAXKXMUKNRZXNAEDVANZRZXOHXPDEXJXMXMSZXPSZXJSULUMXKXMUNUMXK
+      XLXMXLSUOUMADEHUPJLADUQNZBRZBURUSKBXTVBUMUTAXGXICBAXDBRZVCZXGXIYCXGVCZXIX
+      HXEVDVNZQXEVDVNZOPYDFXDDVENZVNZENZYEYFOYDXQFXMRZXDXMRZYIYEVFYCXQXGAXQYBHT
+      TZYCYJXGAYJYBITTZYDBXMXDYCBXMVGZXGAYNYBJTTYCYBXGAYBVHTVIZXPXMDYGEFXDXSXRY
+      GSVJVKYDYIXEYFOYDXFYIXEOPUABYHXBYHVFXCYIXEOXBYHEVLVMYCXGVHZYCYHBRXGMTVOYD
+      XEYDXEVPRZXEVQRYDXQYKYQYLYOXPXMDEXDXSXRVRVSZXEVTUMWAWBWCYDXHQXEYDXQYJXHVP
+      RYLYMXPXMDEFXSXRVRVSYCQVPRZXGAYSYBYSAWDWETTZYDYQWFXEWGPZVCXEWHRYDYQUUAYRY
+      DWFQXEYCWFVPRZXGAUUBYBUUBAWIWETTYTYRYCWFQWGPZXGAUUCYBUUCAWJWETTYDXTENZQXE
+      OYCUUDQVFZXGAUUEYBADWKRXQUUEGHXPDXTEXSXTSWLVSTTYDXFUUDXEOPUABXTXBXTVFXCUU
+      DXEOXBXTEVLVMYPYCYAXGAYAYBKTTVOWCWMWTXEWNWOWPWQWRWSXA $.
+  $}
+
+  ${
+    $d b m n k ph $.
+    $d b m n k Q $.
+    $d b m n k W $.
+    $d b m n k B $.
+    $d b m n k H $.
+    $d b m n k V $.
+    $d b m n k X $.
+    $d b m n k Y $.
+    abvdualmul.1 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvdualmul.2 $e |- V = { m e. ( Base ` Q ) | A. n e. B ( H ` ( m ( .r
+      ` Q ) n ) ) = 1 } $.
+    abvdualmul.3 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvdualmul.4 $e |- ( ph -> X e. V ) $.
+    abvdualmul.5 $e |- ( ph -> Y e. B ) $.
+    $( The annihilator of the closed unit ball is stable under
+      multiplication on the right by elements of the ball.  Prepared with
+      AI assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    abvdualmul $p |- ( ph -> ( X ( .r ` Q ) Y ) e. V ) $=
+      ( cfv wcel c1 wceq vk cmulr co cbs cv wral eqid cabv crg abvrcl syl oveq1
+      wa fveq2d eqeq1d ralbidv elrab2 sylib simpld cle abvballclb ringcld simpr
+      wbr adantr ringassd simprd cbvralvw 1re a1i abvmulunit jca sylibr rspcdva
+      oveq2 cr eqtrd ralrimiva ) AIJCUBQZUCZCUDQZRZVTEUEZVSUCZFQZSTZEBUFZUMVTGR
+      AWBWGAWACVSIJWAUGZVSUGZAHCUHQZRZCUIRZNWJCHWJUGUJUKZAIWARZIWCVSUCZFQZSTZEB
+      UFZAIGRWNWRUMODUEZWCVSUCZFQZSTZEBUFZWRDIWAGWSITZXBWQEBXDXAWPSXDWTWOFWSIWC
+      VSULUNUOUPMUQURZUSZAJWARZJHQSUTVDZAJBRXGXHUMPBCHJKLVAURZUSZVBAWFEBAWCBRZU
+      MZWEIJWCVSUCZVSUCZFQZSXLWDXNFXLWACVSIJWCWHWIAWLXKWMVEZAWNXKXFVEAXGXKXJVEZ
+      XLWCWARZWCHQSUTVDZXLXKXRXSUMAXKVCBCHWCKLVAURZUSZVFUNXLIUAUEZVSUCZFQZSTZXO
+      STUABXMYBXMTZYDXOSYFYCXNFYBXMIVSVOUNUOAYEUABUFZXKAWRYGAWNWRXEVGWQYEEBUAWC
+      YBTZWPYDSYHWOYCFWCYBIVSVOUNUOVHURVEXLXMWARZXMHQSUTVDZUMXMBRXLYIYJXLWACVSJ
+      WCWHWIXPXQYAVBXLCSHJWCAWKXKNVEXQYAASVPRZXKYKAVIVJVEAXHXKAXGXHXIVGVEXLXRXS
+      XTVGVKVLBCHXMKLVAVMVNVQVRVLXCWGDVTWAGWSVTTZXBWFEBYLXAWESYLWTWDFWSVTWCVSUL
+      UNUOUPMUQVM $.
+  $}
+
+  ${
+    $d b m n k u y z ph $.
+    $d b m n k u y z Q $.
+    $d b m n k u y z W $.
+    $d b m n k u y z B $.
+    $d b m n k u y z X $.
+    $d b m n k u y z H $.
+    $d b m n k u y z V $.
+    abvdualbi.1 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvdualbi.2 $e |- V = { m e. ( Base ` Q ) | A. n e. B ( H ` ( m ( .r `
+      Q ) n ) ) = 1 } $.
+    abvdualbi.3 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvdualbi.4 $e |- ( ph -> Q e. Field ) $.
+    abvdualbi.5 $e |- ( ph -> B C_ V ) $.
+    abvdualbi.6 $e |- ( ph -> ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) |`t V )
+      e. Comp ) $.
+    abvdualbi.7 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    $( The double annihilator of the closed unit ball of a valued field is
+      the ball if the annihilator is compact and contains the ball.  A
+      multiplier annihilating the annihilator preserves it by ~ abvdualmul
+      and hence has absolute value at most one.  Prepared with AI
+      assistance from OpenAI Codex.  (Contributed by Owen Orger,
+      31-Dec-2026.) $)
+    abvdualbi $p |- ( ph -> ( A. z e. V ( H ` ( X ( .r ` Q ) z ) ) = 1 <->
+      X e. B ) ) $=
+      ( c1 adantr vy.tru vu vk cv cmulr cfv wceq wral wcel cbs cle wbr flddrngd
+      co wa cdr cabv wss oveq1 fveq2d eqeq1d ralbidv elrab2 simplbi a1i cur crg
+      ssriv eqid abvrcl syl ringidcl abv1 syl2anc cr 1re eqbrtrd jca abvballclb
+      leidd sylibr sseldd csg ccom cmopn crest ccmp simpr sylib simpld ringassd
+      ringcld oveq2 abvdualmul rspcdva ralrimiva cbvralvw abvcompactmul ex ccrg
+      eqtrd fldcrngd crngcomd simprd impbid ) AJCUDZDUEUFZUNZGUFZSUGZCHUHZJBUIZ
+      AXKXLAXKUOZJDUJUFZUIZJIUFSUKULZUOXLXMXOXPAXOXKRTZXMHUADIJADUPUIZXKADOUMZT
+      AIDUQUFZUIZXKNTZXQAHXNURZXKYCAUBHXNUBUDZHUIYDXNUIYDFUDZXGUNZGUFZSUGZFBUHZ
+      EUDZYEXGUNZGUFZSUGZFBUHZYIEYDXNHYJYDUGZYMYHFBYOYLYGSYOYKYFGYJYDYEXGUSUTVA
+      VBMVCVDVHVETZADVFUFZHUIXKABHYQPAYQXNUIZYQIUFZSUKULZUOYQBUIAYRYTADVGUIZYRA
+      YAUUANXTDIXTVIZVJVKZXNDYQXNVIZYQVIZVLVKAYSSSUKAXRYAYSSUGXSNXTDYQIUUBUUEVM
+      VNASSVOUIAVPVEVTVQVRBDIYQKLVSWAWBTAIDWCUFWDWEUFHWFUNWGUIXKQTXMUAUDZHUIZUO
+      ZJUUFXGUNZXNUIZUUIYEXGUNZGUFZSUGZFBUHZUOUUIHUIUUHUUJUUNUUHXNDXGJUUFUUDXGV
+      IZXMUUAUUGAUUAXKUUCTTZXMXOUUGXQTZUUHHXNUUFXMYCUUGYPTXMUUGWHZWBZWLUUHUUIUC
+      UDZXGUNZGUFZSUGZUCBUHUUNUUHUVCUCBUUHUUTBUIZUOZUVBJUUFUUTXGUNZXGUNZGUFZSUV
+      EUVAUVGGUVEXNDXGJUUFUUTUUDUUOUUHUUAUVDUUPTUUHXOUVDUUQTUUHUUFXNUIUVDUUSTUV
+      EUUTXNUIZUUTIUFSUKULZUVEUVDUVIUVJUOUUHUVDWHZBDIUUTKLVSWIWJWKUTUVEXJUVHSUG
+      CHUVFXFUVFUGZXIUVHSUVLXHUVGGXFUVFJXGWMUTVAUUHXKUVDXMXKUUGAXKWHTTUVEBDEFGH
+      IUUFUUTKLMUUHYAUVDXMYAUUGYBTTUUHUUGUVDUURTUVKWNWOXAWPUVCUUMUCBFUUTYEUGZUV
+      BUULSUVMUVAUUKGUUTYEUUIXGWMUTVAWQWIVRYNUUNEUUIXNHYJUUIUGZYMUUMFBUVNYLUULS
+      UVNYKUUKGYJUUIYEXGUSUTVAVBMVCWAWRVRBDIJKLVSWAWSAXLXKAXLUOZXJCHUVOXFHUIZUO
+      ZXIXFJXGUNZGUFZSUVQXHUVRGUVQXNDXGJXFUUDUUOUVODWTUIZUVPAUVTXLADOXBTTUVOXOU
+      VPAXOXLRTTUVQXFXNUIZXFYEXGUNZGUFZSUGZFBUHZUVQUVPUWAUWEUOUVOUVPWHYNUWEEXFX
+      NHYJXFUGZYMUWDFBUWFYLUWCSUWFYKUWBGYJXFYEXGUSUTVAVBMVCWIZWJXCUTUVQUWDUVSSU
+      GFBJYEJUGZUWCUVSSUWHUWBUVRGYEJXFXGWMUTVAUVQUWAUWEUWGXDUVOXLUVPAXLWHTWOXAW
+      PWSXE $.
+  $}
+
+  ${
+    $d m n k p ph $.
+    $d m n k p Q $.
+    $d m n k p Z $.
+    $d m n k p X $.
+    $d m n k p B $.
+    $d m n k p V $.
+    $d m n k p H $.
+    $d m n k p U $.
+    abvdualscale.1 $e |- V = { m e. ( Base ` Q ) | A. n e. B ( H ` ( m (
+      .r ` Q ) n ) ) = 1 } $.
+    abvdualscale.2 $e |- ( ph -> Q e. Field ) $.
+    abvdualscale.3 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvdualscale.4 $e |- ( ph -> A. k e. B ( Z ( .r ` Q ) k ) e. U ) $.
+    abvdualscale.5 $e |- ( ph -> B C_ ( Base ` Q ) ) $.
+    abvdualscale.6 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvdualscale.7 $e |- ( ph -> A. p e. U ( H ` ( X ( .r ` Q ) p ) ) = 1
+      ) $.
+    $( If a scalar carries a set into another set, it carries the
+      annihilator of the second set into that of the first under the
+      product pairing.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvdualscale $p |- ( ph -> ( Z ( .r ` Q ) X ) e. V ) $=
+      ( co cmulr cfv cbs wcel cv c1 wceq wral wa eqid fldcrngd ringcld crngcomd
+      crngringd adantr oveq1d fveq2d crg wss simpr sseldd ringassd eqtrd eqeq1d
+      oveq2 eleq1d rspcdva ralrimiva jca oveq1 ralbidv elrab2 sylibr ) AKJCUAUB
+      ZTZCUCUBZUDZVOGUEZVNTZHUBZUFUGZGBUHZUIVOIUDAVQWBAVPCVNKJVPUJZVNUJZACACNUK
+      ZUNZORULAWAGBAVRBUDZUIZVTJKVRVNTZVNTZHUBZUFWHVTJKVNTZVRVNTZHUBWKWHVSWMHWH
+      VOWLVRVNAVOWLUGWGAVPCVNKJWCWDWEORUMUOUPUQWHWMWJHWHVPCVNJKVRWCWDACURUDWGWF
+      UOAJVPUDWGRUOAKVPUDWGOUOWHBVPVRABVPUSWGQUOAWGUTZVAVBUQVCWHJLUEZVNTZHUBZUF
+      UGZWKUFUGLDWIWOWIUGZWQWKUFWSWPWJHWOWIJVNVEUQVDAWRLDUHWGSUOWHKEUEZVNTZDUDZ
+      WIDUDEBVRWTVRUGXAWIDWTVRKVNVEVFAXBEBUHWGPUOWNVGVGVCVHVIFUEZVRVNTZHUBZUFUG
+      ZGBUHWBFVOVPIXCVOUGZXFWAGBXGXEVTUFXGXDVSHXCVOVRVNVJUQVDVKMVLVM $.
+  $}
+
+  ${
+    $d m n k p e j ph $.
+    $d m n k p e j Q $.
+    $d m n k p e j Z $.
+    $d m n k p e j B $.
+    $d m n k p e j V $.
+    $d m n k p e j H $.
+    $d m n k p e j U $.
+    $d m n k p e j W $.
+    $d m n k p e j S $.
+    abvdualcmp.1 $e |- V = { m e. ( Base ` Q ) | A. n e. B ( H ` ( m ( .r
+      ` Q ) n ) ) = 1 } $.
+    abvdualcmp.2 $e |- ( ph -> Q e. Field ) $.
+    abvdualcmp.3 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvdualcmp.4 $e |- ( ph -> A. k e. B ( Z ( .r ` Q ) k ) e. U ) $.
+    abvdualcmp.5 $e |- ( ph -> B C_ ( Base ` Q ) ) $.
+    abvdualcmp.6 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvdualcmp.7 $e |- ( ph -> ( W ` Z ) e. RR+ ) $.
+    abvdualcmp.8 $e |- ( ph -> ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) |`t V )
+      e. Comp ) $.
+    abvdualcmp.9 $e |- ( ph -> S e. ( Clsd ` ( MetOpen ` ( W o. ( -g ` Q )
+      ) ) ) ) $.
+    abvdualcmp.10 $e |- ( ph -> A. e e. S A. p e. U ( H ` ( e ( .r ` Q ) p
+      ) ) = 1 ) $.
+    $( Compactness of a closed set annihilating a set which contains a
+      nonzero dilate of a set with compact annihilator.  Multiplication by
+      the scalar is a homeomorphism.  Prepared with AI assistance from
+      OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvdualcmp $p |- ( ph -> ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) |`t S )
+      e. Comp ) $=
+      ( vj cbs cfv cv cmulr co cmpt ccnv cima ccom cmopn ctopon wcel ctop cxmet
+      csg cmet cabv eqid abvmet syl metxmet mopntopon topontop cdm wss cnvimass
+      cuni a1i wfn wceq ccn chmeo cui c0g wne cc0 rpne0d abveq0 syl2anc biimprd
+      wf wa necon3d mpd jca cdr flddrngd drngunit mpbird abvmulhmeo hmeocn cnf2
+      wb syl3anc fndm toponuni eqtrd sseqtrd crest ccmp hmeocnvcn imacmp adantr
+      ffn ccld cldss sseqtrrd simpr sseldd cfield wral c1 r19.21bi abvdualscale
+      oveq2 fvmptd3 eqeltrd elpreimad ssd cmpcldssd ) ADUECUFUGZMUEUHZCUIUGZUJZ
+      UKZULZKUMZLCUTUGZUNZUOUGZAYOYFUPUGUQZYOURUQAYNYFUSUGUQZYPAYNYFVAUGUQZYQAL
+      CVBUGZUQZYRTYSCLYMYFYFVCZYSVCZYMVCVDVEYNYFVFVEYNYOYFYOVCVGVEZYFYOVHVEAYLY
+      JVIZYOVLZYLUUDVJAYJKVKVMAUUDYFUUEAYJYFVNZUUDYFVOAYFYFYJWFZUUFAYPYPYJYOYOV
+      PUJZUQZUUGUUCUUCAYJYOYOVQUJUQZUUIAMUECLTAMCVRUGZUQZMYFUQZMCVSUGZVTZWGZAUU
+      MUUOQAMLUGZWAVTUUOAUUQUAWBAMUUNUUQWAAUUQWAVOZMUUNVOZAYTUUMUURUUSWRTQYSYFC
+      LMUUNUUBUUAUUNVCZWCWDWEWHWIWJACWKUQUULUUPWRACPWLYFCUUKMUUNUUAUUKVCUUTWMVE
+      WNWOZYJYOYOWPVEYJYOYOYFYFWQWSYFYFYJXIVEZYFYJWTVEAYPYFUUEVOUUCYFYOXAVEZXBX
+      CAYKUUHUQZYOKXDUJXEUQYOYLXDUJXEUQAUUJUVDUVAYJYOYOXFVEUBKYKYOYOXGWDUCAFDYL
+      AFUHZDUQZWGZYFUVEKYJAUUFUVFUVBXHUVGDYFUVEADYFVJUVFADUUEYFADYOXJUGUQDUUEVJ
+      UCDYOUUEUUEVCXKVEUVCXLXHAUVFXMXNZUVGUVEYJUGMUVEYHUJZKUVGUEUVEYIUVIYFYJKYJ
+      VCYGUVEMYHXTUVHUVGBCEGHIJKUVEMNOACXOUQUVFPXHAUUMUVFQXHAMGUHYHUJEUQGBXPUVF
+      RXHABYFVJUVFSXHUVHAUVENUHYHUJJUGXQVONEXPFDUDXRXSZYAUVJYBYCYDYE $.
+  $}
+
+  ${
+    $d j ph $.
+    $d j Q $.
+    $d j Z $.
+    $d j W $.
+    $d j S $.
+    $d j V $.
+    abvpreop.1 $e |- S = ( `' ( j e. ( Base ` Q ) |-> ( Z ( .r ` Q ) j ) )
+      " V ) $.
+    abvpreop.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpreop.3 $e |- ( ph -> Q e. Field ) $.
+    abvpreop.4 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvpreop.5 $e |- ( ph -> ( W ` Z ) e. RR+ ) $.
+    abvpreop.6 $e |- ( ph -> V e. ( SubGrp ` Q ) ) $.
+    abvpreop.7 $e |- ( ph -> V e. ( MetOpen ` ( W o. ( -g ` Q ) ) ) ) $.
+    abvpreop.8 $e |- ( ph -> ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) |`t V )
+      e. Comp ) $.
+    $( Pull back a compact open additive subgroup of a valued field by
+      multiplication by a nonzero scalar.  Prepared with AI assistance
+      from OpenAI Codex.  (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvpreop $p |- ( ph -> ( S e. ( SubGrp ` Q ) /\ S e. ( MetOpen ` ( W
+      o. ( -g ` Q ) ) ) /\ ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) |`t S ) e.
+      Comp ) ) $=
+      ( cfv wcel crest co eqid csubg csg ccom cmopn ccmp cbs cv cmulr cmpt ccnv
+      cima wceq cghm wa ccrg fldcrngd adantr simpr crngcomd mpteq2dva crngringd
+      a1i ringrmulghm eqeltrd ghmpreima syl2anc ccn cui c0g wne cc0 rpne0d cabv
+      chmeo abveq0 biimprd necon3d mpd jca cdr flddrngd drngunit syl abvmulhmeo
+      wb mpbird hmeocn cnima oveq2d hmeocnvcn imacmp 3jca ) ACBUAPZQCFBUBPUCUDP
+      ZQWNCRSZUEQACDBUFPZGDUGZBUHPZSZUIZUJZEUKZWMCXBULAHVBZAWTBBUMSZQEWMQXBWMQA
+      WTDWPWQGWRSZUIXDADWPWSXEAWQWPQZUNWPBWRGWQWPTZWRTABUOQXFABJUPZUQAGWPQZXFKU
+      QAXFURUSUTADBGABXHVAKVCVDMBBWTEVEVFVDACXBWNXCAWTWNWNVGSZQZEWNQXBWNQAWTWNW
+      NVNSQZXKAGDBFIAGBVHPZQZXIGBVIPZVJZUNZAXIXPKAGFPZVKVJXPAXRLVLAGXOXRVKAXRVK
+      ULZGXOULZAFBVMPZQXIXSXTWEIKYAWPBFGXOYATXGXOTZVOVFVPVQVRVSABVTQXNXQWEABJWA
+      WPBXMGXOXGXMTYBWBWCWFWDZWTWNWNWGWCNEWTWNWNWHVFVDAWOWNXBRSZUEACXBWNRXCWIAX
+      AXJQZWNERSUEQYDUEQAXLYEYCWTWNWNWJWCOEXAWNWNWKVFVDWL $.
+  $}
+
+  ${
+    $d j ph $.
+    $d j Q $.
+    $d j Z $.
+    $d j W $.
+    $d j S $.
+    $d j V $.
+    $d j X $.
+    abvpreel.1 $e |- S = ( `' ( j e. ( Base ` Q ) |-> ( Z ( .r ` Q ) j ) )
+      " V ) $.
+    abvpreel.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpreel.3 $e |- ( ph -> Q e. Field ) $.
+    abvpreel.4 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvpreel.5 $e |- ( ph -> ( W ` Z ) e. RR+ ) $.
+    abvpreel.6 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvpreel.7 $e |- ( ph -> ( Z ( .r ` Q ) X ) e. V ) $.
+    $( Membership in the inverse image under multiplication by a nonzero
+      scalar.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvpreel $p |- ( ph -> X e. S ) $=
+      ( cfv co wcel eqid syl cbs cv cmulr cmpt ccnv cima wf wfn csg ccom ctopon
+      cmopn ccn cxmet cmet abvmet metxmet mopntopon chmeo cui c0g wne wa rpne0d
+      cabv cc0 wceq wb abveq0 syl2anc biimprd necon3d mpd jca flddrngd drngunit
+      cdr mpbird abvmulhmeo hmeocn cnf2 syl3anc oveq2 fvmptd3 eqeltrd elpreimad
+      ffn a1i eleqtrrd ) AGDBUAPZHDUBZBUCPZQZUDZUEEUFZCAWJGEWNAWJWJWNUGZWNWJUHA
+      FBUIPZUJZULPZWJUKPRZWTWNWSWSUMQRZWPAWRWJUNPRZWTAWRWJUOPRZXBAFBVEPZRZXCJXD
+      BFWQWJWJSZXDSZWQSUPTWRWJUQTWRWSWJWSSURTZXHAWNWSWSUSQRXAAHDBFJAHBUTPZRZHWJ
+      RZHBVAPZVBZVCZAXKXMLAHFPZVFVBXMAXOMVDAHXLXOVFAXOVFVGZHXLVGZAXEXKXPXQVHJLX
+      DWJBFHXLXGXFXLSZVIVJVKVLVMVNABVQRXJXNVHABKVOWJBXIHXLXFXISXRVPTVRVSWNWSWSV
+      TTWNWSWSWJWJWAWBWJWJWNWGTNAGWNPHGWLQZEADGWMXSWJWNEWNSWKGHWLWCNOWDOWEWFCWO
+      VGAIWHWI $.
+  $}
+
+  ${
+    $d b m n e j ph $.
+    $d b m n e j Q $.
+    $d b m n e j Z $.
+    $d b m n e j W $.
+    $d b m n e j S $.
+    $d b m n e j V $.
+    $d b m n e j H $.
+    $d b m n e j B $.
+    abvpredual.1 $e |- S = ( `' ( j e. ( Base ` Q ) |-> ( Z ( .r ` Q ) j )
+      ) " V ) $.
+    abvpredual.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvpredual.3 $e |- ( ph -> Q e. Field ) $.
+    abvpredual.4 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvpredual.5 $e |- ( ph -> ( W ` Z ) e. RR+ ) $.
+    abvpredual.6 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvpredual.7 $e |- V = { m e. ( Base ` Q ) | A. n e. B ( H ` ( m ( .r
+      ` Q ) n ) ) = 1 } $.
+    abvpredual.8 $e |- ( ph -> Z e. B ) $.
+    $( The inverse image of the annihilator of the unit ball under
+      multiplication by a nonzero element of the ball contains the
+      annihilator.  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvpredual $p |- ( ph -> V C_ S ) $=
+      ( ve cv wcel wa cbs cfv cmulr co cmpt ccnv cima wfn csg ccom cmopn ctopon
+      wf ccn cxmet cmet cabv abvmet syl metxmet mopntopon chmeo cui c0g wne cc0
+      eqid rpne0d wceq abveq0 syl2anc biimprd necon3d mpd jca flddrngd drngunit
+      wb cdr mpbird abvmulhmeo hmeocn cnf2 syl3anc ffn adantr wral simpr fveq2d
+      oveq1 eqeq1d ralbidv elrab2 sylib oveq2 ccrg fldcrngd crngcomd abvdualmul
+      c1 simpld eqeltrd fvmptd3 elpreimad a1i eleqtrrd ssd ) AUAIDAUAUBZIUCZUDZ
+      XLECUEUFZKEUBZCUGUFZUHZUIZUJIUKZDXNXOXLIXSAXSXOULZXMAXOXOXSUQZYAAJCUMUFZU
+      NZUOUFZXOUPUFUCZYFXSYEYEURUHUCZYBAYDXOUSUFUCZYFAYDXOUTUFUCZYHAJCVAUFZUCZY
+      INYJCJYCXOXOVKZYJVKZYCVKVBVCYDXOVDVCYDYEXOYEVKVEVCZYNAXSYEYEVFUHUCYGAKECJ
+      NAKCVGUFZUCZKXOUCZKCVHUFZVIZUDZAYQYSPAKJUFZVJVIYSAUUAQVLAKYRUUAVJAUUAVJVM
+      ZKYRVMZAYKYQUUBUUCWBNPYJXOCJKYRYMYLYRVKZVNVOVPVQVRVSACWCUCYPYTWBACOVTXOCY
+      OKYRYLYOVKUUDWAVCWDWEXSYEYEWFVCXSYEYEXOXOWGWHXOXOXSWIVCWJXNXLXOUCZXLGUBZX
+      QUHZHUFZXDVMZGBWKZXNXMUUEUUJUDAXMWLZFUBZUUFXQUHZHUFZXDVMZGBWKUUJFXLXOIUUL
+      XLVMZUUOUUIGBUUPUUNUUHXDUUPUUMUUGHUULXLUUFXQWNWMWOWPSWQWRXEZXNXLXSUFKXLXQ
+      UHZIXNEXLXRUURXOXSIXSVKXPXLKXQWSUUQXNUURXLKXQUHIXNXOCXQKXLYLXQVKACWTUCXMA
+      COXAWJAYQXMPWJUUQXBXNBCFGHIJXLKLRSAYKXMNWJUUKAKBUCXMTWJXCXFZXGUUSXFXHADXT
+      VMZXMUUTAMXIWJXJXK $.
+  $}
+
+  ${
+    $d j b m n k p e ph $.
+    $d j b m n k p e Q $.
+    $d j b m n k p e Z $.
+    $d j b m n k p e W $.
+    $d j b m n k p e S $.
+    $d j b m n k p e V $.
+    $d j b m n k p e H $.
+    $d j b m n k p e B $.
+    $d j b m n k p e X $.
+    $d j b m n k p e U $.
+    abvprebi.1 $e |- S = ( `' ( j e. ( Base ` Q ) |-> ( Z ( .r ` Q ) j ) )
+      " V ) $.
+    abvprebi.2 $e |- ( ph -> W e. ( AbsVal ` Q ) ) $.
+    abvprebi.3 $e |- ( ph -> Q e. Field ) $.
+    abvprebi.4 $e |- ( ph -> Z e. ( Base ` Q ) ) $.
+    abvprebi.5 $e |- ( ph -> ( W ` Z ) e. RR+ ) $.
+    abvprebi.6 $e |- B = { b e. ( Base ` Q ) | ( W ` b ) <_ 1 } $.
+    abvprebi.7 $e |- V = { m e. ( Base ` Q ) | A. n e. B ( H ` ( m ( .r `
+      Q ) n ) ) = 1 } $.
+    abvprebi.8 $e |- ( ph -> B C_ V ) $.
+    abvprebi.9 $e |- ( ph -> ( ( MetOpen ` ( W o. ( -g ` Q ) ) ) |`t V )
+      e. Comp ) $.
+    abvprebi.10 $e |- ( ph -> A. k e. B ( Z ( .r ` Q ) k ) e. U ) $.
+    abvprebi.11 $e |- ( ph -> X e. ( Base ` Q ) ) $.
+    abvprebi.12 $e |- ( ph -> A. p e. S ( H ` ( X ( .r ` Q ) p ) ) = 1 ) $.
+    $( If a neighborhood contains a nonzero dilate of the unit ball, then
+      it contains the annihilator of the inverse image of the dual ball
+      under the same dilation.  Divide the frequency by the scalar and
+      apply ~ abvdualbi .  Prepared with AI assistance from OpenAI Codex.
+      (Contributed by Owen Orger, 31-Dec-2026.) $)
+    abvprebi $p |- ( ph -> X e. U ) $=
+      ( ve cinvr cfv cmulr cur cbs eqid fldcrngd crngringd c0g flddrngd cc0 wne
+      rpne0d wceq cabv wcel abveq0 syl2anc biimprd necon3d drnginvrcld ringassd
+      co wb eqcomd drnginvrrd oveq1d eqtrd ringlidmd cv oveq2 eleq1d c1 wral wa
+      mpd crngcomd adantr fveq2d simpr oveq1 eqeq1d ralbidv elrab2 sylib simpld
+      crg cmpt ccnv cima wfn wf csg ccom cmopn ctopon ccn cxmet cmet abvmet syl
+      metxmet mopntopon chmeo cui jca drngunit mpbird abvmulhmeo hmeocn syl3anc
+      cdr cnf2 ffn ringcld eqeltrd fvmptd3 elpreimad eleqtrrd rspcdva ralrimiva
+      a1i abvdualbi mpbid eqeltrrd ) ANNCUJUKZUKZMCULUKZVLZYQVLZMEAYSCUMUKZMYQV
+      LZMAYSNYPYQVLZMYQVLZUUAAUUCYSACUNUKZCYQNYPMUUDUOZYQUOZACACSUPZUQZTAUUDCYO
+      NCURUKZUUEUUIUOZYOUOZACSUSZTANLUKZUTVANUUIVAZAUUMUAVBANUUIUUMUTAUUMUTVCZN
+      UUIVCZALCVDUKZVEZNUUDVEZUUOUUPVMRTUUQUUDCLNUUIUUQUOZUUEUUJVFVGVHVIWEZVJZU
+      GVKVNAUUBYTMYQAUUDCYQYTYONUUIUUEUUJUUFYTUOZUUKUULTUVAVOZVPVQAUUDCYQYTMUUE
+      UUFUVCUUHUGVRVQANGVSZYQVLZEVEYSEVEGBYRUVEYRVCUVFYSEUVEYRNYQVTWAUFAYRUIVSZ
+      YQVLZJUKZWBVCZUIKWCYRBVEAUVJUIKAUVGKVEZWDZUVIMYPUVGYQVLZYQVLZJUKZWBUVLUVI
+      MYPYQVLZUVGYQVLZJUKUVOUVLUVHUVQJUVLYRUVPUVGYQAYRUVPVCUVKAUUDCYQYPMUUEUUFU
+      UGUVBUGWFWGVPWHUVLUVQUVNJUVLUUDCYQMYPUVGUUEUUFACWPVEUVKUUHWGZAMUUDVEUVKUG
+      WGAYPUUDVEUVKUVBWGZUVLUVGUUDVEZUVGIVSZYQVLZJUKZWBVCZIBWCZUVLUVKUVTUWEWDAU
+      VKWIZHVSZUWAYQVLZJUKZWBVCZIBWCUWEHUVGUUDKUWGUVGVCZUWJUWDIBUWKUWIUWCWBUWKU
+      WHUWBJUWGUVGUWAYQWJWHWKWLUCWMWNWOZVKWHVQUVLMOVSZYQVLZJUKZWBVCZUVOWBVCODUV
+      MUWMUVMVCZUWOUVOWBUWQUWNUVNJUWMUVMMYQVTWHWKAUWPODWCUVKUHWGUVLUVMFUUDNFVSZ
+      YQVLZWQZWRKWSZDUVLUUDUVMKUWTAUWTUUDWTZUVKAUUDUUDUWTXAZUXBALCXBUKZXCZXDUKZ
+      UUDXEUKVEZUXGUWTUXFUXFXFVLVEZUXCAUXEUUDXGUKVEZUXGAUXEUUDXHUKVEZUXIAUURUXJ
+      RUUQCLUXDUUDUUEUUTUXDUOXIXJUXEUUDXKXJUXEUXFUUDUXFUOXLXJZUXKAUWTUXFUXFXMVL
+      VEUXHANFCLRANCXNUKZVEZUUSUUNWDZAUUSUUNTUVAXOACYAVEUXMUXNVMUULUUDCUXLNUUIU
+      UEUXLUOUUJXPXJXQXRUWTUXFUXFXSXJUWTUXFUXFUUDUUDYBXTUUDUUDUWTYCXJWGUVLUUDCY
+      QYPUVGUUEUUFUVRUVSUWLYDZUVLUVMUWTUKNUVMYQVLZKUVLFUVMUWSUXPUUDUWTKUWTUOUWR
+      UVMNYQVTUXOUVLUXPUVGKUVLUXPYTUVGYQVLZUVGUVLUXPUUBUVGYQVLZUXQUVLUXRUXPUVLU
+      UDCYQNYPUVGUUEUUFUVRAUUSUVKTWGUVSUWLVKVNUVLUUBYTUVGYQAUUBYTVCUVKUVDWGVPVQ
+      UVLUUDCYQYTUVGUUEUUFUVCUVRUWLVRVQUWFYEZYFUXSYEYGADUXAVCZUVKUXTAQYKWGYHYIV
+      QYJABUICHIJKLYRPUBUCRSUDUEAUUDCYQYPMUUEUUFUUHUVBUGYDYLYMYIYN $.
   $}
   ${
     $d x ph $.
